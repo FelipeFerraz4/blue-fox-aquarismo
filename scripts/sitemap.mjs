@@ -31,6 +31,15 @@ const PAGES = [
   { path: '/articles/tetra-fish-guide', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/community-aquarium-guide', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/aquatic-plants-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/freshwater-vs-saltwater-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/low-tech-vs-high-tech-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/planted-vs-decorative-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/hobby-vs-breeding-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/aquarium-cycling-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/aquarium-biomes-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/amazon-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/southeast-asia-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/african-lakes-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
 ];
 
 /** URL absoluta da página no idioma: ('/', '/en') → .../en; ('/', '') → .../ */

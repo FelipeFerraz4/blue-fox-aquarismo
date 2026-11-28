@@ -1,0 +1,345 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    You have set up the aquarium, the water is crystal clear and the fish are in the bag, eager to go in. This is
+                    exactly where most beginners lose their first fish. The reason is invisible: a new aquarium does not yet have
+                    the bacteria that keep the water safe. They take weeks to establish, and the process is called
+                    <strong>cycling</strong>.
+                </p>
+                <p>
+                    In this guide you will understand the nitrogen cycle, see how to cycle an aquarium in clear steps, know when it
+                    is ready and learn what to do if you have already added fish.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Is the Nitrogen Cycle?</h2>
+                <p>
+                    Fish, leftover food and rotting plants release <strong>ammonia</strong>, which is very toxic. Beneficial
+                    bacteria turn it into <strong>nitrite</strong> (also toxic), and another group of bacteria turns nitrite into
+                    <strong>nitrate</strong>, far less dangerous. Nitrate leaves through
+                    <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">partial water changes</a>
+                    and is consumed by plants.
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/nitrogen-cycle-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Open the image at full size"><img src="assets/images/equipment/nitrogen-cycle-diagram.webp"
+                        alt="Diagram of the nitrogen cycle in the aquarium: waste becomes ammonia, then nitrite and finally nitrate"
+                        loading="lazy" /></a>
+                    <p class="image-caption">The nitrogen cycle. <span class="zoom-hint">Tap or click the image to enlarge it.</span></p>
+                </div>
+
+                <p>
+                    These bacteria live attached to surfaces in the aquarium, mainly in the biological media of the
+                    <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filter</a>.
+                    Without them, ammonia builds up within days.
+                </p>
+            </section>
+
+            <section>
+                <h2>How to Cycle an Aquarium, Step by Step</h2>
+
+                <section>
+                    <h3>1. Set everything up and switch the equipment on</h3>
+                    <p>
+                        Fill the aquarium with water treated with conditioner, switch on the filter and heater and keep the
+                        temperature around 24 to 26 °C. Bacteria develop best in warm, well-oxygenated water. If you are still
+                        choosing equipment, start with the
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filter guide</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>2. Provide a source of ammonia</h3>
+                    <p>
+                        The bacteria need "food". There are two ways to cycle without fish:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Pure ammonia</strong> (made for aquarium use, with no additives): you control the
+                            concentration with the test and keep it around 2 to 4 mg/L.</li>
+                        <li><strong>Fish food:</strong> a small pinch every day; as it decomposes it releases ammonia. It is
+                            simpler but less predictable.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Test the water and follow the cycle</h3>
+                    <p>
+                        Use a test kit (liquid tests are more reliable than strips) to measure ammonia, nitrite and nitrate every
+                        2 or 3 days. The usual pattern: ammonia rises and then falls; nitrite appears, rises and then falls;
+                        nitrate starts to show.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>4. Wait for the cycle to finish</h3>
+                    <p>
+                        Without accelerating products the process usually takes <strong>4 to 8 weeks</strong>, and can be quicker
+                        or slower depending on temperature and media. Patience is the main ingredient.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>5. Confirm it is ready</h3>
+                    <p>
+                        The aquarium is cycled when, <strong>24 hours after adding the ammonia source</strong>, ammonia and nitrite
+                        are back to <strong>zero</strong> and nitrate is present. Do a large water change to lower the nitrate
+                        before adding the first fish.
+                    </p>
+                </section>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Stage</th>
+                                <th scope="col">What the tests show</th>
+                                <th scope="col">What to do</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Start</strong></td>
+                                <td>Ammonia rises; nitrite and nitrate at zero</td>
+                                <td>Keep the ammonia source; do not change water unless it goes above 4 mg/L</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Middle</strong></td>
+                                <td>Ammonia falls; nitrite rises</td>
+                                <td>Wait; test every 2 to 3 days</td>
+                            </tr>
+                            <tr>
+                                <td><strong>End</strong></td>
+                                <td>Ammonia and nitrite at zero; nitrate present</td>
+                                <td>Large water change and gradual stocking</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Reference values. Timings vary from aquarium to aquarium.</p>
+            </section>
+
+            <section>
+                <h2>Cycling With Fish (If You Have Already Added Them)</h2>
+                <p>
+                    If the fish are already in the aquarium, the priority is to protect them: test the water every day and do
+                    <strong>30% to 50% water changes</strong> whenever ammonia or nitrite rises. Always use water conditioner and
+                    feed lightly. This keeps the fish alive while the bacteria grow. It is laborious and stressful for the
+                    animals, which is why cycling without fish is always the best choice.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>How to speed things up safely.</strong> You can use a sponge or media from an already cycled,
+                        healthy aquarium, or a bacteria product. They help, but you still need to test the water to confirm that
+                        the cycle has closed.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Common Mistakes</h2>
+                <ul class="article-list">
+                    <li><strong>Adding fish too early:</strong> the most common cause of deaths in the first month.</li>
+                    <li><strong>Rinsing the filter with tap water:</strong> chlorine kills the bacteria.</li>
+                    <li><strong>Switching the filter off for many hours:</strong> without oxygen the bacteria die.</li>
+                    <li><strong>Replacing all the biological media at once:</strong> you lose the colony.</li>
+                    <li><strong>Stocking everything at once after cycling:</strong> the sudden waste load can overwhelm the filter.
+                        Do it in batches, as in the
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium guide</a>.</li>
+                    <li><strong>Skipping the test:</strong> crystal-clear water is deceiving.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Cycling is the foundation of every aquarium, freshwater or saltwater, planted or decorative, hobby or
+                    breeding. It is a waiting period that feels wasted, but it is what separates an aquarium that lasts from one
+                    that loses fish in the first month.
+                </p>
+                <p>
+                    With a cycled aquarium you are ready to choose your fish. If you would like a nature-inspired setup, see the
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquarium biomes</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    Você montou o aquário, a água está cristalina e os peixes estão na sacola, ansiosos para entrar. É exatamente
+                    aqui que a maioria dos iniciantes perde os primeiros peixes. O motivo é invisível: o aquário novo ainda não tem
+                    as bactérias que mantêm a água segura. Essas bactérias levam semanas para se formar, e o processo se chama
+                    <strong>ciclagem</strong>.
+                </p>
+                <p>
+                    Neste guia, você vai entender o ciclo do nitrogênio, ver como ciclar o aquário em passos claros, saber quando
+                    ele está pronto e conhecer o que fazer se você já colocou peixes.
+                </p>
+            </section>
+
+            <section>
+                <h2>O que é o ciclo do nitrogênio?</h2>
+                <p>
+                    Peixes, restos de ração e plantas em decomposição liberam <strong>amônia</strong>, que é muito tóxica.
+                    Bactérias benéficas a transformam em <strong>nitrito</strong> (também tóxico), e outro grupo de bactérias
+                    transforma o nitrito em <strong>nitrato</strong>, bem menos perigoso. O nitrato sai com a
+                    <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">troca parcial de água</a>
+                    e é consumido pelas plantas.
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/nitrogen-cycle-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir a imagem em tamanho original"><img src="assets/images/equipment/nitrogen-cycle-diagram.webp"
+                        alt="Esquema do ciclo do nitrogênio no aquário: resíduos viram amônia, depois nitrito e por fim nitrato"
+                        loading="lazy" /></a>
+                    <p class="image-caption">O ciclo do nitrogênio. <span class="zoom-hint">Toque ou clique na imagem para ampliar.</span></p>
+                </div>
+
+                <p>
+                    Essas bactérias vivem presas às superfícies do aquário, principalmente na mídia biológica do
+                    <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro</a>.
+                    Sem elas, a amônia se acumula em poucos dias.
+                </p>
+            </section>
+
+            <section>
+                <h2>Como ciclar o aquário, passo a passo</h2>
+
+                <section>
+                    <h3>1. Monte tudo e ligue os equipamentos</h3>
+                    <p>
+                        Encha o aquário com água tratada com condicionador, ligue o filtro e o aquecedor e mantenha a temperatura
+                        em torno de 24 a 26 °C. As bactérias se desenvolvem melhor em água aquecida e com boa oxigenação. Se
+                        você ainda está escolhendo o equipamento, comece pelo
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guia do filtro</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>2. Dê uma fonte de amônia</h3>
+                    <p>
+                        As bactérias precisam de "comida". Há duas formas de fazer a ciclagem sem peixes:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Amônia pura</strong> (própria para uso em aquário, sem aditivos): você controla a
+                            concentração, com o teste, e mantém em torno de 2 a 4 mg/L.</li>
+                        <li><strong>Ração:</strong> uma pequena pitada todos os dias; ao se decompor, ela libera amônia. É mais
+                            simples, mas menos previsível.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Teste a água e acompanhe o ciclo</h3>
+                    <p>
+                        Use um kit de testes (os de gotas são mais confiáveis que as fitas) para medir amônia, nitrito e nitrato
+                        a cada 2 ou 3 dias. O padrão é: a amônia sobe e depois cai; o nitrito aparece, sobe e depois cai; o nitrato
+                        passa a aparecer.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>4. Espere o ciclo terminar</h3>
+                    <p>
+                        Sem produtos aceleradores, o processo leva em geral <strong>de 4 a 8 semanas</strong>, e pode ser mais
+                        rápido ou mais lento conforme a temperatura e a mídia. Paciência é o ingrediente principal.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>5. Confirme que está pronto</h3>
+                    <p>
+                        O aquário está ciclado quando, <strong>24 horas depois de adicionar a fonte de amônia</strong>, a amônia
+                        e o nitrito voltam a <strong>zero</strong> e o nitrato está presente. Faça uma TPA grande para baixar o
+                        nitrato antes de colocar os primeiros peixes.
+                    </p>
+                </section>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Fase</th>
+                                <th scope="col">O que você vê nos testes</th>
+                                <th scope="col">O que fazer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Início</strong></td>
+                                <td>Amônia sobe; nitrito e nitrato em zero</td>
+                                <td>Manter a fonte de amônia; não trocar água, a menos que passe de 4 mg/L</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Meio</strong></td>
+                                <td>Amônia cai; nitrito sobe</td>
+                                <td>Aguardar; testar a cada 2 a 3 dias</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fim</strong></td>
+                                <td>Amônia e nitrito em zero; nitrato presente</td>
+                                <td>TPA grande e povoamento gradual</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Valores de referência. Os tempos variam de aquário para aquário.</p>
+            </section>
+
+            <section>
+                <h2>Ciclagem com peixes (para quem já colocou)</h2>
+                <p>
+                    Se os peixes já estão no aquário, a prioridade é protegê-los: teste a água todos os dias e faça
+                    <strong>TPAs de 30% a 50%</strong> sempre que a amônia ou o nitrito subirem. Use sempre condicionador de
+                    água e alimente pouco. Isso mantém os peixes vivos enquanto as bactérias crescem. É trabalhoso e estressante
+                    para os animais, por isso a ciclagem sem peixes é sempre a melhor escolha.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Como acelerar de forma segura.</strong> Você pode usar uma esponja ou mídia de um aquário
+                        já ciclado e saudável, ou um produto de bactérias. Eles ajudam, mas ainda assim é preciso testar a água
+                        para confirmar que o ciclo fechou.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Erros comuns</h2>
+                <ul class="article-list">
+                    <li><strong>Colocar peixes antes da hora:</strong> é a causa mais comum de mortes no primeiro mês.</li>
+                    <li><strong>Lavar o filtro com água da torneira:</strong> o cloro mata as bactérias.</li>
+                    <li><strong>Desligar o filtro por muitas horas:</strong> sem oxigênio, as bactérias morrem.</li>
+                    <li><strong>Trocar toda a mídia biológica de uma vez:</strong> perde-se a colônia.</li>
+                    <li><strong>Povoar tudo de uma vez depois de ciclar:</strong> o aumento brusco de dejetos pode sobrecarregar o
+                        filtro. Faça em levas, como no
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia do aquário comunitário</a>.</li>
+                    <li><strong>Pular o teste:</strong> a água cristalina engana.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    A ciclagem é a base de qualquer aquário, de água doce ou salgada, plantado ou decorativo, de hobby ou de
+                    criação. É um período de espera que parece perdido, mas é o que separa um aquário que dura de um que
+                    perde peixes no primeiro mês.
+                </p>
+                <p>
+                    Com o aquário ciclado, você está pronto para escolher os peixes. Se quiser montar um ambiente inspirado na
+                    natureza, veja os
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomas do aquarismo</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

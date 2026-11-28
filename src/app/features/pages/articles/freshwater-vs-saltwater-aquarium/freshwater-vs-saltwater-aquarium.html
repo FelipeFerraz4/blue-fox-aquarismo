@@ -1,0 +1,304 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    The first question for anyone setting up an aquarium sounds simple: <strong>freshwater or saltwater?</strong>
+                    Photos of coral reefs are stunning, and it is easy to assume that "marine" is just one step further. In
+                    practice, the two are very different hobbies in cost, upkeep and tolerance for mistakes.
+                </p>
+                <p>
+                    In this guide you will understand what really changes between them, how much each demands from a beginner and
+                    why Blue Fox recommends starting with freshwater.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Changes, Besides the Salt?</h2>
+                <p>
+                    A marine aquarium is not a freshwater aquarium with salt added: it is a different chemical system. Seawater
+                    holds about <strong>35 grams of salt per litre</strong> (specific gravity around 1.023 to 1.026) and, besides
+                    salt, it needs <strong>alkalinity, calcium and magnesium</strong> within narrow ranges, especially when there
+                    are corals. The animals consume these elements, so they must be measured and replenished regularly.
+                </p>
+                <p>
+                    In freshwater the chemistry is far more forgiving: a
+                    <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">weekly partial water change</a>
+                    and good <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtration</a>
+                    solve almost everything.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Point</th>
+                                <th scope="col">Freshwater</th>
+                                <th scope="col">Saltwater</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Initial cost</strong></td>
+                                <td>Low to medium</td>
+                                <td>Medium to high</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Extra equipment</strong></td>
+                                <td>Few: filter, heater, light</td>
+                                <td>Refractometer, wavemakers, often a protein skimmer, reverse osmosis</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Top-up water</strong></td>
+                                <td>Tap water treated with conditioner</td>
+                                <td>Reverse osmosis water mixed with marine salt</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parameters to watch</strong></td>
+                                <td>Ammonia, nitrite, nitrate, pH</td>
+                                <td>The same, plus salinity, alkalinity, calcium and magnesium</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerance for mistakes</strong></td>
+                                <td>Higher</td>
+                                <td>Lower: animals sensitive to small changes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Affordable variety</strong></td>
+                                <td>Large, with many captive-bred species</td>
+                                <td>Large, but much of it is wild-caught and costs more</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">General references; prices and requirements vary with the project.</p>
+            </section>
+
+            <section>
+                <h2>Stability: The Deciding Point</h2>
+                <p>
+                    In the sea, animals evolved in an environment where temperature and salinity barely change. A marine aquarium
+                    has to reproduce that constancy: a forgotten evaporation top-up raises salinity, and a heater failure can be
+                    expensive. That is why saltwater beginners are usually told to have <strong>patience and plenty of water
+                    volume</strong>, since larger volumes change more slowly.
+                </p>
+                <p>
+                    In freshwater, many popular fish (such as the Betta, common tetras and corydoras) forgive small swings. That
+                    does not remove the care needed in a
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium</a>,
+                    but it leaves room to learn from mistakes without losing every animal.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Cycling applies to both.</strong> Whether freshwater or saltwater, a new aquarium must establish
+                        the bacteria that turn ammonia into nitrate. See the
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Cost and Day-to-Day Upkeep</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Investment:</strong> marine needs more equipment and more expensive animals. A purchasing mistake
+                        (a coral that does not settle, for example) weighs more on your wallet.</li>
+                    <li><strong>Routine:</strong> in freshwater the routine fits in one weekly water change, nitrate tests and
+                        filter cleaning. In marine, daily top-ups of evaporated water and more frequent testing come in.</li>
+                    <li><strong>Origin of the animals:</strong> many freshwater fish on sale are captive-bred; in marine, most are
+                        still caught in the wild. Always ask where they come from.</li>
+                    <li><strong>Space and weight:</strong> marine often calls for a sump, more circulation and more equipment,
+                        which takes more room in the cabinet and the room. The
+                        <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing an aquarium</a>
+                        shows what the cabinet must support.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>When Does Saltwater Make Sense?</h2>
+                <p>
+                    A marine aquarium is a great second step. Consider it once you have spent a few months with a
+                    <strong>stable</strong> freshwater aquarium, keep up the water-change routine effortlessly, understand the
+                    nitrogen cycle and know how to test the water. By then the learning curve of marine chemistry is much gentler.
+                </p>
+
+                <h3>Checklist to decide</h3>
+                <ul class="article-list bullets checklist">
+                    <li>Have you kept a stable freshwater aquarium for a few months?</li>
+                    <li>Do you have a budget for equipment and for replacing animals?</li>
+                    <li>Can you check salinity and top up evaporation every day?</li>
+                    <li>Do you have access to reverse osmosis water?</li>
+                    <li>Do you know where the animals you plan to buy come from?</li>
+                </ul>
+                <p>If any answer is "no", freshwater is still the safer path.</p>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Freshwater is the best starting point: it costs less, forgives more and teaches the fundamentals that apply to
+                    every aquarium. Saltwater remains a legitimate goal, but it rewards those who have already mastered the basics.
+                </p>
+                <p>
+                    That is why Blue Fox's initial scope is freshwater. Saltwater comes later, once there is reviewed content for
+                    it. Chose freshwater? The next step is deciding between
+                    <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech and high tech</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    A primeira pergunta de quem quer montar um aquário parece simples: <strong>água doce ou água salgada?</strong>
+                    As fotos de recifes de coral são impressionantes, e é fácil achar que "marinho" é só um passo além. Na prática,
+                    os dois são hobbies bem diferentes em custo, em manutenção e em tolerância a erros.
+                </p>
+                <p>
+                    Neste guia, você vai entender o que muda de verdade entre os dois, quanto cada um exige do iniciante e por que
+                    o Blue Fox recomenda começar pela água doce.
+                </p>
+            </section>
+
+            <section>
+                <h2>O que muda, além do sal?</h2>
+                <p>
+                    O aquário marinho não é um aquário de água doce com sal: é outro sistema químico. A água do mar tem cerca de
+                    <strong>35 gramas de sal por litro</strong> (densidade em torno de 1,023 a 1,026) e, além do sal, precisa de
+                    <strong>alcalinidade, cálcio e magnésio</strong> em faixas estreitas, principalmente quando há corais. Esses
+                    elementos são consumidos pelos animais e precisam ser repostos e medidos com regularidade.
+                </p>
+                <p>
+                    Na água doce, a química é bem mais tolerante: a <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">troca parcial de água semanal</a>
+                    e uma boa <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtragem</a>
+                    resolvem quase tudo.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ponto</th>
+                                <th scope="col">Água doce</th>
+                                <th scope="col">Água salgada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Custo inicial</strong></td>
+                                <td>Baixo a médio</td>
+                                <td>Médio a alto</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Equipamentos extras</strong></td>
+                                <td>Poucos: filtro, aquecedor, luz</td>
+                                <td>Refratômetro, circuladores, muitas vezes skimmer, osmose reversa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Água para repor</strong></td>
+                                <td>Água da torneira tratada com condicionador</td>
+                                <td>Água de osmose reversa misturada com sal marinho</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parâmetros para vigiar</strong></td>
+                                <td>Amônia, nitrito, nitrato, pH</td>
+                                <td>Os mesmos, mais salinidade, alcalinidade, cálcio e magnésio</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerância a erros</strong></td>
+                                <td>Maior</td>
+                                <td>Menor: animais sensíveis a pequenas variações</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variedade acessível</strong></td>
+                                <td>Grande, com muitas espécies criadas em cativeiro</td>
+                                <td>Grande, mas boa parte vem da natureza e custa mais</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referências gerais; preços e exigências variam conforme o projeto.</p>
+            </section>
+
+            <section>
+                <h2>Estabilidade: o ponto que decide</h2>
+                <p>
+                    No mar, os animais evoluíram em um ambiente onde temperatura e salinidade quase não variam. Um aquário marinho
+                    precisa reproduzir essa constância: uma evaporação esquecida eleva a salinidade, e uma falha no aquecedor pode
+                    custar caro. Por isso o iniciante em água salgada costuma ser avisado para ter <strong>paciência e muito
+                    volume de água</strong>, já que volumes maiores variam mais devagar.
+                </p>
+                <p>
+                    Na água doce, muitos peixes populares (como o Betta, os tetras comuns e as coridoras) perdoam oscilações
+                    pequenas. Isso não dispensa os cuidados do <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário comunitário</a>,
+                    mas dá uma margem para aprender com os erros sem perder todos os animais.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>A ciclagem vale para os dois.</strong> Seja água doce ou salgada, o aquário novo precisa
+                        estabelecer as bactérias que transformam amônia em nitrato. Veja o
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Custo e manutenção no dia a dia</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Investimento:</strong> o marinho exige mais equipamentos e animais mais caros. Um erro de compra
+                        (um coral que não se adapta, por exemplo) pesa mais no bolso.</li>
+                    <li><strong>Rotina:</strong> na água doce, a rotina cabe em uma TPA semanal, testes de nitrato e limpeza do
+                        filtro. No marinho, entram a reposição diária da água evaporada e testes mais frequentes.</li>
+                    <li><strong>Origem dos animais:</strong> muitos peixes de água doce vendidos são criados em cativeiro; no
+                        marinho, a maior parte ainda é capturada na natureza. Pergunte sempre a procedência.</li>
+                    <li><strong>Espaço e peso:</strong> o marinho costuma pedir sump, mais circulação e mais equipamentos, o que
+                        ocupa mais espaço no móvel e no cômodo. O
+                        <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de escolha do aquário</a>
+                        mostra o que o móvel precisa aguentar.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Quando faz sentido ir para a água salgada?</h2>
+                <p>
+                    O aquário marinho é um ótimo segundo passo. Vale considerar quando você já passou por alguns meses com um
+                    aquário de água doce <strong>estável</strong>, mantém a rotina de TPAs sem esforço, entende o ciclo do
+                    nitrogênio e sabe testar a água. Nesse momento, a curva de aprendizado da química marinha fica muito mais
+                    suave.
+                </p>
+
+                <h3>Checklist para decidir</h3>
+                <ul class="article-list bullets checklist">
+                    <li>Você já manteve um aquário de água doce estável por alguns meses?</li>
+                    <li>Tem orçamento para equipamentos e para reposição de animais?</li>
+                    <li>Consegue conferir a salinidade e repor a evaporação todos os dias?</li>
+                    <li>Tem acesso a água de osmose reversa?</li>
+                    <li>Sabe de onde vêm os animais que pretende comprar?</li>
+                </ul>
+                <p>Se alguma resposta for "não", a água doce ainda é o caminho mais seguro.</p>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    A água doce é o melhor ponto de partida: custa menos, perdoa mais e ensina os fundamentos que valem para
+                    qualquer aquário. A água salgada continua sendo um objetivo legítimo, mas ela recompensa quem já domina o
+                    básico.
+                </p>
+                <p>
+                    Por isso, o escopo inicial do Blue Fox é a água doce. A água salgada entra mais adiante, quando houver
+                    conteúdo revisado para ela. Escolheu a água doce? O próximo passo é decidir entre
+                    <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech e high tech</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

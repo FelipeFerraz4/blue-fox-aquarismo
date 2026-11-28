@@ -62,6 +62,42 @@ const publishedRoutes: Routes = [
     path: 'aquatic-plants-guide',
     loadComponent: () => import('./aquatic-plants-guide/aquatic-plants-guide').then((m) => m.AquaticPlantsGuide),
   },
+  {
+    path: 'freshwater-vs-saltwater-aquarium',
+    loadComponent: () => import('./freshwater-vs-saltwater-aquarium/freshwater-vs-saltwater-aquarium').then((m) => m.FreshwaterVsSaltwaterAquarium),
+  },
+  {
+    path: 'low-tech-vs-high-tech-aquarium',
+    loadComponent: () => import('./low-tech-vs-high-tech-aquarium/low-tech-vs-high-tech-aquarium').then((m) => m.LowTechVsHighTechAquarium),
+  },
+  {
+    path: 'planted-vs-decorative-aquarium',
+    loadComponent: () => import('./planted-vs-decorative-aquarium/planted-vs-decorative-aquarium').then((m) => m.PlantedVsDecorativeAquarium),
+  },
+  {
+    path: 'hobby-vs-breeding-aquarium',
+    loadComponent: () => import('./hobby-vs-breeding-aquarium/hobby-vs-breeding-aquarium').then((m) => m.HobbyVsBreedingAquarium),
+  },
+  {
+    path: 'aquarium-cycling-guide',
+    loadComponent: () => import('./aquarium-cycling-guide/aquarium-cycling-guide').then((m) => m.AquariumCyclingGuide),
+  },
+  {
+    path: 'aquarium-biomes-guide',
+    loadComponent: () => import('./aquarium-biomes-guide/aquarium-biomes-guide').then((m) => m.AquariumBiomesGuide),
+  },
+  {
+    path: 'amazon-biome-aquarium',
+    loadComponent: () => import('./amazon-biome-aquarium/amazon-biome-aquarium').then((m) => m.AmazonBiomeAquarium),
+  },
+  {
+    path: 'southeast-asia-biome-aquarium',
+    loadComponent: () => import('./southeast-asia-biome-aquarium/southeast-asia-biome-aquarium').then((m) => m.SoutheastAsiaBiomeAquarium),
+  },
+  {
+    path: 'african-lakes-biome-aquarium',
+    loadComponent: () => import('./african-lakes-biome-aquarium/african-lakes-biome-aquarium').then((m) => m.AfricanLakesBiomeAquarium),
+  },
 ];
 
 /** Artigos em redação (sem rota em produção). Ao começar um novo rascunho, registre-o aqui. */

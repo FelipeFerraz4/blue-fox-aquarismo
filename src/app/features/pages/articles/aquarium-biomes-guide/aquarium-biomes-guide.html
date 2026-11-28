@@ -1,0 +1,340 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    You have probably seen aquariums where everything seems to "match": the dark water and dry leaves on the bottom,
+                    small bright fish, floating plants casting shade. That is rarely an accident. It is a <strong>biome
+                    aquarium</strong> (or biotope aquarium): a tank built from a real environment in nature.
+                </p>
+                <p>
+                    In this guide you will understand what a biome means in fishkeeping, what defines one, how to choose yours and
+                    meet the three that Blue Fox covers first: the <strong>Amazon</strong>, <strong>Southeast Asia</strong> and the
+                    <strong>African lakes</strong>.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Is a Biome Aquarium?</h2>
+                <p>
+                    A biome, here, is a type of aquatic environment with its own characteristics: the kind of water, temperature,
+                    flow, light, bottom and the plants and fish that live there. A biome aquarium reproduces that set, instead of
+                    mixing fish from anywhere.
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>"Strict" biotope:</strong> only fish and plants that actually live together in the wild, from a
+                        specific region.</li>
+                    <li><strong>Biome-inspired:</strong> uses the climate, water and look of the environment, with compatible,
+                        easy-to-find species. This is what Blue Fox proposes, with beginners in mind.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Why this works.</strong> Fish from the same environment tolerate the same water, temperature and
+                        flow. That solves in one go the main problem of a
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium</a>:
+                        choosing fish whose needs match.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>What Defines a Biome</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Water:</strong> pH, hardness and temperature. It weighs most in choosing fish.</li>
+                    <li><strong>Flow:</strong> from still water (rice paddies) to flowing rivers. It influences the
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filter</a> and the
+                        water outlet.</li>
+                    <li><strong>Light:</strong> shaded, filtered by the forest or strong, which also determines which plants
+                        grow.</li>
+                    <li><strong>Bottom and hardscape:</strong> sand, mud or gravel; driftwood, leaves or rocks.</li>
+                    <li><strong>Plants and fish:</strong> the typical species, which the Blue Fox catalogue organises by biome.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>The Three Biomes of the Initial Scope</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/aquariums/biomes-overview-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Open the image at full size"><img src="assets/images/aquariums/biomes-overview-diagram.webp"
+                        alt="Chart with the typical pH and temperature ranges of the Amazon, Southeast Asia and African lakes biomes"
+                        loading="lazy" /></a>
+                    <p class="image-caption">Reference pH and temperature ranges of each biome (the image labels are in Portuguese). <span class="zoom-hint">Tap or click the image to enlarge it.</span></p>
+                </div>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Biome</th>
+                                <th scope="col">Water</th>
+                                <th scope="col">Look</th>
+                                <th scope="col">Typical fish</th>
+                                <th scope="col">Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a [routerLink]="'/articles/amazon-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Amazon</strong></a></td>
+                                <td>Soft and acidic</td>
+                                <td>Driftwood, dry leaves, shade</td>
+                                <td>Tetras, corydoras, angelfish</td>
+                                <td>Beginner to intermediate</td>
+                            </tr>
+                            <tr>
+                                <td><a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Southeast Asia</strong></a></td>
+                                <td>Warm, still, slightly acidic to neutral</td>
+                                <td>Dense vegetation and floating plants</td>
+                                <td>Betta, gouramis, rasboras</td>
+                                <td>Beginner</td>
+                            </tr>
+                            <tr>
+                                <td><a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>African lakes</strong></a></td>
+                                <td>Hard and alkaline</td>
+                                <td>Rocks and sand, few plants</td>
+                                <td>Malawi and Tanganyika cichlids</td>
+                                <td>Intermediate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">General references. Each article details the water, look and species of the biome.</p>
+            </section>
+
+            <section>
+                <h2>How to Choose Your Biome</h2>
+                <p>
+                    The starting point is not the fish you liked best but your <strong>tap water</strong>. Measuring its pH and
+                    hardness shows which side you are on: soft tap water is closer to the Amazon; hard, alkaline water is the base
+                    for African lakes. Correcting the water a lot takes products, reverse osmosis water and constant attention.
+                </p>
+
+                <h3>Checklist to decide</h3>
+                <ul class="article-list bullets checklist">
+                    <li>Have you tested the pH and hardness of your tap water?</li>
+                    <li>Does the biome suit the size of the aquarium you have? (see the
+                        <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">sizes guide</a>)</li>
+                    <li>Do you prefer small, peaceful fish or large, territorial species?</li>
+                    <li>Do you want abundant plants or a rocky look?</li>
+                    <li>Is the aquarium already cycled? (see the
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>)</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Do not mix biomes.</strong> Amazon tetras need soft, acidic water; Malawi cichlids need hard,
+                        alkaline water. Mixing the two in one aquarium means one side will do poorly, however good the result
+                        looks.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Planted or Decorative?</h2>
+                <p>
+                    Each biome has a natural answer: the Amazon and Southeast Asia go well with plants (floating, epiphytes,
+                    <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">easy plants</a>),
+                    while African lakes are mostly about rocks. For choosing equipment, see the guide to
+                    <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech and high tech</a>;
+                    all three biomes work very well as low tech.
+                </p>
+            </section>
+
+            <section>
+                <h2>What About Other Biomes?</h2>
+                <p>
+                    There are many more environments to explore: Brazilian and Atlantic Forest streams, Central America, African
+                    rivers and, in saltwater, the coral reef (which takes another level of experience, as the guide to
+                    <a [routerLink]="'/articles/freshwater-vs-saltwater-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">freshwater or saltwater</a>
+                    explains). They will come in gradually as the catalogue grows.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Building an aquarium from a biome is the simplest way to get compatibility right: the water, the decoration
+                    and the fish tell the same story. Start with your tap water, pick the biome that matches it and build
+                    calmly.
+                </p>
+                <p>
+                    Pick one of the three and read on: <a [routerLink]="'/articles/amazon-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">the Amazon</a>,
+                    <a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Southeast Asia</a> or
+                    <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">African lakes</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    Você já viu aquários em que tudo parece "combinar": a água escura e as folhas secas do fundo, os peixes pequenos
+                    e brilhantes, as plantas flutuantes fazendo sombra. Isso raramente é acaso. É um <strong>aquário de bioma</strong>
+                    (ou de biótopo): um aquário montado a partir de um ambiente real da natureza.
+                </p>
+                <p>
+                    Neste guia, você vai entender o que é um bioma no aquarismo, o que o define, como escolher o seu e conhecer os
+                    três que o Blue Fox cobre primeiro: <strong>Amazônia</strong>, <strong>Sudeste Asiático</strong> e
+                    <strong>lagos africanos</strong>.
+                </p>
+            </section>
+
+            <section>
+                <h2>O que é um aquário de bioma?</h2>
+                <p>
+                    Um bioma, aqui, é um tipo de ambiente aquático com características próprias: o tipo de água, a temperatura, a
+                    correnteza, a luz, o fundo e as plantas e peixes que vivem nele. O aquário de bioma reproduz esse conjunto, em vez
+                    de misturar peixes de qualquer lugar.
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Biótopo "rigoroso":</strong> só peixes e plantas que realmente convivem na natureza, de uma região
+                        específica.</li>
+                    <li><strong>Inspirado em bioma:</strong> usa o clima, a água e o visual do ambiente, com espécies compatíveis e
+                        fáceis de encontrar. É o que o Blue Fox propõe, pensando em quem está começando.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Por que isso funciona.</strong> Peixes do mesmo ambiente toleram a mesma água, temperatura e
+                        correnteza. Isso resolve de uma vez o principal problema do
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário comunitário</a>:
+                        escolher peixes cujas necessidades combinam.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>O que define um bioma</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Água:</strong> pH, dureza e temperatura. É o que mais pesa na escolha dos peixes.</li>
+                    <li><strong>Correnteza:</strong> de águas paradas (arrozais) a rios com fluxo. Influencia o
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro</a> e a
+                        saída de água.</li>
+                    <li><strong>Luz:</strong> sombreada, filtrada pela mata ou forte, que também define quais plantas crescem.</li>
+                    <li><strong>Fundo e hardscape:</strong> areia, lodo ou cascalho; troncos, folhas ou rochas.</li>
+                    <li><strong>Plantas e peixes:</strong> as espécies típicas, que o catálogo Blue Fox organiza por bioma.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Os três biomas do escopo inicial</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/aquariums/biomes-overview-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir a imagem em tamanho original"><img src="assets/images/aquariums/biomes-overview-diagram.webp"
+                        alt="Gráfico com as faixas típicas de pH e de temperatura dos biomas Amazônia, Sudeste Asiático e lagos africanos"
+                        loading="lazy" /></a>
+                    <p class="image-caption">Faixas de referência de pH e temperatura de cada bioma. <span class="zoom-hint">Toque ou clique na imagem para ampliar.</span></p>
+                </div>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Bioma</th>
+                                <th scope="col">Água</th>
+                                <th scope="col">Visual</th>
+                                <th scope="col">Peixes típicos</th>
+                                <th scope="col">Nível</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a [routerLink]="'/articles/amazon-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Amazônia</strong></a></td>
+                                <td>Macia e ácida</td>
+                                <td>Troncos, folhas secas, sombra</td>
+                                <td>Tetras, coridoras, acarás</td>
+                                <td>Iniciante a intermediário</td>
+                            </tr>
+                            <tr>
+                                <td><a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Sudeste Asiático</strong></a></td>
+                                <td>Morna, parada, levemente ácida a neutra</td>
+                                <td>Vegetação densa e flutuantes</td>
+                                <td>Betta, gouramis, rasboras</td>
+                                <td>Iniciante</td>
+                            </tr>
+                            <tr>
+                                <td><a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Lagos africanos</strong></a></td>
+                                <td>Dura e alcalina</td>
+                                <td>Rochas e areia, poucas plantas</td>
+                                <td>Ciclídeos de Malawi e Tanganica</td>
+                                <td>Intermediário</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referências gerais. Cada artigo detalha a água, o visual e as espécies do bioma.</p>
+            </section>
+
+            <section>
+                <h2>Como escolher o seu bioma</h2>
+                <p>
+                    O ponto de partida não é o peixe que você mais gostou, e sim a <strong>água da sua torneira</strong>. Medir o pH
+                    e a dureza dela mostra de que lado você está: quem tem água macia chega mais perto da Amazônia; quem tem água
+                    dura e alcalina tem a base dos lagos africanos. Corrigir a água em muito exige produtos, água de osmose
+                    reversa e atenção constante.
+                </p>
+
+                <h3>Checklist para decidir</h3>
+                <ul class="article-list bullets checklist">
+                    <li>Você testou o pH e a dureza da água da torneira?</li>
+                    <li>O bioma combina com o tamanho do aquário que você tem? (veja o
+                        <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de tamanhos</a>)</li>
+                    <li>Você prefere peixes pacíficos e pequenos ou espécies grandes e territoriais?</li>
+                    <li>Quer plantas abundantes ou um visual de rochas?</li>
+                    <li>O aquário já está ciclado? (veja o
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>)</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Não misture biomas.</strong> Tetras amazônicos pedem água macia e ácida; ciclídeos de Malawi, água
+                        dura e alcalina. Misturar os dois no mesmo aquário significa que um dos lados vai viver mal, por mais bonito
+                        que o resultado pareça.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Plantado ou decorativo?</h2>
+                <p>
+                    Cada bioma tem uma resposta natural: a Amazônia e o Sudeste Asiático combinam com plantas (flutuantes, epífitas,
+                    <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plantas fáceis</a>),
+                    enquanto os lagos africanos são, sobretudo, de rochas. Para a escolha de equipamento, veja o guia de
+                    <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech e high tech</a>;
+                    os três biomas funcionam muito bem em low tech.
+                </p>
+            </section>
+
+            <section>
+                <h2>E os outros biomas?</h2>
+                <p>
+                    Há muito mais ambientes para explorar: riachos brasileiros e da Mata Atlântica, América Central, rios
+                    africanos e, na água salgada, o recife de coral (que exige outro nível de experiência, como explica o guia
+                    <a [routerLink]="'/articles/freshwater-vs-saltwater-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">água doce ou salgada</a>).
+                    Eles entram aos poucos, conforme o catálogo cresce.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    Montar um aquário a partir de um bioma é a forma mais simples de acertar a compatibilidade: a água, a decoração
+                    e os peixes contam a mesma história. Comece pela água da sua torneira, escolha o bioma que combina com ela e
+                    monte com calma.
+                </p>
+                <p>
+                    Escolha um dos três e continue: <a [routerLink]="'/articles/amazon-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Amazônia</a>,
+                    <a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Sudeste Asiático</a> ou
+                    <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

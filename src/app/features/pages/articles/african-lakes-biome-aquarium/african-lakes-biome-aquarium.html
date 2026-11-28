@@ -1,0 +1,347 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    The great lakes of Africa's Rift Valley, <strong>Malawi</strong> and <strong>Tanganyika</strong>, are almost
+                    freshwater seas: huge, deep and very old. Their cichlids are famous for intense colours and active behaviour.
+                    An aquarium inspired by these lakes is quite different from the other biomes: the water is hard and alkaline,
+                    the look is rocky and plants appear little.
+                </p>
+                <p>
+                    In this guide you will understand the environment, how to set up the aquarium (water, rocks, filtration and
+                    fish), why it does not suit an ordinary community aquarium and which mistakes to avoid.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Are the African Lakes Like?</h2>
+                <p>
+                    The water of lakes Malawi and Tanganyika is <strong>hard, alkaline and stable</strong>, rich in dissolved
+                    minerals. The shores are rocky, with piles of stones, caves and a bottom of light sand. Submerged vegetation is
+                    scarce; food comes mainly from the algae that cover the rocks.
+                </p>
+
+                <h2>Biome Parameters</h2>
+                <p>
+                    The values below come from the Blue Fox catalogue. Note the contrast with the Amazon: here pH and hardness sit
+                    on the other side of the scale. The
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>
+                    shows the comparison.
+                </p>
+
+                <app-biome-data slug="lagos-africanos" />
+            </section>
+
+            <section>
+                <h2>Setting Up the African Aquarium</h2>
+
+                <section>
+                    <h3>Water</h3>
+                    <p>
+                        If your tap water is already hard and alkaline, you start with an advantage. Otherwise, the usual route is
+                        to use a <strong>substrate or media that releases minerals</strong> (aragonite sand, crushed coral) to raise
+                        pH and hardness steadily. Avoid products that "lower pH": these lakes need the opposite of Amazon waters.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Rocks and bottom</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Rocks:</strong> use stable stones, stacked carefully and resting on the glass bottom (not on the
+                            sand) to avoid collapses. They create the caves and territories.</li>
+                        <li><strong>Light sand:</strong> like the lake shores; good for fish that dig.</li>
+                        <li><strong>Open space:</strong> leave open areas for swimming.</li>
+                    </ul>
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>Glass safety.</strong> Piles of stones are heavy and can crack the glass if they rest unevenly.
+                            See the
+                            <a [routerLink]="'/articles/aquarium-glass-bowing-danger' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to bowing glass</a>
+                            and the <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing an aquarium</a>.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Plants and light</h3>
+                    <p>
+                        Plants are few and tough: Anubias and Java fern attached to the rocks tolerate hard water, and fish that dig
+                        and nibble usually destroy the rest. Light can be moderate; too much light favours algae on the stones
+                        (which the fish themselves partly eat).
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Filtration and water changes</h3>
+                    <p>
+                        African cichlids are active and produce a lot of waste, so filtration has to be generous. A well-sized
+                        canister filter (see the
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filter guide</a>) and
+                        <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">frequent water changes</a>,
+                        30% to 50% per week, keep the water healthy. A complete cycle is indispensable
+                        (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">see how</a>).
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Fish and Coexistence</h2>
+                <p>
+                    The most popular cichlids are the Malawi <strong>mbunas</strong>: small, colourful and very territorial.
+                    Instead of a few large fish, common practice is to keep a large group of several species from the same lake, so
+                    that aggression is spread among many. That takes a <strong>large aquarium</strong>, generally from 200 litres,
+                    and careful choice of species.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Point</th>
+                                <th scope="col">African lakes</th>
+                                <th scope="col">Ordinary community aquarium</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Water</strong></td>
+                                <td>Hard and alkaline</td>
+                                <td>Soft to neutral</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Temperament</strong></td>
+                                <td>Territorial and active</td>
+                                <td>Peaceful</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Living with other fish</strong></td>
+                                <td>Only with species from the same biome</td>
+                                <td>Several peaceful species</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Look</strong></td>
+                                <td>Rocks and sand</td>
+                                <td>Plants and driftwood</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recommended size</strong></td>
+                                <td>From about 200 L</td>
+                                <td>From about 100 L</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">General references; confirm the exact species and adult size with the seller.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Do not mix with fish from other biomes.</strong> Tetras, rasboras, the Betta and most
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium</a>
+                        fish do not tolerate hard water and would be chased by the cichlids.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Common Mistakes</h2>
+                <ul class="article-list bullets">
+                    <li><strong>A small aquarium:</strong> territorial aggression has nowhere to go.</li>
+                    <li><strong>Mixing lakes:</strong> Malawi and Tanganyika have different water and behaviour.</li>
+                    <li><strong>Trying to lower the pH:</strong> it is the opposite of what the biome needs.</li>
+                    <li><strong>Poorly supported rocks:</strong> a collapse hurts the fish and cracks the glass.</li>
+                    <li><strong>Small filtration:</strong> many active fish produce a lot of waste.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    The African lakes aquarium is the perfect contrast to the Amazon and Southeast Asia: hard water, rocks and
+                    active cichlids. It is a beautiful and interesting biome that calls for more space, more filtration and
+                    careful choice of fish. That makes it a better step after some experience.
+                </p>
+                <p>
+                    Compare with the other environments in the
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    Os grandes lagos do Vale do Rift africano, <strong>Malawi</strong> e <strong>Tanganica</strong>, são quase mares
+                    de água doce: enormes, profundos e muito antigos. Seus ciclídeos são famosos pelas cores intensas e pelo
+                    comportamento ativo. O aquário inspirado nesses lagos é bem diferente dos outros biomas: a água é dura e
+                    alcalina, o visual é de rochas e as plantas aparecem pouco.
+                </p>
+                <p>
+                    Neste guia, você vai entender o ambiente, como montar o aquário (água, rochas, filtragem e peixes), por que ele
+                    não combina com o aquário comunitário comum e quais erros evitar.
+                </p>
+            </section>
+
+            <section>
+                <h2>Como são os lagos africanos?</h2>
+                <p>
+                    A água dos lagos Malawi e Tanganica é <strong>dura, alcalina e estável</strong>, rica em minerais dissolvidos.
+                    As margens são rochosas, com pilhas de pedras, cavernas e fundo de areia clara. A vegetação submersa é escassa;
+                    o alimento vem principalmente das algas que cobrem as rochas.
+                </p>
+
+                <h2>Parâmetros do bioma</h2>
+                <p>
+                    Os valores abaixo vêm do catálogo do Blue Fox. Repare no contraste com a Amazônia: aqui o pH e a dureza ficam do
+                    outro lado da escala. O
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>
+                    mostra a comparação.
+                </p>
+
+                <app-biome-data slug="lagos-africanos" />
+            </section>
+
+            <section>
+                <h2>Montando o aquário africano</h2>
+
+                <section>
+                    <h3>Água</h3>
+                    <p>
+                        Se a água da sua torneira já é dura e alcalina, você começa com vantagem. Do contrário, o caminho comum é
+                        usar um <strong>substrato ou mídia que libera minerais</strong> (areia de aragonita, coral triturado) para
+                        elevar o pH e a dureza de forma estável. Evite produtos que "baixam o pH": esses lagos pedem o oposto das
+                        águas amazônicas.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Rochas e fundo</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Rochas:</strong> use pedras estáveis, empilhadas com cuidado e apoiadas no fundo do vidro (não na
+                            areia) para evitar desabamentos. Elas criam as cavernas e os territórios.</li>
+                        <li><strong>Areia clara:</strong> como as margens dos lagos; boa para peixes que escavam.</li>
+                        <li><strong>Espaço livre:</strong> deixe áreas abertas para o nado.</li>
+                    </ul>
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>Segurança do vidro.</strong> Pilhas de pedras pesam e podem rachar o vidro se apoiadas de forma
+                            irregular. Veja o
+                            <a [routerLink]="'/articles/aquarium-glass-bowing-danger' | localize" class="link" target="_blank" rel="noopener noreferrer">guia sobre vidro curvado</a>
+                            e o <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de escolha do aquário</a>.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Plantas e luz</h3>
+                    <p>
+                        As plantas são poucas e resistentes: Anubias e samambaia-java presas às rochas toleram a água dura, e os
+                        peixes que escavam e mordiscam costumam destruir as demais. A luz pode ser moderada; luz demais favorece algas
+                        nas pedras (que, em parte, os próprios peixes consomem).
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Filtragem e TPAs</h3>
+                    <p>
+                        Ciclídeos africanos são ativos e produzem muitos dejetos, então a filtragem precisa ser generosa. Um filtro
+                        canister bem dimensionado (veja o
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guia do filtro</a>) e
+                        <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">TPAs frequentes</a>,
+                        de 30% a 50% por semana, mantêm a água saudável. A ciclagem completa é indispensável
+                        (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">veja como</a>).
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Peixes e convivência</h2>
+                <p>
+                    Os ciclídeos mais populares são os <strong>mbunas</strong> do Malawi: pequenos, coloridos e muito
+                    territoriais. Em vez de poucos peixes grandes, a prática comum é manter um grupo numeroso de várias espécies do
+                    mesmo lago, para que a agressividade se espalhe entre muitos. Isso exige <strong>aquário grande</strong>, em
+                    geral a partir de 200 litros, e escolha cuidadosa das espécies.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ponto</th>
+                                <th scope="col">Lagos africanos</th>
+                                <th scope="col">Aquário comunitário comum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Água</strong></td>
+                                <td>Dura e alcalina</td>
+                                <td>Macia a neutra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Temperamento</strong></td>
+                                <td>Territorial e ativo</td>
+                                <td>Pacífico</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Convivência com outros peixes</strong></td>
+                                <td>Só com espécies do mesmo bioma</td>
+                                <td>Várias espécies pacíficas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Visual</strong></td>
+                                <td>Rochas e areia</td>
+                                <td>Plantas e troncos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tamanho recomendado</strong></td>
+                                <td>A partir de cerca de 200 L</td>
+                                <td>A partir de cerca de 100 L</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referências gerais; confirme a espécie exata e o tamanho adulto com o fornecedor.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Não misture com peixes de outros biomas.</strong> Tetras, rasboras, Betta e a maioria dos peixes do
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário comunitário</a>
+                        não toleram a água dura e seriam perseguidos pelos ciclídeos.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Erros comuns</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Aquário pequeno:</strong> a agressividade territorial não tem para onde ir.</li>
+                    <li><strong>Misturar lagos:</strong> Malawi e Tanganica têm água e comportamentos diferentes.</li>
+                    <li><strong>Tentar abaixar o pH:</strong> é o oposto do que o bioma pede.</li>
+                    <li><strong>Rochas mal apoiadas:</strong> o desabamento fere os peixes e racha o vidro.</li>
+                    <li><strong>Filtragem pequena:</strong> muitos peixes ativos produzem muitos dejetos.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    O aquário dos lagos africanos é o contraste perfeito com a Amazônia e o Sudeste Asiático: água dura, rochas e
+                    ciclídeos ativos. É um bioma lindo e interessante, que pede mais espaço, mais filtragem e a escolha cuidadosa
+                    dos peixes. Por isso, é um passo melhor depois de alguma experiência.
+                </p>
+                <p>
+                    Compare com os outros ambientes no
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />
