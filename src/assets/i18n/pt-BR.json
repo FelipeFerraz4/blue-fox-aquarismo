@@ -463,5 +463,27 @@
       "light": "Claro",
       "dark": "Escuro"
     }
+  },
+  "BIOME_DATA": {
+    "TITLE": "Dados do bioma: {{name}}",
+    "CAPTION": "Parâmetros típicos do bioma {{name}}",
+    "PARAMETER": "Parâmetro",
+    "VALUE": "Faixa típica",
+    "TEMPERATURE": "Temperatura",
+    "HARDNESS": "Dureza (GH)",
+    "CURRENT": "Correnteza",
+    "LIGHT": "Luz",
+    "TECH": "Modelo recomendado",
+    "SPECIES": "Peixes do catálogo neste bioma",
+    "LEVEL": {
+      "LOW": "Baixa",
+      "MEDIUM": "Média",
+      "HIGH": "Alta"
+    },
+    "TECH_LEVEL": {
+      "LOW": "Low tech",
+      "HIGH": "High tech"
+    },
+    "NOTE": "Dados do catálogo Blue Fox Aquarismo. São faixas de referência; confirme a espécie exata antes de montar."
   }
 }

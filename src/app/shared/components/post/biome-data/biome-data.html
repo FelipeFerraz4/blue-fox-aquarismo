@@ -1,0 +1,55 @@
+@if (biome(); as b) {
+  <section class="biome-data" [attr.lang]="b.locale" aria-labelledby="biome-data-title">
+    <h3 id="biome-data-title">{{ 'BIOME_DATA.TITLE' | translate: { name: b.name } }}</h3>
+
+    <div class="table-container">
+      <table class="comparison-table">
+        <caption class="sr-only">{{ 'BIOME_DATA.CAPTION' | translate: { name: b.name } }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'BIOME_DATA.PARAMETER' | translate }}</th>
+            <th scope="col">{{ 'BIOME_DATA.VALUE' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>{{ 'BIOME_DATA.TEMPERATURE' | translate }}</strong></td>
+            <td>{{ b.tempMinC }} – {{ b.tempMaxC }} °C</td>
+          </tr>
+          <tr>
+            <td><strong>pH</strong></td>
+            <td>{{ b.phMin }} – {{ b.phMax }}</td>
+          </tr>
+          @if (b.ghMin !== null && b.ghMax !== null) {
+            <tr>
+              <td><strong>{{ 'BIOME_DATA.HARDNESS' | translate }}</strong></td>
+              <td>{{ b.ghMin }} – {{ b.ghMax }} °dGH</td>
+            </tr>
+          }
+          <tr>
+            <td><strong>{{ 'BIOME_DATA.CURRENT' | translate }}</strong></td>
+            <td>{{ 'BIOME_DATA.LEVEL.' + b.current | translate }}</td>
+          </tr>
+          <tr>
+            <td><strong>{{ 'BIOME_DATA.LIGHT' | translate }}</strong></td>
+            <td>{{ 'BIOME_DATA.LEVEL.' + b.light | translate }}</td>
+          </tr>
+          <tr>
+            <td><strong>{{ 'BIOME_DATA.TECH' | translate }}</strong></td>
+            <td>{{ 'BIOME_DATA.TECH_LEVEL.' + b.techLevel | translate }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    @if (b.species.length) {
+      <p class="species-line">
+        <strong>{{ 'BIOME_DATA.SPECIES' | translate }}:</strong>
+        @for (s of b.species; track s.id; let last = $last) {
+          <span>{{ s.commonName }} (<em>{{ s.scientificName }}</em>)</span>@if (!last) {<span>, </span>}
+        }
+      </p>
+    }
+    <p class="table-note">{{ 'BIOME_DATA.NOTE' | translate }}</p>
+  </section>
+}
