@@ -35,7 +35,9 @@
               }
             </td>
             <td>{{ p.views }}</td>
-            <td>
+            <td class="actions">
+              <a class="btn" [routerLink]="('/admin/preview/articles/' + p.slug) | localize"
+                [attr.aria-label]="'ADMIN.POSTS.PREVIEW_ITEM' | translate: { title: p.title }">{{ 'ADMIN.POSTS.PREVIEW' | translate }}</a>
               <button type="button" class="btn" [disabled]="busy() === p.id" (click)="toggle(p)"
                 [attr.aria-label]="(p.published ? 'ADMIN.POSTS.UNPUBLISH_ITEM' : 'ADMIN.POSTS.PUBLISH_ITEM') | translate: { title: p.title }">
                 {{ (p.published ? 'ADMIN.POSTS.UNPUBLISH' : 'ADMIN.POSTS.PUBLISH') | translate }}

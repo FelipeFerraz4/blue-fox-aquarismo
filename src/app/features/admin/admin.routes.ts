@@ -2,12 +2,25 @@ import { Routes } from '@angular/router';
 
 import { CONTENT_MANAGER_ROLES } from '../../core/auth/roles.constants';
 import { roleGuard } from '../../core/guards/role.guard';
+import { articlePreviewRoutes } from '../pages/articles/articles.routing';
+import { fishRoutes } from '../pages/fish/fish.routing';
 
 /**
  * Painel /admin: só para quem gerencia conteúdo (editor/admin do Aquarismo).
  * Renderizado só no navegador (RenderMode.Client), fora do sitemap e com noindex.
  */
 export const adminRoutes: Routes = [
+  // Prévia de editor: a página real do site (artigo ou ficha), mesmo em rascunho, com a faixa de aprovação.
+  {
+    path: 'preview',
+    canActivate: [roleGuard],
+    data: { roles: CONTENT_MANAGER_ROLES },
+    loadComponent: () => import('./preview/preview-shell').then((m) => m.PreviewShell),
+    children: [
+      { path: 'articles', children: articlePreviewRoutes },
+      { path: 'fish', children: fishRoutes },
+    ],
+  },
   {
     path: '',
     canActivate: [roleGuard],
@@ -21,6 +34,7 @@ export const adminRoutes: Routes = [
         path: 'catalog/species/:slug',
         loadComponent: () => import('./species-edit/admin-species-edit').then((m) => m.AdminSpeciesEdit),
       },
+      { path: 'features', loadComponent: () => import('./features/admin-features').then((m) => m.AdminFeatures) },
       { path: 'posts', loadComponent: () => import('./posts/admin-posts').then((m) => m.AdminPosts) },
     ],
   },

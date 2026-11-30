@@ -1,6 +1,9 @@
 import { isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
 
+import { publishedPostGuard } from '../../../core/guards/published-post.guard';
+import { APPROVAL_ARTICLES } from './approval-articles';
+
 /**
  * Apenas artigos PUBLICADOS devem ter rota aqui. Cada rota é pré-renderizada no build e entra no sitemap;
  * um artigo ainda sem texto viraria uma página vazia com status 200 (e seria indexada).
@@ -134,4 +137,11 @@ const draftRoutes: Routes = [];
 /** `/articles` não tem página própria: a lista de artigos é a busca. */
 const indexRoute: Routes = [{ path: '', pathMatch: 'full', redirectTo: '/search' }];
 
-export const articlesRoutes: Routes = [...indexRoute, ...publishedRoutes, ...(isDevMode() ? draftRoutes : [])];
+/** Rotas públicas: os artigos que dependem de aprovação passam pelo `publishedPostGuard`. */
+const guarded = (routes: Routes): Routes =>
+  routes.map((r) => (APPROVAL_ARTICLES.includes(r.path ?? '') ? { ...r, canMatch: [publishedPostGuard] } : r));
+
+export const articlesRoutes: Routes = [...indexRoute, ...guarded(publishedRoutes), ...(isDevMode() ? draftRoutes : [])];
+
+/** Prévia de editor (`/admin/preview/articles/<slug>`): as mesmas páginas, sem o guard de publicação. */
+export const articlePreviewRoutes: Routes = [...publishedRoutes, ...draftRoutes];

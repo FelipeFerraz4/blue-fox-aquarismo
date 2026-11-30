@@ -1,9 +1,11 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 import { LanguageService } from '../../i18n/language-service';
+import { withAuth } from '../../interceptors/with-auth';
+import { PreviewContext } from '../preview/preview-context';
 import {
   Biome,
   CompatibilityReport,
@@ -23,31 +25,32 @@ import {
 export class CatalogService {
   private http = inject(HttpClient);
   private language = inject(LanguageService);
+  private preview = inject(PreviewContext);
   private baseUrl = `${environment.blogApi.urlBase}${environment.blogApi.request.aquarismo}`;
 
   listSpecies(filters: SpeciesFilters = {}, lang?: string): Observable<Species[]> {
-    return this.http.get<Species[]>(`${this.baseUrl}/species`, { params: this.params({ ...filters, lang }) });
+    return this.http.get<Species[]>(`${this.baseUrl}/species`, this.opts(this.params({ ...filters, lang })));
   }
 
   getSpecies(slug: string, lang?: string): Observable<Species> {
-    return this.http.get<Species>(`${this.baseUrl}/species/slug/${encodeURIComponent(slug)}`, { params: this.params({ lang }) });
+    return this.http.get<Species>(`${this.baseUrl}/species/slug/${encodeURIComponent(slug)}`, this.opts(this.params({ lang })));
   }
 
   listFamilies(lang?: string): Observable<Family[]> {
-    return this.http.get<Family[]>(`${this.baseUrl}/families`, { params: this.params({ lang }) });
+    return this.http.get<Family[]>(`${this.baseUrl}/families`, this.opts(this.params({ lang })));
   }
 
   listBiomes(lang?: string): Observable<Biome[]> {
-    return this.http.get<Biome[]>(`${this.baseUrl}/biomes`, { params: this.params({ lang }) });
+    return this.http.get<Biome[]>(`${this.baseUrl}/biomes`, this.opts(this.params({ lang })));
   }
 
   getBiome(slug: string, lang?: string): Observable<Biome> {
-    return this.http.get<Biome>(`${this.baseUrl}/biomes/slug/${encodeURIComponent(slug)}`, { params: this.params({ lang }) });
+    return this.http.get<Biome>(`${this.baseUrl}/biomes/slug/${encodeURIComponent(slug)}`, this.opts(this.params({ lang })));
   }
 
   /** Com `volume`, filtra pela faixa atendida e traz o tamanho recomendado (W, L/h). */
   listEquipment(options: { type?: EquipmentType; volume?: number } = {}, lang?: string): Observable<Equipment[]> {
-    return this.http.get<Equipment[]>(`${this.baseUrl}/equipment`, { params: this.params({ ...options, lang }) });
+    return this.http.get<Equipment[]>(`${this.baseUrl}/equipment`, this.opts(this.params({ ...options, lang })));
   }
 
   /**
@@ -59,6 +62,11 @@ export class CatalogService {
     return this.http.get<CompatibilityReport>(`${this.baseUrl}/compatibility`, {
       params: this.params({ species: slugs.join(','), lang }),
     });
+  }
+
+  /** Em prévia de editor, leva o token (vê itens não publicados); no site público, segue anônimo. */
+  private opts(params: HttpParams): { params: HttpParams; context?: HttpContext } {
+    return this.preview.active() ? { params, context: withAuth() } : { params };
   }
 
   /** Monta a query ignorando valores vazios (undefined, null, ''); sem `lang`, usa o idioma da interface. */

@@ -3,12 +3,15 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Post } from '../../../shared/model/types/post';
+import { withAuth } from '../../interceptors/with-auth';
+import { PreviewContext } from '../preview/preview-context';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PostService {
   private http = inject(HttpClient);
+  private preview = inject(PreviewContext);
 
   private postsApiUrl = `${environment.blogApi.urlBase}${environment.blogApi.request.post}`;
   private categoriesApiUrl = `${environment.blogApi.urlBase}${environment.blogApi.request.category}`;
@@ -17,7 +20,8 @@ export class PostService {
    * Search for a specific post by its unique slug.
    */
   getPostBySlug(slug: string): Observable<Post> {
-    return this.http.get<Post>(`${this.postsApiUrl}/slug/${slug}`);
+    // Em prévia de editor, leva o token para enxergar rascunhos (páginas públicas seguem anônimas).
+    return this.http.get<Post>(`${this.postsApiUrl}/slug/${slug}`, this.preview.active() ? { context: withAuth() } : {});
   }
 
   /**
@@ -60,6 +64,8 @@ export class PostService {
   }
 
   incrementViews(slug: string): Observable<void> {
+    // Prévia de editor não conta como leitura.
+    if (this.preview.active()) return of(undefined);
     return this.http.patch<void>(`${this.postsApiUrl}/views/${slug}`, {});
   }
 

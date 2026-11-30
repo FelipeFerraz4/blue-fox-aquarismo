@@ -146,3 +146,12 @@ textarea {
 .error-text {
   color: var(--danger-text);
 }
+
+td.actions {
+  white-space: nowrap;
+
+  .btn + .btn,
+  .btn + button.btn {
+    margin-left: 0.4rem;
+  }
+}

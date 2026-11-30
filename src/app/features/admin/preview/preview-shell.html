@@ -1,0 +1,38 @@
+<aside class="preview-bar" role="region" [attr.aria-label]="'ADMIN.PREVIEW.REGION' | translate">
+  <div class="preview-info">
+    <strong>{{ 'ADMIN.PREVIEW.LABEL' | translate }}</strong>
+    @if (item(); as it) {
+      <span class="item-title">{{ it.title }}</span>
+      <span class="badge" [class.badge-ok]="it.published">
+        {{ (it.published ? 'ADMIN.PREVIEW.PUBLISHED' : 'ADMIN.PREVIEW.DRAFT') | translate }}
+      </span>
+    } @else if (state() === 'loading') {
+      <span class="muted">{{ 'ADMIN.LOADING' | translate }}</span>
+    }
+  </div>
+
+  <div class="preview-actions">
+    @if (item(); as it) {
+      @if (!it.published) {
+        <button type="button" class="btn btn-primary" [disabled]="state() === 'saving'" (click)="approve()">
+          {{ 'ADMIN.PREVIEW.APPROVE' | translate }}
+        </button>
+      } @else {
+        <a class="btn" [href]="publicLink(it)" target="_blank" rel="noopener">{{ 'ADMIN.PREVIEW.OPEN_PUBLIC' | translate }}</a>
+      }
+    }
+    <a class="btn" [routerLink]="(item()?.kind === 'fish' ? '/admin/catalog' : '/admin/posts') | localize">
+      {{ 'ADMIN.PREVIEW.BACK' | translate }}
+    </a>
+  </div>
+
+  <p class="preview-status" role="status" aria-live="polite">
+    @if (state() === 'error') {
+      <span class="error-text">{{ 'ADMIN.PREVIEW.ERROR' | translate }}</span>
+    } @else if (item()?.published) {
+      <span class="ok-text">{{ 'ADMIN.PREVIEW.NOW_PUBLISHED' | translate }}</span>
+    }
+  </p>
+</aside>
+
+<router-outlet />

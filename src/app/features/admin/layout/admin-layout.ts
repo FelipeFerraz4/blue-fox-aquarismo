@@ -25,6 +25,7 @@ export class AdminLayout implements OnInit, OnDestroy {
     { path: '/admin/reports', label: 'ADMIN.NAV_REPORTS', exact: false },
     { path: '/admin/catalog', label: 'ADMIN.NAV_CATALOG', exact: false },
     { path: '/admin/posts', label: 'ADMIN.NAV_POSTS', exact: false },
+    { path: '/admin/features', label: 'ADMIN.NAV_FEATURES', exact: false },
   ];
 
   ngOnInit(): void {

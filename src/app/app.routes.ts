@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
+import { featureGuard } from './core/guards/feature.guard';
 import { roleGuard } from './core/guards/role.guard';
 
 /**
@@ -55,6 +56,8 @@ const pageRoutes: Routes = [
   },
   {
     path: 'fish',
+    // Escondido até um editor ligar "catalog" em /admin (editores veem em /admin/preview/fish).
+    canMatch: [featureGuard('catalog')],
     loadChildren: () => import('./features/pages/fish/fish.routing').then((m) => m.fishRoutes),
   },
   {

@@ -353,7 +353,8 @@
       "SIZING": "Sizing rule",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "Could not update {{name}}.",
-      "LOAD_ERROR": "Could not load {{what}}."
+      "LOAD_ERROR": "Could not load {{what}}.",
+      "PREVIEW_ITEM": "View on site (preview): {{name}}"
     },
     "SPECIES": {
       "BACK": "← Back to the catalog",
@@ -446,7 +447,40 @@
       "CONFIRM_UNPUBLISH": "Unpublish “{{title}}”? It will no longer appear in the site lists.",
       "DONE_PUBLISHED": "“{{title}}” published.",
       "DONE_UNPUBLISHED": "“{{title}}” unpublished.",
-      "UPDATE_ERROR": "Could not update “{{title}}”."
+      "UPDATE_ERROR": "Could not update “{{title}}”.",
+      "PREVIEW": "View on site",
+      "PREVIEW_ITEM": "View on site (preview): {{title}}"
+    },
+    "NAV_FEATURES": "Features",
+    "PREVIEW": {
+      "REGION": "Editor preview",
+      "LABEL": "Preview",
+      "DRAFT": "Draft: only you can see it",
+      "PUBLISHED": "Published",
+      "APPROVE": "Approve and publish",
+      "OPEN_PUBLIC": "Open on the public site",
+      "BACK": "Back to the panel",
+      "NOW_PUBLISHED": "Published. It is live for the public (if the feature is on).",
+      "ERROR": "Could not finish. Check your connection and try again."
+    },
+    "FEATURES": {
+      "TITLE": "Features",
+      "LEAD": "Put each feature live when it is ready. While off, it disappears from the site for the public (\"not found\"); you can still see it in preview.",
+      "LIVE": "Live",
+      "HIDDEN": "Hidden",
+      "PREVIEW": "View in preview",
+      "TURN_ON": "Put live",
+      "TURN_OFF": "Take offline",
+      "CONFIRM_ON": "Put \"{{name}}\" live for all visitors?",
+      "DONE_ON": "\"{{name}}\" is live.",
+      "DONE_OFF": "\"{{name}}\" is now hidden from the public.",
+      "ERROR": "Could not change \"{{name}}\".",
+      "ITEM": {
+        "catalog": {
+          "NAME": "Fish catalogue",
+          "DESCRIPTION": "The /fish page with filters, species profiles and the \"Fish\" menu link. It only shows profiles already published in Catalogue."
+        }
+      }
     }
   },
   "ACCOUNT": {

@@ -1,11 +1,29 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
+import { APPROVAL_ARTICLES } from './features/pages/articles/approval-articles';
+import { PUBLISHED_AT_BUILD } from './features/pages/articles/published-slugs.generated';
+
 /**
  * Rotas conhecidas são pré-renderizadas no build. O `**` do router (NotFound) não pode ser
  * pré-renderizado; sem a última entrada, uma URL desconhecida caía no Express ("Cannot GET").
  * Ela renderiza a NotFound no servidor e responde 404.
  * Ao criar uma rota de topo nova, inclua-a em `pages` (vale para pt e en; senão ela responde 404 no SSR).
  */
+/**
+ * Artigos que dependem de aprovação (`APPROVAL_ARTICLES`): os que já estavam publicados quando o build começou
+ * (`PUBLISHED_AT_BUILD`, gerado por scripts/published-articles.mjs) viram HTML pré-renderizado; o resto
+ * (rascunho, ou aprovado depois do build) é renderizado no servidor a cada pedido. Assim aprovar em
+ * /admin/posts vale na hora, sem novo build, e no próximo build o artigo já sai pré-renderizado. Nunca
+ * pré-renderize um rascunho: o arquivo estático (um redirecionamento para "não encontrado") seria servido antes
+ * do servidor e o artigo aprovado não apareceria até o próximo build.
+ */
+const approvalArticles: ServerRoute[] = APPROVAL_ARTICLES.map(
+  (slug): ServerRoute =>
+    PUBLISHED_AT_BUILD.includes(slug)
+      ? { path: `articles/${slug}`, renderMode: RenderMode.Prerender }
+      : { path: `articles/${slug}`, renderMode: RenderMode.Server },
+);
+
 /** Rotas de página (sem o prefixo de idioma); cada uma vale para "/x" e "/en/x". */
 const pages: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
@@ -24,6 +42,8 @@ const pages: ServerRoute[] = [
   { path: 'fish', renderMode: RenderMode.Server },
   { path: 'fish/**', renderMode: RenderMode.Server },
   { path: 'articles', renderMode: RenderMode.Prerender },
+  // As rotas específicas dos artigos que dependem de aprovação vêm antes (a primeira que casa vale).
+  ...approvalArticles,
   { path: 'articles/**', renderMode: RenderMode.Prerender },
 ];
 

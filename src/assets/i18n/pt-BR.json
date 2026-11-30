@@ -353,7 +353,8 @@
       "SIZING": "Regra de dimensionamento",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "Não foi possível atualizar {{name}}.",
-      "LOAD_ERROR": "Não foi possível carregar {{what}}."
+      "LOAD_ERROR": "Não foi possível carregar {{what}}.",
+      "PREVIEW_ITEM": "Ver no site (prévia): {{name}}"
     },
     "SPECIES": {
       "BACK": "← Voltar ao catálogo",
@@ -446,7 +447,40 @@
       "CONFIRM_UNPUBLISH": "Despublicar “{{title}}”? Ele deixa de aparecer nas listas do site.",
       "DONE_PUBLISHED": "“{{title}}” publicado.",
       "DONE_UNPUBLISHED": "“{{title}}” despublicado.",
-      "UPDATE_ERROR": "Não foi possível atualizar “{{title}}”."
+      "UPDATE_ERROR": "Não foi possível atualizar “{{title}}”.",
+      "PREVIEW": "Ver no site",
+      "PREVIEW_ITEM": "Ver no site (prévia): {{title}}"
+    },
+    "NAV_FEATURES": "Funcionalidades",
+    "PREVIEW": {
+      "REGION": "Prévia de editor",
+      "LABEL": "Prévia",
+      "DRAFT": "Rascunho: só você vê",
+      "PUBLISHED": "Publicado",
+      "APPROVE": "Aprovar e publicar",
+      "OPEN_PUBLIC": "Abrir no site público",
+      "BACK": "Voltar ao painel",
+      "NOW_PUBLISHED": "Publicado. Já está no ar para o público (se a funcionalidade estiver ligada).",
+      "ERROR": "Não foi possível concluir. Confira a conexão e tente de novo."
+    },
+    "FEATURES": {
+      "TITLE": "Funcionalidades",
+      "LEAD": "Coloque no ar cada funcionalidade quando estiver pronta. Desligada, ela some do site para o público (dá \"não encontrado\"); você continua vendo em prévia.",
+      "LIVE": "No ar",
+      "HIDDEN": "Escondida",
+      "PREVIEW": "Ver em prévia",
+      "TURN_ON": "Colocar no ar",
+      "TURN_OFF": "Tirar do ar",
+      "CONFIRM_ON": "Colocar \"{{name}}\" no ar para todos os visitantes?",
+      "DONE_ON": "\"{{name}}\" está no ar.",
+      "DONE_OFF": "\"{{name}}\" foi escondida do público.",
+      "ERROR": "Não foi possível alterar \"{{name}}\".",
+      "ITEM": {
+        "catalog": {
+          "NAME": "Catálogo de peixes",
+          "DESCRIPTION": "Página /fish com filtros, fichas das espécies e o link \"Peixes\" no menu. Só mostra as fichas já publicadas em Catálogo."
+        }
+      }
     }
   },
   "ACCOUNT": {

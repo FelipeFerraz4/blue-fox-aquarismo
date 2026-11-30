@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
-import { withAuth } from '../../interceptors/auth.interceptor';
+import { withAuth } from '../../interceptors/with-auth';
 import { Biome, Equipment, Publication, Species } from '../../../shared/model/types/aquarismo';
 import { DashboardStats } from '../../../shared/model/types/dashboard';
 import { Post } from '../../../shared/model/types/post';

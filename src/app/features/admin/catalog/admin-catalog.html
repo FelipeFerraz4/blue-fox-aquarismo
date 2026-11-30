@@ -30,7 +30,9 @@
               <td><em>{{ s.scientificName }}</em></td>
               <td><span [class]="'badge ' + badgeClass(s.publication)">{{ 'ADMIN.PUBLICATION.' + s.publication | translate }}</span></td>
               <td>{{ s.lastReviewedAt ? (s.lastReviewedAt | localDate: 'mediumDate') : '—' }}</td>
-              <td>
+              <td class="actions">
+                <a class="btn" [routerLink]="('/admin/preview/fish/' + s.slug) | localize"
+                  [attr.aria-label]="'ADMIN.CATALOG.PREVIEW_ITEM' | translate: { name: s.commonName }">{{ 'ADMIN.POSTS.PREVIEW' | translate }}</a>
                 <a class="btn" [routerLink]="('/admin/catalog/species/' + s.slug) | localize"
                   [attr.aria-label]="'ADMIN.CATALOG.EDIT_ITEM' | translate: { name: s.commonName }">{{ 'ADMIN.EDIT' | translate }}</a>
               </td>
