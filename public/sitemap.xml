@@ -127,6 +127,24 @@
   </url>
 
   <url>
+    <loc>https://bluefoxaquarismo.space/fish</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/fish" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/fish" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bluefoxaquarismo.space/fish" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://bluefoxaquarismo.space/en/fish</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/fish" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/fish" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bluefoxaquarismo.space/fish" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://bluefoxaquarismo.space/articles/aquarium-selection-guide</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/articles/aquarium-selection-guide" />
     <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/articles/aquarium-selection-guide" />

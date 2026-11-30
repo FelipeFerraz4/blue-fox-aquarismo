@@ -33,7 +33,8 @@
     "LOGIN": "Login",
     "LOGOUT": "Sair",
     "HELLO": "Olá, {{name}}",
-    "ACCOUNT": "Minha conta"
+    "ACCOUNT": "Minha conta",
+    "FISH": "Peixes"
   },
   "SEARCH": {
     "LABEL": "Pesquisar no blog",
@@ -241,7 +242,10 @@
     "DH_PRIVACY_TITLE": "Política de Privacidade - Daily Habits - Blue Fox Aquarismo",
     "DH_PRIVACY_DESCRIPTION": "Política de Privacidade do aplicativo Daily Habits pela Blue Fox Aquarismo.",
     "ACCOUNT_TITLE": "Minha conta | Blue Fox Aquarismo",
-    "ACCOUNT_DESCRIPTION": "Seu perfil e as preferências de idioma e tema do Blue Fox Aquarismo."
+    "ACCOUNT_DESCRIPTION": "Seu perfil e as preferências de idioma e tema do Blue Fox Aquarismo.",
+    "FISH_TITLE": "Catálogo de peixes de água doce | Blue Fox Aquarismo",
+    "FISH_DESCRIPTION": "Fichas de peixes de água doce com tamanho, temperatura, pH, temperamento e volume mínimo, com filtros para montar um aquário comunitário.",
+    "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo"
   },
   "ADMIN": {
     "NAV_LABEL": "Painel administrativo",
@@ -485,5 +489,91 @@
       "HIGH": "High tech"
     },
     "NOTE": "Dados do catálogo Blue Fox Aquarismo. São faixas de referência; confirme a espécie exata antes de montar."
+  },
+  "FISH": {
+    "TITLE": "Catálogo de peixes",
+    "LEAD": "Fichas de peixes de água doce com os dados que importam para montar um aquário: tamanho, água, temperamento e espaço. Filtre pelo que o seu aquário oferece.",
+    "FILTERS": "Filtros do catálogo",
+    "SEARCH": "Buscar",
+    "SEARCH_PLACEHOLDER": "Nome popular ou científico",
+    "ANY": "Todos",
+    "FAMILY": "Família",
+    "BIOME": "Bioma",
+    "TEMPERAMENT": "Temperamento",
+    "DIFFICULTY": "Dificuldade",
+    "LAYER": "Camada do aquário",
+    "VOLUME": "Volume do aquário (L)",
+    "VOLUME_HINT": "Mostra peixes cujo mínimo cabe nele.",
+    "TEMPERATURE": "Temperatura (°C)",
+    "TEMPERATURE_HINT": "Mostra peixes que toleram esta temperatura.",
+    "PH_HINT": "Mostra peixes que toleram este pH.",
+    "CLEAR": "Limpar filtros",
+    "LOADING": "Carregando...",
+    "ERROR": "Não foi possível carregar o catálogo. Tente novamente em instantes.",
+    "COUNT": "{{count}} peixe(s) encontrado(s).",
+    "EMPTY": "Nenhum peixe combina com esses filtros. Tente afrouxar algum deles.",
+    "SIZE": "Tamanho adulto",
+    "TEMPERATURE_SHORT": "Temperatura",
+    "MIN_VOLUME": "Volume mínimo",
+    "MIN_LENGTH": "aquário com pelo menos {{cm}} cm de comprimento",
+    "BREADCRUMB": "Você está em",
+    "OTHER_NAMES": "Também chamado de",
+    "CARE": "Cuidado principal",
+    "DATA_TITLE": "Ficha técnica",
+    "DATA_CAPTION": "Dados de {{name}}",
+    "PARAMETER": "Dado",
+    "VALUE": "Valor",
+    "REGION": "Origem",
+    "HARDNESS": "Dureza (GH)",
+    "GROUP": "Grupo",
+    "GROUP_MIN": "em grupo de {{count}} ou mais",
+    "GROUP_ALONE": "pode viver sozinho",
+    "TEMPERAMENT_FEMALE": "fêmea: {{value}}",
+    "TEMPERAMENT_MALE": "macho: {{value}}",
+    "DIET": "Alimentação",
+    "BREEDING": "Reprodução em aquário",
+    "TEMPERAMENT_VALUE": {
+      "PEACEFUL": "Pacífico",
+      "SEMI_AGGRESSIVE": "Semiagressivo",
+      "AGGRESSIVE": "Agressivo"
+    },
+    "DIFFICULTY_VALUE": {
+      "BEGINNER": "Iniciante",
+      "INTERMEDIATE": "Intermediário",
+      "ADVANCED": "Avançado"
+    },
+    "LAYER_VALUE": {
+      "SURFACE": "Superfície",
+      "MIDDLE": "Meio",
+      "BOTTOM": "Fundo"
+    },
+    "DIET_VALUE": {
+      "HERBIVORE": "Herbívoro",
+      "OMNIVORE": "Onívoro",
+      "CARNIVORE": "Carnívoro"
+    },
+    "BREEDING_VALUE": {
+      "EASY": "Fácil",
+      "MODERATE": "Moderada",
+      "HARD": "Difícil"
+    },
+    "TRAITS_TITLE": "Comportamento e cuidados",
+    "TRAIT": {
+      "FIN_NIPPER": "Belisca as nadadeiras de outros peixes.",
+      "LONG_FINNED": "Tem nadadeiras longas, alvo de peixes beliscadores.",
+      "TERRITORIAL": "É territorial: precisa de espaço e esconderijos.",
+      "JUMPS": "Salta: mantenha o aquário tampado.",
+      "NEEDS_PLANTS": "Precisa de plantas.",
+      "NEEDS_HIDING": "Precisa de esconderijos.",
+      "EATS_PLANTS": "Come plantas."
+    },
+    "RELATED_TITLE": "Veja também",
+    "SEE_BIOME_FISH": "ver peixes deste bioma",
+    "REVIEWED_ON": "Ficha revisada em {{date}}.",
+    "SOURCES": "Fontes consultadas",
+    "DISCLAIMER": "Faixas de referência para aquário doméstico. Cada exemplar é diferente: confirme a espécie exata e observe os seus peixes.",
+    "NOT_FOUND_TITLE": "Peixe não encontrado",
+    "NOT_FOUND_TEXT": "Essa ficha não existe ou ainda não foi publicada.",
+    "BACK": "Voltar ao catálogo"
   }
 }

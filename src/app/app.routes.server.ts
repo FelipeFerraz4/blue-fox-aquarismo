@@ -19,6 +19,10 @@ const pages: ServerRoute[] = [
   { path: 'admin/**', renderMode: RenderMode.Client },
   { path: 'account', renderMode: RenderMode.Client },
   { path: 'app/**', renderMode: RenderMode.Prerender },
+  // Catálogo: renderizado no servidor a cada pedido (os dados mudam quando um editor publica uma ficha,
+  // sem precisar de novo build; o prerender exigiria a API no ar durante o build).
+  { path: 'fish', renderMode: RenderMode.Server },
+  { path: 'fish/**', renderMode: RenderMode.Server },
   { path: 'articles', renderMode: RenderMode.Prerender },
   { path: 'articles/**', renderMode: RenderMode.Prerender },
 ];

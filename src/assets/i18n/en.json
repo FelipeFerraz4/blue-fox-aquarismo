@@ -33,7 +33,8 @@
     "LOGIN": "Log in",
     "LOGOUT": "Log out",
     "HELLO": "Hi, {{name}}",
-    "ACCOUNT": "My account"
+    "ACCOUNT": "My account",
+    "FISH": "Fish"
   },
   "SEARCH": {
     "LABEL": "Search the blog",
@@ -241,7 +242,10 @@
     "DH_PRIVACY_TITLE": "Privacy Policy - Daily Habits - Blue Fox Aquarismo",
     "DH_PRIVACY_DESCRIPTION": "Privacy Policy of the Daily Habits app by Blue Fox Aquarismo.",
     "ACCOUNT_TITLE": "My account | Blue Fox Aquarismo",
-    "ACCOUNT_DESCRIPTION": "Your profile and the language and theme preferences for Blue Fox Aquarismo."
+    "ACCOUNT_DESCRIPTION": "Your profile and the language and theme preferences for Blue Fox Aquarismo.",
+    "FISH_TITLE": "Freshwater fish catalogue | Blue Fox Aquarismo",
+    "FISH_DESCRIPTION": "Freshwater fish profiles with size, temperature, pH, temperament and minimum volume, with filters to plan a community aquarium.",
+    "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo"
   },
   "ADMIN": {
     "NAV_LABEL": "Admin panel",
@@ -485,5 +489,91 @@
       "HIGH": "High tech"
     },
     "NOTE": "Data from the Blue Fox Aquarismo catalogue. These are reference ranges; confirm the exact species before setting up."
+  },
+  "FISH": {
+    "TITLE": "Fish catalogue",
+    "LEAD": "Freshwater fish profiles with the data that matters when setting up a tank: size, water, temperament and space. Filter by what your aquarium offers.",
+    "FILTERS": "Catalogue filters",
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Common or scientific name",
+    "ANY": "Any",
+    "FAMILY": "Family",
+    "BIOME": "Biome",
+    "TEMPERAMENT": "Temperament",
+    "DIFFICULTY": "Difficulty",
+    "LAYER": "Tank level",
+    "VOLUME": "Tank volume (L)",
+    "VOLUME_HINT": "Shows fish whose minimum fits in it.",
+    "TEMPERATURE": "Temperature (°C)",
+    "TEMPERATURE_HINT": "Shows fish that tolerate this temperature.",
+    "PH_HINT": "Shows fish that tolerate this pH.",
+    "CLEAR": "Clear filters",
+    "LOADING": "Loading...",
+    "ERROR": "Could not load the catalogue. Please try again in a moment.",
+    "COUNT": "{{count}} fish found.",
+    "EMPTY": "No fish match these filters. Try loosening one of them.",
+    "SIZE": "Adult size",
+    "TEMPERATURE_SHORT": "Temperature",
+    "MIN_VOLUME": "Minimum volume",
+    "MIN_LENGTH": "tank at least {{cm}} cm long",
+    "BREADCRUMB": "You are here",
+    "OTHER_NAMES": "Also known as",
+    "CARE": "Key care point",
+    "DATA_TITLE": "Fact sheet",
+    "DATA_CAPTION": "Data for {{name}}",
+    "PARAMETER": "Item",
+    "VALUE": "Value",
+    "REGION": "Origin",
+    "HARDNESS": "Hardness (GH)",
+    "GROUP": "Group",
+    "GROUP_MIN": "in a group of {{count}} or more",
+    "GROUP_ALONE": "can live alone",
+    "TEMPERAMENT_FEMALE": "female: {{value}}",
+    "TEMPERAMENT_MALE": "male: {{value}}",
+    "DIET": "Diet",
+    "BREEDING": "Breeding in aquariums",
+    "TEMPERAMENT_VALUE": {
+      "PEACEFUL": "Peaceful",
+      "SEMI_AGGRESSIVE": "Semi-aggressive",
+      "AGGRESSIVE": "Aggressive"
+    },
+    "DIFFICULTY_VALUE": {
+      "BEGINNER": "Beginner",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced"
+    },
+    "LAYER_VALUE": {
+      "SURFACE": "Surface",
+      "MIDDLE": "Middle",
+      "BOTTOM": "Bottom"
+    },
+    "DIET_VALUE": {
+      "HERBIVORE": "Herbivore",
+      "OMNIVORE": "Omnivore",
+      "CARNIVORE": "Carnivore"
+    },
+    "BREEDING_VALUE": {
+      "EASY": "Easy",
+      "MODERATE": "Moderate",
+      "HARD": "Hard"
+    },
+    "TRAITS_TITLE": "Behaviour and care",
+    "TRAIT": {
+      "FIN_NIPPER": "Nips the fins of other fish.",
+      "LONG_FINNED": "Has long fins, a target for fin-nipping fish.",
+      "TERRITORIAL": "Territorial: needs space and hiding places.",
+      "JUMPS": "Jumps: keep the tank covered.",
+      "NEEDS_PLANTS": "Needs plants.",
+      "NEEDS_HIDING": "Needs hiding places.",
+      "EATS_PLANTS": "Eats plants."
+    },
+    "RELATED_TITLE": "See also",
+    "SEE_BIOME_FISH": "see fish from this biome",
+    "REVIEWED_ON": "Profile reviewed on {{date}}.",
+    "SOURCES": "Sources consulted",
+    "DISCLAIMER": "Reference ranges for home aquariums. Every fish is different: confirm the exact species and watch your fish.",
+    "NOT_FOUND_TITLE": "Fish not found",
+    "NOT_FOUND_TEXT": "This profile does not exist or has not been published yet.",
+    "BACK": "Back to the catalogue"
   }
 }

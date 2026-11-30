@@ -1,0 +1,119 @@
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { of, throwError } from 'rxjs';
+
+import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
+import { SeoService } from '../../../../core/services/seo/seo-service';
+import { ReportService } from '../../../../core/services/report/report-service';
+import { Species } from '../../../../shared/model/types/aquarismo';
+import { FishDetail } from './fish-detail';
+
+const betta = {
+  id: 's3',
+  slug: 'betta-splendens',
+  locale: 'pt-BR',
+  scientificName: 'Betta splendens',
+  commonName: 'Betta',
+  otherNames: ['Peixe-de-briga'],
+  region: 'Sudeste Asiático',
+  description: 'Labirintídeo de nadadeiras longas.',
+  careNotes: 'Mínimo de 15 litros.',
+  adultSizeCm: 6,
+  minVolumeL: 15,
+  minTankLengthCm: 30,
+  minGroupSize: 1,
+  tempMinC: 24,
+  tempMaxC: 28,
+  phMin: 6,
+  phMax: 7.5,
+  ghMin: 2,
+  ghMax: 12,
+  temperament: 'SEMI_AGGRESSIVE',
+  maleTemperament: 'AGGRESSIVE',
+  longFinned: true,
+  territorial: true,
+  finNipper: false,
+  jumps: true,
+  needsPlants: false,
+  needsHiding: false,
+  eatsPlants: false,
+  layers: ['SURFACE', 'MIDDLE'],
+  difficulty: 'BEGINNER',
+  diet: 'CARNIVORE',
+  breeding: 'MODERATE',
+  imageUrl: null,
+  sources: ['https://www.fishbase.se/summary/Betta-splendens.html'],
+  lastReviewedAt: '2026-11-19T00:00:00.000Z',
+  family: { id: 'f3', slug: 'osphronemidae', scientificName: 'Osphronemidae', name: 'Osfronemídeos' },
+  biomes: [{ id: 'b2', slug: 'sudeste-asiatico', name: 'Sudeste Asiático' }],
+} as unknown as Species;
+
+describe('FishDetail', () => {
+  let spectator: Spectator<FishDetail>;
+  const getSpecies = jest.fn();
+  const updateMetadata = jest.fn();
+
+  const createComponent = createComponentFactory({
+    component: FishDetail,
+    providers: [
+      provideRouter([]),
+      { provide: CatalogService, useValue: { getSpecies } },
+      { provide: SeoService, useValue: { updateMetadata } },
+      { provide: ReportService, useValue: { contactEmail: 'x@y.z', mailtoLink: () => '' } },
+      { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'betta-splendens' })) } },
+    ],
+    detectChanges: false,
+  });
+
+  afterEach(() => {
+    getSpecies.mockReset();
+    updateMetadata.mockReset();
+    document.getElementById('species-jsonld')?.remove();
+  });
+
+  it('shows the fact sheet, the male/female difference, the links and the sources', () => {
+    getSpecies.mockReturnValue(of(betta));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(getSpecies).toHaveBeenCalledWith('betta-splendens');
+    expect(spectator.query('h1')).toHaveText('Betta');
+    const rows = spectator.queryAll('tbody tr').map((r) => r.textContent?.replace(/\s+/g, ' ').trim());
+    expect(rows).toContain('Temperatura (°C)24 – 28 °C');
+    expect(rows.find((r) => r?.startsWith('Temperamento'))).toContain('fêmea: Semiagressivo; macho: Agressivo');
+    expect(spectator.query('.care')).toHaveText('Mínimo de 15 litros.');
+    expect(spectator.query('.traits')).toHaveText('Salta: mantenha o aquário tampado.');
+    const hrefs = spectator.queryAll('.related a').map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/articles/southeast-asia-biome-aquarium');
+    expect(spectator.query('.sources a')?.getAttribute('rel')).toContain('noopener');
+    expect(spectator.query('.meta')).toHaveText('revisada em');
+    expect(spectator.query('app-report-error')).toExist();
+  });
+
+  it('sets the page metadata and the schema.org Taxon, then removes it on destroy', () => {
+    getSpecies.mockReturnValue(of(betta));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(updateMetadata).toHaveBeenCalledWith(
+      expect.objectContaining({ url: 'https://bluefoxaquarismo.space/fish/betta-splendens', title: expect.stringContaining('Betta splendens') }),
+    );
+    const ld = JSON.parse(document.getElementById('species-jsonld')!.textContent!);
+    expect(ld['@type']).toBe('Taxon');
+    expect(ld.name).toBe('Betta splendens');
+    expect(ld.parentTaxon.name).toBe('Osphronemidae');
+
+    spectator.fixture.destroy();
+    expect(document.getElementById('species-jsonld')).toBeNull();
+  });
+
+  it('shows a not-found message when the species is not published', () => {
+    getSpecies.mockReturnValue(throwError(() => new Error('404')));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(spectator.query('h1')).toHaveText('Peixe não encontrado');
+    expect(spectator.query('table')).toBeNull();
+    expect(document.getElementById('species-jsonld')).toBeNull();
+  });
+});

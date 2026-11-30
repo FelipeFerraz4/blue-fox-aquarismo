@@ -21,6 +21,7 @@ const PAGES = [
   { path: '/app/daily-habits/terms-of-use', changefreq: 'weekly', priority: '0.6' },
   { path: '/about', changefreq: 'weekly', priority: '0.6' },
   { path: '/contact', changefreq: 'monthly', priority: '0.4' },
+  { path: '/fish', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/aquarium-selection-guide', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/aquarium-size', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/aquarium-glass-bowing-danger', changefreq: 'weekly', priority: '0.8' },

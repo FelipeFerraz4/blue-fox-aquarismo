@@ -46,6 +46,9 @@
         </li> -->
 
         <li>
+          <a [routerLink]="'/fish' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.FISH' | translate }}</a>
+        </li>
+        <li>
           <a [routerLink]="'/about' | localize">{{ 'NAV.ABOUT' | translate }}</a>
         </li>
       </ul>
