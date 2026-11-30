@@ -41,6 +41,8 @@ const PAGES = [
   { path: '/articles/amazon-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/southeast-asia-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/african-lakes-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/fish-families-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/how-to-choose-compatible-fish', changefreq: 'weekly', priority: '0.8' },
 ];
 
 /** URL absoluta da página no idioma: ('/', '/en') → .../en; ('/', '') → .../ */

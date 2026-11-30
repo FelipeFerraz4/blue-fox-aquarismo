@@ -98,6 +98,14 @@ const publishedRoutes: Routes = [
     path: 'african-lakes-biome-aquarium',
     loadComponent: () => import('./african-lakes-biome-aquarium/african-lakes-biome-aquarium').then((m) => m.AfricanLakesBiomeAquarium),
   },
+  {
+    path: 'fish-families-guide',
+    loadComponent: () => import('./fish-families-guide/fish-families-guide').then((m) => m.FishFamiliesGuide),
+  },
+  {
+    path: 'how-to-choose-compatible-fish',
+    loadComponent: () => import('./how-to-choose-compatible-fish/how-to-choose-compatible-fish').then((m) => m.HowToChooseCompatibleFish),
+  },
 ];
 
 /** Artigos em redação (sem rota em produção). Ao começar um novo rascunho, registre-o aqui. */

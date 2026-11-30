@@ -485,4 +485,40 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <url>
+    <loc>https://bluefoxaquarismo.space/articles/fish-families-guide</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/articles/fish-families-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/articles/fish-families-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bluefoxaquarismo.space/articles/fish-families-guide" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://bluefoxaquarismo.space/en/articles/fish-families-guide</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/articles/fish-families-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/articles/fish-families-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bluefoxaquarismo.space/articles/fish-families-guide" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://bluefoxaquarismo.space/articles/how-to-choose-compatible-fish</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/articles/how-to-choose-compatible-fish" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/articles/how-to-choose-compatible-fish" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bluefoxaquarismo.space/articles/how-to-choose-compatible-fish" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://bluefoxaquarismo.space/en/articles/how-to-choose-compatible-fish</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bluefoxaquarismo.space/articles/how-to-choose-compatible-fish" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bluefoxaquarismo.space/en/articles/how-to-choose-compatible-fish" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bluefoxaquarismo.space/articles/how-to-choose-compatible-fish" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
