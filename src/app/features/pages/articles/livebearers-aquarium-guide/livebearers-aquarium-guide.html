@@ -1,0 +1,162 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        The guppy is many people’s first fish, for good reasons: it is colourful, hardy and breeds on its own. But that easy breeding catches beginners off guard, with dozens of fry within weeks.
+    </p>
+            <p>
+        In this guide you will learn how <strong>livebearers</strong> (family Poeciliidae) work, what water they need and how to keep guppies, platies, mollies and swordtails without overcrowding the tank.
+    </p>
+        </section>
+
+        <section>
+            <h2>What Are Livebearers?</h2>
+            <p>
+        Unlike most fish, which lay eggs, livebearers <strong>give birth to fully formed fry</strong> that swim and eat right away. The female can store sperm and have several broods from a single mating, so a tank with adult females will almost always have fry.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Mind the water.</strong> They come from harder, more alkaline water than tetras. Mixing them with soft, acidic water fish is one of the most common mistakes; check the ranges in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">livebearer list</a> and read about <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">compatibility</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Guppy, Platy, Molly and Swordtail</h2>
+            <ul class="article-list bullets">
+                <li><strong>Guppy:</strong> the smallest and most colourful; males have wide tails that attract fin nippers.</li>
+                <li><strong>Platy:</strong> sturdy, calm and forgiving of beginner mistakes; tolerates slightly lower temperatures.</li>
+                <li><strong>Molly:</strong> larger, likes algae and vegetables and prefers very hard water; can take a little salt.</li>
+                <li><strong>Swordtail:</strong> slender and active, the largest of the group; it jumps, and males compete for territory.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Male-to-Female Ratio</h2>
+            <p>
+        Males chase females almost constantly. To spread out that harassment, keep <strong>more females than males</strong> (two or three per male) and provide dense plants where they can hide. In all-male tanks fights are rare, but colours and courtship behaviour remain.
+    </p>
+        </section>
+
+        <section>
+            <h2>What to Do With the Fry</h2>
+            <ul class="article-list bullets">
+                <li><strong>Leave them in the tank:</strong> with floating plants and many hiding places some fry survive, but the population grows.</li>
+                <li><strong>Separate them:</strong> a breeding box or a second tank lets you raise the fry, as long as you have space.</li>
+                <li><strong>Control the population:</strong> keep a single sex, or combine with fish that eat fry (a decision to think through, not an automatic fix).</li>
+                <li><strong>Rehome them:</strong> arrange with the shop or other hobbyists before the brood is born. Never release fish into the wild.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>General Care</h2>
+            <p>
+        All accept a varied diet and eat flakes and granules well, with vegetables for the molly. They benefit from constant filtration and <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycled</a> tanks. For commercial breeding, see the difference in <a [routerLink]="'/articles/hobby-vs-breeding-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">hobby vs breeding</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>The tank water is hard and alkaline enough for the species.</li>
+                <li>I have more females than males.</li>
+                <li>I know where the fry will go.</li>
+                <li>The tank is long, has dense plants and a lid (swordtails and mollies jump).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Livebearers are great for beginners as long as the water is right and the fry are planned for. Choose by the water you have: it usually decides between guppy, platy, molly or swordtail more than colour does.
+    </p>
+            <p>
+        Compare the profiles in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">livebearer list</a> and see the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        O guppy é o primeiro peixe de muita gente, e por bons motivos: é colorido, resistente e se reproduz sozinho. Mas é justamente essa reprodução fácil que pega os iniciantes de surpresa, com dezenas de filhotes em poucas semanas.
+    </p>
+            <p>
+        Neste guia, você vai entender como funcionam os <strong>poecilídeos</strong> (família Poeciliidae), qual água eles pedem e como manter guppy, platy, molly e espadinha sem que o aquário fique superlotado.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que são peixes vivíparos</h2>
+            <p>
+        Diferentemente da maioria dos peixes, que bota ovos, os poecilídeos <strong>parem filhotes já formados</strong>, que nadam e comem logo ao nascer. A fêmea pode guardar esperma e ter várias ninhadas a partir de um único acasalamento, então um aquário com fêmeas adultas quase sempre terá filhotes.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Atenção à água.</strong> Vêm de água mais dura e alcalina que a dos tetras. Misturá-los com peixes de água mole e ácida é um dos erros mais comuns; confira as faixas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">lista de poecilídeos</a> e leia sobre <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">compatibilidade</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Guppy, platy, molly e espadinha</h2>
+            <ul class="article-list bullets">
+                <li><strong>Guppy:</strong> o menor e mais colorido; os machos têm cauda larga, que atrai beliscadores.</li>
+                <li><strong>Platy:</strong> robusto, calmo e perdoa erros de iniciante; tolera temperaturas um pouco mais baixas.</li>
+                <li><strong>Molly:</strong> maior, gosta de algas e vegetais e prefere água bem dura; pode receber um pouco de sal.</li>
+                <li><strong>Espadinha:</strong> esguio e ativo, o maior do grupo; salta, e os machos disputam território.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Proporção de machos e fêmeas</h2>
+            <p>
+        Os machos perseguem as fêmeas quase o tempo todo. Para dividir esse assédio, mantenha <strong>mais fêmeas que machos</strong> (duas ou três para cada macho) e ofereça plantas densas, onde elas possam se esconder. Em aquários só de machos, as brigas são mais raras, mas as cores e o comportamento de corte continuam.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que fazer com os filhotes</h2>
+            <ul class="article-list bullets">
+                <li><strong>Deixar na natureza do aquário:</strong> com plantas flutuantes e muitos esconderijos, parte dos filhotes sobrevive, mas a população cresce.</li>
+                <li><strong>Separar:</strong> uma maternidade ou um segundo aquário permite criar os filhotes, desde que haja espaço.</li>
+                <li><strong>Controlar a população:</strong> manter só um sexo, ou combinar com peixes que comem filhotes (uma decisão a pensar, não uma solução automática).</li>
+                <li><strong>Destinar:</strong> combine com a loja ou com outros aquaristas antes de a ninhada nascer. Nunca solte peixes na natureza.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Cuidados gerais</h2>
+            <p>
+        Todos aceitam uma dieta variada e comem bem flocos e grânulos, com vegetais para o molly. Beneficiam-se de filtragem constante e de aquários <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclados</a>. Para criação com intenção comercial, veja a diferença em <a [routerLink]="'/articles/hobby-vs-breeding-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">hobby × criação</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>A água do aquário é dura e alcalina o bastante para a espécie.</li>
+                <li>Tenho mais fêmeas que machos.</li>
+                <li>Sei o destino dos filhotes.</li>
+                <li>O aquário é comprido, tem plantas densas e tampa (espadinha e molly saltam).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Os poecilídeos são ótimos para quem está começando, desde que a água seja a certa e o destino dos filhotes seja planejado. Escolha pela água que você tem: ela costuma decidir entre guppy, platy, molly ou espadinha mais do que a cor.
+    </p>
+            <p>
+        Compare as fichas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">lista de poecilídeos</a> e veja as outras <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

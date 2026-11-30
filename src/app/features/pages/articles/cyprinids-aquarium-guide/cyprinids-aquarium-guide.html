@@ -1,0 +1,162 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Rasboras, barbs and danios are among the most popular fish in shops: cheap, active and schooling. But although they look like close relatives, they have very different temperaments and needs.
+    </p>
+            <p>
+        In this guide you will learn what unites the <strong>cyprinids</strong> (family Cyprinidae), how to tell rasboras, danios and barbs apart and which care applies to all of them.
+    </p>
+        </section>
+
+        <section>
+            <h2>What Is the Cyprinid Family?</h2>
+            <p>
+        It is the largest freshwater fish family in the world, with members in Asia, Africa and Europe (the carp and the goldfish are cyprinids too). In aquariums, the most common ones are small, slender Asian fish with <strong>no teeth in the mouth</strong> and no true stomach: they eat small portions several times a day and benefit from good-quality food.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>What they share.</strong> Almost all are active, curious schooling fish. In a group they show natural behaviour and are less stressed. See the general rule in <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">how to choose compatible fish</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Rasboras, Danios and Barbs: The Differences</h2>
+            <h3>Rasboras</h3>
+            <p>
+        Calm, discreet and small. They prefer planted tanks with soft light and floating plants, and live well with peaceful fish from other families. The harlequin rasbora is a great starter fish and appears in the <a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Southeast Asia</a> biome.
+    </p>
+            <h3>Danios</h3>
+            <p>
+        Fast, hardy and living in the upper part of the tank. They tolerate lower temperatures than most tropical fish. In return, they <strong>jump</strong> easily and may chase long-finned fish when the group is small.
+    </p>
+            <h3>Barbs</h3>
+            <p>
+        The most varied group. The cherry barb is shy and suits community tanks, while other barbs, such as the tiger barb, are known to <strong>nip the fins</strong> of bettas, male guppies and angelfish. Check the species profile before buying.
+    </p>
+        </section>
+
+        <section>
+            <h2>Care That Applies to All</h2>
+            <ul class="article-list bullets">
+                <li><strong>Group:</strong> keep at least the group size on the profile; alone or in pairs they become shy or aggressive.</li>
+                <li><strong>Swimming space:</strong> they are active, so longer tanks work better than tall ones.</li>
+                <li><strong>Lid:</strong> danios and many barbs jump. Seal the openings to avoid surprises.</li>
+                <li><strong>Water:</strong> stable and well cycled (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>), with regular water changes (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water change guide</a>).</li>
+                <li><strong>Food:</strong> good flakes or granules in small portions, with the occasional frozen or live treat.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Tankmates</h2>
+            <p>
+        Rasboras and the cherry barb go with tetras, corydoras and peaceful gouramis. Danios go with equally active, short-finned fish. Avoid mixing fin-nipping barbs with slow or long-finned fish. Fish from harder water (such as livebearers) need attention to pH: use the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">cyprinid list</a> in the catalogue to compare ranges.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>I defined the minimum group of the chosen species.</li>
+                <li>The tank is long enough and has a lid.</li>
+                <li>I checked whether the species nips fins before adding it to long-finned fish.</li>
+                <li>Temperature and pH match the other fish.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Cyprinids are active and easy to keep when they get a group, space and stable water. The main decision is which one suits your tank: calm rasboras for a quiet tank, danios for movement and barbs only after checking temperament.
+    </p>
+            <p>
+        See the profiles in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">cyprinid list</a> and read about <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a> to compare with the others.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        Rasboras, barbos e danios estão entre os peixes mais populares das lojas: são baratos, ativos e andam em cardume. Mas, apesar de parecerem parentes próximos, têm temperamentos e exigências bem diferentes.
+    </p>
+            <p>
+        Neste guia, você vai entender o que une os <strong>ciprinídeos</strong> (família Cyprinidae), como diferenciar rasboras, danios e barbos e quais cuidados valem para todos.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que é a família dos ciprinídeos</h2>
+            <p>
+        É a maior família de peixes de água doce do mundo, com representantes na Ásia, na África e na Europa (a carpa e o kinguio também são ciprinídeos). No aquário, os mais comuns são pequenos peixes asiáticos de corpo esguio, <strong>sem dentes na boca</strong> e sem estômago verdadeiro: comem em pequenas porções, várias vezes ao dia, e se beneficiam de alimentos de boa qualidade.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Característica em comum.</strong> Quase todos são peixes de cardume, ativos e curiosos. Em grupo, mostram o comportamento natural e ficam menos estressados. Veja a regra geral em <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">como escolher peixes compatíveis</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Rasboras, danios e barbos: as diferenças</h2>
+            <h3>Rasboras</h3>
+            <p>
+        São calmas, discretas e de tamanho pequeno. Preferem aquários plantados, com luz suave e plantas flutuantes, e convivem bem com peixes pacíficos de outras famílias. A rasbora-arlequim é uma ótima porta de entrada e aparece no bioma do <a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Sudeste Asiático</a>.
+    </p>
+            <h3>Danios</h3>
+            <p>
+        São rápidos, resistentes e vivem na parte de cima do aquário. Toleram temperaturas mais baixas que a maioria dos peixes tropicais. Em compensação, <strong>saltam</strong> com facilidade e podem perseguir peixes de nadadeiras longas quando o grupo é pequeno.
+    </p>
+            <h3>Barbos</h3>
+            <p>
+        É o grupo mais variado. O barbo-cereja é tímido e adequado a aquários comunitários, enquanto outros barbos, como o tigre, são conhecidos por <strong>beliscar nadadeiras</strong> de bettas, guppies machos e acarás. Antes de comprar, confira a ficha da espécie.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cuidados que valem para todos</h2>
+            <ul class="article-list bullets">
+                <li><strong>Grupo:</strong> mantenha no mínimo o tamanho de grupo indicado na ficha; sozinhos ou em dupla, ficam tímidos ou agressivos.</li>
+                <li><strong>Espaço de nado:</strong> são ativos, então aquários mais compridos funcionam melhor que os altos.</li>
+                <li><strong>Tampa:</strong> danios e vários barbos saltam. Vedação nas aberturas evita surpresas.</li>
+                <li><strong>Água:</strong> estável e bem ciclada (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>), com trocas regulares (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de TPA</a>).</li>
+                <li><strong>Comida:</strong> flocos ou grânulos de qualidade, em pequenas porções, com complemento de alimento congelado ou vivo de vez em quando.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Com quem combinar</h2>
+            <p>
+        Rasboras e barbo-cereja combinam com tetras, coridoras e gouramis pacíficos. Danios combinam com peixes igualmente ativos e de nadadeiras curtas. Evite misturar barbos beliscadores com peixes lentos ou de nadadeiras longas. Os peixes de água mais dura (como os vivíparos) pedem atenção ao pH: use a <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">lista de ciprinídeos</a> do catálogo para comparar as faixas.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Defini o grupo mínimo da espécie escolhida.</li>
+                <li>O aquário é comprido o bastante e tem tampa.</li>
+                <li>Conferi se a espécie belisca nadadeiras antes de juntá-la a peixes de nadadeiras longas.</li>
+                <li>A temperatura e o pH combinam com os dos outros peixes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Os ciprinídeos são ativos e fáceis de manter quando recebem grupo, espaço e água estável. A principal decisão é qual deles combina com o seu aquário: calmas rasboras para um aquário tranquilo, danios para movimento e barbos só depois de conferir o temperamento.
+    </p>
+            <p>
+        Veja as fichas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">lista de ciprinídeos</a> e leia também sobre as <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a> para comparar com as demais.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

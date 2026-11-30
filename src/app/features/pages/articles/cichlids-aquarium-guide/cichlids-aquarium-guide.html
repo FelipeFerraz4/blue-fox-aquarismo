@@ -1,0 +1,174 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Cichlids have a reputation as “fish with personality”: they recognise their keeper, care for their young and defend territory. But it is a huge family, and the angelfish, the ram and the African lake cichlids have little in common beyond the name.
+    </p>
+            <p>
+        In this guide you will learn about <strong>cichlids</strong> (family Cichlidae), how to tell the three most common groups in aquariums apart and what each needs.
+    </p>
+        </section>
+
+        <section>
+            <h2>What Unites Cichlids</h2>
+            <p>
+        They are <strong>intelligent and territorial</strong> fish that pick a space, defend it (mainly when breeding) and look after eggs and young. They occur in South and Central America, Africa and Asia. As most do more “politics” than schooling, space and hiding places matter more than the number of fish.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Golden rule.</strong> Choose by adult size and temperament, not colour. A small cichlid at the shop can become a predator of small fish or a bully within months. See <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">how to choose compatible fish</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Angelfish (South America)</h2>
+            <p>
+        With a flat body and long fins, it grows in <strong>height</strong>, so it needs a tall tank of good volume. It forms pairs and may eat very small fish (such as neons) as an adult. It lives well with peaceful, medium-sized fish such as corydoras and larger tetras. The long fins call for care with fin nippers.
+    </p>
+        </section>
+
+        <section>
+            <h2>Rams and Other Dwarf Cichlids</h2>
+            <p>
+        Small, colourful and relatively peaceful, dwarf cichlids live on the bottom and in the middle of the tank. They are more <strong>demanding</strong>: they need warm, stable and clean water, and many commercially bred fish are fragile. For beginners, prefer locally bred fish and start with well-cycled tanks (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling</a>).
+    </p>
+        </section>
+
+        <section>
+            <h2>African Lake Cichlids</h2>
+            <p>
+        From lakes Malawi and Tanganyika, they are colourful and aggressive, and live in <strong>hard, alkaline water</strong> with rocks and caves. They need larger tanks, generous filtration and a well-planned group to spread the aggression. They do not suit soft-water fish. See the <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">African lakes</a> biome.
+    </p>
+        </section>
+
+        <section>
+            <h2>Comparing the Three Groups</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Group</th><th scope="col">Water</th><th scope="col">Temperament</th><th scope="col">Tip</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Angelfish</td><td>Soft to moderate</td><td>Semi-aggressive</td><td>Tall tank; careful with very small fish</td></tr>
+                        <tr><td>Dwarf cichlids</td><td>Soft and warm</td><td>Peaceful, territorial when breeding</td><td>Stable water; buy healthy fish</td></tr>
+                        <tr><td>African lake cichlids</td><td>Hard and alkaline</td><td>Aggressive</td><td>Large tank, rocks and a planned group</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        The exact values for each species are in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">cichlid list</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>I know the adult size and the tank can hold it.</li>
+                <li>The water I have suits the chosen group.</li>
+                <li>I have hiding places to split territories.</li>
+                <li>I did not mix small cichlids with predators.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Cichlids reward those who plan: with the right tank and water they show rich behaviour. The typical mistake is buying by colour and discovering the size and aggression later.
+    </p>
+            <p>
+        See the species in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">cichlid list</a> and the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        Os ciclídeos têm fama de "peixes de personalidade": reconhecem o dono, cuidam dos filhotes e defendem território. Mas é uma família enorme, e o acará-bandeira, o ramirezi e os ciclídeos dos lagos africanos têm pouco em comum além do nome.
+    </p>
+            <p>
+        Neste guia, você vai entender os <strong>ciclídeos</strong> (família Cichlidae), como diferenciar os três grupos mais comuns no aquário e o que cada um pede.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que une os ciclídeos</h2>
+            <p>
+        São peixes <strong>inteligentes e territoriais</strong>, que escolhem um espaço, o defendem (principalmente na época da reprodução) e cuidam de ovos e filhotes. Ocorrem na América do Sul e Central, na África e na Ásia. Como a maioria faz mais "política" que cardume, o espaço e os esconderijos pesam mais que o número de peixes.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Regra de ouro.</strong> Escolha pelo tamanho adulto e pelo temperamento, não pela cor. Um ciclídeo pequeno na loja pode ser um predador de peixes pequenos ou um valentão em poucos meses. Veja <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">como escolher peixes compatíveis</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Acará-bandeira (América do Sul)</h2>
+            <p>
+        De corpo achatado e nadadeiras longas, cresce em <strong>altura</strong>, então pede aquário alto e de bom volume. Forma casais e pode comer peixes muito pequenos (como neons) quando adulto. Convive bem com peixes de porte médio e pacíficos, como coridoras e tetras maiores. As nadadeiras longas pedem cuidado com beliscadores.
+    </p>
+        </section>
+
+        <section>
+            <h2>Ramirezi e outros ciclídeos anões</h2>
+            <p>
+        Pequenos, coloridos e relativamente pacíficos, os ciclídeos anões vivem no fundo e no meio do aquário. São mais <strong>exigentes</strong>: pedem água quente, estável e limpa, e muitos exemplares de criação comercial são frágeis. Para iniciantes, prefira exemplares de criação local e comece com aquários bem ciclados (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclagem</a>).
+    </p>
+        </section>
+
+        <section>
+            <h2>Ciclídeos dos lagos africanos</h2>
+            <p>
+        Dos lagos Malawi e Tanganica, são coloridos e agressivos, e vivem em <strong>água dura e alcalina</strong>, com rochas e cavernas. Pedem aquários maiores, filtragem generosa e um grupo bem pensado, para dividir a agressividade. Eles não combinam com peixes de água mole. Veja o bioma <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Comparando os três grupos</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Grupo</th><th scope="col">Água</th><th scope="col">Temperamento</th><th scope="col">Dica</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Acará-bandeira</td><td>Mole a moderada</td><td>Semiagressivo</td><td>Aquário alto; cuidado com peixes muito pequenos</td></tr>
+                        <tr><td>Ciclídeos anões</td><td>Mole e quente</td><td>Pacífico, territorial na reprodução</td><td>Água estável; compre exemplares saudáveis</td></tr>
+                        <tr><td>Africanos (lagos)</td><td>Dura e alcalina</td><td>Agressivo</td><td>Aquário grande, rochas e grupo planejado</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Os valores exatos de cada espécie estão na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">lista de ciclídeos</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Sei o tamanho adulto e o aquário comporta.</li>
+                <li>A água que tenho serve ao grupo escolhido.</li>
+                <li>Tenho esconderijos para dividir territórios.</li>
+                <li>Não misturei ciclídeos pequenos com predadores.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Os ciclídeos recompensam quem planeja: com o aquário e a água certos, são peixes de comportamento rico. O erro típico é comprar pela cor e descobrir depois o tamanho e a agressividade.
+    </p>
+            <p>
+        Veja as espécies na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">lista de ciclídeos</a> e as demais <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

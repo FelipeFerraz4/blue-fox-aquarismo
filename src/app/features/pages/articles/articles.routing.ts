@@ -106,6 +106,26 @@ const publishedRoutes: Routes = [
     path: 'how-to-choose-compatible-fish',
     loadComponent: () => import('./how-to-choose-compatible-fish/how-to-choose-compatible-fish').then((m) => m.HowToChooseCompatibleFish),
   },
+  {
+    path: 'cyprinids-aquarium-guide',
+    loadComponent: () => import('./cyprinids-aquarium-guide/cyprinids-aquarium-guide').then((m) => m.CyprinidsAquariumGuide),
+  },
+  {
+    path: 'livebearers-aquarium-guide',
+    loadComponent: () => import('./livebearers-aquarium-guide/livebearers-aquarium-guide').then((m) => m.LivebearersAquariumGuide),
+  },
+  {
+    path: 'corydoras-aquarium-guide',
+    loadComponent: () => import('./corydoras-aquarium-guide/corydoras-aquarium-guide').then((m) => m.CorydorasAquariumGuide),
+  },
+  {
+    path: 'suckermouth-catfish-aquarium-guide',
+    loadComponent: () => import('./suckermouth-catfish-aquarium-guide/suckermouth-catfish-aquarium-guide').then((m) => m.SuckermouthCatfishAquariumGuide),
+  },
+  {
+    path: 'cichlids-aquarium-guide',
+    loadComponent: () => import('./cichlids-aquarium-guide/cichlids-aquarium-guide').then((m) => m.CichlidsAquariumGuide),
+  },
 ];
 
 /** Artigos em redação (sem rota em produção). Ao começar um novo rascunho, registre-o aqui. */

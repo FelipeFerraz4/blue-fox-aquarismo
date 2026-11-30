@@ -43,6 +43,11 @@ const PAGES = [
   { path: '/articles/african-lakes-biome-aquarium', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/fish-families-guide', changefreq: 'weekly', priority: '0.8' },
   { path: '/articles/how-to-choose-compatible-fish', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/cyprinids-aquarium-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/livebearers-aquarium-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/corydoras-aquarium-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/suckermouth-catfish-aquarium-guide', changefreq: 'weekly', priority: '0.8' },
+  { path: '/articles/cichlids-aquarium-guide', changefreq: 'weekly', priority: '0.8' },
 ];
 
 /** URL absoluta da página no idioma: ('/', '/en') → .../en; ('/', '') → .../ */
