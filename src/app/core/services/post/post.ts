@@ -25,6 +25,13 @@ export class PostService {
   }
 
   /**
+   * Todos os artigos publicados (a API anônima só devolve os aprovados), no idioma da interface.
+   */
+  getPublishedPosts(): Observable<Post[]> {
+    return this.http.get<Post[]>(this.postsApiUrl);
+  }
+
+  /**
    * Search for the most relevant posts based on a specific criterion (e.g., views, likes, etc.).
    * @param limit The maximum number of relevant posts to retrieve. Default is 4.
    * @returns An Observable emitting an array of the most relevant posts.

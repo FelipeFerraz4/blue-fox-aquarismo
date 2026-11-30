@@ -34,7 +34,8 @@
     "LOGOUT": "Sair",
     "HELLO": "Olá, {{name}}",
     "ACCOUNT": "Minha conta",
-    "FISH": "Peixes"
+    "FISH": "Peixes",
+    "ARTICLES": "Artigos"
   },
   "SEARCH": {
     "LABEL": "Pesquisar no blog",
@@ -245,7 +246,9 @@
     "ACCOUNT_DESCRIPTION": "Seu perfil e as preferências de idioma e tema do Blue Fox Aquarismo.",
     "FISH_TITLE": "Catálogo de peixes de água doce | Blue Fox Aquarismo",
     "FISH_DESCRIPTION": "Fichas de peixes de água doce com tamanho, temperatura, pH, temperamento e volume mínimo, com filtros para montar um aquário comunitário.",
-    "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo"
+    "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo",
+    "ARTICLES_TITLE": "Todos os artigos | Blue Fox Aquarismo",
+    "ARTICLES_DESCRIPTION": "Lista de todos os guias e artigos sobre aquarismo da Blue Fox, por categoria: equipamentos, fundamentos, biomas e cuidados com peixes."
   },
   "ADMIN": {
     "NAV_LABEL": "Painel administrativo",
@@ -609,5 +612,13 @@
     "NOT_FOUND_TITLE": "Peixe não encontrado",
     "NOT_FOUND_TEXT": "Essa ficha não existe ou ainda não foi publicada.",
     "BACK": "Voltar ao catálogo"
+  },
+  "ARTICLES_INDEX": {
+    "TITLE": "Todos os artigos",
+    "LEAD": "Guias e artigos técnicos sobre aquários, peixes e plantas, organizados por categoria.",
+    "CATALOG_LINK": "Ver o catálogo de peixes",
+    "LOADING": "Carregando...",
+    "ERROR": "Não foi possível carregar os artigos agora. Tente novamente em instantes.",
+    "EMPTY": "Nenhum artigo publicado ainda."
   }
 }

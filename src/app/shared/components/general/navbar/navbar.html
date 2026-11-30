@@ -45,6 +45,9 @@
           </ul>
         </li> -->
 
+        <li>
+          <a [routerLink]="'/articles' | localize" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ 'NAV.ARTICLES' | translate }}</a>
+        </li>
         @if (features.isOn('catalog')) {
           <li>
             <a [routerLink]="'/fish' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.FISH' | translate }}</a>

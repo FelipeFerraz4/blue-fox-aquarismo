@@ -41,7 +41,8 @@ const pages: ServerRoute[] = [
   // sem precisar de novo build; o prerender exigiria a API no ar durante o build).
   { path: 'fish', renderMode: RenderMode.Server },
   { path: 'fish/**', renderMode: RenderMode.Server },
-  { path: 'articles', renderMode: RenderMode.Prerender },
+  // Lista dos artigos aprovados: muda a cada aprovação, então é renderizada no servidor.
+  { path: 'articles', renderMode: RenderMode.Server },
   // As rotas específicas dos artigos que dependem de aprovação vêm antes (a primeira que casa vale).
   ...approvalArticles,
   { path: 'articles/**', renderMode: RenderMode.Prerender },

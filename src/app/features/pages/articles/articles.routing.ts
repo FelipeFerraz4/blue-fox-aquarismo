@@ -134,14 +134,23 @@ const publishedRoutes: Routes = [
 /** Artigos em redação (sem rota em produção). Ao começar um novo rascunho, registre-o aqui. */
 const draftRoutes: Routes = [];
 
-/** `/articles` não tem página própria: a lista de artigos é a busca. */
-const indexRoute: Routes = [{ path: '', pathMatch: 'full', redirectTo: '/search' }];
+/** `/articles`: lista dos artigos aprovados (renderizada no servidor, ver app.routes.server.ts). */
+const indexRoute: Routes = [
+  { path: '', pathMatch: 'full', loadComponent: () => import('./articles-index/articles-index').then((m) => m.ArticlesIndex) },
+];
 
 /** Rotas públicas: os artigos que dependem de aprovação passam pelo `publishedPostGuard`. */
 const guarded = (routes: Routes): Routes =>
   routes.map((r) => (APPROVAL_ARTICLES.includes(r.path ?? '') ? { ...r, canMatch: [publishedPostGuard] } : r));
 
 export const articlesRoutes: Routes = [...indexRoute, ...guarded(publishedRoutes), ...(isDevMode() ? draftRoutes : [])];
+
+/**
+ * Slugs dos artigos que têm rota pública (fonte única: as próprias rotas). Usado pelo sitemap e pela lista
+ * `/articles`: um post publicado na API sem rota no site não pode ser listado (daria "não encontrado").
+ */
+export const publicArticleSlugs = (): string[] =>
+  articlesRoutes.map((r) => r.path ?? '').filter((path) => path && !path.includes('*'));
 
 /** Prévia de editor (`/admin/preview/articles/<slug>`): as mesmas páginas, sem o guard de publicação. */
 export const articlePreviewRoutes: Routes = [...publishedRoutes, ...draftRoutes];

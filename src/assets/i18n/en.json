@@ -34,7 +34,8 @@
     "LOGOUT": "Log out",
     "HELLO": "Hi, {{name}}",
     "ACCOUNT": "My account",
-    "FISH": "Fish"
+    "FISH": "Fish",
+    "ARTICLES": "Articles"
   },
   "SEARCH": {
     "LABEL": "Search the blog",
@@ -245,7 +246,9 @@
     "ACCOUNT_DESCRIPTION": "Your profile and the language and theme preferences for Blue Fox Aquarismo.",
     "FISH_TITLE": "Freshwater fish catalogue | Blue Fox Aquarismo",
     "FISH_DESCRIPTION": "Freshwater fish profiles with size, temperature, pH, temperament and minimum volume, with filters to plan a community aquarium.",
-    "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo"
+    "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo",
+    "ARTICLES_TITLE": "All articles | Blue Fox Aquarismo",
+    "ARTICLES_DESCRIPTION": "A list of every Blue Fox aquarium guide and article by category: equipment, fundamentals, biomes and fish care."
   },
   "ADMIN": {
     "NAV_LABEL": "Admin panel",
@@ -609,5 +612,13 @@
     "NOT_FOUND_TITLE": "Fish not found",
     "NOT_FOUND_TEXT": "This profile does not exist or has not been published yet.",
     "BACK": "Back to the catalogue"
+  },
+  "ARTICLES_INDEX": {
+    "TITLE": "All articles",
+    "LEAD": "Technical guides and articles about aquariums, fish and plants, organised by category.",
+    "CATALOG_LINK": "Browse the fish catalogue",
+    "LOADING": "Loading...",
+    "ERROR": "Could not load the articles right now. Please try again in a moment.",
+    "EMPTY": "No articles published yet."
   }
 }
