@@ -1,0 +1,192 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Clear water is deceptive: many problems, such as ammonia and nitrite, have no colour or smell. Tests show what your eyes cannot, and conditioner makes tap water safe for the fish.
+    </p>
+            <p>
+        In this guide you will learn which tests to buy, how often to measure, what the results mean and what conditioners are for.
+    </p>
+        </section>
+
+        <section>
+            <h2>What to Measure</h2>
+            <ul class="article-list bullets">
+                <li><strong>Ammonia:</strong> comes from waste and leftover food; it is toxic. The target is <strong>zero</strong>.</li>
+                <li><strong>Nitrite:</strong> the intermediate product of the nitrogen cycle; also toxic. The target is <strong>zero</strong>.</li>
+                <li><strong>Nitrate:</strong> the end product, far less toxic, which builds up and is removed with water changes. Prefer under <strong>20 mg/L</strong>.</li>
+                <li><strong>pH:</strong> measures acidity. What matters is <strong>stability</strong>, within your fish’s range.</li>
+                <li><strong>GH (general hardness) and KH:</strong> measure the minerals that stabilise pH. Useful for choosing fish and plants; measure your tap water before set-up.</li>
+            </ul>
+            <p>
+        To understand where ammonia, nitrite and nitrate come from, read the <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Drops or Strips</h2>
+            <p>
+        <strong>Drop kits</strong> (liquid) are more accurate and cheaper per test. <strong>Strips</strong> are quick but give a rough estimate. If you buy only one type for ammonia, nitrite and nitrate, prefer drops. Check the expiry date: an expired reagent misleads.
+    </p>
+        </section>
+
+        <section>
+            <h2>How Often to Measure</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">When</th><th scope="col">Frequency</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>During cycling</td><td>Every 1 or 2 days (ammonia and nitrite)</td></tr>
+                        <tr><td>New tank, newly added fish</td><td>Weekly, for a few weeks</td></tr>
+                        <tr><td>Stable tank</td><td>Every 2 to 4 weeks (nitrate, pH)</td></tr>
+                        <tr><td>Odd, gasping or sick fish</td><td>Immediately: ammonia and nitrite first</td></tr>
+                    </tbody>
+        </table>
+    </div>
+        </section>
+
+        <section>
+            <h2>Water Conditioners</h2>
+            <ul class="article-list bullets">
+                <li><strong>Dechlorinator:</strong> neutralises chlorine and chloramine in tap water, which kill filter bacteria and damage gills. Use it at every water change (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water change guide</a>).</li>
+                <li><strong>Ammonia neutraliser:</strong> an emergency aid, but not a substitute for the filter or water changes.</li>
+                <li><strong>Bacteria:</strong> products that promise to speed the cycle help, but do not replace testing.</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>More is not better.</strong> Follow the label dose and do not mix several products without need: each one changes the water. And measure the tap water now and then, because it changes too.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>How to Act on the Results</h2>
+            <ul class="article-list bullets">
+                <li><strong>Ammonia or nitrite above zero:</strong> change 30% to 50% of the water and review feeding, filter and stocking.</li>
+                <li><strong>High nitrate:</strong> increase the frequency or volume of water changes.</li>
+                <li><strong>pH that swings:</strong> look for the cause (rocks, decoration, tap water) before using products to correct it.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>I have ammonia, nitrite and nitrate tests (preferably drops).</li>
+                <li>I checked the reagents’ expiry date.</li>
+                <li>I use dechlorinator at every water change.</li>
+                <li>I know what to do with each result.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Measuring is what turns an aquarium from a guess into a controlled system. With a few tests and the right routine, you see the problem before the fish do.
+    </p>
+            <p>
+        See also the <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        A água clara engana: muitos problemas, como amônia e nitrito, não têm cor nem cheiro. Os testes mostram o que seus olhos não veem, e o condicionador deixa a água da torneira segura para os peixes.
+    </p>
+            <p>
+        Neste guia, você vai entender quais testes comprar, com que frequência medir, o que os resultados significam e para que servem os condicionadores.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que medir</h2>
+            <ul class="article-list bullets">
+                <li><strong>Amônia:</strong> vem das fezes e das sobras de comida; é tóxica. O alvo é <strong>zero</strong>.</li>
+                <li><strong>Nitrito:</strong> o produto intermediário do ciclo do nitrogênio; também tóxico. O alvo é <strong>zero</strong>.</li>
+                <li><strong>Nitrato:</strong> o produto final, bem menos tóxico, que se acumula e se retira com trocas de água. Prefira abaixo de <strong>20 mg/L</strong>.</li>
+                <li><strong>pH:</strong> mede acidez. O importante é a <strong>estabilidade</strong>, dentro da faixa dos seus peixes.</li>
+                <li><strong>GH (dureza geral) e KH:</strong> medem os minerais que dão estabilidade ao pH. Úteis para escolher peixes e plantas; meça a água da torneira antes de montar.</li>
+            </ul>
+            <p>
+        Para entender de onde vêm amônia, nitrito e nitrato, leia o <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Gotas ou fitas</h2>
+            <p>
+        Os <strong>kits de gotas</strong> (líquidos) são mais precisos e baratos por teste. As <strong>fitas</strong> são rápidas, mas dão uma estimativa grosseira. Se for comprar um só tipo para amônia, nitrito e nitrato, prefira as gotas. Confira a validade: reagente vencido engana.
+    </p>
+        </section>
+
+        <section>
+            <h2>Com que frequência medir</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Momento</th><th scope="col">Frequência</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Durante a ciclagem</td><td>A cada 1 ou 2 dias (amônia e nitrito)</td></tr>
+                        <tr><td>Aquário novo, com peixes recém-colocados</td><td>Semanal, por algumas semanas</td></tr>
+                        <tr><td>Aquário estável</td><td>A cada 2 a 4 semanas (nitrato, pH)</td></tr>
+                        <tr><td>Peixes estranhos, ofegantes ou doentes</td><td>Imediatamente: amônia e nitrito primeiro</td></tr>
+                    </tbody>
+        </table>
+    </div>
+        </section>
+
+        <section>
+            <h2>Condicionadores de água</h2>
+            <ul class="article-list bullets">
+                <li><strong>Anticloro:</strong> neutraliza o cloro e a cloramina da água da torneira, que matam bactérias do filtro e machucam as guelras. Use em toda troca de água (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de TPA</a>).</li>
+                <li><strong>Neutralizador de amônia:</strong> serve de socorro em emergência, mas não substitui o filtro nem a troca de água.</li>
+                <li><strong>Bactérias:</strong> produtos que prometem acelerar o ciclo ajudam, mas não dispensam o teste.</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Mais não é melhor.</strong> Siga a dose do rótulo e não misture vários produtos sem necessidade: cada um altera a água. E meça a água da torneira de vez em quando, porque ela também muda.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Como agir nos resultados</h2>
+            <ul class="article-list bullets">
+                <li><strong>Amônia ou nitrito acima de zero:</strong> troca de água de 30% a 50% e revise alimentação, filtro e quantidade de peixes.</li>
+                <li><strong>Nitrato alto:</strong> aumente a frequência ou o volume das trocas.</li>
+                <li><strong>pH que oscila:</strong> procure o motivo (rochas, decoração, água da torneira) antes de usar produtos para corrigir.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Tenho testes de amônia, nitrito e nitrato (de preferência de gotas).</li>
+                <li>Conferi a validade dos reagentes.</li>
+                <li>Uso anticloro em toda troca de água.</li>
+                <li>Sei o que fazer com cada resultado.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Medir é o que transforma o aquário de um palpite em um sistema controlado. Com poucos testes e a rotina certa, você enxerga o problema antes dos peixes.
+    </p>
+            <p>
+        Veja também o <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

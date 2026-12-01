@@ -1,0 +1,180 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Almost every aquarium is chosen for its size and price, and only afterwards does someone find out the furniture cannot take the weight or the only free spot gets sun all day. That is an expensive mistake: redoing the set-up means emptying everything.
+    </p>
+            <p>
+        In this guide you will learn how much a full aquarium weighs, how to choose a stand and how to find the best place in the house.
+    </p>
+        </section>
+
+        <section>
+            <h2>How Much an Aquarium Weighs</h2>
+            <p>
+        A litre of water weighs about 1 kg, and there is also glass, substrate, rocks and equipment. In practice, count <strong>1.3 to 1.5 kg per litre</strong> of the set-up tank.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Volume</th><th scope="col">Approximate total weight</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>40 L</td><td>52 to 60 kg</td></tr>
+                        <tr><td>100 L</td><td>130 to 150 kg</td></tr>
+                        <tr><td>200 L</td><td>260 to 300 kg</td></tr>
+                        <tr><td>400 L</td><td>520 to 600 kg</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Approximate values: rocks and coarse substrate weigh more. The weight is concentrated on a small area, which matters for the floor.
+    </p>
+        </section>
+
+        <section>
+            <h2>The Stand</h2>
+            <ul class="article-list bullets">
+                <li><strong>Made for aquariums:</strong> ordinary furniture (tables, shelves, TV units) was not designed for concentrated, wet loads. Check the maximum load stated by the maker.</li>
+                <li><strong>Support across the whole base:</strong> the bottom of the glass should rest fully. Gaps under the glass create stress points and can crack the tank (<a [routerLink]="'/articles/aquarium-glass-bowing-danger' | localize" class="link" target="_blank" rel="noopener noreferrer">the danger of bowing glass</a>).</li>
+                <li><strong>Level:</strong> use a spirit level. A crooked tank strains the glass and the seals.</li>
+                <li><strong>Water-resistant:</strong> choose a material that does not swell with splashes (unprotected MDF warps).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>The Best Place in the House</h2>
+            <ul class="article-list bullets">
+                <li><strong>Away from direct sun:</strong> windows and afternoon sun heat the water and fill the tank with algae (<a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">lighting</a>).</li>
+                <li><strong>Away from drafts, air conditioning, heaters and doors:</strong> sudden temperature changes stress fish (<a [routerLink]="'/articles/aquarium-heater-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">heater</a>).</li>
+                <li><strong>Away from vibration and noise:</strong> speakers, slamming doors and passing children frighten fish.</li>
+                <li><strong>Near sockets:</strong> the tank uses a filter, heater, light and sometimes a pump. Leave a loop in the cable (the “drip loop”) so water running down the cable does not reach the socket.</li>
+                <li><strong>With access:</strong> leave room to change water, clean and handle equipment without emptying the tank.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>The Floor and the Building</h2>
+            <p>
+        In a ground-floor house with a slab, most home aquariums are safe. In <strong>flats</strong>, check what the building allows and prefer placing the tank on or near a <strong>load-bearing wall</strong>. For large tanks (from a few hundred litres), consult a professional before buying.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>I calculated the weight of the set-up tank (1.3 to 1.5 kg per litre).</li>
+                <li>The stand is made for aquariums and carries that weight.</li>
+                <li>The tank rests on the whole base and is level.</li>
+                <li>The spot gets no direct sun or drafts.</li>
+                <li>There are sockets nearby and room for maintenance.</li>
+                <li>I confirmed that the floor (and the building) can take it.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Choosing the stand and the place before buying the aquarium avoids the most expensive problems in the hobby. Weight, level and position are the foundation of everything that follows.
+    </p>
+            <p>
+        See also the <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing an aquarium</a>, the <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">size guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        Quase todo aquário é escolhido pelo tamanho e pelo preço, e só depois alguém descobre que o móvel não aguenta o peso ou que o único lugar livre recebe sol o dia inteiro. Esse é um erro caro: refazer a montagem significa esvaziar tudo.
+    </p>
+            <p>
+        Neste guia, você vai entender quanto pesa um aquário cheio, como escolher o móvel de suporte e como achar o melhor lugar da casa.
+    </p>
+        </section>
+
+        <section>
+            <h2>Quanto pesa um aquário</h2>
+            <p>
+        Um litro de água pesa cerca de 1 kg, e ainda há vidro, substrato, rochas e equipamentos. Na prática, considere de <strong>1,3 a 1,5 kg por litro</strong> do aquário montado.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Volume</th><th scope="col">Peso total aproximado</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>40 L</td><td>52 a 60 kg</td></tr>
+                        <tr><td>100 L</td><td>130 a 150 kg</td></tr>
+                        <tr><td>200 L</td><td>260 a 300 kg</td></tr>
+                        <tr><td>400 L</td><td>520 a 600 kg</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Valores aproximados: rochas e substrato grosso pesam mais. O peso é concentrado numa área pequena, o que importa para o piso.
+    </p>
+        </section>
+
+        <section>
+            <h2>O móvel de suporte</h2>
+            <ul class="article-list bullets">
+                <li><strong>Feito para aquário:</strong> móveis comuns (mesas, estantes, rack de TV) não foram projetados para carga concentrada e úmida. Confira a carga máxima informada pelo fabricante.</li>
+                <li><strong>Apoio em toda a base:</strong> o fundo do vidro deve ficar apoiado por inteiro. Vãos sob o vidro criam pontos de tensão e podem rachar o aquário (<a [routerLink]="'/articles/aquarium-glass-bowing-danger' | localize" class="link" target="_blank" rel="noopener noreferrer">perigo do vidro abaulado</a>).</li>
+                <li><strong>Nivelado:</strong> use um nível de bolha. Aquário torto força o vidro e a vedação.</li>
+                <li><strong>Resistente à água:</strong> escolha material que não incha com respingos (MDF sem proteção se deforma).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>O melhor lugar da casa</h2>
+            <ul class="article-list bullets">
+                <li><strong>Longe do sol direto:</strong> janela e sol da tarde esquentam a água e enchem o aquário de algas (<a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">iluminação</a>).</li>
+                <li><strong>Longe de correntes de ar, ar-condicionado, aquecedores e portas:</strong> mudanças bruscas de temperatura estressam os peixes (<a [routerLink]="'/articles/aquarium-heater-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquecedor</a>).</li>
+                <li><strong>Longe de vibração e barulho:</strong> caixas de som, portas que batem e passagem de crianças assustam peixes.</li>
+                <li><strong>Perto de tomadas:</strong> o aquário usa filtro, aquecedor, luz e às vezes bomba. Deixe uma curva no fio (a “gota”) para que a água que escorrer pelo cabo não chegue à tomada.</li>
+                <li><strong>Com acesso:</strong> deixe espaço para trocar a água, limpar e mexer nos equipamentos, sem ter que esvaziar o aquário.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>O piso e o prédio</h2>
+            <p>
+        Em casa térrea com laje, a maioria dos aquários domésticos é segura. Em <strong>apartamentos</strong>, confira o que o prédio permite e prefira posicionar o aquário sobre uma <strong>parede estrutural</strong> ou perto dela. Para aquários grandes (a partir de algumas centenas de litros), consulte um profissional antes de comprar.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Calculei o peso do aquário montado (1,3 a 1,5 kg por litro).</li>
+                <li>O móvel é próprio para aquário e suporta esse peso.</li>
+                <li>O aquário apoia em toda a base e está nivelado.</li>
+                <li>O local não recebe sol direto, nem corrente de ar.</li>
+                <li>Há tomadas próximas e espaço para a manutenção.</li>
+                <li>Confirmei que o piso (e o prédio) suportam.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Escolher o móvel e o local antes de comprar o aquário evita os problemas mais caros do hobby. Peso, nível e posição são o alicerce de tudo o que vem depois.
+    </p>
+            <p>
+        Veja também o <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia para escolher o aquário</a>, o <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de tamanhos</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

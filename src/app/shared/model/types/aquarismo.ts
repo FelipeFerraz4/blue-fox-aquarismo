@@ -14,7 +14,7 @@ export type Level = 'LOW' | 'MEDIUM' | 'HIGH';
 export type Breeding = 'EASY' | 'MODERATE' | 'HARD';
 export type TechLevel = 'LOW' | 'HIGH';
 export type EquipmentType = 'FILTER' | 'HEATER' | 'LIGHTING' | 'CO2' | 'PUMP' | 'TEST_KIT' | 'SUBSTRATE' | 'OTHER';
-export type SizingUnit = 'WATTS_PER_LITER' | 'TURNOVER_PER_HOUR' | 'NONE';
+export type SizingUnit = 'WATTS_PER_LITER' | 'TURNOVER_PER_HOUR' | 'KG_PER_LITER' | 'NONE';
 export type CompatibilityLevel = 'COMPATIBLE' | 'ATTENTION' | 'INCOMPATIBLE';
 
 interface CatalogItem {
@@ -142,7 +142,7 @@ export interface Equipment extends CatalogItem {
   sizingMax: number | null;
   guideSlug: string | null;
   /** Faixa recomendada para o volume pedido (ex.: 50–100 W), quando há regra de dimensionamento. */
-  recommended: { volumeL: number; min: number; max: number; unit: 'W' | 'L/h' } | null;
+  recommended: { volumeL: number; min: number; max: number; unit: 'W' | 'L/h' | 'kg' } | null;
 }
 
 export interface CompatibilityReason {

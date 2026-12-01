@@ -22,6 +22,14 @@ export const APPROVAL_ARTICLES: readonly string[] = [
   'corydoras-aquarium-guide',
   'suckermouth-catfish-aquarium-guide',
   'cichlids-aquarium-guide',
+  'aquarium-heater-guide',
+  'aquarium-lighting-guide',
+  'aquarium-substrate-hardscape-guide',
+  'aquarium-co2-fertilization-guide',
+  'aquarium-pumps-aeration-guide',
+  'water-test-kits-conditioners-guide',
+  'aquarium-stand-location-guide',
+  'aquarium-shopping-list-by-size',
 ];
 
 

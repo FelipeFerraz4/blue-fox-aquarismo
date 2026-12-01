@@ -1,0 +1,150 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Still water collects waste and runs short of oxygen in the corners. Too much moving water tires calm fish. The balance comes from the right circulation, and the filter alone does not always deliver it.
+    </p>
+            <p>
+        In this guide you will learn how much circulation a tank needs, when to add a pump, how aeration works and how to adjust flow to the species.
+    </p>
+        </section>
+
+        <section>
+            <h2>How Much Circulation</h2>
+            <p>
+        Add up the filter and pump flow: the total should be between <strong>5 and 10 times the tank volume per hour</strong>. In a 100 L tank, that is 500 to 1,000 L/h. To choose the filter, see the <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filter guide</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Circulation Pump (Powerhead)</h2>
+            <p>
+        Only add a pump if the filter alone does not reach the desired flow or if <strong>dead spots</strong> remain, such as corners behind rocks and wood. Aim the jet at the side glass so the water spreads instead of hitting the fish head-on.
+    </p>
+        </section>
+
+        <section>
+            <h2>Aeration: Air Stone and Compressor</h2>
+            <p>
+        <strong>Aeration</strong> with a compressor and an air stone agitates the surface and helps gas exchange: oxygen comes in and carbon dioxide goes out. It helps in heavily stocked tanks, on hot days (warm water holds less oxygen), while medicating and at night, when plants stop producing oxygen.
+    </p>
+            <ul class="article-list bullets">
+                <li>Place the compressor <strong>above the water level</strong> or use a check valve, so water does not flow back through the tube.</li>
+                <li>Compressors make noise: rest them on rubber and away from the head of the bed.</li>
+                <li>In tanks with <strong>CO₂</strong>, do not aerate: the gas would escape (<a [routerLink]="'/articles/aquarium-co2-fertilization-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">CO₂ and fertilisation</a>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Matching Flow to the Fish</h2>
+            <ul class="article-list bullets">
+                <li><strong>Calm, long-finned fish</strong>, such as bettas and angelfish, suffer in strong current: reduce the flow (<a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">betta care</a>).</li>
+                <li><strong>Tetras and other still- or slow-water fish</strong> want moderate flow (<a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetra guide</a>).</li>
+                <li><strong>Fish from busy rivers and lakes</strong>, such as many African cichlids, take more flow (<a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">African lakes</a>).</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>How to tell if it is right.</strong> Fish swimming relaxed and plants swaying gently show good flow. Fish stuck in corners fighting the current, or battered plants, show too much.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Total flow (filter plus pumps) is between 5 and 10 times the volume per hour.</li>
+                <li>There are no dead corners with built-up waste.</li>
+                <li>The fish swim relaxed, not fighting the current.</li>
+                <li>The compressor is above the water or has a check valve.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Good circulation spreads water and oxygen through the whole tank without stressing its residents. Start with the filter and only add a pump or aeration when you need it.
+    </p>
+            <p>
+        See the <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtration guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        Água parada acumula sujeira e fica sem oxigênio nos cantos. Água demais em movimento cansa peixes calmos. O equilíbrio vem da circulação certa, e o filtro, sozinho, nem sempre a entrega.
+    </p>
+            <p>
+        Neste guia, você vai entender quanta circulação o aquário precisa, quando vale acrescentar uma bomba, como funciona a aeração e como ajustar o fluxo às espécies.
+    </p>
+        </section>
+
+        <section>
+            <h2>Quanta circulação</h2>
+            <p>
+        Some a vazão do filtro e das bombas: o total deve ficar entre <strong>5 e 10 vezes o volume do aquário por hora</strong>. Em um aquário de 100 L, isso é de 500 a 1.000 L/h. Para escolher o filtro, veja o <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de filtros</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Bomba de circulação (powerhead)</h2>
+            <p>
+        Só acrescente uma bomba se o filtro sozinho não chegar à vazão desejada ou se sobrarem <strong>pontos parados</strong>, como cantos atrás de rochas e troncos. Direcione o jato para a lateral do vidro, para que a água se espalhe em vez de bater direto nos peixes.
+    </p>
+        </section>
+
+        <section>
+            <h2>Aeração: pedra porosa e compressor</h2>
+            <p>
+        A <strong>aeração</strong> com compressor e pedra porosa agita a superfície e favorece a troca gasosa: entra oxigênio e sai gás carbônico. Ajuda em aquários cheios, em dias quentes (água quente guarda menos oxigênio), durante o uso de medicamentos e à noite, quando as plantas deixam de produzir oxigênio.
+    </p>
+            <ul class="article-list bullets">
+                <li>Coloque o compressor <strong>acima do nível da água</strong> ou use uma válvula de retenção, para a água não voltar pelo tubo.</li>
+                <li>Compressores fazem barulho: apoie sobre borracha e longe da cabeceira da cama.</li>
+                <li>Em aquários com <strong>CO₂</strong>, não aere: o gás escaparia (<a [routerLink]="'/articles/aquarium-co2-fertilization-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">CO₂ e fertilização</a>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Adequando o fluxo aos peixes</h2>
+            <ul class="article-list bullets">
+                <li><strong>Peixes calmos de nadadeiras longas</strong>, como bettas e acarás, sofrem com correnteza forte: reduza a vazão (<a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">cuidados com o betta</a>).</li>
+                <li><strong>Tetras e outros peixes de água parada ou lenta</strong> pedem fluxo moderado (<a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos tetras</a>).</li>
+                <li><strong>Peixes de rios e lagos movimentados</strong>, como muitos ciclídeos africanos, aguentam mais fluxo (<a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>).</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Como saber se está bom.</strong> Peixes que nadam relaxados e plantas que balançam de leve indicam bom fluxo. Peixes colados nos cantos, lutando contra a correnteza, ou plantas castigadas, indicam fluxo demais.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>A vazão total (filtro mais bombas) está entre 5 e 10 vezes o volume por hora.</li>
+                <li>Não há cantos parados com sujeira acumulada.</li>
+                <li>Os peixes nadam relaxados, sem lutar contra a correnteza.</li>
+                <li>O compressor fica acima da água ou tem válvula de retenção.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Boa circulação é a que espalha água e oxigênio por todo o aquário sem estressar quem vive nele. Comece pelo filtro e só acrescente bomba ou aeração quando precisar.
+    </p>
+            <p>
+        Veja o <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de filtragem</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

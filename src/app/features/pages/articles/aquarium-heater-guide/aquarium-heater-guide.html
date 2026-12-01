@@ -1,0 +1,188 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Most aquarium fish are tropical, and the water temperature follows the climate of your home. A heater with a thermostat keeps it steady, and that steadiness, more than the exact number, protects the fish.
+    </p>
+            <p>
+        In this guide you will learn how to size the heater, why the thermostat matters, when to use two heaters and how to avoid accidents.
+    </p>
+        </section>
+
+        <section>
+            <h2>Why Heat the Water</h2>
+            <p>
+        Tropical fish need warm, <strong>stable</strong> water. Sudden drops, common at night or on cold days, stress the fish and open the door to diseases such as white spot. Check the temperature each species needs in its <a [routerLink]="'/fish' | localize" class="link">catalogue profile</a>: for most community tank fish, something between 24 and 26 °C works.
+    </p>
+        </section>
+
+        <section>
+            <h2>How to Size the Power</h2>
+            <p>
+        The rule of thumb is <strong>0.5 to 1 watt per litre</strong>. In cold rooms or with the tank near windows and drafts, stay close to 1 W/L; in warm places, closer to 0.5 W/L.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Tank volume</th><th scope="col">Reference power</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>40 L</td><td>20 to 40 W</td></tr>
+                        <tr><td>100 L</td><td>50 to 100 W</td></tr>
+                        <tr><td>200 L</td><td>100 to 200 W</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Approximate values. A heater that is too weak runs non-stop and never reaches the temperature; one that is too strong heats too fast and, if it sticks on, can cook the fish. Stay within the range.
+    </p>
+        </section>
+
+        <section>
+            <h2>The Thermostat</h2>
+            <ul class="article-list bullets">
+                <li><strong>Adjustable thermostat:</strong> switches itself on and off to hold the temperature you choose. This is the one to get.</li>
+                <li><strong>Fixed or no thermostat:</strong> avoid; without control, the temperature depends only on the room.</li>
+                <li><strong>Separate thermometer:</strong> always use one, on the opposite side from the heater. The heater’s own thermostat can drift over time.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>One Heater or Two</h2>
+            <p>
+        In large tanks, two heaters of half the power, in different spots, spread the heat better and add <strong>safety</strong>: if one fails, the other holds the temperature while you replace the faulty one.
+    </p>
+        </section>
+
+        <section>
+            <h2>Position and Care</h2>
+            <ul class="article-list bullets">
+                <li>Place near the filter outlet or a pump, where water circulates and spreads the heat (<a [routerLink]="'/articles/aquarium-pumps-aeration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">pumps and circulation</a>).</li>
+                <li>Follow the manual: some models can lie down fully submerged, others must stand with the tip out of the water.</li>
+                <li>Unplug it before a water change (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water change guide</a>). A powered heater out of the water can crack.</li>
+                <li>Fish that rest against the heater (such as bettas and loaches) can burn themselves: use a protective guard.</li>
+                <li>Replace the heater at the first sign of failure and, preferably, every few years.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>The power is between 0.5 and 1 W per litre.</li>
+                <li>The heater has an adjustable thermostat.</li>
+                <li>I have a separate thermometer.</li>
+                <li>It is near the water flow and protected from curious fish.</li>
+                <li>I unplug it before touching the water.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        The right heater has power within the range, a thermostat and a thermometer to double-check. In a large tank, two smaller ones beat one big one.
+    </p>
+            <p>
+        See also the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list by tank size</a> and the <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetra guide</a>, which shows how temperature affects fish.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        A maioria dos peixes de aquário é tropical, e a temperatura da água oscila com o clima da sua casa. Um aquecedor com termostato mantém o valor estável, e é essa estabilidade, mais do que o número exato, que protege os peixes.
+    </p>
+            <p>
+        Neste guia, você vai entender como dimensionar a potência do aquecedor, por que o termostato importa, quando usar dois aquecedores e como evitar acidentes.
+    </p>
+        </section>
+
+        <section>
+            <h2>Por que aquecer</h2>
+            <p>
+        Peixes tropicais precisam de água quente e <strong>estável</strong>. Quedas bruscas, comuns à noite ou em dias frios, estressam os peixes e abrem espaço para doenças como o ponto-branco. Confira a temperatura que cada espécie pede na <a [routerLink]="'/fish' | localize" class="link">ficha do catálogo</a>: para a maioria dos peixes de aquário comunitário, algo entre 24 e 26 °C atende.
+    </p>
+        </section>
+
+        <section>
+            <h2>Como dimensionar a potência</h2>
+            <p>
+        A regra prática é de <strong>0,5 a 1 watt por litro</strong>. Em ambientes frios ou com o aquário perto de janelas e correntes de ar, fique perto de 1 W/L; em locais quentes, perto de 0,5 W/L.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Volume do aquário</th><th scope="col">Potência de referência</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>40 L</td><td>20 a 40 W</td></tr>
+                        <tr><td>100 L</td><td>50 a 100 W</td></tr>
+                        <tr><td>200 L</td><td>100 a 200 W</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Valores aproximados. Um aquecedor muito fraco trabalha sem parar e não alcança a temperatura; um muito forte aquece rápido demais e, se travar ligado, pode cozinhar os peixes. Fique dentro da faixa.
+    </p>
+        </section>
+
+        <section>
+            <h2>O termostato</h2>
+            <ul class="article-list bullets">
+                <li><strong>Com termostato ajustável:</strong> liga e desliga sozinho para manter a temperatura que você escolheu. É o indicado.</li>
+                <li><strong>Termostato fixo ou sem controle:</strong> evite; sem ajuste, a temperatura depende só do ambiente.</li>
+                <li><strong>Termômetro separado:</strong> sempre use um, no lado oposto ao do aquecedor. O termostato do aquecedor pode descalibrar com o tempo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Um aquecedor ou dois</h2>
+            <p>
+        Em aquários grandes, dois aquecedores de metade da potência, em pontos diferentes, distribuem melhor o calor e dão <strong>segurança</strong>: se um falhar, o outro segura a temperatura enquanto você troca o defeituoso.
+    </p>
+        </section>
+
+        <section>
+            <h2>Posição e cuidados</h2>
+            <ul class="article-list bullets">
+                <li>Coloque perto da saída do filtro ou de uma bomba, onde a água circula e espalha o calor (<a [routerLink]="'/articles/aquarium-pumps-aeration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">bombas e circulação</a>).</li>
+                <li>Siga o manual: alguns modelos podem ficar deitados e totalmente submersos, outros precisam ficar em pé e com a ponta fora da água.</li>
+                <li>Desligue da tomada antes de fazer troca de água (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de TPA</a>). Aquecedor ligado fora da água pode trincar.</li>
+                <li>Peixes que se encostam no aquecedor (como bettas e loaches) podem se queimar: use uma capa protetora.</li>
+                <li>Troque o aquecedor ao primeiro sinal de falha e, de preferência, a cada poucos anos.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>A potência está entre 0,5 e 1 W por litro.</li>
+                <li>O aquecedor tem termostato ajustável.</li>
+                <li>Tenho um termômetro separado.</li>
+                <li>Está perto do fluxo de água e protegido de peixes curiosos.</li>
+                <li>Sei desligar da tomada antes de mexer na água.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        O aquecedor certo é o de potência na faixa, com termostato e termômetro de conferência. Em aquário grande, dois menores valem mais que um grande.
+    </p>
+            <p>
+        Veja também o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras por tamanho</a> e o <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos tetras</a>, que mostra como a temperatura afeta os peixes.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

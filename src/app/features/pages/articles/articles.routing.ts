@@ -129,6 +129,38 @@ const publishedRoutes: Routes = [
     path: 'cichlids-aquarium-guide',
     loadComponent: () => import('./cichlids-aquarium-guide/cichlids-aquarium-guide').then((m) => m.CichlidsAquariumGuide),
   },
+  {
+    path: 'aquarium-heater-guide',
+    loadComponent: () => import('./aquarium-heater-guide/aquarium-heater-guide').then((m) => m.AquariumHeaterGuide),
+  },
+  {
+    path: 'aquarium-lighting-guide',
+    loadComponent: () => import('./aquarium-lighting-guide/aquarium-lighting-guide').then((m) => m.AquariumLightingGuide),
+  },
+  {
+    path: 'aquarium-substrate-hardscape-guide',
+    loadComponent: () => import('./aquarium-substrate-hardscape-guide/aquarium-substrate-hardscape-guide').then((m) => m.AquariumSubstrateHardscapeGuide),
+  },
+  {
+    path: 'aquarium-co2-fertilization-guide',
+    loadComponent: () => import('./aquarium-co2-fertilization-guide/aquarium-co2-fertilization-guide').then((m) => m.AquariumCo2FertilizationGuide),
+  },
+  {
+    path: 'aquarium-pumps-aeration-guide',
+    loadComponent: () => import('./aquarium-pumps-aeration-guide/aquarium-pumps-aeration-guide').then((m) => m.AquariumPumpsAerationGuide),
+  },
+  {
+    path: 'water-test-kits-conditioners-guide',
+    loadComponent: () => import('./water-test-kits-conditioners-guide/water-test-kits-conditioners-guide').then((m) => m.WaterTestKitsConditionersGuide),
+  },
+  {
+    path: 'aquarium-stand-location-guide',
+    loadComponent: () => import('./aquarium-stand-location-guide/aquarium-stand-location-guide').then((m) => m.AquariumStandLocationGuide),
+  },
+  {
+    path: 'aquarium-shopping-list-by-size',
+    loadComponent: () => import('./aquarium-shopping-list-by-size/aquarium-shopping-list-by-size').then((m) => m.AquariumShoppingListBySize),
+  },
 ];
 
 /** Artigos em redação (sem rota em produção). Ao começar um novo rascunho, registre-o aqui. */
