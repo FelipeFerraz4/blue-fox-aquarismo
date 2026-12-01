@@ -21,7 +21,7 @@
         <a class="btn" [href]="publicLink(it)" target="_blank" rel="noopener">{{ 'ADMIN.PREVIEW.OPEN_PUBLIC' | translate }}</a>
       }
     }
-    <a class="btn" [routerLink]="(item()?.kind === 'fish' ? '/admin/catalog' : '/admin/posts') | localize">
+    <a class="btn" [routerLink]="(item()?.kind === 'fish' ? '/admin/catalog' : item() ? '/admin/posts' : '/admin/features') | localize">
       {{ 'ADMIN.PREVIEW.BACK' | translate }}
     </a>
   </div>

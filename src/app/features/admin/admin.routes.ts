@@ -19,6 +19,7 @@ export const adminRoutes: Routes = [
     children: [
       { path: 'articles', children: articlePreviewRoutes },
       { path: 'fish', children: fishRoutes },
+      { path: 'builder', loadComponent: () => import('../pages/builder/builder').then((m) => m.Builder) },
     ],
   },
   {

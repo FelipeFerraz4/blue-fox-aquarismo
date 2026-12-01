@@ -40,6 +40,13 @@ describe('buildSitemap', () => {
     expect(live).toContain(`${SITE_ORIGIN}/en/fish/betta-splendens`);
   });
 
+  it('lists the builder page only when the tool is live', () => {
+    expect(locs(buildSitemap(content)).some((u) => u.includes('/builder'))).toBe(false);
+    const live = locs(buildSitemap({ ...content, builderLive: true }));
+    expect(live).toContain(`${SITE_ORIGIN}/builder`);
+    expect(live).toContain(`${SITE_ORIGIN}/en/builder`);
+  });
+
   it('never lists private pages or an article that is not in the content', () => {
     const all = locs(buildSitemap(content));
     expect(all.filter((u) => /\/(admin|account)(\/|$)/.test(u))).toEqual([]);

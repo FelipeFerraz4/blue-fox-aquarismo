@@ -1,3 +1,3 @@
 /** Funcionalidades que um editor liga e desliga em /admin (espelha `FEATURE_KEYS` do backend). */
-export type FeatureKey = 'catalog';
+export type FeatureKey = 'catalog' | 'builder';
 export type FeatureFlags = Record<FeatureKey, boolean>;

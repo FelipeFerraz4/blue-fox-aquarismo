@@ -53,6 +53,11 @@
             <a [routerLink]="'/fish' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.FISH' | translate }}</a>
           </li>
         }
+        @if (features.isOn('builder')) {
+          <li>
+            <a [routerLink]="'/builder' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.BUILDER' | translate }}</a>
+          </li>
+        }
         <li>
           <a [routerLink]="'/about' | localize">{{ 'NAV.ABOUT' | translate }}</a>
         </li>

@@ -31,7 +31,7 @@ export function createSitemapProvider(options: SitemapSourceOptions): () => Prom
   const build = async (): Promise<string> => {
     const [posts, features] = await Promise.all([
       get<{ slug: string; updatedAt?: string }[]>('api/v1/posts'),
-      get<{ catalog?: boolean }>('api/v1/features').catch(() => ({}) as { catalog?: boolean }),
+      get<{ catalog?: boolean; builder?: boolean }>('api/v1/features').catch(() => ({}) as { catalog?: boolean; builder?: boolean }),
     ]);
     const catalogLive = features.catalog === true;
     const species = catalogLive ? await get<{ slug: string; updatedAt?: string }[]>('api/v1/aquarismo/species').catch(() => []) : [];
@@ -40,6 +40,7 @@ export function createSitemapProvider(options: SitemapSourceOptions): () => Prom
       articles: posts.filter((p) => valid(p) && knownArticles.includes(p.slug)),
       species: species.filter(valid),
       catalogLive,
+      builderLive: features.builder === true,
     };
     return buildSitemap(content);
   };

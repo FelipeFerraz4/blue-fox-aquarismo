@@ -35,7 +35,8 @@
     "HELLO": "Hi, {{name}}",
     "ACCOUNT": "My account",
     "FISH": "Fish",
-    "ARTICLES": "Articles"
+    "ARTICLES": "Articles",
+    "BUILDER": "Build your aquarium"
   },
   "SEARCH": {
     "LABEL": "Search the blog",
@@ -248,7 +249,9 @@
     "FISH_DESCRIPTION": "Freshwater fish profiles with size, temperature, pH, temperament and minimum volume, with filters to plan a community aquarium.",
     "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "All articles | Blue Fox Aquarismo",
-    "ARTICLES_DESCRIPTION": "A list of every Blue Fox aquarium guide and article by category: equipment, fundamentals, biomes and fish care."
+    "ARTICLES_DESCRIPTION": "A list of every Blue Fox aquarium guide and article by category: equipment, fundamentals, biomes and fish care.",
+    "BUILDER_TITLE": "Build your aquarium: full plan and datasheet | Blue Fox Aquarismo",
+    "BUILDER_DESCRIPTION": "Pick a biome or a fish and get compatible fish, tank size, sized equipment, a shopping list, a schedule and a technical datasheet as a PDF."
   },
   "ADMIN": {
     "NAV_LABEL": "Admin panel",
@@ -482,6 +485,10 @@
         "catalog": {
           "NAME": "Fish catalogue",
           "DESCRIPTION": "The /fish page with filters, species profiles and the \"Fish\" menu link. It only shows profiles already published in Catalogue."
+        },
+        "builder": {
+          "NAME": "Build your aquarium",
+          "DESCRIPTION": "The /builder page: a step-by-step assistant that builds the aquarium plan and generates the PDF datasheet. It only uses fish and equipment already published in the catalogue; publish them before turning it on."
         }
       }
     }
@@ -620,5 +627,131 @@
     "LOADING": "Loading...",
     "ERROR": "Could not load the articles right now. Please try again in a moment.",
     "EMPTY": "No articles published yet."
+  },
+  "BUILDER": {
+    "TITLE": "Build your aquarium",
+    "LEAD": "Pick a biome or a fish and get a complete plan: compatible fish, tank size, sized equipment, shopping list, schedule and a technical datasheet as a PDF. For now: freshwater, low tech, hobby.",
+    "RESTORED": "We resumed the project you left open in this browser.",
+    "RESTART": "Start over",
+    "STEPS_LABEL": "Steps of the assistant",
+    "STEP_ANNOUNCE": "Step {{current}} of {{total}}: {{title}}",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "SOON": "coming soon",
+    "REVIEW_LOADING": "Working out the review...",
+    "REVIEW_ERROR": "The review could not be calculated right now. Please try again in a moment.",
+    "STEPS": {
+      "start": "Start",
+      "fish": "Fish",
+      "config": "Set-up",
+      "tank": "Tank",
+      "equipment": "Equipment",
+      "review": "Review"
+    },
+    "BLOCK": {
+      "MODE": "Choose where to start to continue.",
+      "BIOME": "Choose a biome to continue.",
+      "FISH": "Choose at least one fish to continue."
+    },
+    "LEVEL": {
+      "PROBLEM": "Problem:",
+      "ATTENTION": "Attention:",
+      "INFO": "Note:"
+    },
+    "START": {
+      "LEGEND_MODE": "Where do you want to start?",
+      "MODE_BIOME": "Pick a biome",
+      "MODE_BIOME_HINT": "You choose the environment and see only the fish that suit it.",
+      "MODE_FISH": "Pick a fish",
+      "MODE_FISH_HINT": "You already have a fish in mind and want to know what can live with it.",
+      "LEGEND_BIOME": "Choose the biome",
+      "NO_BIOMES": "No biome available right now.",
+      "SOON_NOTE": "Saltwater, breeding and selling and high-tech tanks are coming soon."
+    },
+    "FISH": {
+      "LEAD_BIOME": "Tick the fish of the biome you want and say how many. The assistant warns you about incompatibilities.",
+      "LEAD_FISH": "Tick the fish you want and say how many. The assistant warns you about incompatibilities.",
+      "SEARCH": "Search fish",
+      "SEARCH_PLACEHOLDER": "Common or scientific name",
+      "LEGEND": "Available fish",
+      "META": "Adult: {{size}} cm · minimum group: {{group}}",
+      "COUNT": "How many {{name}}?",
+      "SEX": "Sex of {{name}}",
+      "SEX_ASK": "Do not say (assumes male)",
+      "SEX_MALE": "Male",
+      "SEX_FEMALE": "Female",
+      "EMPTY": "No fish found.",
+      "SUMMARY_TITLE": "How your project is doing",
+      "NONE": "Tick at least one fish to see the analysis."
+    },
+    "CONFIG": {
+      "LEGEND_WATER": "Water type",
+      "WATER_FRESH": "Freshwater",
+      "WATER_SALT": "Saltwater",
+      "LEGEND_DECOR": "Set-up style",
+      "DECOR_PLANTED": "Planted",
+      "DECOR_PLANTED_HINT": "Live plants, low tech (no CO₂).",
+      "DECOR_DECORATIVE": "Decorative",
+      "DECOR_DECORATIVE_HINT": "Artificial or natural decoration, no live plants.",
+      "LEGEND_TECH": "Technology",
+      "TECH_LOW": "Low tech",
+      "TECH_LOW_HINT": "No CO₂, moderate light and simple upkeep.",
+      "TECH_HIGH": "High tech",
+      "LEGEND_PURPOSE": "Purpose",
+      "PURPOSE_HOBBY": "Hobby, community tank",
+      "PURPOSE_BREEDING": "Breeding and selling"
+    },
+    "TANK": {
+      "LEAD": "Enter the tank volume or its dimensions. Without them, we use the suggested minimum for your fish.",
+      "MINIMUMS": "For these fish: a minimum of {{min}} L and {{length}} cm in length; volume suggested by the stocking: {{suggested}} L.",
+      "USE_SUGGESTED": "Use {{volume}} L",
+      "VOLUME": "Usable volume (litres)",
+      "VOLUME_HINT": "Optional if you enter the dimensions below.",
+      "DIMS_LEGEND": "Tank dimensions (optional)",
+      "DIMS_HINT": "In centimetres. With all three we work out the usable volume (90% of gross) and the amount of substrate.",
+      "LENGTH": "Length (cm)",
+      "WIDTH": "Width (cm)",
+      "HEIGHT": "Height (cm)",
+      "DIMS_VOLUME": "Usable volume from the dimensions: {{volume}} L."
+    },
+    "EQUIPMENT": {
+      "LEAD": "Equipment sized for a {{volume}} L tank, from the catalogue rules.",
+      "CAPTION": "Recommended equipment",
+      "ITEM": "Equipment",
+      "SIZING": "Sizing",
+      "WHY": "Why",
+      "GUIDE": "Learn more",
+      "EMPTY": "The catalogue equipment is not available yet.",
+      "WEIGHT": "Estimated weight of the set-up tank: {{min}} to {{max}} kg. Check that the stand and the floor can take it."
+    },
+    "REVIEW": {
+      "STATUS": {
+        "OK": "Project with no issues",
+        "ATTENTION": "Project with points of attention",
+        "PROBLEM": "Project with problems to fix"
+      },
+      "ALERTS_TITLE": "Checks and alerts",
+      "NO_ALERTS": "No pending checks.",
+      "SUMMARY": "Project summary",
+      "BIOME": "Biome",
+      "FISH": "Fish",
+      "VOLUME": "Volume used",
+      "STOCKING": "Stocking",
+      "STOCKING_VALUE": "{{load}} cm of adult fish per litre",
+      "TEMP": "Common temperature",
+      "NO_COMMON": "no common range",
+      "WEIGHT": "Weight of the set-up tank",
+      "SHOPPING": "Shopping list",
+      "OPTIONAL": "optional",
+      "SCHEDULE": "Schedule",
+      "ARTICLES": "Learn more",
+      "PDF_BUTTON": "Download datasheet (PDF)",
+      "PDF_WORKING": "Generating the PDF...",
+      "PDF_HELP": "The datasheet gathers all of this in a PDF to print or take to the shop.",
+      "PDF_LIMITED": "You generated many PDFs in a short time. Please try again in a few minutes.",
+      "PDF_UNAVAILABLE": "The PDF service is down. The review above still stands; try the PDF later.",
+      "PDF_ERROR": "The PDF could not be generated. Please try again."
+    },
+    "PDF_FILENAME": "aquarium-datasheet.pdf"
   }
 }

@@ -35,7 +35,8 @@
     "HELLO": "Olá, {{name}}",
     "ACCOUNT": "Minha conta",
     "FISH": "Peixes",
-    "ARTICLES": "Artigos"
+    "ARTICLES": "Artigos",
+    "BUILDER": "Monte seu aquário"
   },
   "SEARCH": {
     "LABEL": "Pesquisar no blog",
@@ -248,7 +249,9 @@
     "FISH_DESCRIPTION": "Fichas de peixes de água doce com tamanho, temperatura, pH, temperamento e volume mínimo, com filtros para montar um aquário comunitário.",
     "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "Todos os artigos | Blue Fox Aquarismo",
-    "ARTICLES_DESCRIPTION": "Lista de todos os guias e artigos sobre aquarismo da Blue Fox, por categoria: equipamentos, fundamentos, biomas e cuidados com peixes."
+    "ARTICLES_DESCRIPTION": "Lista de todos os guias e artigos sobre aquarismo da Blue Fox, por categoria: equipamentos, fundamentos, biomas e cuidados com peixes.",
+    "BUILDER_TITLE": "Monte seu aquário: projeto completo e ficha técnica | Blue Fox Aquarismo",
+    "BUILDER_DESCRIPTION": "Escolha um bioma ou um peixe e receba peixes compatíveis, tamanho do aquário, equipamentos dimensionados, lista de compras, cronograma e uma ficha técnica em PDF."
   },
   "ADMIN": {
     "NAV_LABEL": "Painel administrativo",
@@ -482,6 +485,10 @@
         "catalog": {
           "NAME": "Catálogo de peixes",
           "DESCRIPTION": "Página /fish com filtros, fichas das espécies e o link \"Peixes\" no menu. Só mostra as fichas já publicadas em Catálogo."
+        },
+        "builder": {
+          "NAME": "Monte seu aquário",
+          "DESCRIPTION": "Página /builder: assistente passo a passo que monta o projeto do aquário e gera a ficha técnica em PDF. Usa só peixes e equipamentos já publicados no catálogo; publique-os antes de ligar."
         }
       }
     }
@@ -620,5 +627,131 @@
     "LOADING": "Carregando...",
     "ERROR": "Não foi possível carregar os artigos agora. Tente novamente em instantes.",
     "EMPTY": "Nenhum artigo publicado ainda."
+  },
+  "BUILDER": {
+    "TITLE": "Monte seu aquário",
+    "LEAD": "Escolha um bioma ou um peixe e receba um projeto completo: peixes compatíveis, tamanho do aquário, equipamentos dimensionados, lista de compras, cronograma e uma ficha técnica em PDF. Por enquanto: água doce, baixa tecnologia, hobby.",
+    "RESTORED": "Retomamos o projeto que você deixou aberto neste navegador.",
+    "RESTART": "Recomeçar",
+    "STEPS_LABEL": "Passos do assistente",
+    "STEP_ANNOUNCE": "Passo {{current}} de {{total}}: {{title}}",
+    "BACK": "Voltar",
+    "NEXT": "Próximo",
+    "SOON": "em breve",
+    "REVIEW_LOADING": "Calculando a revisão...",
+    "REVIEW_ERROR": "Não foi possível calcular a revisão agora. Tente de novo em instantes.",
+    "STEPS": {
+      "start": "Começar",
+      "fish": "Peixes",
+      "config": "Configuração",
+      "tank": "Aquário",
+      "equipment": "Equipamentos",
+      "review": "Revisão"
+    },
+    "BLOCK": {
+      "MODE": "Escolha por onde começar para continuar.",
+      "BIOME": "Escolha um bioma para continuar.",
+      "FISH": "Escolha pelo menos um peixe para continuar."
+    },
+    "LEVEL": {
+      "PROBLEM": "Problema:",
+      "ATTENTION": "Atenção:",
+      "INFO": "Nota:"
+    },
+    "START": {
+      "LEGEND_MODE": "Por onde você quer começar?",
+      "MODE_BIOME": "Escolher um bioma",
+      "MODE_BIOME_HINT": "Você escolhe o ambiente e vê só os peixes que combinam com ele.",
+      "MODE_FISH": "Escolher um peixe",
+      "MODE_FISH_HINT": "Você já tem um peixe em mente e quer saber com quem ele convive.",
+      "LEGEND_BIOME": "Escolha o bioma",
+      "NO_BIOMES": "Nenhum bioma disponível no momento.",
+      "SOON_NOTE": "Água salgada, criação e venda e aquários high tech chegam em breve."
+    },
+    "FISH": {
+      "LEAD_BIOME": "Marque os peixes do bioma que você quer e diga quantos. O assistente avisa sobre incompatibilidades.",
+      "LEAD_FISH": "Marque os peixes que você quer e diga quantos. O assistente avisa sobre incompatibilidades.",
+      "SEARCH": "Buscar peixe",
+      "SEARCH_PLACEHOLDER": "Nome popular ou científico",
+      "LEGEND": "Peixes disponíveis",
+      "META": "Adulto: {{size}} cm · grupo mínimo: {{group}}",
+      "COUNT": "Quantos {{name}}?",
+      "SEX": "Sexo de {{name}}",
+      "SEX_ASK": "Não informar (assume macho)",
+      "SEX_MALE": "Macho",
+      "SEX_FEMALE": "Fêmea",
+      "EMPTY": "Nenhum peixe encontrado.",
+      "SUMMARY_TITLE": "Como está o seu projeto",
+      "NONE": "Marque ao menos um peixe para ver a análise."
+    },
+    "CONFIG": {
+      "LEGEND_WATER": "Tipo de água",
+      "WATER_FRESH": "Água doce",
+      "WATER_SALT": "Água salgada",
+      "LEGEND_DECOR": "Ambientação",
+      "DECOR_PLANTED": "Plantado",
+      "DECOR_PLANTED_HINT": "Plantas vivas, com baixa tecnologia (sem CO₂).",
+      "DECOR_DECORATIVE": "Decorativo",
+      "DECOR_DECORATIVE_HINT": "Decoração artificial ou natural, sem plantas vivas.",
+      "LEGEND_TECH": "Tecnologia",
+      "TECH_LOW": "Baixa tecnologia (low tech)",
+      "TECH_LOW_HINT": "Sem CO₂, luz moderada e manutenção simples.",
+      "TECH_HIGH": "Alta tecnologia (high tech)",
+      "LEGEND_PURPOSE": "Finalidade",
+      "PURPOSE_HOBBY": "Hobby, aquário comunitário",
+      "PURPOSE_BREEDING": "Criação e venda"
+    },
+    "TANK": {
+      "LEAD": "Informe o volume do aquário ou as medidas. Sem isso, usamos o mínimo sugerido para os seus peixes.",
+      "MINIMUMS": "Para esses peixes: mínimo de {{min}} L e {{length}} cm de comprimento; volume sugerido pela lotação: {{suggested}} L.",
+      "USE_SUGGESTED": "Usar {{volume}} L",
+      "VOLUME": "Volume útil (litros)",
+      "VOLUME_HINT": "Opcional se você informar as medidas abaixo.",
+      "DIMS_LEGEND": "Medidas do aquário (opcional)",
+      "DIMS_HINT": "Em centímetros. Com as três medidas calculamos o volume útil (90% do bruto) e a quantidade de substrato.",
+      "LENGTH": "Comprimento (cm)",
+      "WIDTH": "Largura (cm)",
+      "HEIGHT": "Altura (cm)",
+      "DIMS_VOLUME": "Volume útil pelas medidas: {{volume}} L."
+    },
+    "EQUIPMENT": {
+      "LEAD": "Equipamentos dimensionados para um aquário de {{volume}} L, pelas regras do catálogo.",
+      "CAPTION": "Equipamentos recomendados",
+      "ITEM": "Equipamento",
+      "SIZING": "Dimensionamento",
+      "WHY": "Por quê",
+      "GUIDE": "Saiba mais",
+      "EMPTY": "Os equipamentos do catálogo ainda não estão disponíveis.",
+      "WEIGHT": "Peso estimado do aquário montado: {{min}} a {{max}} kg. Confira se o móvel e o piso aguentam."
+    },
+    "REVIEW": {
+      "STATUS": {
+        "OK": "Projeto sem pendências",
+        "ATTENTION": "Projeto com pontos de atenção",
+        "PROBLEM": "Projeto com problemas a corrigir"
+      },
+      "ALERTS_TITLE": "Verificações e alertas",
+      "NO_ALERTS": "Nenhuma verificação pendente.",
+      "SUMMARY": "Resumo do projeto",
+      "BIOME": "Bioma",
+      "FISH": "Peixes",
+      "VOLUME": "Volume considerado",
+      "STOCKING": "Lotação",
+      "STOCKING_VALUE": "{{load}} cm de peixe adulto por litro",
+      "TEMP": "Temperatura em comum",
+      "NO_COMMON": "sem faixa em comum",
+      "WEIGHT": "Peso do aquário montado",
+      "SHOPPING": "Lista de compras",
+      "OPTIONAL": "opcional",
+      "SCHEDULE": "Cronograma",
+      "ARTICLES": "Para saber mais",
+      "PDF_BUTTON": "Baixar ficha técnica (PDF)",
+      "PDF_WORKING": "Gerando o PDF...",
+      "PDF_HELP": "A ficha técnica reúne tudo isto em um PDF para imprimir ou levar à loja.",
+      "PDF_LIMITED": "Você gerou muitos PDFs em pouco tempo. Tente de novo em alguns minutos.",
+      "PDF_UNAVAILABLE": "O serviço de PDF está fora do ar. A revisão acima continua valendo; tente o PDF mais tarde.",
+      "PDF_ERROR": "Não foi possível gerar o PDF. Tente de novo."
+    },
+    "PDF_FILENAME": "ficha-tecnica-aquario.pdf"
   }
 }

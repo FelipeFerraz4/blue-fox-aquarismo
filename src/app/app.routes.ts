@@ -61,6 +61,12 @@ const pageRoutes: Routes = [
     loadChildren: () => import('./features/pages/fish/fish.routing').then((m) => m.fishRoutes),
   },
   {
+    path: 'builder',
+    // Escondido até um editor ligar "builder" em /admin (editores veem em /admin/preview/builder).
+    canMatch: [featureGuard('builder')],
+    loadComponent: () => import('./features/pages/builder/builder').then((m) => m.Builder),
+  },
+  {
     path: 'articles',
     loadChildren: () =>
       import('./features/pages/articles/articles.routing').then((m) => m.articlesRoutes),

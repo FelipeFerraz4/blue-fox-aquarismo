@@ -16,6 +16,8 @@ export interface SitemapContent {
   /** Fichas de peixe publicadas (só entram com o catálogo no ar). */
   species: { slug: string; updatedAt?: string }[];
   catalogLive: boolean;
+  /** Ferramenta "Monte seu aquário" no ar. */
+  builderLive?: boolean;
 }
 
 /** Páginas fixas. Artigos e fichas vêm da API; nunca liste aqui um artigo (ele só entra depois de aprovado). */
@@ -31,6 +33,7 @@ export const STATIC_PAGES: SitemapPage[] = [
 ];
 
 const FISH_INDEX: SitemapPage = { path: '/fish', changefreq: 'weekly', priority: '0.8' };
+const BUILDER_PAGE: SitemapPage = { path: '/builder', changefreq: 'monthly', priority: '0.8' };
 
 /** URL absoluta da página no idioma: ('/', 'en') → .../en; ('/', '') → .../ */
 function url(path: string, prefix: string): string {
@@ -45,6 +48,7 @@ export function sitemapPages(content: SitemapContent): SitemapPage[] {
   return [
     ...STATIC_PAGES,
     ...(content.catalogLive ? [FISH_INDEX] : []),
+    ...(content.builderLive ? [BUILDER_PAGE] : []),
     ...content.articles.map((a): SitemapPage => ({ path: `/articles/${a.slug}`, changefreq: 'weekly', priority: '0.8', lastmod: day(a.updatedAt) })),
     ...(content.catalogLive
       ? content.species.map((s): SitemapPage => ({ path: `/fish/${s.slug}`, changefreq: 'monthly', priority: '0.6', lastmod: day(s.updatedAt) }))

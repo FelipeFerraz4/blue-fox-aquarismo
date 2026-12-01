@@ -7,7 +7,10 @@ import { FeatureService } from '../../../core/services/feature/feature-service';
 import { FeatureKey } from '../../../shared/model/types/features';
 
 /** Funcionalidades que podem ser colocadas no ar (a chave vira texto em ADMIN.FEATURES.ITEM.<CHAVE>). */
-export const FEATURES: { key: FeatureKey; preview: string }[] = [{ key: 'catalog', preview: '/admin/preview/fish' }];
+export const FEATURES: { key: FeatureKey; preview: string }[] = [
+  { key: 'catalog', preview: '/admin/preview/fish' },
+  { key: 'builder', preview: '/admin/preview/builder' },
+];
 
 /**
  * "Colocar no ar": o código das funcionalidades novas sobe escondido do público e um editor liga cada uma aqui,

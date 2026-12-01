@@ -83,12 +83,12 @@ export class PreviewShell implements OnInit, OnDestroy {
     return this.language.localize(`/${item.kind}/${item.slug}`);
   }
 
-  /** Links para /articles e /fish ficam dentro da prévia (a página pública de um rascunho dá "não encontrado"). */
+  /** Links para /articles, /fish e /builder ficam dentro da prévia (a página pública de um rascunho dá "não encontrado"). */
   onClick(event: Event): void {
     const link = (event.target as HTMLElement | null)?.closest('a[href]');
     const href = link?.getAttribute('href');
     if (!href || (event as MouseEvent).ctrlKey || (event as MouseEvent).metaKey) return;
-    const match = /^(\/en)?(\/(?:articles|fish)(?:[/?#].*)?)$/.exec(href);
+    const match = /^(\/en)?(\/(?:articles|fish|builder)(?:[/?#].*)?)$/.exec(href);
     if (!match) return;
     event.preventDefault();
     this.router.navigateByUrl(`${match[1] ?? ''}/admin/preview${match[2]}`);
