@@ -318,7 +318,19 @@
       "NO_REPORTS": "Nenhum relato ainda.",
       "TO_REVIEW": "Fichas para revisar",
       "REVIEWED_ON": "revisada em {{date}}",
-      "NEVER_REVIEWED": "nunca revisada"
+      "NEVER_REVIEWED": "nunca revisada",
+      "BUILDER_TITLE": "Ferramenta \"Monte seu aquário\"",
+      "BUILDER_NOTE": "Uso dos últimos {{days}} dias (e total). Sem dados pessoais: só contagens, biomas e espécies. \"Iniciada\" é quando o leitor escolhe por onde começar; \"concluída\", quando o projeto chega à revisão.",
+      "BUILDER_STARTED": "projetos iniciados",
+      "BUILDER_COMPLETED": "projetos concluídos",
+      "BUILDER_RATE": "taxa de conclusão",
+      "BUILDER_PDFS": "PDFs gerados",
+      "BUILDER_TOTAL": "{{total}} no total",
+      "BUILDER_NO_RATE": "sem projetos iniciados no período",
+      "BUILDER_TOP_BIOMES": "Biomas mais escolhidos",
+      "BUILDER_TOP_SPECIES": "Peixes mais escolhidos",
+      "BUILDER_PROJECTS": "Projetos concluídos",
+      "SPECIES_ONE": "Peixe"
     },
     "REPORTS": {
       "TITLE": "Relatos",

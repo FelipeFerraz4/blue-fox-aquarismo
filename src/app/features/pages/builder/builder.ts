@@ -10,6 +10,7 @@ import { LanguageService } from '../../../core/i18n/language-service';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { BuilderService } from '../../../core/services/aquarismo/builder-service';
 import { CatalogService } from '../../../core/services/aquarismo/catalog-service';
+import { PreviewContext } from '../../../core/services/preview/preview-context';
 import { SeoService } from '../../../core/services/seo/seo-service';
 import { Biome, Species } from '../../../shared/model/types/aquarismo';
 import { ReportError } from '../../../shared/components/general/report-error/report-error';
@@ -36,6 +37,7 @@ export class Builder implements OnInit {
   private readonly api = inject(BuilderService);
   private readonly seo = inject(SeoService);
   private readonly language = inject(LanguageService);
+  private readonly preview = inject(PreviewContext);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -83,6 +85,22 @@ export class Builder implements OnInit {
       this.announce.set(this.translate.instant('BUILDER.STEP_ANNOUNCE', { current: step + 1, total: BUILDER_STEPS.length, title: this.translate.instant('BUILDER.STEPS.' + BUILDER_STEPS[step]) }));
       if (this.focusPending) setTimeout(() => this.heading()?.nativeElement.focus());
       this.focusPending = true;
+    });
+
+    // Métricas de uso: início (escolheu por onde começar) e conclusão (chegou à revisão), uma vez por projeto.
+    // Prévia de editor não conta. O PDF é contado pelo servidor.
+    effect(() => {
+      if (!this.isBrowser || this.preview.active() || !this.store.mode() || this.store.startedSent()) return;
+      this.store.startedSent.set(true);
+      this.api.event('STARTED').subscribe({ error: () => undefined });
+    });
+    effect(() => {
+      const r = this.review();
+      if (!this.isBrowser || this.preview.active() || this.stepKey() !== 'review' || !r || this.store.completedSent()) return;
+      this.store.completedSent.set(true);
+      this.api
+        .event('COMPLETED', { ...(r.biome && { biomeSlug: r.biome.slug }), speciesSlugs: r.fish.map((f) => f.slug) })
+        .subscribe({ error: () => undefined });
     });
 
     // Lista de peixes: recarrega quando o bioma muda.

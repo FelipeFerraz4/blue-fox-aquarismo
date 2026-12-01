@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { BuilderService } from '../../../core/services/aquarismo/builder-service';
 import { CatalogService } from '../../../core/services/aquarismo/catalog-service';
+import { PreviewContext } from '../../../core/services/preview/preview-context';
 import { SeoService } from '../../../core/services/seo/seo-service';
 import { ReportService } from '../../../core/services/report/report-service';
 import { Biome, Species } from '../../../shared/model/types/aquarismo';
@@ -38,6 +39,7 @@ describe('Builder', () => {
   let spectator: Spectator<Builder>;
   const reviewFn = jest.fn();
   const pdfFn = jest.fn();
+  const eventFn = jest.fn();
   const listSpecies = jest.fn();
 
   const createComponent = createComponentFactory({
@@ -45,7 +47,7 @@ describe('Builder', () => {
     providers: [
       provideRouter([]),
       { provide: CatalogService, useValue: { listSpecies, listBiomes: () => of([biome]) } },
-      { provide: BuilderService, useValue: { review: reviewFn, pdf: pdfFn } },
+      { provide: BuilderService, useValue: { review: reviewFn, pdf: pdfFn, event: eventFn } },
       { provide: SeoService, useValue: { updateMetadata: jest.fn() } },
       { provide: ReportService, useValue: { contactEmail: 'x@y.z', mailtoLink: () => '' } },
     ],
@@ -66,6 +68,7 @@ describe('Builder', () => {
     jest.resetAllMocks();
     listSpecies.mockReturnValue(of([neon, betta]));
     reviewFn.mockReturnValue(of(review()));
+    eventFn.mockReturnValue(of(undefined));
   });
 
   it('starts at step 1 with real radio buttons in a fieldset, and tells the reader why it cannot advance', fakeAsync(() => {
@@ -180,6 +183,72 @@ describe('Builder', () => {
     spectator.detectChanges();
     expect(spectator.query('.hint[role="status"]')).toHaveText('fora do ar');
     clicked.mockRestore();
+  }));
+
+  it('counts a started project once, when the reader chooses where to start (not on page load)', fakeAsync(() => {
+    spectator = createComponent();
+    spectator.detectChanges();
+    flush();
+    expect(eventFn).not.toHaveBeenCalled();
+    click('#mode-fish');
+    flush();
+    expect(eventFn).toHaveBeenCalledTimes(1);
+    expect(eventFn).toHaveBeenCalledWith('STARTED');
+    click('#mode-biome');
+    click('#mode-fish');
+    flush();
+    expect(eventFn).toHaveBeenCalledTimes(1);
+  }));
+
+  it('counts a completed project once, with the biome and the species, when the review is reached', fakeAsync(() => {
+    reviewFn.mockReturnValue(of(review({ biome: { slug: 'amazonia', name: 'Amazônia' } })));
+    spectator = createComponent();
+    spectator.component['store'].mode.set('biome');
+    spectator.component['store'].biomeSlug.set('amazonia');
+    spectator.component['store'].picks.set([{ slug: 'paracheirodon-innesi', count: 6 }]);
+    spectator.detectChanges();
+    flush();
+    expect(eventFn).toHaveBeenCalledTimes(1); // STARTED (mode already chosen)
+    expect(eventFn).not.toHaveBeenCalledWith('COMPLETED', expect.anything());
+    spectator.component['store'].go(5);
+    spectator.detectChanges();
+    flush();
+    expect(eventFn).toHaveBeenCalledWith('COMPLETED', { biomeSlug: 'amazonia', speciesSlugs: ['paracheirodon-innesi'] });
+    spectator.component['store'].go(4);
+    spectator.component['store'].go(5);
+    spectator.detectChanges();
+    flush();
+    expect(eventFn.mock.calls.filter((c) => c[0] === 'COMPLETED')).toHaveLength(1);
+  }));
+
+  it('does not count again after a reload of a project whose events were already sent', fakeAsync(() => {
+    localStorage.setItem('bf-builder', JSON.stringify({ v: 1, step: 5, mode: 'fish', biomeSlug: null, picks: [{ slug: 'paracheirodon-innesi', count: 6 }], planted: true, volumeL: null, lengthCm: null, widthCm: null, heightCm: null, startedSent: true, completedSent: true }));
+    spectator = createComponent();
+    spectator.detectChanges();
+    flush();
+    expect(eventFn).not.toHaveBeenCalled();
+  }));
+
+  it('never counts an editor preview', fakeAsync(() => {
+    spectator = createComponent();
+    spectator.inject(PreviewContext).active.set(true);
+    spectator.detectChanges();
+    click('#mode-fish');
+    spectator.component['store'].picks.set([{ slug: 'paracheirodon-innesi', count: 6 }]);
+    spectator.component['store'].go(5);
+    spectator.detectChanges();
+    flush();
+    expect(eventFn).not.toHaveBeenCalled();
+  }));
+
+  it('does not let a failing metrics call disturb the reader', fakeAsync(() => {
+    eventFn.mockReturnValue(throwError(() => new Error('offline')));
+    spectator = createComponent();
+    spectator.detectChanges();
+    click('#mode-fish');
+    flush();
+    expect(spectator.query('h2')).toHaveText('Começar');
+    expect(spectator.query('#mode-fish')).toExist();
   }));
 
   it('shows a clear message when the review fails, and resumes a saved project', fakeAsync(() => {

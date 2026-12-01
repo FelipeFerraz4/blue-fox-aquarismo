@@ -318,7 +318,19 @@
       "NO_REPORTS": "No reports yet.",
       "TO_REVIEW": "Profiles to review",
       "REVIEWED_ON": "reviewed on {{date}}",
-      "NEVER_REVIEWED": "never reviewed"
+      "NEVER_REVIEWED": "never reviewed",
+      "BUILDER_TITLE": "\"Build your aquarium\" tool",
+      "BUILDER_NOTE": "Usage over the last {{days}} days (and total). No personal data: only counts, biomes and species. \"Started\" is when the reader chooses where to start; \"completed\", when the project reaches the review.",
+      "BUILDER_STARTED": "projects started",
+      "BUILDER_COMPLETED": "projects completed",
+      "BUILDER_RATE": "completion rate",
+      "BUILDER_PDFS": "PDFs generated",
+      "BUILDER_TOTAL": "{{total}} in total",
+      "BUILDER_NO_RATE": "no projects started in the period",
+      "BUILDER_TOP_BIOMES": "Most chosen biomes",
+      "BUILDER_TOP_SPECIES": "Most chosen fish",
+      "BUILDER_PROJECTS": "Completed projects",
+      "SPECIES_ONE": "Fish"
     },
     "REPORTS": {
       "TITLE": "Reports",

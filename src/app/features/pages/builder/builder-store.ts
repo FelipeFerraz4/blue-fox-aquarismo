@@ -21,6 +21,8 @@ interface Saved {
   lengthCm: number | null;
   widthCm: number | null;
   heightCm: number | null;
+  startedSent?: boolean;
+  completedSent?: boolean;
 }
 
 const positive = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0;
@@ -43,6 +45,9 @@ export class BuilderStore {
   readonly lengthCm = signal<number | null>(null);
   readonly widthCm = signal<number | null>(null);
   readonly heightCm = signal<number | null>(null);
+  /** Métricas já enviadas para este projeto (persistidas: recarregar a página não conta de novo). */
+  readonly startedSent = signal(false);
+  readonly completedSent = signal(false);
 
   /** Corpo da revisão; só números válidos entram. */
   readonly input = computed<BuilderInput>(() => ({
@@ -110,6 +115,8 @@ export class BuilderStore {
     this.picks.set([]);
     this.planted.set(true);
     for (const s of [this.volumeL, this.lengthCm, this.widthCm, this.heightCm]) s.set(null);
+    this.startedSent.set(false);
+    this.completedSent.set(false);
     this.clear();
   }
 
@@ -133,6 +140,8 @@ export class BuilderStore {
       lengthCm: this.lengthCm(),
       widthCm: this.widthCm(),
       heightCm: this.heightCm(),
+      startedSent: this.startedSent(),
+      completedSent: this.completedSent(),
     };
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -160,6 +169,8 @@ export class BuilderStore {
       this.lengthCm.set(positive(d.lengthCm) ? d.lengthCm : null);
       this.widthCm.set(positive(d.widthCm) ? d.widthCm : null);
       this.heightCm.set(positive(d.heightCm) ? d.heightCm : null);
+      this.startedSent.set(d.startedSent === true);
+      this.completedSent.set(d.completedSent === true);
       this.go(typeof d.step === 'number' ? d.step : 0);
       return this.hasProgress();
     } catch {

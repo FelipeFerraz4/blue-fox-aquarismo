@@ -92,6 +92,22 @@ describe('BuilderStore', () => {
     expect(again.planted()).toBe(false);
   });
 
+  it('remembers which metrics were already sent, so a reload does not count twice, and forgets them on reset', () => {
+    store.chooseMode('fish');
+    store.startedSent.set(true);
+    store.completedSent.set(true);
+    store.save();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [BuilderStore] });
+    const again = TestBed.inject(BuilderStore);
+    again.restore();
+    expect(again.startedSent()).toBe(true);
+    expect(again.completedSent()).toBe(true);
+    again.reset();
+    expect(again.startedSent()).toBe(false);
+    expect(again.completedSent()).toBe(false);
+  });
+
   it('ignores corrupted or foreign saved data', () => {
     localStorage.setItem('bf-builder', '{not json');
     expect(store.restore()).toBe(false);

@@ -18,6 +18,16 @@ export interface DashboardStats {
     staleReviewMonths: number;
     needsReview: { id: string; slug: string; name: string; lastReviewedAt: string | null }[];
   };
+  /** Uso da ferramenta "Monte seu aquário" (sem dados pessoais). */
+  builder: {
+    periodDays: number;
+    last30: { started: number; completed: number; pdfs: number };
+    total: { started: number; completed: number; pdfs: number };
+    /** % dos projetos iniciados nos últimos 30 dias que chegaram à revisão; nulo sem inícios. */
+    completionRate: number | null;
+    topBiomes: { slug: string; name: string; count: number }[];
+    topSpecies: { slug: string; name: string; count: number }[];
+  };
   reports: {
     byStatus: Record<ReportStatus, number>;
     pending: number;

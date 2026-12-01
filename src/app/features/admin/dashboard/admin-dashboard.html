@@ -137,6 +137,89 @@
     </section>
   </div>
 
+  <section aria-labelledby="h-builder">
+    <h2 id="h-builder">{{ 'ADMIN.DASHBOARD.BUILDER_TITLE' | translate }}</h2>
+    <p class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_NOTE' | translate: { days: s.builder.periodDays } }}</p>
+    <ul class="kpis">
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.last30.started }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_STARTED' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_TOTAL' | translate: { total: s.builder.total.started } }}</span>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.last30.completed }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_COMPLETED' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_TOTAL' | translate: { total: s.builder.total.completed } }}</span>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.completionRate === null ? '—' : s.builder.completionRate + '%' }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_RATE' | translate }}</span>
+        @if (s.builder.completionRate === null) {
+          <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_NO_RATE' | translate }}</span>
+        }
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.last30.pdfs }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_PDFS' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_TOTAL' | translate: { total: s.builder.total.pdfs } }}</span>
+      </li>
+    </ul>
+
+    <div class="grid">
+      <section aria-labelledby="h-top-biomes">
+        <h3 id="h-top-biomes">{{ 'ADMIN.DASHBOARD.BUILDER_TOP_BIOMES' | translate }}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.BIOME' | translate }}</th>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.BUILDER_PROJECTS' | translate }}</th>
+                <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (b of s.builder.topBiomes; track b.slug) {
+                <tr>
+                  <td>{{ b.name }}</td>
+                  <td>{{ b.count }}</td>
+                  <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(b.count, counts(s.builder.topBiomes))"></span></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="muted">{{ 'ADMIN.NO_DATA' | translate }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-top-species">
+        <h3 id="h-top-species">{{ 'ADMIN.DASHBOARD.BUILDER_TOP_SPECIES' | translate }}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.SPECIES_ONE' | translate }}</th>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.BUILDER_PROJECTS' | translate }}</th>
+                <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (sp of s.builder.topSpecies; track sp.slug) {
+                <tr>
+                  <td>{{ sp.name }}</td>
+                  <td>{{ sp.count }}</td>
+                  <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(sp.count, counts(s.builder.topSpecies))"></span></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="muted">{{ 'ADMIN.NO_DATA' | translate }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+
   <section aria-labelledby="h-reports">
     <h2 id="h-reports">{{ 'ADMIN.DASHBOARD.LATEST_REPORTS' | translate }}</h2>
     <div class="table-wrap">

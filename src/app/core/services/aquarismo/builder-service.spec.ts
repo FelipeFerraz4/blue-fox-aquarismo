@@ -41,6 +41,15 @@ describe('BuilderService', () => {
     expect(result?.size).toBe(4);
   });
 
+  it('posts a metrics event without any personal data', () => {
+    service.event('COMPLETED', { biomeSlug: 'amazonia', speciesSlugs: ['danio-rerio'] }).subscribe();
+    const req = http.expectOne((r) => r.url === `${base}/events`);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({ type: 'COMPLETED', biomeSlug: 'amazonia', speciesSlugs: ['danio-rerio'] });
+    expect(req.request.context.get(WITH_AUTH)).toBe(false);
+    req.flush(null);
+  });
+
   it('sends the editor token only in preview', () => {
     TestBed.inject(PreviewContext).active.set(true);
     service.review(input).subscribe();

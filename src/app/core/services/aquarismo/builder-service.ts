@@ -28,6 +28,14 @@ export class BuilderService {
     return this.http.post(`${this.baseUrl}/pdf`, input, { ...this.options(), responseType: 'blob' });
   }
 
+  /**
+   * Métrica de uso (sem dados pessoais): "STARTED" ao escolher por onde começar e "COMPLETED" ao chegar à revisão.
+   * Dispara e esquece: falha de rede não pode atrapalhar o leitor. O PDF é contado pelo servidor.
+   */
+  event(type: 'STARTED' | 'COMPLETED', data: { biomeSlug?: string; speciesSlugs?: string[] } = {}): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/events`, { type, ...data });
+  }
+
   private options(): { params: HttpParams; context?: HttpContext } {
     const params = new HttpParams().set('lang', this.language.current());
     return this.preview.active() ? { params, context: withAuth() } : { params };
