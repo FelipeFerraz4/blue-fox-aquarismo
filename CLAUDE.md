@@ -29,7 +29,7 @@ O projeto segue o padrão modular para escalabilidade e SSR:
 ## 🛠️ Regras de Desenvolvimento
 
 1.  **SEO & Metadados:** Todo componente em `features/pages` deve injetar o `SeoService` e definir `title` e `meta tags` no `ngOnInit`.
-2.  **Performance de Imagem:** Utilizar prioritariamente o formato `.webp` disponível em `assets/images`.
+2.  **Performance de Imagem:** Utilizar prioritariamente o formato `.webp` disponível em `assets/images`, com até **150 KB** e 1080 px de largura (script `scripts/qa/compress-images.mjs`). Notas e plano da fase de desempenho: `OTIMIZACAO-FRONTEND.md`.
 3.  **Traduções:** Nunca "hardcodar" texto de interface no HTML: use `{{ 'SECAO.CHAVE' | translate }}` (atributos: `[attr.aria-label]="'X' | translate"`; texto com `<strong>`: `[innerHTML]`; nunca ponha entrada do usuário em `innerHTML`). Chave nova vai em **todos** os `src/assets/i18n/*.json` (o `i18n-keys.spec.ts` falha se faltar).
 4.  **Tipagem:** Proibido o uso de `any`. Definir interfaces em `shared/model/types/`.
 5.  **Domínio:** o site é `https://bluefoxaquarismo.space`. Use sempre esse domínio nas URLs de SEO (canonical, `og:url`, sitemap).
