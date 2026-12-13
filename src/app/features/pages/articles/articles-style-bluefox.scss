@@ -296,6 +296,7 @@ html[data-contrast='high'][data-theme='dark'] .bf-article {
 
     .image-block img {
       width: 100%;
+      height: auto; // respeita a proporção quando o <img> declara width/height (reserva o espaço, sem esticar)
       border-radius: 14px;
       border: 1px solid var(--bf-border);
       box-shadow: var(--bf-shadow);
