@@ -20,6 +20,11 @@ a {
   }
 }
 
+.crumbs a {
+  display: inline-block;
+  padding-block: 0.35rem; /* alvo de toque de pelo menos 24 px de altura */
+}
+
 .crumbs {
   display: flex;
   flex-wrap: wrap;

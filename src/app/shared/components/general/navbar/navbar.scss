@@ -150,6 +150,8 @@
 /* Mobile */
 .menu-toggle {
   display: none;
+  min-width: 2.75rem; /* alvo de toque de 44 px (WCAG 2.5.5/2.5.8) */
+  min-height: 2.75rem;
   background: none;
   border: none;
   color: var(--text);
