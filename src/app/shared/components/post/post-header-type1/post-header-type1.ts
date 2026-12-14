@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { LocalDatePipe } from '../../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Component, Input } from '@angular/core';
@@ -5,7 +6,7 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-post-header-type1',
   standalone: true,
-  imports: [LocalDatePipe, TranslatePipe],
+  imports: [ImageSrcsetPipe, LocalDatePipe, TranslatePipe],
   templateUrl: './post-header-type1.html',
   styleUrl: './post-header-type1.scss',
 })

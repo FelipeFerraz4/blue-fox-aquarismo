@@ -39,7 +39,7 @@
   border-radius: 20px;
   padding: 0.4rem 2rem 0.4rem 2.2rem;
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
   font-size: 0.85rem;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 
@@ -112,7 +112,7 @@
 }
 
 .dropdown-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 0.8rem;
   color: var(--text-muted);
 
@@ -198,7 +198,7 @@
 
 .search-card-title {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-strong);
@@ -210,7 +210,7 @@
 
 .search-card-desc {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
   font-size: 0.76rem;
   color: var(--text-muted);
   display: -webkit-box;
@@ -254,7 +254,7 @@
   color: var(--link);
   border: 1px solid rgba(56, 182, 255, 0.25);
   border-radius: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
   font-weight: 600;
   font-size: 0.82rem;
   cursor: pointer;
@@ -282,14 +282,14 @@
 
 .empty-text {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 0.88rem;
   color: var(--text-strong);
 }
 
 .empty-hint {
   display: block;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
   font-size: 0.76rem;
   color: var(--text-muted);
   margin-top: 4px;

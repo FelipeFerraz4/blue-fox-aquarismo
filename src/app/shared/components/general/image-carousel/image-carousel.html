@@ -18,8 +18,13 @@
         class="carousel-slide"
         [class.active]="i === currentIndex()"
         [attr.aria-hidden]="i !== currentIndex()"
-        [attr.inert]="i !== currentIndex() ? '' : null"
-        [style.backgroundImage]="'url(' + slide.image + ')'">
+        [attr.inert]="i !== currentIndex() ? '' : null">
+
+        <!-- A 1ª imagem é a maior da tela: prioridade alta. As outras só depois que a página carregou. -->
+        @if (i === 0 || othersReady()) {
+          <img class="slide-image" [srcset]="slide.image | imageSrcset" sizes="(max-width: 700px) 70vw, 100vw" [src]="slide.image" alt=""
+            [attr.fetchpriority]="i === 0 ? 'high' : 'low'" width="1080" height="600" />
+        }
 
         <div class="slide-overlay">
           <div class="slide-content">

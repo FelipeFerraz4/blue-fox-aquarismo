@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { LanguageService } from '../../../../core/i18n/language-service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -12,7 +13,7 @@ import { Post } from '../../../model/types/post';
 /** Campo de busca da navbar com dropdown de resultados (a partir de 2 caracteres). */
 @Component({
   selector: 'app-navbar-search',
-  imports: [LocalizePipe, TranslatePipe, RouterLink],
+  imports: [ImageSrcsetPipe, LocalizePipe, TranslatePipe, RouterLink],
   templateUrl: './navbar-search.html',
   styleUrl: './navbar-search.scss',
 })

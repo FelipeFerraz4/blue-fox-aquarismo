@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
@@ -19,7 +20,7 @@ import { CarouselSlide } from '../../../model/types/carousel-slide';
 @Component({
   selector: 'app-image-carousel',
   standalone: true,
-  imports: [LocalizePipe, TranslatePipe, CommonModule, RouterModule],
+  imports: [ImageSrcsetPipe, LocalizePipe, TranslatePipe, CommonModule, RouterModule],
   templateUrl: './image-carousel.html',
   styleUrl: './image-carousel.scss',
 })
@@ -30,9 +31,12 @@ export class ImageCarousel implements OnInit, OnDestroy {
 
   currentIndex = signal<number>(0);
   isPaused = false;
+  /** Imagens do 2º slide em diante: liberadas depois do carregamento ou quando alguém troca de slide. */
+  readonly othersReady = signal(false);
 
   private isBrowser: boolean;
   private timerId: ReturnType<typeof setInterval> | null = null;
+  private readyTimerId: ReturnType<typeof setTimeout> | null = null;
   private touchStartX = 0;
   private touchEndX = 0;
   private touchStartY = 0;
@@ -47,6 +51,12 @@ export class ImageCarousel implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (this.isBrowser) {
+      // Fora da zona para não atrasar a hidratação; 3 s dá folga antes da 1ª troca automática (5 s).
+      this.ngZone.runOutsideAngular(() => {
+        this.readyTimerId = setTimeout(() => this.ngZone.run(() => this.othersReady.set(true)), 3000);
+      });
+    }
     // Quem pede menos movimento no sistema não recebe troca automática de slides.
     if (this.isBrowser && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       this.autoplay = false;
@@ -57,11 +67,13 @@ export class ImageCarousel implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.readyTimerId) clearTimeout(this.readyTimerId);
     this.stopAutoplay();
   }
 
   next(): void {
     if (this.slides.length === 0) return;
+    this.othersReady.set(true);
     const nextIndex = (this.currentIndex() + 1) % this.slides.length;
     this.currentIndex.set(nextIndex);
     this.cdr.markForCheck();
@@ -69,6 +81,7 @@ export class ImageCarousel implements OnInit, OnDestroy {
 
   prev(): void {
     if (this.slides.length === 0) return;
+    this.othersReady.set(true);
     const prevIndex = (this.currentIndex() - 1 + this.slides.length) % this.slides.length;
     this.currentIndex.set(prevIndex);
     this.cdr.markForCheck();
@@ -76,6 +89,7 @@ export class ImageCarousel implements OnInit, OnDestroy {
 
   goTo(index: number): void {
     if (index >= 0 && index < this.slides.length) {
+      this.othersReady.set(true);
       this.currentIndex.set(index);
       this.restartAutoplay();
       this.cdr.markForCheck();

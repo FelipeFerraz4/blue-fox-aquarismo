@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { LanguageService } from '../../../../core/i18n/language-service';
@@ -23,7 +24,7 @@ import { PostService } from '../../../../core/services/post/post';
 @Component({
   selector: 'app-search-result',
   standalone: true,
-  imports: [LocalizePipe, LocalDatePipe, TranslatePipe, CommonModule, RouterModule],
+  imports: [ImageSrcsetPipe, LocalizePipe, LocalDatePipe, TranslatePipe, CommonModule, RouterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './search-result.html',
   styleUrl: './search-result.scss',

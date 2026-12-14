@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { LocalDatePipe } from '../../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,7 +9,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-related-posts',
   standalone: true,
-  imports: [LocalizePipe, LocalDatePipe, TranslatePipe, RouterLink],
+  imports: [ImageSrcsetPipe, LocalizePipe, LocalDatePipe, TranslatePipe, RouterLink],
   templateUrl: './related-posts.html',
   styleUrl: './related-posts.scss',
 })

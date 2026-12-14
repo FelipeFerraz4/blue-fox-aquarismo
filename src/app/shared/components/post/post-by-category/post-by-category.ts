@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { LocalDatePipe } from '../../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,7 +9,7 @@ import { CategoryWithPost } from '../../../model/types/category';
 @Component({
   selector: 'app-post-by-category',
   standalone: true,
-  imports: [LocalizePipe, LocalDatePipe, TranslatePipe, RouterLink],
+  imports: [ImageSrcsetPipe, LocalizePipe, LocalDatePipe, TranslatePipe, RouterLink],
   templateUrl: './post-by-category.html',
   styleUrl: './post-by-category.scss',
 })

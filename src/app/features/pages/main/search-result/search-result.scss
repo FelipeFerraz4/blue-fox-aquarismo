@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 2rem 1.5rem 5rem;
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
 }
 
 /* Breadcrumb */
@@ -43,7 +43,7 @@
 }
 
 .search-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 2.3rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -101,7 +101,7 @@
   border: none;
   color: var(--text-strong);
   font-size: 1rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter Fallback', sans-serif;
 
 
   &::placeholder {
@@ -115,7 +115,7 @@
   border: none;
   padding: 0.65rem 1.6rem;
   border-radius: 50px;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
@@ -174,7 +174,7 @@
 }
 
 .results-count {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -269,7 +269,7 @@
 
 .card-title {
   margin: 0 0 0.6rem;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--text-strong);
@@ -348,7 +348,7 @@
 }
 
 .empty-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-size: 1.5rem;
   color: var(--text-strong);
   margin: 0 0 0.6rem;
@@ -368,7 +368,7 @@
   border: 1px solid #38b6ff;
   padding: 0.65rem 1.6rem;
   border-radius: 50px;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;

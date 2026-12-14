@@ -9,8 +9,8 @@
 // O padrão aqui é escuro; `html[data-theme='light']` troca para o claro e `html[data-contrast='high']` para o
 // alto contraste. O fundo acompanha o da página (--bg-page do styles.scss).
 .bf-article {
-  --font-headers: 'Outfit', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-headers: 'Outfit', 'Outfit Fallback', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --brand-accent: #06b6d4; // vertical Aquarismo
   --color-brand-dark: #004aad;
@@ -321,6 +321,7 @@ html[data-contrast='high'][data-theme='dark'] .bf-article {
 
       img {
         width: 100%;
+        height: auto; // sem isso, o height do <img> venceria o aspect-ratio
         aspect-ratio: 16 / 9;
         object-fit: cover;
         border-radius: 14px;

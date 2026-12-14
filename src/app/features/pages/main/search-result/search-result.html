@@ -75,6 +75,8 @@
               <a [routerLink]="('/articles/' + post.slug) | localize" class="card-link">
                 <div class="card-image-wrapper">
                   <img
+                    [srcset]="post.imageUrl || 'assets/images/aquariums/aquarium5.webp' | imageSrcset"
+                    sizes="(max-width: 700px) 92vw, 380px"
                     [src]="post.imageUrl || 'assets/images/aquariums/aquarium5.webp'"
                     [alt]="post.title"
                     loading="lazy"

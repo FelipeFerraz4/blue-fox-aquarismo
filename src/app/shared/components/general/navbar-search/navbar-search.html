@@ -33,7 +33,8 @@
           @for (post of searchResults(); track post.id) {
             <a [routerLink]="('/articles/' + post.slug) | localize" (click)="closeSearch()" class="search-card-item">
               <div class="search-card-thumb">
-                <img [src]="post.imageUrl || 'assets/images/aquariums/aquarium5.webp'" [alt]="post.title" loading="lazy" />
+                <img [srcset]="post.imageUrl || 'assets/images/aquariums/aquarium5.webp' | imageSrcset" sizes="60px"
+                  [src]="post.imageUrl || 'assets/images/aquariums/aquarium5.webp'" [alt]="post.title" loading="lazy" />
               </div>
               <div class="search-card-content">
                 <h4 class="search-card-title">{{ post.title }}</h4>

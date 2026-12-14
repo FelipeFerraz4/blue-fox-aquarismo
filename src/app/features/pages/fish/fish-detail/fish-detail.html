@@ -22,7 +22,7 @@
 
         @if (s.imageUrl) {
           <figure class="figure">
-            <img class="photo" [src]="s.imageUrl" [alt]="'FISH.IMAGE_ALT' | translate: { name: s.commonName }" width="1080" height="600" />
+            <img class="photo" [srcset]="s.imageUrl | imageSrcset" sizes="(max-width: 900px) 92vw, 800px" [src]="s.imageUrl" fetchpriority="high" [alt]="'FISH.IMAGE_ALT' | translate: { name: s.commonName }" width="1080" height="600" />
             <figcaption>{{ 'FISH.IMAGE_NOTE' | translate }}</figcaption>
           </figure>
         }

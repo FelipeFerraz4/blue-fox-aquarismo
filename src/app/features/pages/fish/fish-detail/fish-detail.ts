@@ -1,3 +1,4 @@
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, OnDestroy, inject, signal } from '@angular/core';
@@ -29,7 +30,7 @@ const JSON_LD_ID = 'species-jsonld';
  */
 @Component({
   selector: 'app-fish-detail',
-  imports: [RouterLink, LocalizePipe, LocalDatePipe, TranslatePipe, ReportError],
+  imports: [ImageSrcsetPipe, RouterLink, LocalizePipe, LocalDatePipe, TranslatePipe, ReportError],
   templateUrl: './fish-detail.html',
   styleUrl: './fish-detail.scss',
 })
