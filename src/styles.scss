@@ -30,8 +30,8 @@ html {
 :root {
   color-scheme: light;
 
-  --font-headers: 'Outfit', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-headers: 'Outfit', 'Outfit Fallback', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Superfícies */
   --bg-page: #f4f8fb;
@@ -71,7 +71,9 @@ html {
   --a11y-font-scale: 1;
 }
 
-html[data-theme='dark'] {
+// `:is(...)` nos três blocos de tokens abaixo: o HTML do servidor ainda não tem data-theme/data-contrast, e o Angular
+// deixaria `html[data-theme='dark']` fora do CSS crítico (a página piscaria clara até a folha completa chegar).
+html:is([data-theme='dark']) {
   color-scheme: dark;
 
   --bg-page: #0a1f2c;
@@ -107,7 +109,7 @@ html[data-theme='dark'] {
    Alto contraste (barra de acessibilidade): <html data-contrast="high">.
    Claro = preto no branco; escuro = branco/amarelo no preto. Bordas fortes e camadas planas.
    ========================================================================== */
-html[data-contrast='high'] {
+html:is([data-contrast='high']) {
   --bg-page: #ffffff;
   --surface: #ffffff;
   --surface-2: #ffffff;
@@ -134,7 +136,7 @@ html[data-contrast='high'] {
   --focus-ring: 0 0 0 3px #000000;
 }
 
-html[data-contrast='high'][data-theme='dark'] {
+html:is([data-contrast='high'][data-theme='dark']) {
   --bg-page: #000000;
   --surface: #000000;
   --surface-2: #000000;
