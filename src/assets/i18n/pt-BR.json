@@ -630,7 +630,9 @@
     "DISCLAIMER": "Faixas de referência para aquário doméstico. Cada exemplar é diferente: confirme a espécie exata e observe os seus peixes.",
     "NOT_FOUND_TITLE": "Peixe não encontrado",
     "NOT_FOUND_TEXT": "Essa ficha não existe ou ainda não foi publicada.",
-    "BACK": "Voltar ao catálogo"
+    "BACK": "Voltar ao catálogo",
+    "IMAGE_ALT": "Ilustração: {{name}}",
+    "IMAGE_NOTE": "Imagem ilustrativa. Cor e padrão variam entre os exemplares."
   },
   "ARTICLES_INDEX": {
     "TITLE": "Todos os artigos",

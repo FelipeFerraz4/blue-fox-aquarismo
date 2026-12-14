@@ -21,7 +21,10 @@
         </header>
 
         @if (s.imageUrl) {
-          <img class="photo" [src]="s.imageUrl" [alt]="s.commonName" width="1080" height="600" />
+          <figure class="figure">
+            <img class="photo" [src]="s.imageUrl" [alt]="'FISH.IMAGE_ALT' | translate: { name: s.commonName }" width="1080" height="600" />
+            <figcaption>{{ 'FISH.IMAGE_NOTE' | translate }}</figcaption>
+          </figure>
         }
 
         <p class="description">{{ s.description }}</p>
