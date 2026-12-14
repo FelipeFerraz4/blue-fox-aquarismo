@@ -1,6 +1,6 @@
 import { Injectable, Inject, PLATFORM_ID, NgZone } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import Keycloak from 'keycloak-js';
+import type Keycloak from 'keycloak-js';
 import { environment } from '../../../../environments/environment';
 
 /**
@@ -22,35 +22,48 @@ export class AuthService {
     private ngZone: NgZone
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
-
-    if (this.isBrowser) {
-      this.kc = new Keycloak({
-        url: this.keycloakConfig.url,
-        realm: this.keycloakConfig.realm,
-        clientId: this.keycloakConfig.clientId,
-      });
-    }
   }
 
+  /** Ao abrir o site: visitante que nunca entrou e não está voltando do login nem baixa o keycloak-js. */
   async init(): Promise<boolean> {
-    if (!this.isBrowser || !this.kc) {
-      return false;
-    }
+    if (!this.isBrowser) return false;
+    const returning = this.hasAuthHint();
+    if (!returning && !this.isLoginCallback()) return false;
 
     try {
-      const authenticated = await this.ngZone.runOutsideAngular(() =>
-        this.kc!.init({
-          // Sem onLoad, o init só processa a volta do login (code/state na URL), sem redirecionar.
-          ...(this.hasAuthHint() ? { onLoad: 'check-sso' as const } : {}),
-          checkLoginIframe: false,
-        })
-      );
+      const authenticated = !!(await this.load(returning)).authenticated;
       this.setAuthHint(authenticated);
 
       return authenticated;
     } catch {
       return false;
     }
+  }
+
+  /** Baixa o keycloak-js (chunk à parte) e o inicializa uma vez. Com `checkSso`, consulta a sessão no SSO. */
+  private async load(checkSso = false): Promise<Keycloak> {
+    if (this.kc) return this.kc;
+    const { default: KeycloakClient } = await import('keycloak-js');
+    const kc = new KeycloakClient({
+      url: this.keycloakConfig.url,
+      realm: this.keycloakConfig.realm,
+      clientId: this.keycloakConfig.clientId,
+    });
+    await this.ngZone.runOutsideAngular(() =>
+      kc.init({
+        // Sem onLoad, o init só processa a volta do login (code/state na URL), sem redirecionar.
+        ...(checkSso ? { onLoad: 'check-sso' as const } : {}),
+        checkLoginIframe: false,
+      })
+    );
+    this.kc = kc;
+    return kc;
+  }
+
+  /** O Keycloak devolve `#state=...&code=...` (ou `error=...`) na URL. */
+  private isLoginCallback(): boolean {
+    const hash = window.location.hash;
+    return /[#&]state=/.test(hash) && /[#&](code|error)=/.test(hash);
   }
 
   private hasAuthHint(): boolean {
@@ -71,7 +84,12 @@ export class AuthService {
   }
 
   login() {
-    this.kc?.login();
+    if (!this.isBrowser) return;
+    // Guardado já: o download é assíncrono e o roteador pode mudar a URL nesse meio-tempo.
+    const redirectUri = window.location.href;
+    this.load()
+      .then((kc) => kc.login({ redirectUri }))
+      .catch((err) => console.error('Não foi possível abrir o login', err));
   }
 
   logout() {
