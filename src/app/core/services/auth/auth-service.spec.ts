@@ -17,6 +17,7 @@ describe('AuthService', () => {
   let service: AuthService;
 
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         AuthService,
@@ -70,5 +71,36 @@ describe('AuthService', () => {
     const spy = jest.spyOn(service['kc'] as unknown as { logout: () => void }, 'logout');
     service.logout();
     expect(spy).toHaveBeenCalled();
+  });
+
+  describe('dica de sessão (bf-auth-hint)', () => {
+    const initMock = () => (service['kc'] as unknown as { init: jest.Mock }).init;
+
+    it('visitante sem a dica não consulta o SSO', async () => {
+      initMock().mockResolvedValue(false);
+      await service.init();
+      expect(initMock()).toHaveBeenCalledWith({ checkLoginIframe: false });
+      expect(localStorage.getItem('bf-auth-hint')).toBeNull();
+    });
+
+    it('grava a dica ao logar e passa a usar check-sso', async () => {
+      await service.init();
+      expect(localStorage.getItem('bf-auth-hint')).toBe('1');
+      await service.init();
+      expect(initMock()).toHaveBeenLastCalledWith({ onLoad: 'check-sso', checkLoginIframe: false });
+    });
+
+    it('apaga a dica quando a sessão acabou no SSO', async () => {
+      localStorage.setItem('bf-auth-hint', '1');
+      initMock().mockResolvedValue(false);
+      await service.init();
+      expect(localStorage.getItem('bf-auth-hint')).toBeNull();
+    });
+
+    it('apaga a dica ao sair', () => {
+      localStorage.setItem('bf-auth-hint', '1');
+      service.logout();
+      expect(localStorage.getItem('bf-auth-hint')).toBeNull();
+    });
   });
 });

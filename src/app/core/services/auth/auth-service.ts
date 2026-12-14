@@ -3,6 +3,12 @@ import { isPlatformBrowser } from '@angular/common';
 import Keycloak from 'keycloak-js';
 import { environment } from '../../../../environments/environment';
 
+/**
+ * Marca (só "1", sem dado pessoal) de que alguém já entrou neste navegador. Sem ela, o app não
+ * consulta o SSO ao abrir: visitante anônimo não é redirecionado nem depende do Keycloak no ar.
+ */
+const AUTH_HINT_KEY = 'bf-auth-hint';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -34,14 +40,33 @@ export class AuthService {
     try {
       const authenticated = await this.ngZone.runOutsideAngular(() =>
         this.kc!.init({
-          onLoad: 'check-sso',
+          // Sem onLoad, o init só processa a volta do login (code/state na URL), sem redirecionar.
+          ...(this.hasAuthHint() ? { onLoad: 'check-sso' as const } : {}),
           checkLoginIframe: false,
         })
       );
+      this.setAuthHint(authenticated);
 
       return authenticated;
     } catch {
       return false;
+    }
+  }
+
+  private hasAuthHint(): boolean {
+    try {
+      return localStorage.getItem(AUTH_HINT_KEY) === '1';
+    } catch {
+      return false; // armazenamento bloqueado: segue como visitante
+    }
+  }
+
+  private setAuthHint(loggedIn: boolean): void {
+    try {
+      if (loggedIn) localStorage.setItem(AUTH_HINT_KEY, '1');
+      else localStorage.removeItem(AUTH_HINT_KEY);
+    } catch {
+      // armazenamento bloqueado: a pessoa só precisa clicar em "Login" a cada visita
     }
   }
 
@@ -52,6 +77,7 @@ export class AuthService {
   logout() {
     if (!this.kc || !this.isBrowser) return;
 
+    this.setAuthHint(false);
     this.kc.logout({
       redirectUri: window.location.origin,
     });
