@@ -30,7 +30,7 @@ async function open(mode, viewport = { width: 1100, height: 900 }, scale = '') {
   await page.setRequestInterception(true);
   page.on('request', (req) => {
     const u = req.url();
-    if (u.startsWith('http://localhost:8080/')) {
+    if (u.startsWith('http://localhost:8081/')) {
       if (u.includes('/protocol/openid-connect/auth')) {
         const q = new URL(u).searchParams;
         return req.respond({ status: 302, headers: { Location: `${q.get('redirect_uri')}#error=login_required&state=${q.get('state')}` } });

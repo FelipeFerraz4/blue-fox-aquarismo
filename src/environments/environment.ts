@@ -7,7 +7,7 @@ export const environment = {
     '127.0.0.1:4000',
   ],
     keycloak: {
-        url: 'http://localhost:8080/auth/',
+        url: 'http://localhost:8081/auth/',
         realm: 'blue-fox-global-group',
         clientId: 'blue-fox-aquariums-web-local',
     },
@@ -15,7 +15,7 @@ export const environment = {
     contactEmail: 'bluefoxglobalgroup@gmail.com',
     blogApi: {
         blogId: '77e2c400-28ab-4add-b219-112233445566',
-        urlBase: 'http://localhost:8081/',
+        urlBase: 'http://localhost:8082/',
         request: {
             post: 'api/v1/posts',
             category: 'api/v1/categories',

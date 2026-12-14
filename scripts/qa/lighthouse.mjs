@@ -14,7 +14,7 @@ const out = [];
 for (const [path, form] of targets) {
   const page = await browser.newPage();
   await page.setRequestInterception(true);
-  page.on('request', (req) => { const u = req.url(); if ((u.startsWith('http://localhost:8080/') || u.startsWith('https://sso.bluefoxglobalgroup.com/'))) { if (u.includes('/protocol/openid-connect/auth')) { const q = new URL(u).searchParams; return req.respond({ status: 302, headers: { Location: `${q.get('redirect_uri')}#error=login_required&state=${q.get('state')}` } }); } return req.respond({ status: 404, body: '' }); } req.continue(); });
+  page.on('request', (req) => { const u = req.url(); if ((u.startsWith('http://localhost:8081/') || u.startsWith('https://sso.bluefoxglobalgroup.com/'))) { if (u.includes('/protocol/openid-connect/auth')) { const q = new URL(u).searchParams; return req.respond({ status: 302, headers: { Location: `${q.get('redirect_uri')}#error=login_required&state=${q.get('state')}` } }); } return req.respond({ status: 404, body: '' }); } req.continue(); });
   await page.evaluateOnNewDocument(() => localStorage.setItem('bf-cookie-consent', 'accepted'));
   try {
     const flags = { output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'], formFactor: form, screenEmulation: form === 'mobile' ? { mobile: true, width: 412, height: 823, deviceScaleFactor: 1.75, disabled: false } : { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1, disabled: false } };

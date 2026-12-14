@@ -81,7 +81,7 @@ npm i --no-save puppeteer-core axe-core lighthouse pngjs sharp
 ```
 
 1. Faça um build (`npx ng build --configuration production`; para teste local, aponte `environment*.ts` para uma API de teste **temporariamente** e reverta depois) e suba o servidor: `ALLOWED_HOSTS=localhost,localhost:4000 PORT=4000 node dist/aquarismo-app/server/server.mjs`.
-2. O app consulta o SSO ao abrir: os scripts interceptam `localhost:8080` e `sso.bluefoxglobalgroup.com` e respondem "ninguém logado", para não depender do Keycloak nem tocar a produção.
+2. O app consulta o SSO ao abrir: os scripts interceptam `localhost:8081` e `sso.bluefoxglobalgroup.com` e respondem "ninguém logado", para não depender do Keycloak nem tocar a produção.
 3. Scripts: `lighthouse.mjs` (notas e métricas), `axe-pages.mjs` (axe em todas as páginas e 4 modos de cor), `header-contrast.mjs` (contraste do texto sobre a capa dos artigos), `mobile.mjs` (rolagem horizontal em 390 px e fonte em 150%) e `images-check.mjs` (imagens quebradas e pesadas). Cada um explica seus argumentos no topo; vários esperam a API de teste em `localhost:8082` e o site em `localhost:4000`.
 4. Compare com a tabela da linha de base acima.
 
