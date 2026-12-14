@@ -12,7 +12,7 @@ for (const scale of ['', '1.5']) for (const p of pages) {
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   await page.setRequestInterception(true);
   page.on('request', (req) => { const u = req.url(); if (u.startsWith('http://localhost:8081/')) { if (u.includes('/protocol/openid-connect/auth')) { const q = new URL(u).searchParams; return req.respond({ status: 302, headers: { Location: `${q.get('redirect_uri')}#error=login_required&state=${q.get('state')}` } }); } return req.respond({ status: 404, body: '' }); } req.continue(); });
-  await page.evaluateOnNewDocument((sc) => { localStorage.setItem('bf-cookie-consent', 'accepted'); if (sc) localStorage.setItem('bf-font-scale', sc); }, scale);
+  await page.evaluateOnNewDocument((sc) => { localStorage.setItem('cookiesAccepted', 'true'); if (sc) localStorage.setItem('bf-font-scale', sc); }, scale);
   await page.goto('http://localhost:4000' + p, { waitUntil: 'networkidle0', timeout: 45000 });
   await new Promise((r) => setTimeout(r, 600));
   const m = await page.evaluate(() => {

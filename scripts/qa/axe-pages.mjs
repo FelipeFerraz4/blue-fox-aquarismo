@@ -42,7 +42,7 @@ async function open(mode, viewport = { width: 1100, height: 900 }, scale = '') {
   await page.evaluateOnNewDocument((m, sc) => {
     localStorage.setItem('bf-theme', m.theme);
     if (m.contrast) localStorage.setItem('bf-contrast', m.contrast); else localStorage.removeItem('bf-contrast');
-    localStorage.setItem('bf-cookie-consent', 'accepted');
+    localStorage.setItem('cookiesAccepted', 'true');
     if (sc) localStorage.setItem('bf-font-scale', sc);
   }, mode, scale);
   return page;

@@ -4,6 +4,36 @@ Anotado em 13/12/2026, ao fim da revisão de qualidade das fases 7 a 9 do plano 
 
 **Importante:** as medições são de laboratório (localhost, Chrome headless, rede e CPU simuladas pelo Lighthouse) e incluem o redirecionamento ao SSO descrito no item 1. Servem para comparar **antes e depois** com o mesmo método, não como a nota que o visitante real vê. Medir em produção (com proxy, compressão e CDN) é o primeiro passo da fase.
 
+## Resultado da fase (14/12/2026)
+
+Build de produção, Lighthouse no celular simulado, mediana de 3 execuções, com gzip na frente do Node (como o nginx de produção faz). "Antes" já inclui a correção do SSO (commit `171a2ff`).
+
+| Página (celular) | Desempenho | LCP | CLS | Baixado |
+| :--- | :-: | :-: | :-: | :-: |
+| `/` | 87 → **97-99** | 3,6 → **2,0 s** | 0 → 0 | 913 → **476-508 KB** |
+| `/articles` | 92 → **92** | 3,0 → 3,0 s | 0,083 → **0** | 338 → **290 KB** |
+| `/articles/aquarium-heater-guide` | 98 → **98** | 2,1 → **1,6 s** | 0,025 → **0** | 514 → **380 KB** |
+| `/articles/tetra-fish-guide` | 91 → **97** | 2,2 → **1,9 s** | 0,024 → **0** | 505 → **406 KB** |
+| `/fish` | 96 → **98** | 0,8 → 0,8 s | 0 → 0 | 351 → **303 KB** |
+| `/fish/danio-rerio` | 98 → **99** | 1,7 → **1,4 s** | 0,006 → **0** | 401 → **352 KB** |
+| `/builder` | 99 → **100** | 0,8 → 0,8 s | 0 → 0 | 360 → **338 KB** |
+
+A nota varia uns 3 pontos entre execuções; LCP e KB são mais estáveis. As notas 48 a 65 da linha de base abaixo vinham sobretudo do redirecionamento ao SSO e da falta de gzip na medição local. Acessibilidade, boas práticas e SEO seguem em 100.
+
+**Feito:**
+- SSO só para quem já entrou (item 1) e `keycloak-js` (33 kB) baixado só no login ou por quem já entrou.
+- Capa do artigo e slides da home como `<img>` com `fetchpriority` (antes, `background-image`); slides 2 e 3 só 3 s depois.
+- Versão de 720 px das imagens + `srcset` (`scripts/image-variants.mjs`, pipe `imageSrcset`); `width`/`height` nos artigos.
+- Inter e Outfit no próprio site, com fonte reserva de mesmas medidas; saíram o Google Fonts e a Material Icons (sem uso).
+- Cores do tema escuro e do alto contraste no CSS crítico: a página não pisca mais clara ao abrir.
+- Logo e favicon menores; removidos 19 MB de `assets/pages/home` (sem uso; continuam no histórico do Git).
+
+**Avaliado e não feito:**
+- **Bundle abaixo de 500 kB:** está em 559 kB (158 kB comprimidos). Angular, router, rxjs, zone.js e ngx-translate somam cerca de 490 kB, então a meta não é realista. O aviso do orçamento subiu para 575 kB, para voltar a indicar regressão.
+- **Um idioma por vez** (cerca de 35 kB, 10 kB comprimidos): exigiria carregar traduções antes de cada navegação. Reavaliar ao chegar o 3º idioma.
+
+**Falta:** medir em produção depois do deploy; cache curto para as páginas renderizadas no servidor (item 4), se o tempo de resposta real justificar; Lighthouse no CI (item 5).
+
 ## Linha de base (13/12/2026)
 
 Build de produção, Lighthouse, celular com rede lenta simulada, exceto onde indicado.

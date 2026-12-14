@@ -10,7 +10,7 @@ for (const p of pages) {
   const page = await browser.newPage(); await page.setViewport({ width: 1100, height: 900 });
   await page.setRequestInterception(true);
   page.on('request', (req) => { const u = req.url(); if (u.startsWith('http://localhost:8081/') || u.startsWith('https://sso.bluefoxglobalgroup.com/')) { if (u.includes('/protocol/openid-connect/auth')) { const q = new URL(u).searchParams; return req.respond({ status: 302, headers: { Location: `${q.get('redirect_uri')}#error=login_required&state=${q.get('state')}` } }); } return req.respond({ status: 404, body: '' }); } req.continue(); });
-  await page.evaluateOnNewDocument(() => localStorage.setItem('bf-cookie-consent', 'accepted'));
+  await page.evaluateOnNewDocument(() => localStorage.setItem('cookiesAccepted', 'true'));
   await page.goto('http://localhost:4000' + p, { waitUntil: 'networkidle0' });
   // força o carregamento das imagens lazy e espera decodificar
   const res = await page.evaluate(async () => { const out = []; for (const i of document.images) { i.loading = 'eager'; i.scrollIntoView(); try { await i.decode(); } catch { /* falha real abaixo */ } out.push({ src: i.getAttribute('src') || i.src, ok: i.complete && i.naturalWidth > 0, w: i.naturalWidth, h: i.naturalHeight }); } return out; });
