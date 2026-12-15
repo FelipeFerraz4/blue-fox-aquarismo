@@ -16,7 +16,7 @@ function check(file, { needsFeatured = false } = {}) {
   const h1 = text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
   const page = file.slice(root.length) || '/';
   if (needsFeatured) {
-    if (!html.includes('featured-main')) problems.push(`${page}: sem os destaques da home`);
+    if (!/class="[^"]*\bfeatured-main\b/.test(html)) problems.push(`${page}: sem os destaques da home`);
   } else if (!h1 || title === GENERIC_TITLE) {
     problems.push(`${page}: título "${title}", h1 "${h1}"`);
   }
