@@ -84,9 +84,13 @@ jobs:
             git checkout main
             git reset --hard origin/main
 
-            echo "🐳 Recriando containers com Docker Compose..."
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod down || true
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d --build
+            # Constrói a imagem nova antes de parar a atual: se o build falhar (ex.: blog-api fora do ar e
+            # check-prerender reprovando), o set -e encerra aqui e o site anterior continua no ar.
+            echo "🏗️ Construindo a nova imagem..."
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod build
+
+            echo "🐳 Recriando o container com a nova imagem..."
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d
 
             echo "🧹 Removendo imagens órfãs/antigas..."
             docker image prune -f

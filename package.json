@@ -10,6 +10,7 @@
     "watch": "ng build --watch --configuration development",
     "prebuild:prod": "node scripts/published-articles.mjs",
     "build:prod": "ng build --configuration=production",
+    "postbuild:prod": "node scripts/check-prerender.mjs",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
