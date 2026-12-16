@@ -1,6 +1,7 @@
-import { Injectable, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { EMPTY, Observable, of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Post } from '../../../shared/model/types/post';
 import { withAuth } from '../../interceptors/with-auth';
@@ -12,6 +13,7 @@ import { PreviewContext } from '../preview/preview-context';
 export class PostService {
   private http = inject(HttpClient);
   private preview = inject(PreviewContext);
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private postsApiUrl = `${environment.blogApi.urlBase}${environment.blogApi.request.post}`;
   private categoriesApiUrl = `${environment.blogApi.urlBase}${environment.blogApi.request.category}`;
@@ -71,6 +73,8 @@ export class PostService {
   }
 
   incrementViews(slug: string): Observable<void> {
+    // Só conta leitura de gente: o pré-render do build e o SSR (inclusive para robôs) não somam visita.
+    if (!this.isBrowser) return EMPTY;
     // Prévia de editor não conta como leitura.
     if (this.preview.active()) return of(undefined);
     return this.http.patch<void>(`${this.postsApiUrl}/views/${slug}`, {});
