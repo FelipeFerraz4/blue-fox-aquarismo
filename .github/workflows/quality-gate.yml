@@ -42,6 +42,8 @@ jobs:
       - name: Build do projeto (Produção)
         env:
           NG_BUILD_MAX_WORKERS: 1
+          # O runner não tem IPv6 e fica longe da VPS: os 250 ms padrão por tentativa de conexão não bastam.
+          NODE_OPTIONS: --network-family-autoselection-attempt-timeout=2000
         run: npm run build:prod
 
   deploy:

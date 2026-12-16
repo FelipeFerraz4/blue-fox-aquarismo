@@ -1,7 +1,7 @@
 // Confere o HTML pré-renderizado depois do build: cada artigo precisa sair com título e cabeçalho, e a home com os
 // destaques. Se a blog-api não respondeu durante o build, as páginas saem vazias (sem título, descrição nem imagem
 // de compartilhamento) e ficariam assim até o próximo deploy. Aqui o build falha e o site anterior continua no ar.
-// Uso: node scripts/check-prerender.mjs [pasta-do-browser]   (roda no Dockerfile e no `npm run build:prod`)
+// Uso: node scripts/check-prerender.mjs [pasta-do-browser]   (roda no Dockerfile, ou seja, no deploy; o CI descarta o HTML e não o executa)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
