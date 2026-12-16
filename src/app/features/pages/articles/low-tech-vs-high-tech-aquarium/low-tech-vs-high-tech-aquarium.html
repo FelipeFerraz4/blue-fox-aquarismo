@@ -1,0 +1,286 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    When you start researching planted aquariums, two terms keep coming up: <strong>low tech</strong> and
+                    <strong>high tech</strong>. They do not say whether an aquarium is good or bad; they say <em>how much
+                    technology</em> it uses to make plants grow, and that changes the cost, the routine and the risk of algae.
+                </p>
+                <p>
+                    In this guide you will understand what each model demands, how much each costs in time and money and which one
+                    makes more sense for a beginner.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Are Low Tech and High Tech?</h2>
+                <p>
+                    In a <strong>low tech</strong> setup, the aquarium relies on what nature already provides: moderate light, the
+                    CO₂ already in the water (from fish and decomposition) and little fertilisation. Plants grow slowly and
+                    maintenance is simple.
+                </p>
+                <p>
+                    In a <strong>high tech</strong> setup, everything is tuned for fast growth: strong light,
+                    <strong>injected CO₂</strong> from a cylinder and regulator, and regular, measured fertilisation. The result is
+                    lush plants, including demanding ones, but also more points that can go wrong.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Feature</th>
+                                <th scope="col">Low tech</th>
+                                <th scope="col">High tech</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Light</strong></td>
+                                <td>Low to moderate</td>
+                                <td>Strong</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CO₂</strong></td>
+                                <td>Natural, no injection</td>
+                                <td>Injected and controlled</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fertilisation</strong></td>
+                                <td>Light or none</td>
+                                <td>Regular and more precise</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Growth</strong></td>
+                                <td>Slow</td>
+                                <td>Fast</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Initial cost</strong></td>
+                                <td>Lower</td>
+                                <td>Higher (cylinder, regulator, powerful light)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maintenance</strong></td>
+                                <td>Simple: weekly water change and occasional trimming</td>
+                                <td>Daily adjustment routine and frequent trimming</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerance for mistakes</strong></td>
+                                <td>Higher</td>
+                                <td>Lower: imbalance turns into algae fast</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">General references; there is a middle ground (medium light, light fertilisation and sometimes liquid carbon).</p>
+            </section>
+
+            <section>
+                <h2>Equipment: What Changes in Practice</h2>
+                <ul class="article-list bullets">
+                    <li><strong>In common:</strong> aquarium, filter, heater and light. For the filter, see the
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing one</a>.</li>
+                    <li><strong>High tech only:</strong> CO₂ cylinder, regulator with solenoid valve, diffuser, bubble counter and
+                        often a CO₂ indicator ("drop checker").</li>
+                    <li><strong>Light:</strong> in low tech, a moderate LED light on for 6 to 8 hours is enough. In high tech the
+                        light is more intense, which demands CO₂ and nutrients in the right proportion.</li>
+                    <li><strong>Substrate:</strong> a nutrient soil helps in both, but matters more in high tech.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Light, CO₂ and nutrients go together.</strong> Increasing light without increasing CO₂ and
+                        nutrients is the classic recipe for algae. The three pillars are explained in the
+                        <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquatic plants guide</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Which Should You Start With?</h2>
+                <p>
+                    For beginners the recommendation is <strong>low tech</strong>. It teaches you to read the aquarium (light,
+                    growth, algae) without expensive equipment, and easy plants (Anubias, Java fern, Vallisneria, Cryptocoryne)
+                    work very well in it. It is also the natural choice for a beginner's
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium</a>
+                    and for fish such as the <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">Betta</a>.
+                </p>
+                <p>
+                    High tech pays off when you want demanding plants, dense carpets and an elaborate aquascaping look, and you
+                    are willing to check the aquarium every day. You can also move up gradually: start low tech, learn, and raise
+                    the light, the fertilisation and, last of all, the CO₂.
+                </p>
+
+                <h3>Questions to decide</h3>
+                <ul class="article-list bullets checklist">
+                    <li>Do you accept slow-growing plants in exchange for little maintenance?</li>
+                    <li>Do you have time to adjust CO₂, light and fertiliser often?</li>
+                    <li>Do you want demanding plants or carpets in the foreground?</li>
+                    <li>Does the budget cover a cylinder, regulator and a more powerful light?</li>
+                </ul>
+                <p>If most answers are "no", choose low tech.</p>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Low tech and high tech are not levels of quality but of commitment. Low tech is simple, cheap and forgiving;
+                    high tech delivers more growth but demands daily attention. Choosing well means matching the model to your
+                    time and your goal.
+                </p>
+                <p>
+                    With that settled, what is left is deciding how it will look: real plants or artificial decoration. That is
+                    the topic of the guide to
+                    <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">planted and decorative aquariums</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    Quando você começa a pesquisar aquários plantados, aparecem dois termos o tempo todo: <strong>low tech</strong> e
+                    <strong>high tech</strong>. Eles não dizem se o aquário é bom ou ruim; dizem <em>quanta tecnologia</em> ele usa
+                    para fazer as plantas crescerem, e isso muda o custo, a rotina e o risco de algas.
+                </p>
+                <p>
+                    Neste guia, você vai entender o que cada modelo exige, quanto cada um custa em tempo e dinheiro e qual faz mais
+                    sentido para quem está começando.
+                </p>
+            </section>
+
+            <section>
+                <h2>O que é low tech e o que é high tech?</h2>
+                <p>
+                    No <strong>low tech</strong>, o aquário depende do que a natureza já oferece: luz moderada, o CO₂ que já existe
+                    na água (vindo dos peixes e da decomposição) e pouca fertilização. As plantas crescem devagar e a manutenção
+                    é simples.
+                </p>
+                <p>
+                    No <strong>high tech</strong>, tudo é ajustado para crescimento rápido: luz forte, <strong>CO₂ injetado</strong>
+                    por cilindro e regulador, e fertilização regular e medida. O resultado são plantas exuberantes, inclusive as
+                    exigentes, mas também mais pontos que podem dar errado.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Característica</th>
+                                <th scope="col">Low tech</th>
+                                <th scope="col">High tech</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Luz</strong></td>
+                                <td>Baixa a moderada</td>
+                                <td>Forte</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CO₂</strong></td>
+                                <td>Natural, sem injeção</td>
+                                <td>Injetado e controlado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fertilização</strong></td>
+                                <td>Leve ou nenhuma</td>
+                                <td>Regular e mais precisa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Crescimento</strong></td>
+                                <td>Lento</td>
+                                <td>Rápido</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Custo inicial</strong></td>
+                                <td>Menor</td>
+                                <td>Maior (cilindro, regulador, luminária potente)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Manutenção</strong></td>
+                                <td>Simples: TPA semanal e podas espaçadas</td>
+                                <td>Rotina diária de ajuste e podas frequentes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerância a erros</strong></td>
+                                <td>Maior</td>
+                                <td>Menor: desequilíbrio vira alga rápido</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referências gerais; existe um meio-termo (luz média, fertilização leve e, às vezes, CO₂ líquido).</p>
+            </section>
+
+            <section>
+                <h2>Equipamento: o que muda na prática</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Em comum:</strong> aquário, filtro, aquecedor e luminária. Para o filtro, veja o
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de escolha</a>.</li>
+                    <li><strong>Só no high tech:</strong> cilindro de CO₂, regulador com válvula solenoide, difusor, contador de
+                        bolhas e, muitas vezes, um teste de CO₂ (gotas "drop checker").</li>
+                    <li><strong>Luminária:</strong> no low tech, uma luminária de LED moderada, ligada por 6 a 8 horas, basta. No
+                        high tech, a luz é mais intensa, o que exige CO₂ e nutrientes na proporção certa.</li>
+                    <li><strong>Substrato:</strong> um solo nutritivo ajuda nos dois, mas pesa mais no high tech.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Luz, CO₂ e nutrientes andam juntos.</strong> Aumentar a luz sem aumentar o CO₂ e os nutrientes é a
+                        receita clássica para algas. Os três pilares estão explicados no
+                        <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de plantas aquáticas</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Qual escolher para começar?</h2>
+                <p>
+                    Para quem está começando, a recomendação é o <strong>low tech</strong>. Ele ensina a ler o aquário (luz,
+                    crescimento, algas) sem exigir equipamentos caros, e as plantas fáceis (Anubias, samambaia-java, Vallisneria,
+                    Cryptocoryne) funcionam muito bem nele. É também a escolha natural para o
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário comunitário</a>
+                    de iniciante e para peixes como o <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">Betta</a>.
+                </p>
+                <p>
+                    O high tech compensa quando você quer plantas exigentes, tapetes densos e um visual de aquapaisagismo
+                    elaborado, e está disposto a acompanhar o aquário todos os dias. Também é possível migrar com calma: comece
+                    low tech, aprenda e vá subindo a luz, a fertilização e, só por último, o CO₂.
+                </p>
+
+                <h3>Perguntas para decidir</h3>
+                <ul class="article-list bullets checklist">
+                    <li>Você aceita plantas de crescimento lento em troca de pouca manutenção?</li>
+                    <li>Tem tempo para ajustar CO₂, luz e adubo com frequência?</li>
+                    <li>Quer plantas exigentes ou tapetes no primeiro plano?</li>
+                    <li>O orçamento comporta cilindro, regulador e luminária mais potente?</li>
+                </ul>
+                <p>Se a maior parte das respostas for "não", escolha o low tech.</p>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    Low tech e high tech não são níveis de qualidade, e sim de compromisso. O low tech é simples, barato e
+                    perdoa erros; o high tech entrega mais crescimento, mas cobra atenção diária. Escolher bem é alinhar o
+                    modelo ao seu tempo e ao seu objetivo.
+                </p>
+                <p>
+                    Definido isso, falta decidir como será o visual: com plantas de verdade ou com decoração artificial. É o
+                    assunto do guia sobre
+                    <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário plantado e decorativo</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

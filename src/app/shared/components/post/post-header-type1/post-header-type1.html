@@ -1,24 +1,29 @@
-<section class="post-header" [style.background-image]="'url(' + imageUrl + ')'">
+<section class="post-header">
+  <!-- <img> (e não background) para o navegador achar a capa já no HTML; é o maior elemento da primeira tela -->
+  @if (imageUrl) {
+    <img class="cover" [srcset]="imageUrl | imageSrcset" sizes="(max-width: 700px) 70vw, 100vw" [src]="imageUrl" alt="" fetchpriority="high"
+      width="1080" height="600" />
+  }
   <div class="overlay">
     <div class="header-content">
-      <span class="category-tag">{{ category }}</span>
-      <h1>{{ title }}</h1>
-      <p class="description">{{ description }}</p>
+      <span class="category-tag" [attr.lang]="contentLang">{{ category }}</span>
+      <h1 [attr.lang]="contentLang">{{ title }}</h1>
+      <p class="description" [attr.lang]="contentLang">{{ description }}</p>
 
       <div class="post-meta">
         <div class="author-info">
-          <span class="label">Autor:</span>
+          <span class="label">{{ 'POSTS.AUTHOR' | translate }}</span>
           <span class="value">{{ author }}</span>
         </div>
         <div class="separator"></div>
         <div class="date-info">
-          <span class="label">Publicado em:</span>
-          <span class="value">{{ date | date:'longDate':'UTC' }}</span>
+          <span class="label">{{ 'POSTS.PUBLISHED_AT' | translate }}</span>
+          <span class="value">{{ date | localDate }}</span>
         </div>
         <div class="separator"></div>
         <div class="reading-info">
-          <span class="icon">⏱</span>
-          <span class="value">{{ readingTime }} de leitura</span>
+          <span class="icon" aria-hidden="true">⏱</span>
+          <span class="value">{{ 'POSTS.READING_TIME' | translate: { time: readingTime } }}</span>
         </div>
       </div>
     </div>

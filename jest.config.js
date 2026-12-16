@@ -6,6 +6,8 @@ module.exports = {
 
     rootDir: realpathSync(__dirname),
 
+    // Specs só existem em src/; restringir evita rodar os compilados de out-tsc/, dist/ e coverage/.
+    roots: ['<rootDir>/src'],
     testMatch: ['**/+(*.)+(spec|test).+(ts|js)?(x)'],
     modulePaths: ['<rootDir>'],
 
@@ -18,7 +20,7 @@ module.exports = {
     coverageDirectory: 'coverage/aquarismo-app',
 
     transformIgnorePatterns: [
-        'node_modules/(?!@angular|@ngneat/spectator|rxjs|swiper|ssr-window|dom7)',
+        'node_modules/(?!@angular|@ngneat/spectator|@ngx-translate|rxjs|swiper|ssr-window|dom7)',
     ],
     moduleFileExtensions: ['ts', 'html', 'js', 'json', 'mjs'],
 };

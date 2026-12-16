@@ -1,0 +1,278 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    Walk into a fish shop and you will find hundreds of names: neon, rasbora, guppy, cory, angelfish. Memorising
+                    each one is unrealistic, and buying by looks alone is how a tank ends up with fish that fight, hide or need
+                    water that the others cannot stand.
+                </p>
+                <p>
+                    In this guide you will see how fish are organised into <strong>families</strong>, why knowing the family
+                    helps you predict behaviour and water needs, and meet the seven families that make up the Blue Fox starter
+                    catalogue.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Is a Fish Family?</h2>
+                <p>
+                    Scientists group species into genera, genera into <strong>families</strong>. Species in the same family share
+                    a common ancestor, so they tend to share body shape, feeding habits, way of reproducing and often the kind of
+                    water they come from. The family name ends in <em>-idae</em> (Characidae, Cichlidae).
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>A shortcut, not a rule.</strong> The family gives you a good first guess: a fish from a family of
+                        schooling fish will probably want a group; one from a family of livebearers will probably breed in your
+                        tank. But there are exceptions inside every family, so always check the species profile in the
+                        <a [routerLink]="'/fish' | localize" class="link">catalogue</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>The Seven Families of the Starter Catalogue</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/fish/fish-families-guide.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Open the image at full size"><img src="assets/images/fish/fish-families-guide.webp"
+                        alt="Seven cards with one drawn fish per family: characins (neon), cyprinids (rasbora), livebearers (guppy), armoured catfishes (corydoras), suckermouth catfishes (bristlenose pleco), gouramis (betta) and cichlids (angelfish), each with examples and one trait"
+                        width="1080" height="600" loading="lazy" /></a>
+                    <p class="image-caption">One fish for each family, with examples and the trait that helps most when choosing (the image labels are in Portuguese). <span class="zoom-hint">Tap or click the image to enlarge it.</span></p>
+                </div>
+
+                <h3>Characins (Characidae): the tetras</h3>
+                <p>
+                    Small, colourful schooling fish from South America and Africa, usually from soft, slightly acidic water.
+                    They are peaceful, swim in the middle of the tank and need a group. Details in our
+                    <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetra guide</a>.
+                    <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'characidae' }" class="link">See the characins in the catalogue</a>.
+                </p>
+
+                <h3>Cyprinids (Cyprinidae): rasboras, barbs and danios</h3>
+                <p>
+                    Active schooling fish from Asia, with slender bodies. Rasboras are calm and discreet; danios are fast and
+                    tolerate cooler water; barbs vary a lot, and some species nip fins. They jump, so keep the tank covered.
+                    <a [routerLink]="'/articles/cyprinids-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Read the cyprinid guide</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">See the cyprinids</a>.
+                </p>
+
+                <h3>Livebearers (Poeciliidae): guppy, platy, molly and swordtail</h3>
+                <p>
+                    Fish that give birth to live young instead of laying eggs. They come from harder, more alkaline water than
+                    the tetras, are hardy and breed with ease, which is both their charm and their challenge: plan what to do
+                    with the fry and keep more females than males.
+                    <a [routerLink]="'/articles/livebearers-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Read the livebearer guide</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">See the livebearers</a>.
+                </p>
+
+                <h3>Armoured catfishes (Callichthyidae): corydoras</h3>
+                <p>
+                    Bottom-dwelling catfish with bony plates that live in groups and sift the substrate. They need fine sand,
+                    sinking food and company of their own kind. They are not "cleaners" of leftover food.
+                    <a [routerLink]="'/articles/corydoras-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Read the corydoras guide</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'callichthyidae' }" class="link">See the corydoras</a>.
+                </p>
+
+                <h3>Suckermouth catfishes (Loricariidae): plecos and otocinclus</h3>
+                <p>
+                    Catfish with a sucker mouth that graze on algae and biofilm. Size is the trap: some plecos reach more than
+                    30 cm, while bristlenose plecos and otocinclus stay small. Otocinclus are delicate and only do well in mature
+                    tanks.
+                    <a [routerLink]="'/articles/suckermouth-catfish-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Read the suckermouth catfish guide</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">See the suckermouth catfishes</a>.
+                </p>
+
+                <h3>Gouramis (Osphronemidae): bettas and gouramis</h3>
+                <p>
+                    Labyrinth fish, able to breathe air from the surface, which is why the water surface must stay free and the
+                    air above it warm. Males of several species are territorial. Read more in the
+                    <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">betta care tips</a>.
+                    <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'osphronemidae' }" class="link">See the gouramis</a>.
+                </p>
+
+                <h3>Cichlids (Cichlidae): angelfish and dwarf cichlids</h3>
+                <p>
+                    Intelligent fish that guard their eggs and young and defend territories. They range from the peaceful dwarf
+                    cichlids to angelfish, which grow tall and may eat very small tankmates. The African lake cichlids belong to
+                    this family too, but need hard, alkaline water (see the
+                    <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">African lakes biome</a>).
+                    <a [routerLink]="'/articles/cichlids-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Read the cichlid guide</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">See the cichlids</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>How to Use Families When Choosing Fish</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Start from your water.</strong> Soft and acidic points to characins and many catfish; hard and
+                        alkaline points to livebearers and African cichlids.</li>
+                    <li><strong>Mix families that use different levels.</strong> Characins in the middle, corydoras on the bottom,
+                        gouramis near the surface make better use of the tank.</li>
+                    <li><strong>Be careful with two families that compete for the same role</strong>, such as two territorial
+                        labyrinth fish or several large cichlids.</li>
+                    <li><strong>Check the adult size, not the size at the shop.</strong> It decides the tank volume and who ends
+                        up as food.</li>
+                </ul>
+                <p>
+                    To turn this into a stocking list, read
+                    <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">how to choose compatible fish</a>
+                    and the
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium guide</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Learning the main families takes the guesswork out of buying fish: you can predict whether a species wants a
+                    group, a bottom, a lid or hard water before you even open its profile. It is the quickest way to avoid the
+                    classic beginner mistakes.
+                </p>
+                <p>
+                    Pick the family that appeals to you, open its profile list in the
+                    <a [routerLink]="'/fish' | localize" class="link">fish catalogue</a> and compare the water each species needs
+                    with the water you have.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    Numa loja de peixes há centenas de nomes: neon, rasbora, guppy, coridora, acará-bandeira. Decorar todos é
+                    irreal, e comprar só pela aparência é o caminho para um aquário com peixes que brigam, se escondem ou pedem uma
+                    água que os outros não toleram.
+                </p>
+                <p>
+                    Neste guia, você vai entender como os peixes se organizam em <strong>famílias</strong>, por que conhecer a
+                    família ajuda a prever comportamento e necessidades de água, e conhecer as sete famílias do catálogo inicial
+                    da Blue Fox.
+                </p>
+            </section>
+
+            <section>
+                <h2>O que é uma família de peixes?</h2>
+                <p>
+                    Os cientistas agrupam espécies em gêneros e gêneros em <strong>famílias</strong>. Espécies da mesma família
+                    têm um ancestral comum, então costumam compartilhar formato de corpo, hábito alimentar, jeito de se reproduzir
+                    e, muitas vezes, o tipo de água de onde vêm. O nome da família termina em <em>-idae</em> (Characidae,
+                    Cichlidae).
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Um atalho, não uma regra.</strong> A família dá um bom palpite inicial: peixe de família de
+                        cardume provavelmente quer grupo; o de família de vivíparos provavelmente vai se reproduzir no seu
+                        aquário. Mas toda família tem exceções, então confira sempre a ficha da espécie no
+                        <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>As sete famílias do catálogo inicial</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/fish/fish-families-guide.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir a imagem em tamanho original"><img src="assets/images/fish/fish-families-guide.webp"
+                        alt="Sete cartões com um peixe desenhado de cada família: caracídeos (neon), ciprinídeos (rasbora), poecilídeos (guppy), calictídeos (coridora), loricarídeos (ancistrus), osfronemídeos (betta) e ciclídeos (acará-bandeira), cada um com exemplos e uma característica"
+                        width="1080" height="600" loading="lazy" /></a>
+                    <p class="image-caption">Um representante de cada família, com exemplos e o traço que mais ajuda na escolha. <span class="zoom-hint">Toque ou clique na imagem para ampliar.</span></p>
+                </div>
+
+                <h3>Caracídeos (Characidae): os tetras</h3>
+                <p>
+                    Peixes pequenos, coloridos e de cardume, da América do Sul e da África, geralmente de água mole e levemente
+                    ácida. São pacíficos, nadam no meio do aquário e precisam de grupo. Os detalhes estão no nosso
+                    <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos tetras</a>.
+                    <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'characidae' }" class="link">Veja os caracídeos no catálogo</a>.
+                </p>
+
+                <h3>Ciprinídeos (Cyprinidae): rasboras, barbos e danios</h3>
+                <p>
+                    Peixes ativos e de cardume, da Ásia, de corpo esguio. As rasboras são calmas e discretas; os danios são
+                    rápidos e toleram água mais fresca; os barbos variam muito, e algumas espécies beliscam nadadeiras. Todos
+                    saltam, então mantenha o aquário tampado.
+                    <a [routerLink]="'/articles/cyprinids-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Leia o guia dos ciprinídeos</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">Veja os ciprinídeos</a>.
+                </p>
+
+                <h3>Poecilídeos (Poeciliidae): guppy, platy, molly e espadinha</h3>
+                <p>
+                    Peixes que parem filhotes vivos em vez de botar ovos. Vêm de água mais dura e alcalina que a dos tetras, são
+                    resistentes e se reproduzem com facilidade, o que é ao mesmo tempo seu charme e seu desafio: planeje o que
+                    fazer com os filhotes e mantenha mais fêmeas que machos.
+                    <a [routerLink]="'/articles/livebearers-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Leia o guia dos poecilídeos</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">Veja os poecilídeos</a>.
+                </p>
+
+                <h3>Calictídeos (Callichthyidae): coridoras</h3>
+                <p>
+                    Bagres de fundo com placas ósseas, que vivem em grupo e reviram o substrato. Precisam de areia fina, comida
+                    que afunde e companhia da própria espécie. Não são "faxineiros" de sobras de comida.
+                    <a [routerLink]="'/articles/corydoras-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Leia o guia das coridoras</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'callichthyidae' }" class="link">Veja as coridoras</a>.
+                </p>
+
+                <h3>Loricarídeos (Loricariidae): cascudos e otocinclos</h3>
+                <p>
+                    Bagres com a boca em ventosa, que raspam algas e biofilme. O tamanho é a armadilha: alguns cascudos passam de
+                    30 cm, enquanto os ancistrus e os otocinclos continuam pequenos. Os otocinclos são delicados e só vão bem em
+                    aquários maduros.
+                    <a [routerLink]="'/articles/suckermouth-catfish-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Leia o guia dos cascudos e otocinclos</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">Veja os loricarídeos</a>.
+                </p>
+
+                <h3>Osfronemídeos (Osphronemidae): bettas e gouramis</h3>
+                <p>
+                    Labirintídeos, capazes de respirar ar da superfície, e por isso a superfície da água precisa ficar livre e o
+                    ar acima dela, aquecido. Os machos de várias espécies são territoriais. Leia mais nas
+                    <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">7 dicas de cuidado do Betta</a>.
+                    <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'osphronemidae' }" class="link">Veja os osfronemídeos</a>.
+                </p>
+
+                <h3>Ciclídeos (Cichlidae): acarás e ciclídeos anões</h3>
+                <p>
+                    Peixes inteligentes, que cuidam dos ovos e dos filhotes e defendem território. Vão dos ciclídeos anões, que
+                    são pacíficos, ao acará-bandeira, que cresce em altura e pode comer companheiros muito pequenos. Os ciclídeos
+                    dos lagos africanos também são desta família, mas pedem água dura e alcalina (veja o bioma
+                    <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>).
+                    <a [routerLink]="'/articles/cichlids-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Leia o guia dos ciclídeos</a> · <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">Veja os ciclídeos</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>Como usar as famílias para escolher peixes</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Comece pela sua água.</strong> Água mole e ácida aponta para caracídeos e muitos bagres; água
+                        dura e alcalina aponta para vivíparos e ciclídeos africanos.</li>
+                    <li><strong>Misture famílias que usam camadas diferentes.</strong> Caracídeos no meio, coridoras no fundo e
+                        gouramis perto da superfície aproveitam melhor o aquário.</li>
+                    <li><strong>Cuidado com duas famílias que disputam o mesmo papel</strong>, como dois labirintídeos
+                        territoriais ou vários ciclídeos grandes.</li>
+                    <li><strong>Olhe o tamanho adulto, não o da loja.</strong> Ele define o volume do aquário e quem vira
+                        comida.</li>
+                </ul>
+                <p>
+                    Para transformar isso numa lista de peixes, leia
+                    <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">como escolher peixes compatíveis</a>
+                    e o
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia do aquário comunitário</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    Conhecer as principais famílias tira o palpite da compra: você prevê se uma espécie quer grupo, fundo,
+                    tampa ou água dura antes mesmo de abrir a ficha. É o jeito mais rápido de evitar os erros clássicos de quem
+                    está começando.
+                </p>
+                <p>
+                    Escolha a família que mais chamou sua atenção, abra a lista dela no
+                    <a [routerLink]="'/fish' | localize" class="link">catálogo de peixes</a> e compare a água que cada espécie
+                    pede com a água que você tem.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

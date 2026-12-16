@@ -1,0 +1,380 @@
+<section class="builder-page">
+  <div class="content">
+    <h1>{{ 'BUILDER.TITLE' | translate }}</h1>
+    <p class="lead">{{ 'BUILDER.LEAD' | translate }}</p>
+
+    @if (restored()) {
+      <p class="panel" role="status">
+        {{ 'BUILDER.RESTORED' | translate }}
+        <button type="button" class="btn" (click)="restart()">{{ 'BUILDER.RESTART' | translate }}</button>
+      </p>
+    }
+
+    <nav [attr.aria-label]="'BUILDER.STEPS_LABEL' | translate">
+      <ol class="stepper">
+        @for (s of steps; track s; let i = $index) {
+          <li [class.current]="i === store.step()" [class.done]="i < store.step()" [attr.aria-current]="i === store.step() ? 'step' : null">
+            <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+            <span>{{ 'BUILDER.STEPS.' + s | translate }}</span>
+          </li>
+        }
+      </ol>
+    </nav>
+
+    <p class="sr-only" role="status" aria-live="polite">{{ announce() }}</p>
+
+    <h2 #heading tabindex="-1">{{ 'BUILDER.STEPS.' + stepKey() | translate }}</h2>
+
+    @switch (stepKey()) {
+      @case ('start') {
+        <fieldset>
+          <legend>{{ 'BUILDER.START.LEGEND_MODE' | translate }}</legend>
+          <div class="option">
+            <input type="radio" id="mode-biome" name="mode" [checked]="store.mode() === 'biome'" (change)="store.chooseMode('biome')" aria-describedby="mode-biome-hint" />
+            <label for="mode-biome"><span class="name">{{ 'BUILDER.START.MODE_BIOME' | translate }}</span><br /><span class="hint" id="mode-biome-hint">{{ 'BUILDER.START.MODE_BIOME_HINT' | translate }}</span></label>
+          </div>
+          <div class="option">
+            <input type="radio" id="mode-fish" name="mode" [checked]="store.mode() === 'fish'" (change)="store.chooseMode('fish')" aria-describedby="mode-fish-hint" />
+            <label for="mode-fish"><span class="name">{{ 'BUILDER.START.MODE_FISH' | translate }}</span><br /><span class="hint" id="mode-fish-hint">{{ 'BUILDER.START.MODE_FISH_HINT' | translate }}</span></label>
+          </div>
+        </fieldset>
+
+        @if (store.mode() === 'biome') {
+          <fieldset>
+            <legend>{{ 'BUILDER.START.LEGEND_BIOME' | translate }}</legend>
+            @for (b of biomes(); track b.id) {
+              <div class="option">
+                <input type="radio" [id]="'biome-' + b.slug" name="biome" [checked]="store.biomeSlug() === b.slug" (change)="store.chooseBiome(b.slug)" [attr.aria-describedby]="'biome-hint-' + b.slug" />
+                <label [for]="'biome-' + b.slug"><span class="name">{{ b.name }}</span><br /><span class="hint" [id]="'biome-hint-' + b.slug">{{ b.description }}</span></label>
+              </div>
+            } @empty {
+              <p class="muted">{{ 'BUILDER.START.NO_BIOMES' | translate }}</p>
+            }
+          </fieldset>
+        }
+        <p class="hint">{{ 'BUILDER.START.SOON_NOTE' | translate }}</p>
+      }
+
+      @case ('fish') {
+        <p class="lead">
+          @if (store.mode() === 'biome') {
+            {{ 'BUILDER.FISH.LEAD_BIOME' | translate }}
+          } @else {
+            {{ 'BUILDER.FISH.LEAD_FISH' | translate }}
+          }
+        </p>
+        <div class="field">
+          <label for="fish-search">{{ 'BUILDER.FISH.SEARCH' | translate }}</label>
+          <input id="fish-search" type="search" autocomplete="off" [value]="search()" (input)="search.set($any($event.target).value)" [placeholder]="'BUILDER.FISH.SEARCH_PLACEHOLDER' | translate" />
+        </div>
+
+        <fieldset>
+          <legend>{{ 'BUILDER.FISH.LEGEND' | translate }}</legend>
+          <ul class="species-list">
+            @for (s of visibleSpecies(); track s.id) {
+              <li class="species-row">
+                <div class="option">
+                  <input type="checkbox" [id]="'sp-' + s.slug" [checked]="store.picked(s.slug)" (change)="store.togglePick(s.slug, s.minGroupSize)" [attr.aria-describedby]="'sp-meta-' + s.slug" />
+                  <label [for]="'sp-' + s.slug">
+                    <span class="name">{{ s.commonName }}</span> <em class="muted">{{ s.scientificName }}</em><br />
+                    <span class="hint" [id]="'sp-meta-' + s.slug">{{ 'BUILDER.FISH.META' | translate: { size: n(s.adultSizeCm), group: s.minGroupSize } }}</span>
+                  </label>
+                </div>
+                @if (store.picked(s.slug)) {
+                  <div class="extra">
+                    <div class="field">
+                      <label [for]="'cnt-' + s.slug">{{ 'BUILDER.FISH.COUNT' | translate: { name: s.commonName } }}</label>
+                      <input type="number" [id]="'cnt-' + s.slug" min="1" max="200" inputmode="numeric" [value]="pick(s.slug)" (change)="store.setCount(s.slug, num($event) ?? 1)" />
+                    </div>
+                    @if (needsSex(s)) {
+                      <div class="field">
+                        <label [for]="'sex-' + s.slug">{{ 'BUILDER.FISH.SEX' | translate: { name: s.commonName } }}</label>
+                        <select [id]="'sex-' + s.slug" (change)="onSex(s.slug, $event)">
+                          <option value="" [selected]="pickSex(s.slug) === ''">{{ 'BUILDER.FISH.SEX_ASK' | translate }}</option>
+                          <option value="male" [selected]="pickSex(s.slug) === 'male'">{{ 'BUILDER.FISH.SEX_MALE' | translate }}</option>
+                          <option value="female" [selected]="pickSex(s.slug) === 'female'">{{ 'BUILDER.FISH.SEX_FEMALE' | translate }}</option>
+                        </select>
+                      </div>
+                    }
+                  </div>
+                }
+              </li>
+            } @empty {
+              <li class="muted">{{ 'BUILDER.FISH.EMPTY' | translate }}</li>
+            }
+          </ul>
+        </fieldset>
+
+        <section class="panel" aria-labelledby="live-title" aria-live="polite">
+          <h3 id="live-title">{{ 'BUILDER.FISH.SUMMARY_TITLE' | translate }}</h3>
+          @if (!store.picks().length) {
+            <p>{{ 'BUILDER.FISH.NONE' | translate }}</p>
+          } @else if (reviewLoading()) {
+            <p>{{ 'BUILDER.REVIEW_LOADING' | translate }}</p>
+          } @else if (reviewFailed()) {
+            <p class="error-text">{{ 'BUILDER.REVIEW_ERROR' | translate }}</p>
+          } @else if (review(); as r) {
+            <p><strong>{{ 'BUILDER.REVIEW.STATUS.' + r.status | translate }}</strong></p>
+            <ul class="alerts">
+              @for (a of r.alerts; track $index) {
+                @if (a.code.startsWith('COMPAT_') || a.code === 'GROUP_SMALL' || a.code === 'PARAMS_NO_COMMON' || a.code === 'WATER_TYPE') {
+                  <li [class]="a.level"><span class="lvl">{{ 'BUILDER.LEVEL.' + a.level | translate }}</span>{{ a.message }}</li>
+                }
+              }
+            </ul>
+          }
+        </section>
+      }
+
+      @case ('config') {
+        <fieldset>
+          <legend>{{ 'BUILDER.CONFIG.LEGEND_WATER' | translate }}</legend>
+          <div class="option">
+            <input type="radio" id="water-fresh" name="water" checked />
+            <label for="water-fresh"><span class="name">{{ 'BUILDER.CONFIG.WATER_FRESH' | translate }}</span></label>
+          </div>
+          <div class="option disabled">
+            <input type="radio" id="water-salt" name="water" disabled aria-describedby="soon-note" />
+            <label for="water-salt"><span class="name">{{ 'BUILDER.CONFIG.WATER_SALT' | translate }}</span><span class="soon">{{ 'BUILDER.SOON' | translate }}</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{{ 'BUILDER.CONFIG.LEGEND_DECOR' | translate }}</legend>
+          <div class="option">
+            <input type="radio" id="decor-planted" name="decor" [checked]="store.planted()" (change)="store.planted.set(true)" aria-describedby="decor-planted-hint" />
+            <label for="decor-planted"><span class="name">{{ 'BUILDER.CONFIG.DECOR_PLANTED' | translate }}</span><br /><span class="hint" id="decor-planted-hint">{{ 'BUILDER.CONFIG.DECOR_PLANTED_HINT' | translate }}</span></label>
+          </div>
+          <div class="option">
+            <input type="radio" id="decor-decorative" name="decor" [checked]="!store.planted()" (change)="store.planted.set(false)" aria-describedby="decor-decorative-hint" />
+            <label for="decor-decorative"><span class="name">{{ 'BUILDER.CONFIG.DECOR_DECORATIVE' | translate }}</span><br /><span class="hint" id="decor-decorative-hint">{{ 'BUILDER.CONFIG.DECOR_DECORATIVE_HINT' | translate }}</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{{ 'BUILDER.CONFIG.LEGEND_TECH' | translate }}</legend>
+          <div class="option">
+            <input type="radio" id="tech-low" name="tech" checked aria-describedby="tech-low-hint" />
+            <label for="tech-low"><span class="name">{{ 'BUILDER.CONFIG.TECH_LOW' | translate }}</span><br /><span class="hint" id="tech-low-hint">{{ 'BUILDER.CONFIG.TECH_LOW_HINT' | translate }}</span></label>
+          </div>
+          <div class="option disabled">
+            <input type="radio" id="tech-high" name="tech" disabled aria-describedby="soon-note" />
+            <label for="tech-high"><span class="name">{{ 'BUILDER.CONFIG.TECH_HIGH' | translate }}</span><span class="soon">{{ 'BUILDER.SOON' | translate }}</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{{ 'BUILDER.CONFIG.LEGEND_PURPOSE' | translate }}</legend>
+          <div class="option">
+            <input type="radio" id="purpose-hobby" name="purpose" checked />
+            <label for="purpose-hobby"><span class="name">{{ 'BUILDER.CONFIG.PURPOSE_HOBBY' | translate }}</span></label>
+          </div>
+          <div class="option disabled">
+            <input type="radio" id="purpose-breeding" name="purpose" disabled aria-describedby="soon-note" />
+            <label for="purpose-breeding"><span class="name">{{ 'BUILDER.CONFIG.PURPOSE_BREEDING' | translate }}</span><span class="soon">{{ 'BUILDER.SOON' | translate }}</span></label>
+          </div>
+        </fieldset>
+        <p class="hint" id="soon-note">{{ 'BUILDER.START.SOON_NOTE' | translate }}</p>
+      }
+
+      @case ('tank') {
+        <p class="lead">{{ 'BUILDER.TANK.LEAD' | translate }}</p>
+        @if (review(); as r) {
+          <p class="panel">
+            {{ 'BUILDER.TANK.MINIMUMS' | translate: { min: r.tank.minVolumeL, suggested: r.tank.suggestedVolumeL, length: r.tank.minLengthCm } }}
+            <button type="button" class="btn" (click)="useSuggestedVolume()">{{ 'BUILDER.TANK.USE_SUGGESTED' | translate: { volume: r.tank.suggestedVolumeL } }}</button>
+          </p>
+        }
+        <div class="field">
+          <label for="tank-volume">{{ 'BUILDER.TANK.VOLUME' | translate }}</label>
+          <input id="tank-volume" type="number" min="5" max="5000" inputmode="numeric" [value]="store.volumeL() ?? ''" (change)="store.volumeL.set(num($event))" aria-describedby="tank-volume-hint" />
+          <span class="hint" id="tank-volume-hint">{{ 'BUILDER.TANK.VOLUME_HINT' | translate }}</span>
+        </div>
+        <fieldset>
+          <legend>{{ 'BUILDER.TANK.DIMS_LEGEND' | translate }}</legend>
+          <p class="hint">{{ 'BUILDER.TANK.DIMS_HINT' | translate }}</p>
+          <div class="dims">
+            <div class="field">
+              <label for="tank-length">{{ 'BUILDER.TANK.LENGTH' | translate }}</label>
+              <input id="tank-length" type="number" min="10" max="500" inputmode="decimal" [value]="store.lengthCm() ?? ''" (change)="store.lengthCm.set(num($event))" />
+            </div>
+            <div class="field">
+              <label for="tank-width">{{ 'BUILDER.TANK.WIDTH' | translate }}</label>
+              <input id="tank-width" type="number" min="10" max="500" inputmode="decimal" [value]="store.widthCm() ?? ''" (change)="store.widthCm.set(num($event))" />
+            </div>
+            <div class="field">
+              <label for="tank-height">{{ 'BUILDER.TANK.HEIGHT' | translate }}</label>
+              <input id="tank-height" type="number" min="10" max="500" inputmode="decimal" [value]="store.heightCm() ?? ''" (change)="store.heightCm.set(num($event))" />
+            </div>
+          </div>
+          @if (review()?.tank?.volumeFromDimensionsL; as v) {
+            <p class="hint">{{ 'BUILDER.TANK.DIMS_VOLUME' | translate: { volume: v } }}</p>
+          }
+        </fieldset>
+        <div aria-live="polite">
+          @if (tankAlerts().length) {
+            <ul class="alerts">
+              @for (a of tankAlerts(); track a.code) {
+                <li [class]="a.level"><span class="lvl">{{ 'BUILDER.LEVEL.' + a.level | translate }}</span>{{ a.message }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+
+      @case ('equipment') {
+        @if (review(); as r) {
+          <p class="lead">{{ 'BUILDER.EQUIPMENT.LEAD' | translate: { volume: r.tank.volumeL } }}</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">{{ 'BUILDER.EQUIPMENT.CAPTION' | translate }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'BUILDER.EQUIPMENT.ITEM' | translate }}</th>
+                  <th scope="col">{{ 'BUILDER.EQUIPMENT.SIZING' | translate }}</th>
+                  <th scope="col">{{ 'BUILDER.EQUIPMENT.WHY' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of r.equipment; track e.slug) {
+                  <tr>
+                    <th scope="row">{{ e.name }}</th>
+                    <td>{{ e.recommended ? n(e.recommended.min) + ' – ' + n(e.recommended.max) + ' ' + e.recommended.unit : '—' }}</td>
+                    <td>
+                      {{ e.sizingNote || e.description }}
+                      @if (e.guideSlug) {
+                        <a [routerLink]="'/articles/' + e.guideSlug | localize" target="_blank" rel="noopener noreferrer">{{ 'BUILDER.EQUIPMENT.GUIDE' | translate }}</a>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3" class="muted">{{ 'BUILDER.EQUIPMENT.EMPTY' | translate }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="panel">{{ 'BUILDER.EQUIPMENT.WEIGHT' | translate: { min: n(r.tank.weightKg.min), max: n(r.tank.weightKg.max) } }}</p>
+        } @else {
+          <p class="muted" role="status">{{ reviewLoading() ? ('BUILDER.REVIEW_LOADING' | translate) : ('BUILDER.REVIEW_ERROR' | translate) }}</p>
+        }
+      }
+
+      @case ('review') {
+        @if (review(); as r) {
+          <p [class]="'status-banner ' + r.status" role="status">
+            <span>{{ 'BUILDER.REVIEW.STATUS.' + r.status | translate }}</span>
+          </p>
+
+          <h3>{{ 'BUILDER.REVIEW.ALERTS_TITLE' | translate }}</h3>
+          @if (r.alerts.length) {
+            <ul class="alerts">
+              @for (a of r.alerts; track $index) {
+                <li [class]="a.level"><span class="lvl">{{ 'BUILDER.LEVEL.' + a.level | translate }}</span>{{ a.message }}</li>
+              }
+            </ul>
+          } @else {
+            <p>{{ 'BUILDER.REVIEW.NO_ALERTS' | translate }}</p>
+          }
+
+          <h3>{{ 'BUILDER.REVIEW.SUMMARY' | translate }}</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">{{ 'BUILDER.REVIEW.SUMMARY' | translate }}</caption>
+              <tbody>
+                @if (r.biome) {
+                  <tr><th scope="row">{{ 'BUILDER.REVIEW.BIOME' | translate }}</th><td>{{ r.biome.name }}</td></tr>
+                }
+                <tr>
+                  <th scope="row">{{ 'BUILDER.REVIEW.FISH' | translate }}</th>
+                  <td>
+                    @for (f of r.fish; track f.slug + f.sex; let last = $last) {
+                      {{ f.count }} × {{ f.commonName }}@if (!last) {; }
+                    }
+                  </td>
+                </tr>
+                <tr><th scope="row">{{ 'BUILDER.REVIEW.VOLUME' | translate }}</th><td>{{ r.tank.volumeL }} L</td></tr>
+                <tr><th scope="row">{{ 'BUILDER.REVIEW.STOCKING' | translate }}</th><td>{{ 'BUILDER.REVIEW.STOCKING_VALUE' | translate: { load: n(r.stocking.cmPerLiter) } }}</td></tr>
+                <tr>
+                  <th scope="row">{{ 'BUILDER.REVIEW.TEMP' | translate }}</th>
+                  <td>
+                    @if (r.parameters.temperatureC; as t) {
+                      {{ n(t.min) }} – {{ n(t.max) }} °C
+                    } @else {
+                      {{ 'BUILDER.REVIEW.NO_COMMON' | translate }}
+                    }
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">pH</th>
+                  <td>
+                    @if (r.parameters.ph; as p) {
+                      {{ n(p.min) }} – {{ n(p.max) }}
+                    } @else {
+                      {{ 'BUILDER.REVIEW.NO_COMMON' | translate }}
+                    }
+                  </td>
+                </tr>
+                <tr><th scope="row">{{ 'BUILDER.REVIEW.WEIGHT' | translate }}</th><td>{{ n(r.tank.weightKg.min) }} – {{ n(r.tank.weightKg.max) }} kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>{{ 'BUILDER.REVIEW.SHOPPING' | translate }}</h3>
+          <ul class="list">
+            @for (s of r.shoppingList; track s.key) {
+              <li>
+                <strong>{{ s.label }}</strong>@if (s.optional) { <span class="muted"> ({{ 'BUILDER.REVIEW.OPTIONAL' | translate }})</span> }@if (s.detail) {: {{ s.detail }}}
+              </li>
+            }
+          </ul>
+
+          <h3>{{ 'BUILDER.REVIEW.SCHEDULE' | translate }}</h3>
+          <ol class="list">
+            @for (s of r.schedule; track s.key) {
+              <li><strong>{{ s.title }}</strong> ({{ s.when }}): {{ s.text }}</li>
+            }
+          </ol>
+
+          <h3>{{ 'BUILDER.REVIEW.ARTICLES' | translate }}</h3>
+          <ul class="list">
+            @for (a of r.articles; track a.slug) {
+              <li><a [routerLink]="'/articles/' + a.slug | localize" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></li>
+            }
+          </ul>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" [disabled]="pdfState() === 'working'" (click)="downloadPdf()">
+              {{ (pdfState() === 'working' ? 'BUILDER.REVIEW.PDF_WORKING' : 'BUILDER.REVIEW.PDF_BUTTON') | translate }}
+            </button>
+            <button type="button" class="btn" (click)="restart()">{{ 'BUILDER.RESTART' | translate }}</button>
+          </div>
+          <p class="hint" role="status" aria-live="polite">
+            @switch (pdfState()) {
+              @case ('limited') { <span class="error-text">{{ 'BUILDER.REVIEW.PDF_LIMITED' | translate }}</span> }
+              @case ('unavailable') { <span class="error-text">{{ 'BUILDER.REVIEW.PDF_UNAVAILABLE' | translate }}</span> }
+              @case ('error') { <span class="error-text">{{ 'BUILDER.REVIEW.PDF_ERROR' | translate }}</span> }
+              @default { {{ 'BUILDER.REVIEW.PDF_HELP' | translate }} }
+            }
+          </p>
+
+          <app-report-error targetType="PAGE" targetSlug="builder" [targetTitle]="'BUILDER.TITLE' | translate" />
+        } @else {
+          <p class="muted" role="status">{{ reviewLoading() ? ('BUILDER.REVIEW_LOADING' | translate) : ('BUILDER.REVIEW_ERROR' | translate) }}</p>
+        }
+      }
+    }
+
+    <p class="status-line error-text" role="alert">
+      @if (showBlock() && store.blocker(); as b) {
+        {{ 'BUILDER.BLOCK.' + b | translate }}
+      }
+    </p>
+
+    <div class="actions">
+      <button type="button" class="btn" [disabled]="store.step() === 0" (click)="back()">{{ 'BUILDER.BACK' | translate }}</button>
+      @if (store.step() < steps.length - 1) {
+        <button type="button" class="btn btn-primary" (click)="tryNext()">{{ 'BUILDER.NEXT' | translate }}</button>
+      }
+    </div>
+  </div>
+</section>

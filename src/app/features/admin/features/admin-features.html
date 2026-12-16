@@ -1,0 +1,30 @@
+<h1>{{ 'ADMIN.FEATURES.TITLE' | translate }}</h1>
+<p class="muted">{{ 'ADMIN.FEATURES.LEAD' | translate }}</p>
+
+<p class="status-line" role="status" aria-live="polite">
+  @if (status(); as s) {
+    <span [class.ok-text]="s.ok" [class.error-text]="!s.ok">{{ s.text }}</span>
+  }
+</p>
+
+@if (!loaded()) {
+  <p class="muted" role="status">{{ 'ADMIN.LOADING' | translate }}</p>
+} @else {
+  @for (f of items; track f.key) {
+    <section class="card feature" [attr.aria-labelledby]="'feat-' + f.key">
+      <div class="feature-head">
+        <h2 [id]="'feat-' + f.key">{{ 'ADMIN.FEATURES.ITEM.' + f.key + '.NAME' | translate }}</h2>
+        <span class="badge" [class.badge-ok]="isOn(f.key)">
+          {{ (isOn(f.key) ? 'ADMIN.FEATURES.LIVE' : 'ADMIN.FEATURES.HIDDEN') | translate }}
+        </span>
+      </div>
+      <p>{{ 'ADMIN.FEATURES.ITEM.' + f.key + '.DESCRIPTION' | translate }}</p>
+      <div class="feature-actions">
+        <a class="btn" [routerLink]="f.preview | localize">{{ 'ADMIN.FEATURES.PREVIEW' | translate }}</a>
+        <button type="button" class="btn btn-primary" [disabled]="busy() === f.key" (click)="toggle(f.key)">
+          {{ (isOn(f.key) ? 'ADMIN.FEATURES.TURN_OFF' : 'ADMIN.FEATURES.TURN_ON') | translate }}
+        </button>
+      </div>
+    </section>
+  }
+}

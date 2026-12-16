@@ -7,6 +7,8 @@ import {
 import express from 'express';
 import { join } from 'node:path';
 import { environment } from './environments/environment';
+import { createSitemapProvider } from './app/core/seo/sitemap-source';
+import { publicArticleSlugs } from './app/features/pages/articles/articles.routing';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -34,6 +36,25 @@ const angularApp = new AngularNodeAppEngine({
  * });
  * ```
  */
+
+/**
+ * sitemap.xml dinâmico: artigos publicados (e fichas, com o catálogo no ar) vêm da blog-api, com cache de 10 min.
+ * Aprovar um artigo em /admin/posts o inclui sozinho, sem script nem commit. Registrado antes dos arquivos
+ * estáticos (não existe mais um public/sitemap.xml).
+ */
+const sitemap = createSitemapProvider({
+  apiBase: environment.blogApi.urlBase,
+  blogId: environment.blogApi.blogId,
+  knownArticles: publicArticleSlugs(),
+});
+app.get('/sitemap.xml', async (_req, res) => {
+  try {
+    res.type('application/xml').set('Cache-Control', 'public, max-age=600').send(await sitemap());
+  } catch (error) {
+    console.error('[sitemap] não foi possível montar o sitemap:', (error as Error).message);
+    res.status(503).set('Retry-After', '300').type('text/plain').send('Sitemap temporarily unavailable');
+  }
+});
 
 /**
  * Serve static files from /browser

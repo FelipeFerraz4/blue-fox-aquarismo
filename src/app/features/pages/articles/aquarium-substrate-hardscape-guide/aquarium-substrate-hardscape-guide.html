@@ -1,0 +1,186 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        The bottom and the decoration look like pure aesthetics, but they decide where food waste goes, how plants anchor and even the water’s pH. And they are hard to change once the tank is set up.
+    </p>
+            <p>
+        In this guide you will learn the differences between sand, gravel and nutrient-rich substrate, how much to buy and how to choose driftwood and rocks without surprises in the water.
+    </p>
+        </section>
+
+        <section>
+            <h2>Inert or Nutrient-Rich</h2>
+            <ul class="article-list bullets">
+                <li><strong>Inert (sand, gravel):</strong> does not feed plants or change the water. Cheap and lasts forever. Rooted plants need extra fertiliser (root tablets).</li>
+                <li><strong>Nutrient-rich (planted-tank substrate):</strong> releases nutrients to the roots and tends to make the water softer and more acidic. Costs more and runs out over the years.</li>
+            </ul>
+            <p>
+        For a decorative tank or a simple <strong>low-tech</strong> planted tank, sand or fine gravel is enough. See <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">planted vs decorative</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Grain: Sand or Gravel</h2>
+            <p>
+        Bottom-dwelling fish such as <a [routerLink]="'/articles/corydoras-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">corydoras</a> need <strong>fine sand or smooth, rounded gravel</strong> that does not hurt their barbels. Coarse gravel traps food waste between the stones and makes cleaning harder.
+    </p>
+        </section>
+
+        <section>
+            <h2>How Much to Use</h2>
+            <p>
+        Make a layer of <strong>3 to 5 cm</strong>, thinner at the front and higher at the back: it adds depth and lets debris show. The calculation depends on the floor area: length × width × layer height.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Example</th><th scope="col">Calculation</th><th scope="col">Substrate volume</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>60 × 30 cm tank, 4 cm layer</td><td>60 × 30 × 4 = 7,200 cm³</td><td>about 7 litres (roughly 10 kg of sand)</td></tr>
+                        <tr><td>100 × 40 cm tank, 4 cm layer</td><td>100 × 40 × 4 = 16,000 cm³</td><td>about 16 litres (roughly 24 kg of sand)</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Sand weighs around 1.5 kg per litre of material. The numbers are approximate and vary with the product.
+    </p>
+        </section>
+
+        <section>
+            <h2>Driftwood</h2>
+            <ul class="article-list bullets">
+                <li>Use wood <strong>made for aquariums</strong> (such as mopani or aquarium roots). Never use garden branches or treated wood.</li>
+                <li>Many pieces release <strong>tannins</strong>, which turn the water yellowish and slightly acidic. It is harmless and even suits soft-water fish such as <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetras</a>; soaking the wood for days beforehand reduces the colour.</li>
+                <li>Anchor or wedge it well so it does not topple onto the fish.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Rocks</h2>
+            <p>
+        Some rocks <strong>change the water</strong>: limestone raises pH and hardness, which is ideal for <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">African lakes</a> but bad for soft-water fish. Test a rock with a few drops of vinegar: if it fizzes, it releases calcium. Avoid rocks of unknown origin, such as beach stones, and wash everything before use.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>The grain suits the bottom-dwelling fish.</li>
+                <li>I calculated the amount from length × width × layer height.</li>
+                <li>I used wood made for aquariums.</li>
+                <li>I tested the rocks with vinegar and know how they change pH.</li>
+                <li>I washed the substrate and decoration before set-up.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Substrate and hardscape are long-term choices: the right bottom protects the fish, and carefully chosen rocks and wood do not change the water without you noticing.
+    </p>
+            <p>
+        To continue, see the <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">lighting guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        O fundo e a decoração parecem só estética, mas definem para onde vão os restos de comida, como as plantas se prendem e até o pH da água. E dá trabalho trocar depois que o aquário está montado.
+    </p>
+            <p>
+        Neste guia, você vai entender as diferenças entre areia, cascalho e substrato fértil, quanto comprar, e como escolher troncos e rochas sem surpresas na água.
+    </p>
+        </section>
+
+        <section>
+            <h2>Inerte ou fértil</h2>
+            <ul class="article-list bullets">
+                <li><strong>Inerte (areia, cascalho):</strong> não alimenta as plantas nem altera a água. É barato e dura para sempre. Plantas de raiz pedem adubo extra (pastilhas de raiz).</li>
+                <li><strong>Fértil (substrato para plantado):</strong> libera nutrientes para as raízes e costuma deixar a água mais macia e ácida. Custa mais e se esgota com os anos.</li>
+            </ul>
+            <p>
+        Para aquário decorativo ou plantado <strong>low tech</strong> simples, areia ou cascalho fino resolvem. Veja <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">plantado × decorativo</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Grão: areia ou cascalho</h2>
+            <p>
+        Peixes de fundo, como as <a [routerLink]="'/articles/corydoras-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">coridoras</a>, precisam de <strong>areia fina ou cascalho liso e arredondado</strong>, que não machuca os barbilhos. Cascalho grosso deixa restos de comida entre as pedras e dificulta a limpeza.
+    </p>
+        </section>
+
+        <section>
+            <h2>Quanto usar</h2>
+            <p>
+        Faça uma camada de <strong>3 a 5 cm</strong>, mais fina na frente e mais alta atrás: dá profundidade e deixa os detritos aparecerem. A conta depende da área do fundo: comprimento × largura × altura da camada.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Exemplo</th><th scope="col">Cálculo</th><th scope="col">Volume de substrato</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Aquário de 60 × 30 cm, camada de 4 cm</td><td>60 × 30 × 4 = 7.200 cm³</td><td>cerca de 7 litros (aproximadamente 10 kg de areia)</td></tr>
+                        <tr><td>Aquário de 100 × 40 cm, camada de 4 cm</td><td>100 × 40 × 4 = 16.000 cm³</td><td>cerca de 16 litros (aproximadamente 24 kg de areia)</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        A areia pesa em torno de 1,5 kg por litro de material. Os números são aproximados e variam com o produto.
+    </p>
+        </section>
+
+        <section>
+            <h2>Troncos</h2>
+            <ul class="article-list bullets">
+                <li>Use madeira <strong>própria para aquário</strong> (como a madeira de mopani ou a raiz de aquário). Nunca use galho de jardim ou madeira tratada.</li>
+                <li>Muitos troncos soltam <strong>taninos</strong>, que deixam a água amarelada e levemente ácida. É inofensivo e até favorece peixes de água mole, como os <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetras</a>; mergulhar o tronco por dias antes reduz a cor.</li>
+                <li>Prenda ou apoie bem para não tombar nos peixes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Rochas</h2>
+            <p>
+        Algumas rochas <strong>mudam a água</strong>: as calcárias elevam o pH e a dureza, o que é ideal para os <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>, mas ruim para peixes de água mole. Teste a rocha com algumas gotas de vinagre: se fizer bolhas, ela solta cálcio. Evite rochas de origem desconhecida, como pedras da praia, e lave tudo antes de usar.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>O grão combina com os peixes de fundo.</li>
+                <li>Calculei a quantidade por comprimento × largura × altura da camada.</li>
+                <li>Usei madeira própria para aquário.</li>
+                <li>Testei as rochas com vinagre e sei como elas mudam o pH.</li>
+                <li>Lavei o substrato e a decoração antes de montar.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Substrato e hardscape são escolhas de longo prazo: o fundo certo protege os peixes, e rochas e troncos escolhidos com cuidado não mexem na água sem você perceber.
+    </p>
+            <p>
+        Para continuar, veja o <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de iluminação</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

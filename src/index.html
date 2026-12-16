@@ -1,16 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="utf-8">
   <title>Blue Fox Aquarismo</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="./assets/images/brand/LogoFoxBlue.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <meta name="color-scheme" content="light dark">
+  <!-- Tema e acessibilidade antes do Angular, para não piscar (ver ThemeService/AccessibilityService).
+       localStorage: bf-theme (ausente = seguir o sistema), bf-contrast, bf-font-scale (o idioma vem da URL: /x = pt-BR, /en/x = inglês). -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('bf-theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var d = document.documentElement;
+        d.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (localStorage.getItem('bf-contrast') === 'high') d.setAttribute('data-contrast', 'high');
+        var f = parseFloat(localStorage.getItem('bf-font-scale'));
+        if (f >= 0.875 && f <= 1.5) d.style.setProperty('--a11y-font-scale', String(f));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="/assets/images/brand/favicon-64.png">
+  <!-- Inter e Outfit (variáveis, licença OFL) servidas pelo próprio site. Ficam aqui, e não no styles.scss, porque o
+       Angular deixa os @font-face fora do CSS crítico: a fonte só entraria com a folha completa e o texto pularia.
+       latin-ext só é baixada se a página usar algum desses caracteres; outro alfabeto precisa do subconjunto dele.
+       "Fallback" = Arial com as medidas da Inter/Outfit, para o texto não pular na troca (refaça ao trocar a fonte;
+       a Outfit só é usada em títulos, de 500 a 800, por isso a reserva já é a Arial em negrito). -->
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('/assets/fonts/outfit-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500 800; font-display: swap; src: url('/assets/fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 106.38%; ascent-override: 91.18%; descent-override: 22.56%; line-gap-override: 0%; }
+    @font-face { font-family: 'Outfit Fallback'; font-weight: 500 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); size-adjust: 94.56%; ascent-override: 105.75%; descent-override: 27.5%; line-gap-override: 0%; }
+  </style>
 </head>
 
 <body>

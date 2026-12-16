@@ -1,4 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { LanguageService } from '../../../../core/i18n/language-service';
+import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
+import { ReportError } from '../../../../shared/components/general/report-error/report-error';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PostHeaderType1 } from '../../../../shared/components/post/post-header-type1/post-header-type1';
 import { RelatedPosts } from '../../../../shared/components/post/related-posts/related-posts';
@@ -9,11 +12,12 @@ import { PostService } from '../../../../core/services/post/post';
 @Component({
   selector: 'app-community-aquarium-guide',
   standalone: true,
-  imports: [PostHeaderType1, RelatedPosts, RouterLink],
+  imports: [LocalizePipe, ReportError, PostHeaderType1, RelatedPosts, RouterLink],
   templateUrl: './community-aquarium-guide.html',
-  styleUrls: ['./community-aquarium-guide.scss', '../articles-style.scss'],
+  styleUrl: './community-aquarium-guide.scss',
 })
 export class CommunityAquariumGuide implements OnInit {
+  protected readonly language = inject(LanguageService);
   currentPost = signal<Post | undefined>(undefined);
   recommended = signal<Post[]>([]);
   latest = signal<Post[]>([]);

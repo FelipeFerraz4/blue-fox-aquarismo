@@ -4,13 +4,14 @@
         @if (featuredPosts.length > 0) {
         <div class="section-header">
             <span class="accent-line"></span>
-            <h2>Em destaque</h2>
+            <h2>{{ 'POSTS.FEATURED' | translate }}</h2>
         </div>
 
         <div class="featured-layout">
 
-            <a class="featured-main" [routerLink]="['/articles', featuredPosts[0].slug]">
-                <img [src]="featuredPosts[0].imageUrl" [alt]="featuredPosts[0].title" loading="eager" />
+            <a class="featured-main" [routerLink]="('/articles/' + featuredPosts[0].slug) | localize">
+                <img [srcset]="featuredPosts[0].imageUrl | imageSrcset" sizes="(max-width: 768px) 92vw, 720px"
+                    [src]="featuredPosts[0].imageUrl" [alt]="featuredPosts[0].title" loading="lazy" />
 
                 <div class="overlay">
                     <span class="category-tag">
@@ -20,14 +21,15 @@
                     <h3>{{ featuredPosts[0].title }}</h3>
                     <p>{{ featuredPosts[0].description }}</p>
 
-                    <span class="read-more">Ler artigo →</span>
+                    <span class="read-more">{{ 'COMMON.READ_ARTICLE' | translate }} →</span>
                 </div>
             </a>
 
             <div class="featured-side">
                 @for (post of featuredPosts.slice(1, 4); track post.id) {
-                <a class="featured-card" [routerLink]="['/articles', post.slug]">
-                    <img [src]="post.imageUrl" [alt]="post.title" loading="lazy" />
+                <a class="featured-card" [routerLink]="('/articles/' + post.slug) | localize">
+                    <img [srcset]="post.imageUrl | imageSrcset" sizes="(max-width: 768px) 92vw, 360px"
+                        [src]="post.imageUrl" [alt]="post.title" loading="lazy" />
 
                     <div class="card-content">
                         <span class="category-tag">{{ post.categoryName }}</span>

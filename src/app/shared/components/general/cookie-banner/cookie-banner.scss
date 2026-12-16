@@ -3,21 +3,26 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    background: #222;
-    color: #fff;
+    background: var(--surface);
+    color: var(--text-strong);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
     padding: 16px 20px;
     display: flex;
     gap: 16px;
     justify-content: space-between;
     align-items: center;
-    z-index: 9999;
+    /* Abaixo da barra de acessibilidade (9000), que fica no canto inferior direito. */
+    z-index: 8000;
+    /* Espaço à direita para o botão flutuante de acessibilidade (48px + margens). */
+    padding-right: 84px;
     box-sizing: border-box;
 }
 
 /* Texto */
 .cookie-text {
     max-width: 900px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.5;
 }
 
@@ -26,7 +31,7 @@
 }
 
 .cookie-text a {
-    color: #4caf50;
+    color: var(--success-text);
     text-decoration: underline;
 }
 
@@ -41,7 +46,7 @@
 }
 
 .cookie-actions button {
-    background: #4caf50;
+    background: #2e7d32;
     border: none;
     color: #fff;
     padding: 10px 18px;
@@ -52,7 +57,7 @@
 }
 
 .cookie-actions button:hover {
-    background: #43a047;
+    background: #256b29;
 }
 
 /* 📱 Responsivo */
