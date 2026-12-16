@@ -1,0 +1,271 @@
+<h1>{{ 'ADMIN.DASHBOARD.TITLE' | translate }}</h1>
+
+@if (error()) {
+  <p class="error-text" role="alert">{{ 'ADMIN.DASHBOARD.LOAD_ERROR' | translate }}</p>
+} @else if (!stats()) {
+  <p class="muted" role="status">{{ 'ADMIN.LOADING' | translate }}</p>
+} @else {
+  @let s = stats()!;
+  <p class="muted">{{ 'ADMIN.DASHBOARD.UPDATED_AT' | translate: { date: (s.generatedAt | localDate: 'medium') } }}</p>
+
+  <ul class="kpis">
+    <li class="card">
+      <span class="kpi-value">{{ s.posts.published }}</span>
+      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_POSTS' | translate }}</span>
+      <span class="muted">{{ 'ADMIN.DASHBOARD.KPI_DRAFTS' | translate: { count: s.posts.drafts } }}</span>
+    </li>
+    <li class="card">
+      <span class="kpi-value">{{ s.species.byPublication.PUBLISHED }}</span>
+      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_SPECIES' | translate }}</span>
+      <span class="muted">{{ 'ADMIN.DASHBOARD.KPI_SPECIES_SUB' | translate: { reviewed: s.species.byPublication.REVIEWED, drafts: s.species.byPublication.DRAFT } }}</span>
+    </li>
+    <li class="card" [class.attention]="s.reports.pending > 0">
+      <span class="kpi-value">{{ s.reports.pending }}</span>
+      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_REPORTS' | translate }}</span>
+      <a [routerLink]="'/admin/reports' | localize">{{ 'ADMIN.DASHBOARD.SEE_REPORTS' | translate }}</a>
+    </li>
+    <li class="card">
+      <span class="kpi-value">{{ s.species.needsReview.length }}</span>
+      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_STALE' | translate }}</span>
+      <span class="muted">{{ 'ADMIN.DASHBOARD.KPI_STALE_SUB' | translate: { months: s.species.staleReviewMonths } }}</span>
+    </li>
+  </ul>
+
+  <div class="grid">
+    <section aria-labelledby="h-cat">
+      <h2 id="h-cat">{{ 'ADMIN.DASHBOARD.BY_CATEGORY' | translate }}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.CATEGORY' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.PUBLISHED' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.DRAFTS' | translate }}</th>
+              <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of s.posts.byCategory; track c.categoryId) {
+              <tr>
+                <td>{{ c.category }}</td>
+                <td>{{ c.published }}</td>
+                <td>{{ c.drafts }}</td>
+                <td class="bar-cell" aria-hidden="true">
+                  <span class="bar" [style.width.%]="bar(c.published + c.drafts, totals(s.posts.byCategory))"></span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-read">
+      <h2 id="h-read">{{ 'ADMIN.DASHBOARD.MOST_READ' | translate }}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.ARTICLE' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of s.posts.mostRead; track p.id) {
+              <tr>
+                <td><a [routerLink]="('/articles/' + p.slug) | localize">{{ p.title }}</a></td>
+                <td>{{ p.views }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="2" class="muted">{{ 'ADMIN.NO_DATA' | translate }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-family">
+      <h2 id="h-family">{{ 'ADMIN.DASHBOARD.BY_FAMILY' | translate }}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.FAMILY' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.SPECIES' | translate }}</th>
+              <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of s.species.byFamily; track f.slug) {
+              <tr>
+                <td>{{ f.name }}</td>
+                <td>{{ f.count }}</td>
+                <td class="bar-cell" aria-hidden="true">
+                  <span class="bar" [style.width.%]="bar(f.count, counts(s.species.byFamily))"></span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-biome">
+      <h2 id="h-biome">{{ 'ADMIN.DASHBOARD.BY_BIOME' | translate }}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.BIOME' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.SPECIES' | translate }}</th>
+              <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (b of s.species.byBiome; track b.slug) {
+              <tr>
+                <td>{{ b.name }}</td>
+                <td>{{ b.count }}</td>
+                <td class="bar-cell" aria-hidden="true">
+                  <span class="bar" [style.width.%]="bar(b.count, counts(s.species.byBiome))"></span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-builder">
+    <h2 id="h-builder">{{ 'ADMIN.DASHBOARD.BUILDER_TITLE' | translate }}</h2>
+    <p class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_NOTE' | translate: { days: s.builder.periodDays } }}</p>
+    <ul class="kpis">
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.last30.started }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_STARTED' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_TOTAL' | translate: { total: s.builder.total.started } }}</span>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.last30.completed }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_COMPLETED' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_TOTAL' | translate: { total: s.builder.total.completed } }}</span>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.completionRate === null ? '—' : s.builder.completionRate + '%' }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_RATE' | translate }}</span>
+        @if (s.builder.completionRate === null) {
+          <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_NO_RATE' | translate }}</span>
+        }
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.builder.last30.pdfs }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.BUILDER_PDFS' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_TOTAL' | translate: { total: s.builder.total.pdfs } }}</span>
+      </li>
+    </ul>
+
+    <div class="grid">
+      <section aria-labelledby="h-top-biomes">
+        <h3 id="h-top-biomes">{{ 'ADMIN.DASHBOARD.BUILDER_TOP_BIOMES' | translate }}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.BIOME' | translate }}</th>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.BUILDER_PROJECTS' | translate }}</th>
+                <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (b of s.builder.topBiomes; track b.slug) {
+                <tr>
+                  <td>{{ b.name }}</td>
+                  <td>{{ b.count }}</td>
+                  <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(b.count, counts(s.builder.topBiomes))"></span></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="muted">{{ 'ADMIN.NO_DATA' | translate }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-top-species">
+        <h3 id="h-top-species">{{ 'ADMIN.DASHBOARD.BUILDER_TOP_SPECIES' | translate }}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.SPECIES_ONE' | translate }}</th>
+                <th scope="col">{{ 'ADMIN.DASHBOARD.BUILDER_PROJECTS' | translate }}</th>
+                <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (sp of s.builder.topSpecies; track sp.slug) {
+                <tr>
+                  <td>{{ sp.name }}</td>
+                  <td>{{ sp.count }}</td>
+                  <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(sp.count, counts(s.builder.topSpecies))"></span></td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="muted">{{ 'ADMIN.NO_DATA' | translate }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-reports">
+    <h2 id="h-reports">{{ 'ADMIN.DASHBOARD.LATEST_REPORTS' | translate }}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.DATE' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.ABOUT' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.MESSAGE' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.STATUS' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of s.reports.latest; track r.id) {
+            <tr>
+              <td>{{ r.createdAt | localDate: 'mediumDate' }}</td>
+              <td>{{ 'ADMIN.REPORT_TARGET.' + r.targetType | translate }}: {{ r.targetTitle || r.targetSlug }}</td>
+              <td class="msg">{{ r.message }}</td>
+              <td><span class="badge">{{ 'ADMIN.REPORT_STATUS.' + r.status | translate }}</span></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="muted">{{ 'ADMIN.DASHBOARD.NO_REPORTS' | translate }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (s.species.needsReview.length) {
+    <section aria-labelledby="h-stale">
+      <h2 id="h-stale">{{ 'ADMIN.DASHBOARD.TO_REVIEW' | translate }}</h2>
+      <ul class="stale">
+        @for (sp of s.species.needsReview; track sp.id) {
+          <li>
+            <a [routerLink]="('/admin/catalog/species/' + sp.slug) | localize">{{ sp.name }}</a>
+            <span class="muted">
+              —
+              @if (sp.lastReviewedAt) {
+                {{ 'ADMIN.DASHBOARD.REVIEWED_ON' | translate: { date: (sp.lastReviewedAt | localDate: 'mediumDate') } }}
+              } @else {
+                {{ 'ADMIN.DASHBOARD.NEVER_REVIEWED' | translate }}
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+}

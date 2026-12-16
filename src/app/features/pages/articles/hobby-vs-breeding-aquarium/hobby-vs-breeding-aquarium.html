@@ -1,0 +1,257 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    For beginners, "aquarium" almost always means a beautiful tank at home. But there is another, very different use:
+                    <strong>breeding fish</strong>, either to keep a species going or to sell. The purpose changes the equipment,
+                    the space, the routine and even the legal obligations.
+                </p>
+                <p>
+                    In this guide you will understand what changes between a hobby aquarium and a breeding set-up, and why Blue Fox
+                    starts with the hobby.
+                </p>
+            </section>
+
+            <section>
+                <h2>Hobby: The Aquarium as an Environment</h2>
+                <p>
+                    In a hobby aquarium the goal is a stable, beautiful ecosystem with healthy fish and, at most, the occasional
+                    spawning. The focus is on balance: filtration, <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water changes</a>,
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">compatibility between species</a>
+                    and decoration.
+                </p>
+
+                <h2>Breeding: The Aquarium as a Fish "Factory"</h2>
+                <p>
+                    In breeding, the goal is to produce fry in quantity and of good quality. The aquarium stops being scenery and
+                    becomes a <strong>management structure</strong>: several tanks, separate breeders, nurseries and a much more
+                    intense feeding and cleaning routine. When breeding is for sale, costs, markets and regulations come in too.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Point</th>
+                                <th scope="col">Hobby</th>
+                                <th scope="col">Breeding</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Goal</strong></td>
+                                <td>A beautiful, healthy environment</td>
+                                <td>Producing fry and adult fish</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Structure</strong></td>
+                                <td>1 main aquarium (plus a quarantine tank, if possible)</td>
+                                <td>Several tanks: breeders, nursery, grow-out</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Looks</strong></td>
+                                <td>Important</td>
+                                <td>Secondary: simple, easy-to-clean tanks</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Routine</strong></td>
+                                <td>Light daily, weekly water change</td>
+                                <td>Several times a day: feeding, cleaning and sorting</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Materials</strong></td>
+                                <td>Glass is the most common</td>
+                                <td>Glass, polyethylene and others, for cost and practicality</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cost and risk</strong></td>
+                                <td>Moderate</td>
+                                <td>Higher; disease can reach the whole stock</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">General references; small-scale hobby breeding sits between the two extremes.</p>
+            </section>
+
+            <section>
+                <h2>What Changes in Equipment and Space</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Filtration:</strong> in breeding, the <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">sponge filter</a>
+                        is widely used in nurseries because it does not suck up fry.</li>
+                    <li><strong>Materials:</strong> polyethylene boxes and simple tanks are common, as in the
+                        <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing an aquarium</a>.
+                        Shape matters less than ease of handling.</li>
+                    <li><strong>Quarantine:</strong> important for any purpose; indispensable in breeding.</li>
+                    <li><strong>Space:</strong> breeding takes much more room, with larger volumes of water and circulation.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Breeding for sale is not just setting up tanks.</strong> Depending on where you live and the
+                        species, there may be registration, health and environmental licensing requirements. Check with the
+                        competent authorities and with experienced breeders before investing.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Why Start With the Hobby?</h2>
+                <p>
+                    Almost every good breeding operation grows out of a well-run hobby. Keeping a stable aquarium for a few months
+                    teaches you to look after the water, recognise disease and understand species behaviour, which is exactly what
+                    breeding demands on a larger scale. That is why Blue Fox's initial scope is the hobby aquarium, with breeding
+                    and selling left for a future stage of the project.
+                </p>
+                <p>
+                    If you already know you want to breed, start small: choose a species that is known to breed easily, keep a pair
+                    in a dedicated tank and learn the handling before scaling up.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Hobby and breeding share the foundation (stable water, filtration and care) but have different goals and
+                    structures. Understanding the difference keeps you from building a tank that does not fit what you want.
+                </p>
+                <p>
+                    The foundation of both is the same: the aquarium must be cycled. See the
+                    <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    Para quem está começando, "aquário" quase sempre significa um tanque bonito em casa. Mas existe outro uso, bem
+                    diferente: <strong>criar peixes</strong>, seja para manter uma espécie, seja para vender. A finalidade muda o
+                    equipamento, o espaço, a rotina e até as obrigações legais.
+                </p>
+                <p>
+                    Neste guia, você vai entender o que muda entre o aquário de hobby e o de criação, e por que o Blue Fox começa
+                    pelo hobby.
+                </p>
+            </section>
+
+            <section>
+                <h2>Hobby: o aquário como ambiente</h2>
+                <p>
+                    No aquário de hobby, o objetivo é um ecossistema estável e bonito, com peixes saudáveis e, no máximo, algumas
+                    reproduções ocasionais. O foco está no equilíbrio: filtragem, <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">TPAs</a>,
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">compatibilidade entre espécies</a>
+                    e decoração.
+                </p>
+
+                <h2>Criação: o aquário como "fábrica" de peixes</h2>
+                <p>
+                    Na criação, o objetivo é produzir filhotes (alevinos) em quantidade e com qualidade. O aquário deixa de ser
+                    cenário e vira uma <strong>estrutura de manejo</strong>: vários tanques, reprodutores separados, berçários
+                    e rotina de alimentação e limpeza muito mais intensa. Quando a criação é para venda, entram também custos,
+                    mercado e regras.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ponto</th>
+                                <th scope="col">Hobby</th>
+                                <th scope="col">Criação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Objetivo</strong></td>
+                                <td>Ambiente bonito e saudável</td>
+                                <td>Produzir alevinos e peixes adultos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estrutura</strong></td>
+                                <td>1 aquário principal (mais um de quarentena, se possível)</td>
+                                <td>Vários tanques: reprodutores, berçário, crescimento</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estética</strong></td>
+                                <td>Importante</td>
+                                <td>Secundária: tanques simples e fáceis de limpar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rotina</strong></td>
+                                <td>Diária leve, TPA semanal</td>
+                                <td>Várias vezes ao dia: alimentação, limpeza e triagem</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Materiais</strong></td>
+                                <td>Vidro costuma ser o mais usado</td>
+                                <td>Vidro, polietileno e outros, pelo custo e pela praticidade</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Custo e risco</strong></td>
+                                <td>Moderados</td>
+                                <td>Maiores; doenças podem atingir todo o plantel</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referências gerais; a criação em pequena escala, por hobby, fica entre os dois extremos.</p>
+            </section>
+
+            <section>
+                <h2>O que muda no equipamento e no espaço</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Filtragem:</strong> na criação, o <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro de esponja</a>
+                        é muito usado nos berçários, porque não suga os filhotes.</li>
+                    <li><strong>Materiais:</strong> caixas de polietileno e tanques simples são comuns, como no
+                        <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de escolha do aquário</a>.
+                        O formato importa menos que a facilidade de manejo.</li>
+                    <li><strong>Quarentena:</strong> em qualquer finalidade ela é importante; na criação, é indispensável.</li>
+                    <li><strong>Espaço:</strong> a criação ocupa muito mais área, com água e circulação em volume maior.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Criar para vender não é só montar tanques.</strong> Dependendo do local e da espécie, podem existir
+                        exigências de registro, de sanidade e de licença ambiental. Informe-se com os órgãos competentes e com
+                        criadores experientes antes de investir.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Por que começar pelo hobby?</h2>
+                <p>
+                    Quase toda criação boa nasce de um hobby bem feito. Manter um aquário estável por alguns meses ensina a
+                    cuidar da água, a reconhecer doenças e a entender o comportamento das espécies, que é justamente o que a
+                    criação exige em escala maior. Por isso, o escopo inicial do Blue Fox é o aquário de hobby, e a criação e a
+                    venda ficam para uma etapa futura do projeto.
+                </p>
+                <p>
+                    Se você já sabe que quer criar, vale começar pequeno: escolha uma espécie de reprodução comprovadamente
+                    simples, mantenha um casal em um tanque dedicado e aprenda o manejo antes de ampliar.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    Hobby e criação compartilham a base (água estável, filtragem e cuidado), mas têm objetivos e estruturas
+                    diferentes. Entender essa diferença evita montar um tanque inadequado ao que você quer.
+                </p>
+                <p>
+                    A base de qualquer um dos dois é a mesma: o aquário precisa estar ciclado. Veja o
+                    <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

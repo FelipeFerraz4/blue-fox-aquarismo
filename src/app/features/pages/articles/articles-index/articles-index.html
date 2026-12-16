@@ -1,0 +1,37 @@
+<section class="index-page">
+  <div class="content">
+    <h1>{{ 'ARTICLES_INDEX.TITLE' | translate }}</h1>
+    <p class="lead">{{ 'ARTICLES_INDEX.LEAD' | translate }}</p>
+
+    @if (features.isOn('catalog')) {
+      <p class="catalog-link">
+        <a [routerLink]="'/fish' | localize">{{ 'ARTICLES_INDEX.CATALOG_LINK' | translate }}</a>
+      </p>
+    }
+
+    <p class="state" role="status" aria-live="polite">
+      @if (loading()) {
+        {{ 'ARTICLES_INDEX.LOADING' | translate }}
+      } @else if (failed()) {
+        {{ 'ARTICLES_INDEX.ERROR' | translate }}
+      } @else if (groups().length === 0) {
+        {{ 'ARTICLES_INDEX.EMPTY' | translate }}
+      }
+    </p>
+
+    @for (g of groups(); track g.category) {
+      <section class="group" [attr.aria-labelledby]="'cat-' + $index">
+        <h2 [id]="'cat-' + $index">{{ g.category }}</h2>
+        <ul class="list">
+          @for (p of g.posts; track p.id) {
+            <li>
+              <h3><a [routerLink]="'/articles/' + p.slug | localize">{{ p.title }}</a></h3>
+              <p class="desc">{{ p.description }}</p>
+              <p class="meta">{{ p.readingTime }}</p>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</section>

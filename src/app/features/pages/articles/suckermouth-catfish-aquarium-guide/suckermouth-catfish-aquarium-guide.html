@@ -1,0 +1,156 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        “I need a pleco to clean the glass.” It is one of the most common phrases in shops, and one of the most problematic: the fish grows, starves or overwhelms the tank with waste.
+    </p>
+            <p>
+        In this guide you will learn about <strong>suckermouth catfishes</strong> (family Loricariidae), the difference between plecos and otocinclus, what they eat and what to really expect from them.
+    </p>
+        </section>
+
+        <section>
+            <h2>What Are Suckermouth Catfishes?</h2>
+            <p>
+        Catfish with a <strong>sucker-shaped mouth</strong> with which they scrape algae and biofilm from surfaces. They are the largest catfish family, with hundreds of species of very different sizes: from otocinclus a few centimetres long to plecos over 30 cm that need huge tanks.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Size is the trap.</strong> A 5 cm pleco at the shop can become a fish of 30 cm or more. Ask (and check on the profile) for the adult size before buying and plan the tank volume for it (<a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">aquarium sizes</a>).</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Otocinclus</h2>
+            <p>
+        Small, peaceful and herbivorous, the otocinclus is great for keeping algae and biofilm in check in planted tanks, but it is <strong>delicate</strong>: many arrive weakened from capture and starve in new tanks with no biofilm to graze.
+    </p>
+            <ul class="article-list bullets">
+                <li>Only in a mature tank, months after cycling (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>).</li>
+                <li>In a group, as on the species profile.</li>
+                <li>With supplementary food: vegetable wafers and blanched vegetables (courgette, cucumber).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Bristlenose Pleco (Ancistrus)</h2>
+            <p>
+        One of the smallest plecos and so the best suited to home tanks. It eats algae and wood but needs supplementary food such as vegetable wafers. Males have tentacles on the snout and defend a cave; breeding is easy, with the father guarding the eggs.
+    </p>
+            <ul class="article-list bullets">
+                <li>Provide driftwood and caves.</li>
+                <li>Avoid two males in the same small tank.</li>
+                <li>It does not live on algae alone: clean glass does not mean a fed fish.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Which to Choose</h2>
+            <p>
+        For medium community tanks, the bristlenose. For mature planted tanks, otocinclus in a group. <strong>Avoid</strong> unidentified “common” shop plecos, because they can reach a size that does not fit the tank. See the options in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">suckermouth catfish list</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>I know the fish’s adult size and the tank can hold it.</li>
+                <li>The tank is mature and has algae and biofilm.</li>
+                <li>I give vegetable supplements.</li>
+                <li>I have driftwood and caves for plecos.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Suckermouth catfishes help maintain the tank, but they do not replace cleaning or feeding. The secret is to choose the species by adult size and by how mature the tank is.
+    </p>
+            <p>
+        See the profiles in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">suckermouth catfish list</a> and the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        "Preciso de um cascudo para limpar o vidro." É uma das frases que mais se ouve nas lojas, e uma das que mais causam problemas: o peixe cresce, passa fome ou sufoca o aquário de sujeira.
+    </p>
+            <p>
+        Neste guia, você vai entender os <strong>loricarídeos</strong> (família Loricariidae), a diferença entre cascudos e otocinclos, o que comem e o que esperar deles de verdade.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que são os loricarídeos</h2>
+            <p>
+        São bagres com a boca em forma de <strong>ventosa</strong>, com a qual raspam algas e biofilme de superfícies. São a maior família de bagres, com centenas de espécies de tamanhos muito diferentes: de otocinclos de poucos centímetros a cascudos que passam de 30 cm e precisam de aquários enormes.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>O tamanho é a armadilha.</strong> Um cascudo de 5 cm na loja pode virar um peixe de 30 cm ou mais. Pergunte (e confira na ficha) o tamanho adulto antes de comprar e planeje o volume do aquário para ele (<a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">tamanhos de aquário</a>).</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Otocinclo</h2>
+            <p>
+        Pequeno, pacífico e herbívoro, o otocinclo é ótimo para manter algas e biofilme sob controle em aquários plantados, mas é <strong>delicado</strong>: muitos chegam debilitados da captura e morrem de fome em aquários novos, sem biofilme para raspar.
+    </p>
+            <ul class="article-list bullets">
+                <li>Só em aquário maduro, com meses de ciclagem (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>).</li>
+                <li>Em grupo, como indicado na ficha da espécie.</li>
+                <li>Com alimento complementar: pastilhas vegetais e legumes escaldados (abobrinha, pepino).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Ancistrus (cascudo-de-antenas)</h2>
+            <p>
+        Fica entre os menores cascudos e, por isso, é o mais indicado para aquários domésticos. Come algas e madeira, mas precisa de alimento complementar, como pastilhas vegetais. Os machos têm tentáculos no focinho e defendem uma toca; a reprodução é fácil, com os pais cuidando dos ovos.
+    </p>
+            <ul class="article-list bullets">
+                <li>Ofereça troncos e tocas.</li>
+                <li>Evite dois machos no mesmo aquário pequeno.</li>
+                <li>Não depende só de algas: o vidro limpo não é garantia de peixe alimentado.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Quem escolher</h2>
+            <p>
+        Para aquários comunitários de tamanho médio, o ancistrus. Para aquários plantados maduros, o otocinclo em grupo. <strong>Evite</strong> cascudos "comuns" de loja sem identificação, porque podem chegar a um tamanho incompatível com o aquário. Veja as opções na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">lista de loricarídeos</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Sei o tamanho adulto do peixe e o aquário comporta.</li>
+                <li>O aquário é maduro e tem algas e biofilme.</li>
+                <li>Dou alimento complementar vegetal.</li>
+                <li>Tenho troncos e tocas para os cascudos.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Os loricarídeos ajudam a manter o aquário, mas não substituem a limpeza nem a alimentação. O segredo é escolher a espécie pelo tamanho adulto e pela maturidade do aquário.
+    </p>
+            <p>
+        Veja as fichas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">lista de loricarídeos</a> e as demais <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

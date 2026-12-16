@@ -1,0 +1,320 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    The Amazon basin is the origin of many of the most loved fish in fishkeeping: neon tetras, cardinals,
+                    corydoras, angelfish and many more. Building an Amazon-inspired aquarium means reproducing the soft water, the
+                    light filtered by the forest and the bottom covered in leaves and branches where these fish live.
+                </p>
+                <p>
+                    In this guide you will understand what the environment is like, how to set up the aquarium (water,
+                    decoration, plants and equipment), which fish to choose and what to avoid.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Is the Amazon Like?</h2>
+                <p>
+                    Amazon rivers and forest streams come in two main looks. In <strong>blackwater</strong>, stained brown by
+                    tannins from decomposing leaves, the pH is very acidic and the water very soft. In <strong>clearwater</strong>,
+                    the pH is less acidic and the water a little less soft. In both, the flow is weak near the banks and light
+                    arrives filtered through the tree canopy.
+                </p>
+
+                <h2>Biome Parameters</h2>
+                <p>
+                    Water is what weighs most. The table below comes from the Blue Fox catalogue, and the general reference chart
+                    is in the
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>.
+                </p>
+
+                <app-biome-data slug="amazonia" />
+            </section>
+
+            <section>
+                <h2>Setting Up the Amazon Aquarium</h2>
+
+                <section>
+                    <h3>Water</h3>
+                    <p>
+                        If your tap water is hard, the safest option is to choose captive-bred species, which adapt better to
+                        higher values, and to avoid correcting pH with products, because swings hurt more than a pH slightly outside
+                        the range. For wild-caught fish (such as the cardinal), it is worth mixing reverse osmosis water with tap
+                        water to soften it.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Bottom and decoration</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Substrate:</strong> fine, light sand, which imitates river beds and protects corydoras'
+                            barbels.</li>
+                        <li><strong>Driftwood and roots:</strong> create shelter and release tannins, which slightly darken the
+                            water.</li>
+                        <li><strong>Dry leaves:</strong> Indian almond (catappa) and other tree leaves are typical. They host
+                            microorganisms that feed fry and have a protective effect.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Plants and light</h3>
+                    <p>
+                        Light in the Amazon is filtered, and the aquarium follows that with <strong>floating plants</strong> that
+                        shade the surface. On the bottom, plants that tolerate low light work well, such as Anubias, Java fern and
+                        Cryptocoryne, attached or planted in a
+                        <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech</a>
+                        set-up. See the
+                        <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquatic plants guide</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Equipment</h3>
+                    <p>
+                        A filter with <strong>gentle flow</strong> (sponge, adjusted canister or diffused outlet), a heater with
+                        thermostat and low to medium intensity lighting. The
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filter guide</a>
+                        helps you choose.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Typical Fish</h2>
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Fish</th>
+                                <th scope="col">Layer</th>
+                                <th scope="col">Minimum group</th>
+                                <th scope="col">Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Neon tetra</strong><br><em>Paracheirodon innesi</em></td>
+                                <td>Middle</td>
+                                <td>6 to 10</td>
+                                <td>Peaceful; see the <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetra guide</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cardinal tetra</strong><br><em>Paracheirodon axelrodi</em></td>
+                                <td>Middle</td>
+                                <td>6 to 10</td>
+                                <td>More sensitive; prefers soft, acidic water</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Corydoras</strong><br><em>Corydoras</em></td>
+                                <td>Bottom</td>
+                                <td>6</td>
+                                <td>Peaceful, live in groups</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Angelfish</strong><br><em>Pterophyllum</em></td>
+                                <td>Middle</td>
+                                <td>1 to 2 (or a group, in a large tank)</td>
+                                <td>Grows large and eats small fish; needs a tall, large aquarium</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">General references; confirm the species and adult size with the seller. When
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">putting together a community tank</a>,
+                    add up adult sizes before mixing.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Careful with mixing.</strong> An adult angelfish eats small tetras such as the Neon. In an Amazon
+                        aquarium with tetras, choose one or the other.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Common Mistakes</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Too much light:</strong> the Amazon is shaded; strong light leads to algae.</li>
+                    <li><strong>Correcting the water with products every day:</strong> prefer stability to a perfect value.</li>
+                    <li><strong>Too few fish:</strong> tetras and corydoras need a group.</li>
+                    <li><strong>Skipping the cycle:</strong> sensitive fish such as the Cardinal do not forgive it. See the
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    The Amazon aquarium combines soft water, shade, driftwood and leaves with peaceful schooling fish. It is a
+                    welcoming biome for beginners, as long as the water is stable and the aquarium already cycled.
+                </p>
+                <p>
+                    Want to compare with other environments? See the
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    A bacia amazônica é a origem de boa parte dos peixes mais queridos do aquarismo: tetras-neon, cardinais,
+                    coridoras, acarás-bandeira e muitos outros. Montar um aquário inspirado na Amazônia significa reproduzir a água
+                    macia, a luz filtrada pela mata e o fundo coberto de folhas e galhos onde esses peixes vivem.
+                </p>
+                <p>
+                    Neste guia, você vai entender como é o ambiente, como montar o aquário (água, decoração, plantas e
+                    equipamento), quais peixes escolher e o que evitar.
+                </p>
+            </section>
+
+            <section>
+                <h2>Como é a Amazônia?</h2>
+                <p>
+                    Os rios e igarapés amazônicos têm duas aparências principais. Na <strong>água preta</strong>, tingida de marrom
+                    pelos taninos das folhas em decomposição, o pH é bem ácido e a água, muito macia. Na <strong>água clara</strong>,
+                    o pH é menos ácido e a água, um pouco menos macia. Em ambos, a correnteza é fraca nas margens e a luz chega
+                    filtrada pela copa das árvores.
+                </p>
+
+                <h2>Parâmetros do bioma</h2>
+                <p>
+                    A água é o ponto que mais pesa. A tabela abaixo vem do catálogo do Blue Fox, e o quadro de referência geral fica
+                    no <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>.
+                </p>
+
+                <app-biome-data slug="amazonia" />
+            </section>
+
+            <section>
+                <h2>Montando o aquário amazônico</h2>
+
+                <section>
+                    <h3>Água</h3>
+                    <p>
+                        Se a água da sua torneira é dura, a opção mais segura é escolher espécies criadas em cativeiro, que se adaptam
+                        melhor a valores mais altos, e evitar corrigir o pH com produtos, porque as oscilações machucam mais do que
+                        um pH levemente fora da faixa. Para peixes capturados na natureza (como o cardinal), vale usar uma mistura de
+                        água de osmose reversa com água da torneira para suavizar a água.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Fundo e decoração</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Substrato:</strong> areia fina e clara, que imita o leito dos rios e protege as barbelas das
+                            coridoras.</li>
+                        <li><strong>Troncos e raízes:</strong> criam abrigo e liberam taninos, que escurecem levemente a água.</li>
+                        <li><strong>Folhas secas:</strong> as folhas de amendoeira (catappa) e de outras árvores são típicas. Elas
+                            abrigam microrganismos que servem de alimento para filhotes e têm ação protetora.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Plantas e luz</h3>
+                    <p>
+                        A luz na Amazônia é filtrada, e o aquário acompanha isso com <strong>plantas flutuantes</strong> que
+                        sombreiam a superfície. No fundo, plantas tolerantes à pouca luz funcionam bem, como Anubias, samambaia-java
+                        e Cryptocoryne, presas ou plantadas em um modelo
+                        <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech</a>.
+                        Veja o
+                        <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de plantas aquáticas</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Equipamento</h3>
+                    <p>
+                        Filtro com <strong>fluxo suave</strong> (espuma, canister regulado ou saída difusa), aquecedor com
+                        termostato e luminária de baixa a média intensidade. O
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guia do filtro</a>
+                        ajuda a escolher.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Peixes típicos</h2>
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Peixe</th>
+                                <th scope="col">Camada</th>
+                                <th scope="col">Grupo mínimo</th>
+                                <th scope="col">Observação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tetra-neon</strong><br><em>Paracheirodon innesi</em></td>
+                                <td>Meio</td>
+                                <td>6 a 10</td>
+                                <td>Pacífico; veja o <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos tetras</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cardinal</strong><br><em>Paracheirodon axelrodi</em></td>
+                                <td>Meio</td>
+                                <td>6 a 10</td>
+                                <td>Mais sensível; prefere água macia e ácida</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coridoras</strong><br><em>Corydoras</em></td>
+                                <td>Fundo</td>
+                                <td>6</td>
+                                <td>Pacíficas, vivem em grupo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acará-bandeira</strong><br><em>Pterophyllum</em></td>
+                                <td>Meio</td>
+                                <td>1 a 2 (ou grupo, em tanque grande)</td>
+                                <td>Cresce e come peixes pequenos; exige aquário alto e grande</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referências gerais; confirme a espécie e o tamanho adulto com o fornecedor. Na
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">montagem do comunitário</a>,
+                    some o tamanho adulto antes de misturar.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Cuidado com a mistura.</strong> Um Acará-bandeira adulto come tetras pequenos como o Neon. Em um
+                        aquário amazônico com tetras, escolha um dos dois.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Erros comuns</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Luz demais:</strong> a Amazônia é sombreada; luz forte leva a algas.</li>
+                    <li><strong>Corrigir a água com produtos todo dia:</strong> prefira estabilidade a um valor perfeito.</li>
+                    <li><strong>Peixes poucos:</strong> tetras e coridoras precisam de grupo.</li>
+                    <li><strong>Pular a ciclagem:</strong> peixes sensíveis como o Cardinal não perdoam. Veja o
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    O aquário amazônico combina água macia, sombra, troncos e folhas com peixes pacíficos de cardume. É um bioma
+                    acolhedor para quem está começando, desde que a água esteja estável e o aquário já ciclado.
+                </p>
+                <p>
+                    Quer comparar com outros ambientes? Veja o
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

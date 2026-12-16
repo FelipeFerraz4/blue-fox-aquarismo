@@ -1,0 +1,154 @@
+<section class="fish-page">
+  <div class="content">
+    @if (loading()) {
+      <p role="status">{{ 'FISH.LOADING' | translate }}</p>
+    } @else if (species(); as s) {
+      <nav class="crumbs" [attr.aria-label]="'FISH.BREADCRUMB' | translate">
+        <a [routerLink]="'/fish' | localize">{{ 'FISH.TITLE' | translate }}</a>
+        @if (s.family) {
+          <span aria-hidden="true">/</span>
+          <a [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">{{ s.family.name }}</a>
+        }
+      </nav>
+
+      <article [attr.lang]="s.locale">
+        <header>
+          <h1>{{ s.commonName }}</h1>
+          <p class="scientific"><em>{{ s.scientificName }}</em></p>
+          @if (s.otherNames.length) {
+            <p class="other">{{ 'FISH.OTHER_NAMES' | translate }}: {{ s.otherNames.join(', ') }}</p>
+          }
+        </header>
+
+        @if (s.imageUrl) {
+          <figure class="figure">
+            <img class="photo" [srcset]="s.imageUrl | imageSrcset" sizes="(max-width: 900px) 92vw, 800px" [src]="s.imageUrl" fetchpriority="high" [alt]="'FISH.IMAGE_ALT' | translate: { name: s.commonName }" width="1080" height="600" />
+            <figcaption>{{ 'FISH.IMAGE_NOTE' | translate }}</figcaption>
+          </figure>
+        }
+
+        <p class="description">{{ s.description }}</p>
+        @if (s.careNotes) {
+          <aside class="care" [attr.aria-label]="'FISH.CARE' | translate">
+            <h2>{{ 'FISH.CARE' | translate }}</h2>
+            <p>{{ s.careNotes }}</p>
+          </aside>
+        }
+
+        <h2>{{ 'FISH.DATA_TITLE' | translate }}</h2>
+        <div class="table-container">
+          <table class="comparison-table">
+            <caption class="sr-only">{{ 'FISH.DATA_CAPTION' | translate: { name: s.commonName } }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'FISH.PARAMETER' | translate }}</th>
+                <th scope="col">{{ 'FISH.VALUE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (s.region) {
+                <tr><th scope="row">{{ 'FISH.REGION' | translate }}</th><td>{{ s.region }}</td></tr>
+              }
+              <tr><th scope="row">{{ 'FISH.SIZE' | translate }}</th><td>{{ s.adultSizeCm }} cm</td></tr>
+              <tr><th scope="row">{{ 'FISH.TEMPERATURE' | translate }}</th><td>{{ s.tempMinC }} – {{ s.tempMaxC }} °C</td></tr>
+              <tr><th scope="row">pH</th><td>{{ s.phMin }} – {{ s.phMax }}</td></tr>
+              @if (s.ghMin !== null && s.ghMax !== null) {
+                <tr><th scope="row">{{ 'FISH.HARDNESS' | translate }}</th><td>{{ s.ghMin }} – {{ s.ghMax }} °dGH</td></tr>
+              }
+              <tr><th scope="row">{{ 'FISH.MIN_VOLUME' | translate }}</th><td>{{ s.minVolumeL }} L ({{ 'FISH.MIN_LENGTH' | translate: { cm: s.minTankLengthCm } }})</td></tr>
+              <tr>
+                <th scope="row">{{ 'FISH.GROUP' | translate }}</th>
+                <td>
+                  @if (s.minGroupSize > 1) {
+                    {{ 'FISH.GROUP_MIN' | translate: { count: s.minGroupSize } }}
+                  } @else {
+                    {{ 'FISH.GROUP_ALONE' | translate }}
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{{ 'FISH.TEMPERAMENT' | translate }}</th>
+                <td>
+                  @if (hasMaleDifference(s)) {
+                    {{ 'FISH.TEMPERAMENT_FEMALE' | translate: { value: 'FISH.TEMPERAMENT_VALUE.' + s.temperament | translate } }};
+                    {{ 'FISH.TEMPERAMENT_MALE' | translate: { value: 'FISH.TEMPERAMENT_VALUE.' + s.maleTemperament | translate } }}
+                  } @else {
+                    {{ 'FISH.TEMPERAMENT_VALUE.' + s.temperament | translate }}
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{{ 'FISH.LAYER' | translate }}</th>
+                <td>
+                  @for (l of s.layers; track l; let last = $last) {
+                    {{ 'FISH.LAYER_VALUE.' + l | translate }}@if (!last) {, }
+                  }
+                </td>
+              </tr>
+              <tr><th scope="row">{{ 'FISH.DIFFICULTY' | translate }}</th><td>{{ 'FISH.DIFFICULTY_VALUE.' + s.difficulty | translate }}</td></tr>
+              <tr><th scope="row">{{ 'FISH.DIET' | translate }}</th><td>{{ 'FISH.DIET_VALUE.' + s.diet | translate }}</td></tr>
+              <tr><th scope="row">{{ 'FISH.BREEDING' | translate }}</th><td>{{ 'FISH.BREEDING_VALUE.' + s.breeding | translate }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        @if (s.finNipper || s.longFinned || s.territorial || s.jumps || s.needsPlants || s.needsHiding || s.eatsPlants) {
+          <h2>{{ 'FISH.TRAITS_TITLE' | translate }}</h2>
+          <ul class="traits">
+            @if (s.finNipper) { <li>{{ 'FISH.TRAIT.FIN_NIPPER' | translate }}</li> }
+            @if (s.longFinned) { <li>{{ 'FISH.TRAIT.LONG_FINNED' | translate }}</li> }
+            @if (s.territorial) { <li>{{ 'FISH.TRAIT.TERRITORIAL' | translate }}</li> }
+            @if (s.jumps) { <li>{{ 'FISH.TRAIT.JUMPS' | translate }}</li> }
+            @if (s.needsPlants) { <li>{{ 'FISH.TRAIT.NEEDS_PLANTS' | translate }}</li> }
+            @if (s.needsHiding) { <li>{{ 'FISH.TRAIT.NEEDS_HIDING' | translate }}</li> }
+            @if (s.eatsPlants) { <li>{{ 'FISH.TRAIT.EATS_PLANTS' | translate }}</li> }
+          </ul>
+        }
+
+        @if (s.family || s.biomes.length) {
+          <h2>{{ 'FISH.RELATED_TITLE' | translate }}</h2>
+          <ul class="related">
+            @if (s.family) {
+              <li>
+                {{ 'FISH.FAMILY' | translate }}:
+                <a [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">{{ s.family.name }}</a>
+              </li>
+            }
+            @for (b of s.biomes; track b.id) {
+              <li>
+                {{ 'FISH.BIOME' | translate }}:
+                @if (articleOf(b.slug); as article) {
+                  <a [routerLink]="'/articles/' + article | localize">{{ b.name }}</a>
+                } @else {
+                  {{ b.name }}
+                }
+                (<a [routerLink]="'/fish' | localize" [queryParams]="{ biome: b.slug }">{{ 'FISH.SEE_BIOME_FISH' | translate }}</a>)
+              </li>
+            }
+          </ul>
+        }
+
+        <footer class="meta">
+          @if (s.lastReviewedAt) {
+            <p>{{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}</p>
+          }
+          @if (s.sources.length) {
+            <p>{{ 'FISH.SOURCES' | translate }}:</p>
+            <ul class="sources">
+              @for (url of s.sources; track url) {
+                <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
+              }
+            </ul>
+          }
+          <p class="disclaimer">{{ 'FISH.DISCLAIMER' | translate }}</p>
+        </footer>
+
+        <app-report-error targetType="SPECIES" [targetSlug]="s.slug" [targetTitle]="s.commonName" />
+      </article>
+    } @else if (notFound()) {
+      <h1>{{ 'FISH.NOT_FOUND_TITLE' | translate }}</h1>
+      <p>{{ 'FISH.NOT_FOUND_TEXT' | translate }}</p>
+      <p><a [routerLink]="'/fish' | localize">{{ 'FISH.BACK' | translate }}</a></p>
+    }
+  </div>
+</section>

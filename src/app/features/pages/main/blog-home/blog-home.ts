@@ -1,3 +1,6 @@
+import { TranslateService } from '@ngx-translate/core';
+import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectorRef,
@@ -5,8 +8,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   Inject,
   OnInit,
-  PLATFORM_ID
-} from '@angular/core';
+  PLATFORM_ID, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Post } from '../../../../shared/model/types/post';
 import { SeoService } from '../../../../core/services/seo/seo-service';
@@ -19,7 +21,7 @@ import { CarouselSlide } from '../../../../shared/model/types/carousel-slide';
 @Component({
   selector: 'app-blog-home',
   standalone: true,
-  imports: [
+  imports: [LocalizePipe, TranslatePipe, 
     CommonModule,
     RouterModule,
     LatestPosts,
@@ -31,12 +33,12 @@ import { CarouselSlide } from '../../../../shared/model/types/carousel-slide';
   styleUrl: './blog-home.scss',
 })
 export class BlogHome implements OnInit {
+  private readonly translate = inject(TranslateService);
 
   isBrowser: boolean;
 
   latest: Post[] = [];
   featuredPosts: Post[] = [];
-  lastPost: Post | undefined = undefined;
 
   constructor(
     private seo: SeoService,
@@ -47,44 +49,39 @@ export class BlogHome implements OnInit {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
+  /**
+   * Textos são chaves de tradução (HOME.SLIDE*). Os links antigos (/articles/guides, /montage, /tools)
+   * davam 404: os artigos ficam na busca, e as ferramentas ainda não existem (fase 9), então o 3º slide
+   * apresenta o projeto.
+   */
   slides: CarouselSlide[] = [
     {
       id: 1,
       image: 'assets/images/aquariums/aquarium5.webp',
-      title: 'Aprenda sobre Aquarismo',
-      description: 'Guias práticos e experiências reais.',
-      button: {
-        text: 'Ver Artigos',
-        link: '/articles/guides'
-      }
+      title: 'HOME.SLIDE1_TITLE',
+      description: 'HOME.SLIDE1_TEXT',
+      button: { text: 'HOME.SLIDE_SEE_ARTICLES', link: '/search' },
     },
     {
       id: 2,
       image: 'assets/images/aquariums/maintenance-aquarium.webp',
-      title: 'Monte seu Aquário com Segurança',
-      description: 'Evite erros comuns e cuide melhor dos peixes.',
-      button: {
-        text: 'Ver Artigos',
-        link: '/articles/montage'
-      }
+      title: 'HOME.SLIDE2_TITLE',
+      description: 'HOME.SLIDE2_TEXT',
+      button: { text: 'HOME.SLIDE_SEE_ARTICLES', link: '/search' },
     },
     {
       id: 3,
       image: 'assets/images/aquariums/learning-aquariums.webp',
-      title: 'Divirta-se com as Ferramentas Educativas sobre Aquarismo',
-      description: 'Aprenda de forma interativa.',
-      button: {
-        text: 'Ver Ferramentas',
-        link: '/articles/tools'
-      }
-    }
+      title: 'HOME.SLIDE3_TITLE',
+      description: 'HOME.SLIDE3_TEXT',
+      button: { text: 'HOME.SLIDE_KNOW_PROJECT', link: '/about' },
+    },
   ];
 
   ngOnInit(): void {
     this.setupSeo();
     this.loadFeaturedPost();
     this.loadLatestPosts();
-    this.loadLastPost();
   }
 
   loadFeaturedPost() {
@@ -111,22 +108,10 @@ export class BlogHome implements OnInit {
     });
   }
 
-  loadLastPost() {
-    this.postService.getLastPost().subscribe({
-      next: (post: Post) => {
-        this.lastPost = post;
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error('Error fetching last post', err);
-      }
-    });
-  }
-
   setupSeo() {
     this.seo.updateMetadata({
-      title: "Blue Fox Aquarismo",
-      description: "A Blue Fox Aquarismo é uma plataforma educacional criada para compartilhar conhecimento real e acessível sobre aquários, peixes e plantas aquáticas.",
+      title: this.translate.instant('META.HOME_TITLE'),
+      description: this.translate.instant('META.HOME_DESCRIPTION'),
       image: this.slides[0].image,
       url: `https://bluefoxaquarismo.space/`,
     });

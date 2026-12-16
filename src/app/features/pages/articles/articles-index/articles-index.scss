@@ -1,0 +1,73 @@
+.index-page {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem 4rem;
+  background: var(--bg-page);
+  color: var(--text);
+}
+
+.content {
+  width: 100%;
+  max-width: 52rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 2.25rem;
+  color: var(--accent);
+}
+
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  font-size: 1.4rem;
+  color: var(--text-strong);
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+a {
+  color: var(--link);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.catalog-link {
+  font-weight: 600;
+}
+
+.state {
+  min-height: 1.5rem;
+  color: var(--text-muted);
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desc {
+  margin: 0.25rem 0 0;
+  line-height: 1.6;
+}
+
+.meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,152 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Light shows off the fish, makes plants grow and, in excess, fills the tank with algae. Choosing lighting well is finding the balance between those three things.
+    </p>
+            <p>
+        In this guide you will learn what kind of light to use, how much power is reasonable, how many hours to leave it on and how light differs between a decorative and a planted tank.
+    </p>
+        </section>
+
+        <section>
+            <h2>LED Is the Standard</h2>
+            <p>
+        Today <strong>LED</strong> lights dominate: they use little energy, run cool, last for years and come in models for every size. Prefer models made for aquariums, with a proper lid or mount, and pick one with intensity control and a timer if possible.
+    </p>
+        </section>
+
+        <section>
+            <h2>How Much Power</h2>
+            <p>
+        For LED in a <strong>low-tech</strong> tank, a reference is <strong>0.25 to 0.5 watt per litre</strong>. It is only a starting point: what counts is the manufacturer’s luminous flux, the tank depth (the deeper, the less light reaches the bottom) and the plants you want to keep. Many manufacturers give the output in lumens: for low to medium light plants, roughly <strong>20 to 40 lumens per litre</strong> is a common reference. See <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech vs high tech</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Colour Temperature</h2>
+            <p>
+        Measured in kelvin (K), it defines whether the light is warmer or bluer. For planted tanks, something between <strong>5,500 and 7,000 K</strong> shows natural colours and suits plants. Very blue light enhances fish colour but does little for plants.
+    </p>
+        </section>
+
+        <section>
+            <h2>Photoperiod: How Many Hours</h2>
+            <ul class="article-list bullets">
+                <li><strong>Low-tech or decorative tank:</strong> 6 to 8 hours a day.</li>
+                <li><strong>Start with less</strong> (for example, 6 hours) and increase slowly, only if the plants ask for it.</li>
+                <li><strong>Use a timer.</strong> Irregular light is one of the most common causes of algae.</li>
+                <li>Floating plants shade the water and reduce the need for light (<a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plants guide</a>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Algae: the Sign Something Is Out of Balance</h2>
+            <p>
+        Algae appear when there is <strong>too much light for the plants and nutrients available</strong>. Before blaming the light, cut the hours, clean the filter, keep water changes up to date (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water change guide</a>) and check that the plants are healthy. In a decorative tank with no live plants, light is only to see the fish: less is more.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>The light is LED, made for aquariums.</li>
+                <li>The power is within the reference and the tank is not too deep for it.</li>
+                <li>I use a timer of 6 to 8 hours.</li>
+                <li>I started with little light and only increase if the plants ask.</li>
+                <li>The tank gets no direct sun from a window.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Good lighting is moderate and regular: a suitable LED, a timer and a number of hours the plants can use without feeding algae.
+    </p>
+            <p>
+        To choose plants, see the <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plants guide</a>, and for the whole equipment set, the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list by tank size</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        A luz mostra os peixes, faz as plantas crescer e, em excesso, enche o aquário de algas. Escolher bem a iluminação é achar o ponto entre essas três coisas.
+    </p>
+            <p>
+        Neste guia, você vai entender que tipo de luz usar, quanta potência é razoável, quantas horas deixar ligada e como a luz muda entre aquário decorativo e plantado.
+    </p>
+        </section>
+
+        <section>
+            <h2>LED é o padrão</h2>
+            <p>
+        Hoje, as luminárias de <strong>LED</strong> dominam: gastam pouca energia, esquentam pouco, duram anos e têm modelos para todos os tamanhos. Prefira modelos feitos para aquário, com tampa ou suporte adequado, e escolha um com controle de intensidade e timer, se possível.
+    </p>
+        </section>
+
+        <section>
+            <h2>Quanta potência</h2>
+            <p>
+        Para LED em aquário <strong>low tech</strong>, uma referência é de <strong>0,25 a 0,5 watt por litro</strong>. É só um ponto de partida: o que vale é o fluxo luminoso do fabricante, a altura do aquário (quanto mais fundo, menos luz chega ao fundo) e as plantas que você quer manter. Muitos fabricantes informam o fluxo em lúmens: para plantas de luz baixa a média, algo entre <strong>20 e 40 lúmens por litro</strong> é uma referência comum. Veja <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech × high tech</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Temperatura de cor</h2>
+            <p>
+        Medida em kelvin (K), define se a luz é mais amarelada ou azulada. Para aquários plantados, algo entre <strong>5.500 e 7.000 K</strong> mostra cores naturais e favorece as plantas. Luz muito azulada realça peixes, mas pouco ajuda as plantas.
+    </p>
+        </section>
+
+        <section>
+            <h2>Fotoperíodo: quantas horas</h2>
+            <ul class="article-list bullets">
+                <li><strong>Aquário low tech ou decorativo:</strong> de 6 a 8 horas por dia.</li>
+                <li><strong>Comece com menos</strong> (por exemplo, 6 horas) e aumente aos poucos, só se as plantas pedirem.</li>
+                <li><strong>Use um timer.</strong> Luz irregular é uma das causas mais comuns de algas.</li>
+                <li>Plantas flutuantes sombreiam a água e reduzem a necessidade de luz (<a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de plantas</a>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Algas: o sinal de que algo está desbalanceado</h2>
+            <p>
+        Algas aparecem quando há <strong>luz demais para as plantas e os nutrientes disponíveis</strong>. Antes de culpar a luminária, reduza as horas, limpe o filtro, faça as trocas de água em dia (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de TPA</a>) e confira se as plantas estão bem. Em aquário decorativo, sem plantas vivas, a luz serve só para ver os peixes: menos é mais.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>A luminária é de LED, própria para aquário.</li>
+                <li>A potência está na referência e o aquário não é muito fundo para ela.</li>
+                <li>Uso um timer de 6 a 8 horas.</li>
+                <li>Comecei com pouca luz e só aumento se as plantas pedirem.</li>
+                <li>O aquário não recebe sol direto da janela.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Boa iluminação é moderada e regular: LED adequado, timer e um número de horas que as plantas aguentam sem alimentar algas.
+    </p>
+            <p>
+        Para escolher as plantas, veja o <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de plantas</a>, e para o conjunto de equipamentos, o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras por tamanho</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

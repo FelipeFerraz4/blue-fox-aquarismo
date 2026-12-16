@@ -1,0 +1,319 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+            <section class="context">
+                <p>
+                    "Can these two live together?" is the question behind most failed community tanks. The answer is rarely
+                    "yes" or "no": it depends on water, temperament, size and behaviour, all at once.
+                </p>
+                <p>
+                    In this guide you will learn the six checks to run before adding a fish, how the Blue Fox rule turns them
+                    into <strong>compatible</strong>, <strong>attention</strong> or <strong>incompatible</strong>, and why that
+                    answer is a starting point, not a guarantee.
+                </p>
+            </section>
+
+            <section>
+                <h2>The Six Checks</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/fish/how-to-choose-compatible-fish.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Open the image at full size"><img src="assets/images/fish/how-to-choose-compatible-fish.webp"
+                        alt="Six numbered cards with the compatibility checks: water, temperament, size, fins, group and space; below them, the three possible results: compatible, attention and incompatible"
+                        width="1080" height="600" loading="lazy" /></a>
+                    <p class="image-caption">The six checks and the three possible results (the image labels are in Portuguese). <span class="zoom-hint">Tap or click the image to enlarge it.</span></p>
+                </div>
+
+                <h3>1. Water: temperature and pH</h3>
+                <p>
+                    Two species can only share a tank if their tolerated ranges <strong>overlap</strong>. If one needs 20 to
+                    24 °C and the other 26 to 30 °C, there is no temperature that suits both. If the overlap exists but is small,
+                    one of them will live at the edge of its comfort. The same goes for pH and hardness.
+                </p>
+
+                <h3>2. Temperament</h3>
+                <p>
+                    Peaceful, semi-aggressive and aggressive describe how a fish treats others. Peaceful and aggressive fish do
+                    not mix. A semi-aggressive fish can live with peaceful ones only if the tank is big, has hiding places and
+                    the peaceful fish are not shy or small.
+                </p>
+
+                <h3>3. Size</h3>
+                <p>
+                    Judge by adult size. As a rule of thumb, a fish that can fit another in its mouth eventually will: when
+                    one species is about <strong>three times larger</strong> than another, treat the smaller one as potential
+                    food. A juvenile angelfish and a neon get along; an adult angelfish and a neon may not.
+                </p>
+
+                <h3>4. Fin nippers and long fins</h3>
+                <p>
+                    Some fish nip the fins of slow, long-finned fish (bettas, male guppies, angelfish). Never combine the two
+                    groups, however compatible the water seems.
+                </p>
+
+                <h3>5. Group and behaviour</h3>
+                <p>
+                    Schooling fish need a group, usually 6 or more. Kept in ones and twos, they become shy or start chasing
+                    others. Species whose males fight each other (like the betta) need the opposite: only one male. Check the
+                    group size on each profile.
+                </p>
+
+                <h3>6. Space and level</h3>
+                <p>
+                    Fish that use the top, middle and bottom of the tank share space better. The tank must also meet the
+                    <strong>minimum volume and length</strong> of the most demanding species, not the average (see
+                    <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">aquarium sizes</a>).
+                </p>
+            </section>
+
+            <section>
+                <h2>How the Blue Fox Rule Reads the Result</h2>
+                <p>
+                    The rule used by the catalogue (and later by the tank-building tool) applies the checks above to each pair
+                    of species and reports the worst result found, always with the reason.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Result</th>
+                                <th scope="col">Meaning</th>
+                                <th scope="col">Examples of triggers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Compatible</strong></td>
+                                <td>No known problem between the pair.</td>
+                                <td>Wide overlap of temperature and pH; both peaceful; similar size.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attention</strong></td>
+                                <td>It can work with care and the right setup.</td>
+                                <td>Temperature overlap under 2 °C; pH overlap under 0.5; semi-aggressive with peaceful; one
+                                    species about 3 times larger.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Incompatible</strong></td>
+                                <td>Avoid sharing the tank.</td>
+                                <td>No overlap of temperature or pH; aggressive with non-aggressive; fin nipper with long-finned
+                                    fish; males that fight each other.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Limits of the current rule; they may be refined as the catalogue is reviewed.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Example: the betta.</strong> The male is aggressive and gets "incompatible" with practically
+                        any other fish, including another male. The female is semi-aggressive and gets "attention": females can
+                        live with peaceful fish, in a large, planted tank and with care. Read the
+                        <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">betta care tips</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>What the Rule Cannot Know</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Individual personality.</strong> Two fish of a "peaceful" species can still be bullies.</li>
+                    <li><strong>Your tank.</strong> Hiding places, plants and the order in which you add fish change the result.</li>
+                    <li><strong>The whole group.</strong> A pair can be fine and the group, overcrowded. Combine this with the
+                        filtration and water change routine
+                        (<a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtration</a>).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Checklist Before Adding a Fish</h2>
+                <ul class="checklist">
+                    <li>Temperature and pH ranges overlap with the current fish.</li>
+                    <li>Adult size is not three times larger (or smaller) than a tankmate.</li>
+                    <li>No fin nippers with long-finned fish.</li>
+                    <li>You can keep the minimum group size and the minimum tank volume.</li>
+                    <li>The tank has been cycled
+                        (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>)
+                        and has hiding places.</li>
+                    <li>You checked the species profile in the <a [routerLink]="'/fish' | localize" class="link">catalogue</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <p>
+                    Compatibility is the sum of six checks, not a single question. Run them in order, pay attention to the
+                    "attention" results and plan the tank around the most demanding fish.
+                </p>
+                <p>
+                    To see the families behind these patterns, read
+                    <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>,
+                    and when you are ready, browse the <a [routerLink]="'/fish' | localize" class="link">catalogue</a>.
+                </p>
+            </section>
+        } @else {
+            <section class="context">
+                <p>
+                    "Esses dois podem morar juntos?" é a pergunta por trás da maioria dos aquários comunitários que dão errado. A
+                    resposta raramente é "sim" ou "não": depende de água, temperamento, tamanho e comportamento, tudo ao mesmo
+                    tempo.
+                </p>
+                <p>
+                    Neste guia, você vai entender as seis checagens antes de colocar um peixe, como a regra da Blue Fox as
+                    transforma em <strong>compatível</strong>, <strong>atenção</strong> ou <strong>incompatível</strong>, e por
+                    que essa resposta é um ponto de partida, não uma garantia.
+                </p>
+            </section>
+
+            <section>
+                <h2>As seis checagens</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/fish/how-to-choose-compatible-fish.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir a imagem em tamanho original"><img src="assets/images/fish/how-to-choose-compatible-fish.webp"
+                        alt="Seis cartões numerados com as checagens de compatibilidade: água, temperamento, tamanho, nadadeiras, grupo e espaço; abaixo, os três resultados possíveis: compatível, atenção e incompatível"
+                        width="1080" height="600" loading="lazy" /></a>
+                    <p class="image-caption">As seis checagens e os três resultados possíveis. <span class="zoom-hint">Toque ou clique na imagem para ampliar.</span></p>
+                </div>
+
+                <h3>1. Água: temperatura e pH</h3>
+                <p>
+                    Duas espécies só dividem aquário se as faixas que toleram se <strong>sobrepõem</strong>. Se uma pede 20 a
+                    24 °C e a outra 26 a 30 °C, não existe temperatura que sirva às duas. Se a sobreposição existe mas é pequena,
+                    uma delas vai viver no limite do conforto. O mesmo vale para pH e dureza.
+                </p>
+
+                <h3>2. Temperamento</h3>
+                <p>
+                    Pacífico, semiagressivo e agressivo descrevem como o peixe trata os outros. Pacíficos e agressivos não se
+                    misturam. Um semiagressivo só convive com pacíficos se o aquário for grande, tiver esconderijos e os
+                    pacíficos não forem tímidos ou pequenos demais.
+                </p>
+
+                <h3>3. Tamanho</h3>
+                <p>
+                    Julgue pelo tamanho adulto. Como regra prática, o peixe que cabe outro na boca mais cedo ou mais tarde vai
+                    tentar: quando uma espécie é cerca de <strong>três vezes maior</strong> que outra, trate a menor como comida
+                    em potencial. Um acará-bandeira jovem e um neon se dão bem; um adulto e um neon, talvez não.
+                </p>
+
+                <h3>4. Beliscadores e nadadeiras longas</h3>
+                <p>
+                    Alguns peixes beliscam as nadadeiras de peixes lentos e de nadadeiras longas (bettas, guppies machos,
+                    acarás-bandeira). Nunca combine os dois grupos, por mais compatível que a água pareça.
+                </p>
+
+                <h3>5. Grupo e comportamento</h3>
+                <p>
+                    Peixes de cardume precisam de grupo, em geral 6 ou mais. Mantidos em um ou dois, ficam tímidos ou passam a
+                    perseguir os outros. Espécies cujos machos brigam entre si (como o Betta) pedem o oposto: só um macho.
+                    Confira o tamanho de grupo na ficha de cada espécie.
+                </p>
+
+                <h3>6. Espaço e camada</h3>
+                <p>
+                    Peixes que usam o topo, o meio e o fundo dividem melhor o espaço. O aquário também precisa atender ao
+                    <strong>volume e ao comprimento mínimos</strong> da espécie mais exigente, não da média (veja os
+                    <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">tamanhos de aquário</a>).
+                </p>
+            </section>
+
+            <section>
+                <h2>Como a regra da Blue Fox lê o resultado</h2>
+                <p>
+                    A regra usada pelo catálogo (e depois pela ferramenta de montar o aquário) aplica as checagens acima a cada
+                    par de espécies e informa o pior resultado encontrado, sempre com o motivo.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Resultado</th>
+                                <th scope="col">Significado</th>
+                                <th scope="col">Exemplos de gatilho</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Compatível</strong></td>
+                                <td>Nenhum problema conhecido entre o par.</td>
+                                <td>Ampla sobreposição de temperatura e pH; os dois pacíficos; tamanho parecido.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Atenção</strong></td>
+                                <td>Pode funcionar com cuidado e o aquário certo.</td>
+                                <td>Sobreposição de temperatura abaixo de 2 °C; de pH abaixo de 0,5; semiagressivo com pacífico;
+                                    uma espécie cerca de 3 vezes maior.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Incompatível</strong></td>
+                                <td>Evite dividir o aquário.</td>
+                                <td>Nenhuma sobreposição de temperatura ou pH; agressivo com não agressivo; beliscador com peixe
+                                    de nadadeiras longas; machos que brigam entre si.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Limites da regra atual; podem ser refinados conforme o catálogo for revisado.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Exemplo: o Betta.</strong> O macho é agressivo e fica "incompatível" com praticamente qualquer
+                        outro peixe, inclusive outro macho. A fêmea é semiagressiva e fica em "atenção": fêmeas podem conviver
+                        com peixes pacíficos, em aquário grande, plantado e com cuidado. Leia as
+                        <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">7 dicas de cuidado do Betta</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>O que a regra não sabe</h2>
+                <ul class="article-list bullets">
+                    <li><strong>A personalidade de cada peixe.</strong> Dois peixes de uma espécie "pacífica" ainda podem ser
+                        valentões.</li>
+                    <li><strong>O seu aquário.</strong> Esconderijos, plantas e a ordem em que você coloca os peixes mudam o
+                        resultado.</li>
+                    <li><strong>O grupo todo.</strong> Um par pode ficar bem e o conjunto, superlotado. Combine com a rotina de
+                        filtragem e de trocas de água
+                        (<a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtragem</a>).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Checklist antes de colocar um peixe</h2>
+                <ul class="checklist">
+                    <li>As faixas de temperatura e pH se sobrepõem às dos peixes atuais.</li>
+                    <li>O tamanho adulto não é três vezes maior (ou menor) que o de um companheiro.</li>
+                    <li>Nenhum beliscador com peixes de nadadeiras longas.</li>
+                    <li>Você consegue manter o tamanho mínimo do grupo e o volume mínimo do aquário.</li>
+                    <li>O aquário está ciclado
+                        (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>)
+                        e tem esconderijos.</li>
+                    <li>Você conferiu a ficha da espécie no <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusão</h2>
+                <p>
+                    Compatibilidade é a soma de seis checagens, não uma pergunta só. Faça-as em ordem, dê atenção aos
+                    resultados em "atenção" e planeje o aquário em torno do peixe mais exigente.
+                </p>
+                <p>
+                    Para ver as famílias por trás desses padrões, leia
+                    <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>
+                    e, quando estiver pronto, navegue pelo <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.
+                </p>
+            </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

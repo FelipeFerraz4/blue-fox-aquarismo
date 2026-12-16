@@ -1,0 +1,140 @@
+<app-post-header-type1 [title]="currentPost()?.title ?? ''" [description]="currentPost()?.description ?? ''"
+    [imageUrl]="currentPost()?.imageUrl ?? ''" [author]="currentPost()?.authorName ?? ''" [date]="currentPost()?.publishedAt ?? ''"
+    [readingTime]="currentPost()?.readingTime ?? ''" [category]="currentPost()?.categoryName ?? ''"
+    [contentLang]="currentPost()?.locale" />
+
+<section class="article-section bf-article">
+    <article class="content" [attr.lang]="language.current()">
+        @if (language.current() === 'en') {
+        <section class="context">
+            <p>
+        Corydoras are the “clowns” of the tank bottom: they swim in a crowd, sift the sand and stop suddenly as if they forgot what they were doing. They are often sold as cleaners, and that is where many starve.
+    </p>
+            <p>
+        In this guide you will learn what <strong>armoured catfishes</strong> (family Callichthyidae) are, what corydoras really need and how to set up the tank bottom for them.
+    </p>
+        </section>
+
+        <section>
+            <h2>What Are Corydoras?</h2>
+            <p>
+        Small catfish whose bodies are covered in <strong>bony plates</strong> instead of scales. They have sensitive barbels around the mouth with which they search the substrate for food, and can breathe air at the surface when oxygen is low (which is why you see them dart up). There are dozens of species, from fingernail-sized to 8 cm; see them in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'callichthyidae' }" class="link">corydoras list</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>They Need a Group</h2>
+            <p>
+        They are <strong>social</strong>: alone or in pairs they become shy, eat little and live shorter lives. Keep the minimum group on the species profile and, if possible, a single species per group, because they shoal with their own kind.
+    </p>
+        </section>
+
+        <section>
+            <h2>The Tank Bottom</h2>
+            <ul class="article-list bullets">
+                <li><strong>Fine sand or smooth, rounded gravel:</strong> rough stone damages the barbels and causes infections.</li>
+                <li><strong>Hiding places:</strong> driftwood and shade plants give shelter and make corydoras show themselves more.</li>
+                <li><strong>Clean bottom:</strong> as they dig, accumulated waste worsens water near them; use the siphon at water changes (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water change guide</a>).</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Myth: “corydoras clean the tank”.</strong> They eat leftovers, but cannot live on scraps alone. They need their own sinking food, such as bottom wafers, plus the occasional frozen treat.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Water and Company</h2>
+            <p>
+        They usually like soft to moderate water and middling temperatures, and live very well with tetras, rasboras and peaceful gouramis. They are sensitive to sudden changes and to copper-based medications, so only add them to <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycled</a>, stable tanks. They use the bottom level, which suits fish from the middle and top (<a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">community aquarium</a>).
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>The substrate is fine sand or smooth gravel.</li>
+                <li>I have the species’ minimum group.</li>
+                <li>I feed sinking food, not just flakes.</li>
+                <li>The tank is cycled and water changes are regular.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusion</h2>
+            <p>
+        Corydoras are among the best bottom companions, but only with a group, soft sand and their own food. Treating them as cleaners is the most common mistake.
+    </p>
+            <p>
+        See the species in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'callichthyidae' }" class="link">corydoras list</a> and the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
+    </p>
+        </section>
+        } @else {
+        <section class="context">
+            <p>
+        Coridoras são as "palhaças" do fundo do aquário: nadam em bando, reviram a areia e param de repente, como se tivessem esquecido o que iam fazer. Costumam ser vendidas como faxineiras, e é aí que muitas morrem de fome.
+    </p>
+            <p>
+        Neste guia, você vai entender o que são os <strong>calictídeos</strong> (família Callichthyidae), do que as coridoras realmente precisam e como montar o fundo do aquário para elas.
+    </p>
+        </section>
+
+        <section>
+            <h2>O que são as coridoras</h2>
+            <p>
+        São pequenos bagres com o corpo coberto por <strong>placas ósseas</strong> em vez de escamas. Têm barbilhos sensíveis na boca, com os quais procuram comida no substrato, e podem respirar ar da superfície em momentos de pouco oxigênio (por isso você as vê subir de repente). Existem dezenas de espécies, do tamanho de uma unha a 8 cm; veja as da <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'callichthyidae' }" class="link">lista de coridoras</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Precisam de grupo</h2>
+            <p>
+        São <strong>sociais</strong>: sozinhas ou em dupla, ficam tímidas, comem pouco e vivem menos. Mantenha o grupo mínimo indicado na ficha da espécie e, se possível, só uma espécie por grupo, porque elas se agrupam entre iguais.
+    </p>
+        </section>
+
+        <section>
+            <h2>O fundo do aquário</h2>
+            <ul class="article-list bullets">
+                <li><strong>Areia fina ou cascalho liso e arredondado:</strong> pedra áspera machuca os barbilhos e causa infecções.</li>
+                <li><strong>Esconderijos:</strong> troncos e plantas de sombra dão abrigo e fazem a coridora aparecer mais.</li>
+                <li><strong>Fundo limpo:</strong> como fuçam o substrato, sujeira acumulada piora a água perto delas; use o sifão nas trocas de água (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de TPA</a>).</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Mito: "coridora limpa o aquário".</strong> Ela aproveita o que sobra, mas não sobrevive só de restos. Precisa de comida própria que afunde, como pastilhas de fundo, além de alimento congelado de vez em quando.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Água e companhia</h2>
+            <p>
+        Costumam gostar de água de mole a moderada e de temperaturas médias, e convivem muito bem com tetras, rasboras e gouramis pacíficos. São sensíveis a mudanças bruscas e a medicamentos à base de cobre, então só entre em aquários <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclados</a> e estáveis. Elas ocupam a camada do fundo, o que combina com peixes de meio e superfície (<a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário comunitário</a>).
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>O substrato é de areia fina ou cascalho liso.</li>
+                <li>Tenho o grupo mínimo da espécie.</li>
+                <li>Dou comida que afunde, não só flocos.</li>
+                <li>O aquário está ciclado e as trocas de água são regulares.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+        Coridoras são das melhores companhias de fundo, mas só se tiverem grupo, areia macia e alimento próprio. Tratá-las como faxineiras é o erro mais comum.
+    </p>
+            <p>
+        Veja as espécies na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'callichthyidae' }" class="link">lista de coridoras</a> e as demais <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
+    </p>
+        </section>
+        }
+    </article>
+</section>
+
+<app-report-error targetType="POST" [targetTitle]="currentPost()?.title ?? ''" />
+
+<app-related-posts [recommendedPosts]="recommended()" [lastPosts]="latest()" />

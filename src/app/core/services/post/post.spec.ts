@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { PLATFORM_ID } from '@angular/core';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { PostService } from './post';
@@ -120,5 +121,18 @@ describe('PostService', () => {
     const req = httpMock.expectOne(req => req.url.endsWith('/views/test-post'));
     expect(req.request.method).toBe('PATCH');
     req.flush(null);
+  });
+
+  it('não conta visita no servidor (pré-render e SSR)', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [PostService, provideHttpClient(), provideHttpClientTesting(), { provide: PLATFORM_ID, useValue: 'server' }],
+    });
+    const server = TestBed.inject(PostService);
+    httpMock = TestBed.inject(HttpTestingController);
+
+    server.incrementViews('test-post').subscribe();
+
+    httpMock.expectNone((req) => req.url.endsWith('/views/test-post'));
   });
 });
