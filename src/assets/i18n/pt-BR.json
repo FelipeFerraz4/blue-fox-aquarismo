@@ -123,7 +123,7 @@
     "ABOUT_SUBTITLE": "Conhecimento real, prático e acessível sobre aquarismo.",
     "ABOUT_P1": "A <strong>Blue Fox Aquarismo</strong> é uma plataforma educacional criada para compartilhar conhecimento real e acessível sobre aquários, peixes, plantas aquáticas e manutenção responsável.",
     "ABOUT_P2": "O projeto nasceu da prática e da observação do dia a dia no aquarismo, reunindo experiências reais, aprendizados contínuos e situações comuns enfrentadas tanto por quem está montando o primeiro aquário quanto por aquaristas mais experientes.",
-    "ABOUT_P3": "Aqui você encontra muito mais do que teoria: explicações claras sobre erros frequentes, boas práticas, ciclagem, compatibilidade entre espécies e cuidados essenciais para a manutenção saudável do aquário a longo prazo.",
+    "ABOUT_P3": "Aqui você encontra muito mais do que teoria, com explicações claras sobre erros frequentes, boas práticas, ciclagem, compatibilidade entre espécies e cuidados essenciais para a manutenção saudável do aquário a longo prazo.",
     "ABOUT_P4": "Além dos conteúdos escritos, a plataforma oferece <strong>ferramentas interativas</strong> que auxiliam no aprendizado prático, ajudando você a planejar aquários, testar conhecimentos e tomar decisões mais seguras para o bem-estar dos peixes e do ecossistema aquático.",
     "FEATURE1_TITLE": "📘 Conteúdo Educativo",
     "FEATURE1_TEXT": "Artigos, guias e explicações claras sobre montagem, ciclagem, espécies e cuidados.",
@@ -140,7 +140,7 @@
     "TOOL3_TITLE": "Jogos Educativos",
     "TOOL3_TEXT": "Aprendizado leve e interativo com jogos educativos focados no aquarismo.",
     "COMMUNITY_TITLE": "Aprenda com Experiências Reais",
-    "COMMUNITY_P1": "Todo o conteúdo da <strong>Blue Fox Aquarismo</strong> nasce da prática: testes, erros, ajustes e aprendizados do dia a dia com aquários reais. Assim, construímos um conhecimento sólido, honesto e confiável para aquaristas de todos os níveis.",
+    "COMMUNITY_P1": "Todo o conteúdo da <strong>Blue Fox Aquarismo</strong> nasce da prática, com testes, erros, ajustes e aprendizados do dia a dia com aquários reais. Assim, construímos um conhecimento sólido, honesto e confiável para aquaristas de todos os níveis.",
     "COMMUNITY_P2": "Aqui não existem fórmulas mágicas ou promessas irreais. O foco é mostrar o que realmente funciona, explicar os motivos por trás de cada prática e alertar sobre problemas comuns que muitos aquaristas enfrentam.",
     "COMMUNITY_P3": "O projeto também está sempre aberto ao diálogo. Sugestões de novos conteúdos, correções, melhorias ou até experiências pessoais são muito bem-vindas. A ideia é evoluir continuamente junto com a comunidade.",
     "KNOW_PROJECT": "Conheça o Projeto",
@@ -150,7 +150,7 @@
     "TITLE": "Sobre a Blue Fox Aquarismo",
     "LEAD": "Uma plataforma educacional criada para unir aquarismo, tecnologia e conhecimento responsável.",
     "HISTORY_TITLE": "Nossa História",
-    "HISTORY_P1": "A Blue Fox Aquarismo nasceu no final de 2025 como uma forma de unir duas paixões: aquarismo e tecnologia. Criada por <strong>Felipe Ferraz</strong>, aquarista há mais de 10 anos, a plataforma surgiu com o propósito de contribuir com a comunidade por meio de conhecimento estruturado, ferramentas práticas e uma abordagem mais clara e responsável sobre o universo dos aquários.",
+    "HISTORY_P1": "A Blue Fox Aquarismo nasceu no final de 2025 como uma forma de unir duas paixões, aquarismo e tecnologia. Criada por <strong>Felipe Ferraz</strong>, aquarista há mais de 10 anos, a plataforma surgiu com o propósito de contribuir com a comunidade por meio de conhecimento estruturado, ferramentas práticas e uma abordagem mais clara e responsável sobre o universo dos aquários.",
     "HISTORY_P2": "Ao longo da jornada no aquarismo, houve a experiência com três aquários diferentes, com <strong>preferência por aquários comunitários plantados</strong>, onde o equilíbrio entre espécies, plantas e parâmetros da água exige observação, estudo e ajustes constantes. Essa vivência prática é a base da Blue Fox Aquarismo. O projeto não nasceu apenas como um blog, mas como uma <strong>Plataforma Educacional Digital</strong>, desenvolvida para integrar conteúdo técnico, experiência real e recursos interativos.",
     "WHY_TITLE": "Por Que o Blue Fox Existe?",
     "WHY_HIGHLIGHT": "Porque o aquarismo vai além da estética.",
@@ -188,9 +188,9 @@
   },
   "CONTACT": {
     "TITLE": "Contato e correções",
-    "LEAD": "Todo o conteúdo da Blue Fox Aquarismo é revisado, mas algo sempre pode escapar. Se você encontrou uma informação errada ou desatualizada, conte para a gente: cada aviso é lido e, quando procede, a página é corrigida.",
+    "LEAD": "Todo o conteúdo da Blue Fox Aquarismo é revisado, mas algo sempre pode escapar. Se você encontrou uma informação errada ou desatualizada, conte para a gente, pois cada aviso é lido e, quando procede, a página é corrigida.",
     "HOW_TITLE": "Como enviar uma correção",
-    "STEP1": "Em qualquer artigo, use o botão <strong>Relatar erro</strong> no fim da página: o artigo já vai junto.",
+    "STEP1": "Em qualquer artigo, use o botão <strong>Relatar erro</strong> no fim da página, pois o artigo já vai junto.",
     "STEP2": "Ou use o formulário abaixo e diga qual página tem o problema.",
     "STEP3": "Se puder, inclua a correção e uma fonte (link ou referência). Isso agiliza a revisão.",
     "FORM_TITLE": "Formulário",
@@ -253,7 +253,7 @@
     "FISH_DESCRIPTION": "Fichas de peixes de água doce com tamanho, temperatura, pH, temperamento e volume mínimo, com filtros para montar um aquário comunitário.",
     "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "Todos os artigos | Blue Fox Aquarismo",
-    "ARTICLES_DESCRIPTION": "Lista de todos os guias e artigos sobre aquarismo da Blue Fox, por categoria: equipamentos, fundamentos, biomas e cuidados com peixes.",
+    "ARTICLES_DESCRIPTION": "Lista de todos os guias e artigos sobre aquarismo da Blue Fox, por categoria, como equipamentos, fundamentos, biomas e cuidados com peixes.",
     "BUILDER_TITLE": "Monte seu aquário: projeto completo e ficha técnica | Blue Fox Aquarismo",
     "BUILDER_DESCRIPTION": "Escolha um bioma ou um peixe e receba peixes compatíveis, tamanho do aquário, equipamentos dimensionados, lista de compras, cronograma e uma ficha técnica em PDF."
   },
@@ -324,7 +324,7 @@
       "REVIEWED_ON": "revisada em {{date}}",
       "NEVER_REVIEWED": "nunca revisada",
       "BUILDER_TITLE": "Ferramenta \"Monte seu aquário\"",
-      "BUILDER_NOTE": "Uso dos últimos {{days}} dias (e total). Sem dados pessoais: só contagens, biomas e espécies. \"Iniciada\" é quando o leitor escolhe por onde começar; \"concluída\", quando o projeto chega à revisão.",
+      "BUILDER_NOTE": "Uso dos últimos {{days}} dias (e total). Sem dados pessoais, apenas contagens, biomas e espécies. \"Iniciada\" é quando o leitor escolhe por onde começar; \"concluída\", quando o projeto chega à revisão.",
       "BUILDER_STARTED": "projetos iniciados",
       "BUILDER_COMPLETED": "projetos concluídos",
       "BUILDER_RATE": "taxa de conclusão",
@@ -338,7 +338,7 @@
     },
     "REPORTS": {
       "TITLE": "Relatos",
-      "LEAD": "Avisos de erro enviados pelos leitores. São privados: só editores e admins veem.",
+      "LEAD": "Avisos de erro enviados pelos leitores. São privados e só editores e admins veem.",
       "STATUS": "Situação",
       "ALL": "Todas",
       "LOAD_ERROR": "Não foi possível carregar os relatos.",
@@ -504,7 +504,7 @@
         },
         "builder": {
           "NAME": "Monte seu aquário",
-          "DESCRIPTION": "Página /builder: assistente passo a passo que monta o projeto do aquário e gera a ficha técnica em PDF. Usa só peixes e equipamentos já publicados no catálogo; publique-os antes de ligar."
+          "DESCRIPTION": "Página /builder, um assistente passo a passo que monta o projeto do aquário e gera a ficha técnica em PDF. Usa só peixes e equipamentos já publicados no catálogo; publique-os antes de ligar."
         }
       }
     }
@@ -552,7 +552,7 @@
   },
   "FISH": {
     "TITLE": "Catálogo de peixes",
-    "LEAD": "Fichas de peixes de água doce com os dados que importam para montar um aquário: tamanho, água, temperamento e espaço. Filtre pelo que o seu aquário oferece.",
+    "LEAD": "Fichas de peixes de água doce com os dados que importam para montar um aquário, como tamanho, água, temperamento e espaço. Filtre pelo que o seu aquário oferece.",
     "FILTERS": "Filtros do catálogo",
     "SEARCH": "Buscar",
     "SEARCH_PLACEHOLDER": "Nome popular ou científico",
@@ -621,22 +621,26 @@
     "TRAIT": {
       "FIN_NIPPER": "Belisca as nadadeiras de outros peixes.",
       "LONG_FINNED": "Tem nadadeiras longas, alvo de peixes beliscadores.",
-      "TERRITORIAL": "É territorial: precisa de espaço e esconderijos.",
-      "JUMPS": "Salta: mantenha o aquário tampado.",
+      "TERRITORIAL": "É territorial, pois precisa de espaço e esconderijos.",
+      "JUMPS": "Salta, então mantenha o aquário tampado.",
       "NEEDS_PLANTS": "Precisa de plantas.",
       "NEEDS_HIDING": "Precisa de esconderijos.",
       "EATS_PLANTS": "Come plantas."
     },
     "RELATED_TITLE": "Veja também",
-    "SEE_BIOME_FISH": "ver peixes deste bioma",
+    "SEE_BIOME_FISH": "Ver peixes deste bioma",
     "REVIEWED_ON": "Ficha revisada em {{date}}.",
     "SOURCES": "Fontes consultadas",
-    "DISCLAIMER": "Faixas de referência para aquário doméstico. Cada exemplar é diferente: confirme a espécie exata e observe os seus peixes.",
+    "DISCLAIMER": "Faixas de referência para aquário doméstico. Cada exemplar é diferente. Confirme a espécie exata e observe os seus peixes.",
     "NOT_FOUND_TITLE": "Peixe não encontrado",
     "NOT_FOUND_TEXT": "Essa ficha não existe ou ainda não foi publicada.",
     "BACK": "Voltar ao catálogo",
     "IMAGE_ALT": "Ilustração: {{name}}",
-    "IMAGE_NOTE": "Imagem ilustrativa. Cor e padrão variam entre os exemplares."
+    "IMAGE_NOTE": "Imagem ilustrativa. Cor e padrão variam entre os exemplares.",
+    "RELATED_POSTS": "Artigos relacionados",
+    "SEE_FAMILY_FISH": "Ver os peixes desta família",
+    "SAME_FAMILY": "Mesma família: {{name}}",
+    "SAME_BIOME": "Mesmo bioma: {{name}}"
   },
   "ARTICLES_INDEX": {
     "TITLE": "Todos os artigos",
@@ -648,7 +652,7 @@
   },
   "BUILDER": {
     "TITLE": "Monte seu aquário",
-    "LEAD": "Escolha um bioma ou um peixe e receba um projeto completo: peixes compatíveis, tamanho do aquário, equipamentos dimensionados, lista de compras, cronograma e uma ficha técnica em PDF. Por enquanto: água doce, baixa tecnologia, hobby.",
+    "LEAD": "Escolha um bioma ou um peixe e receba um projeto completo, com peixes compatíveis, tamanho do aquário, equipamentos dimensionados, lista de compras, cronograma e uma ficha técnica em PDF. Por enquanto, só água doce, baixa tecnologia, hobby.",
     "RESTORED": "Retomamos o projeto que você deixou aberto neste navegador.",
     "RESTART": "Recomeçar",
     "STEPS_LABEL": "Passos do assistente",
@@ -721,7 +725,7 @@
     },
     "TANK": {
       "LEAD": "Informe o volume do aquário ou as medidas. Sem isso, usamos o mínimo sugerido para os seus peixes.",
-      "MINIMUMS": "Para esses peixes: mínimo de {{min}} L e {{length}} cm de comprimento; volume sugerido pela lotação: {{suggested}} L.",
+      "MINIMUMS": "Para esses peixes, o mínimo é de {{min}} L e {{length}} cm de comprimento; volume sugerido pela lotação é de {{suggested}} L.",
       "USE_SUGGESTED": "Usar {{volume}} L",
       "VOLUME": "Volume útil (litros)",
       "VOLUME_HINT": "Opcional se você informar as medidas abaixo.",
@@ -730,7 +734,7 @@
       "LENGTH": "Comprimento (cm)",
       "WIDTH": "Largura (cm)",
       "HEIGHT": "Altura (cm)",
-      "DIMS_VOLUME": "Volume útil pelas medidas: {{volume}} L."
+      "DIMS_VOLUME": "Volume útil pelas medidas é de {{volume}} L."
     },
     "EQUIPMENT": {
       "LEAD": "Equipamentos dimensionados para um aquário de {{volume}} L, pelas regras do catálogo.",
@@ -740,7 +744,7 @@
       "WHY": "Por quê",
       "GUIDE": "Saiba mais",
       "EMPTY": "Os equipamentos do catálogo ainda não estão disponíveis.",
-      "WEIGHT": "Peso estimado do aquário montado: {{min}} a {{max}} kg. Confira se o móvel e o piso aguentam."
+      "WEIGHT": "Peso estimado do aquário montado é de {{min}} a {{max}} kg. Confira se o móvel e o piso aguentam."
     },
     "REVIEW": {
       "STATUS": {

@@ -24,11 +24,7 @@
         <h2 [id]="'cat-' + $index">{{ g.category }}</h2>
         <ul class="list">
           @for (p of g.posts; track p.id) {
-            <li>
-              <h3><a [routerLink]="'/articles/' + p.slug | localize">{{ p.title }}</a></h3>
-              <p class="desc">{{ p.description }}</p>
-              <p class="meta">{{ p.readingTime }}</p>
-            </li>
+            <li><app-article-card [post]="p" [eager]="$index < 3 && g === groups()[0]" /></li>
           }
         </ul>
       </section>

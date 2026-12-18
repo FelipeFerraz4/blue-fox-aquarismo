@@ -628,7 +628,7 @@
       "EATS_PLANTS": "Eats plants."
     },
     "RELATED_TITLE": "See also",
-    "SEE_BIOME_FISH": "see fish from this biome",
+    "SEE_BIOME_FISH": "See fish from this biome",
     "REVIEWED_ON": "Profile reviewed on {{date}}.",
     "SOURCES": "Sources consulted",
     "DISCLAIMER": "Reference ranges for home aquariums. Every fish is different: confirm the exact species and watch your fish.",
@@ -636,7 +636,11 @@
     "NOT_FOUND_TEXT": "This profile does not exist or has not been published yet.",
     "BACK": "Back to the catalogue",
     "IMAGE_ALT": "Illustration: {{name}}",
-    "IMAGE_NOTE": "Illustrative image. Colour and pattern vary between individual fish."
+    "IMAGE_NOTE": "Illustrative image. Colour and pattern vary between individual fish.",
+    "RELATED_POSTS": "Related articles",
+    "SEE_FAMILY_FISH": "See the fish in this family",
+    "SAME_FAMILY": "Same family: {{name}}",
+    "SAME_BIOME": "Same biome: {{name}}"
   },
   "ARTICLES_INDEX": {
     "TITLE": "All articles",

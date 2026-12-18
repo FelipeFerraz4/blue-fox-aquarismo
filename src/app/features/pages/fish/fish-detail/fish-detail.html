@@ -105,27 +105,33 @@
           </ul>
         }
 
-        @if (s.family || s.biomes.length) {
+        @if (seeAlso().length) {
           <h2>{{ 'FISH.RELATED_TITLE' | translate }}</h2>
-          <ul class="related">
-            @if (s.family) {
-              <li>
-                {{ 'FISH.FAMILY' | translate }}:
-                <a [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">{{ s.family.name }}</a>
-              </li>
-            }
-            @for (b of s.biomes; track b.id) {
-              <li>
-                {{ 'FISH.BIOME' | translate }}:
-                @if (articleOf(b.slug); as article) {
-                  <a [routerLink]="'/articles/' + article | localize">{{ b.name }}</a>
-                } @else {
-                  {{ b.name }}
+          @for (g of seeAlso(); track g.kind) {
+            <section class="see-group" [attr.aria-labelledby]="'see-' + g.kind">
+              <h3 [id]="'see-' + g.kind">{{ (g.kind === 'family' ? 'FISH.SAME_FAMILY' : 'FISH.SAME_BIOME') | translate: { name: g.name } }}</h3>
+              <ul class="see-also">
+                @for (f of g.fish; track f.id) {
+                  <li>
+                    <a class="see-card" [routerLink]="'/fish/' + f.slug | localize">
+                      @if (f.imageUrl) {
+                        <img [srcset]="f.imageUrl | imageSrcset" sizes="(max-width: 700px) 45vw, 360px" [src]="f.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+                      }
+                      <span class="info">
+                        <strong>{{ f.commonName }}</strong>
+                        <em>{{ f.scientificName }}</em>
+                      </span>
+                    </a>
+                  </li>
                 }
-                (<a [routerLink]="'/fish' | localize" [queryParams]="{ biome: b.slug }">{{ 'FISH.SEE_BIOME_FISH' | translate }}</a>)
-              </li>
-            }
-          </ul>
+              </ul>
+              <p class="see-all">
+                <a [routerLink]="'/fish' | localize" [queryParams]="g.query">
+                  {{ (g.kind === 'family' ? 'FISH.SEE_FAMILY_FISH' : 'FISH.SEE_BIOME_FISH') | translate }} <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </section>
+          }
         }
 
         <footer class="meta">
@@ -145,6 +151,17 @@
 
         <app-report-error targetType="SPECIES" [targetSlug]="s.slug" [targetTitle]="s.commonName" />
       </article>
+
+      @if (related().length) {
+        <section class="related-posts" aria-labelledby="related-posts-title">
+          <h2 id="related-posts-title">{{ 'FISH.RELATED_POSTS' | translate }}</h2>
+          <ul>
+            @for (p of related(); track p.id) {
+              <li><app-article-card [post]="p" /></li>
+            }
+          </ul>
+        </section>
+      }
     } @else if (notFound()) {
       <h1>{{ 'FISH.NOT_FOUND_TITLE' | translate }}</h1>
       <p>{{ 'FISH.NOT_FOUND_TEXT' | translate }}</p>
