@@ -97,11 +97,11 @@ describe('FishDetail', () => {
     expect(spectator.query('.traits')).toHaveText('Salta, então mantenha o aquário tampado.');
     const hrefs = spectator.queryAll('.see-group a').map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
+      '/fish?family=osphronemidae',
       '/fish/colisa',
       '/fish/gourami-mel',
-      '/fish?family=osphronemidae',
-      '/fish/arlequim',
       '/fish?biome=sudeste-asiatico',
+      '/fish/arlequim',
     ]);
     expect(spectator.queryAll('.related-posts h3 a').map((a) => a.getAttribute('href'))).toEqual([
       '/articles/betta-fish-7-care-tips',
