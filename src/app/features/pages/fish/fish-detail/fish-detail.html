@@ -9,6 +9,8 @@
           <span class="sep" aria-hidden="true">›</span>
           <a [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">{{ s.family.name }}</a>
         }
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page" [attr.lang]="s.locale">{{ s.commonName }}</span>
       </nav>
 
       <article [attr.lang]="s.locale">

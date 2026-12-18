@@ -90,6 +90,7 @@ describe('FishDetail', () => {
 
     expect(getSpecies).toHaveBeenCalledWith('betta-splendens');
     expect(spectator.query('h1')).toHaveText('Betta');
+    expect(spectator.query('.crumbs [aria-current="page"]')).toHaveExactText('Betta', { trim: true });
     const rows = spectator.queryAll('tbody tr').map((r) => r.textContent?.replace(/\s+/g, ' ').trim());
     expect(rows).toContain('Temperatura (°C)24 – 28 °C');
     expect(rows.find((r) => r?.startsWith('Temperamento'))).toContain('fêmea: Semiagressivo; macho: Agressivo');
