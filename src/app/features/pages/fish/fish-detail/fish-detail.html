@@ -105,6 +105,21 @@
           }
         </div>
 
+        <footer class="meta">
+          @if (s.lastReviewedAt) {
+            <p>{{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}</p>
+          }
+          @if (s.sources.length) {
+            <p>{{ 'FISH.SOURCES' | translate }}:</p>
+            <ul class="sources">
+              @for (url of s.sources; track url) {
+                <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
+              }
+            </ul>
+          }
+          <p class="disclaimer">{{ 'FISH.DISCLAIMER' | translate }}</p>
+        </footer>
+
         @if (seeAlso().length) {
           <h2>{{ 'FISH.RELATED_TITLE' | translate }}</h2>
           @for (g of seeAlso(); track g.kind) {
@@ -133,21 +148,6 @@
             </section>
           }
         }
-
-        <footer class="meta">
-          @if (s.lastReviewedAt) {
-            <p>{{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}</p>
-          }
-          @if (s.sources.length) {
-            <p>{{ 'FISH.SOURCES' | translate }}:</p>
-            <ul class="sources">
-              @for (url of s.sources; track url) {
-                <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
-              }
-            </ul>
-          }
-          <p class="disclaimer">{{ 'FISH.DISCLAIMER' | translate }}</p>
-        </footer>
 
         <app-report-error targetType="SPECIES" [targetSlug]="s.slug" [targetTitle]="s.commonName" />
       </article>
