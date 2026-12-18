@@ -6,9 +6,11 @@
       <nav class="crumbs" [attr.aria-label]="'FISH.BREADCRUMB' | translate">
         <a [routerLink]="'/fish' | localize">{{ 'FISH.TITLE' | translate }}</a>
         @if (s.family) {
-          <span aria-hidden="true">/</span>
+          <span class="sep" aria-hidden="true">›</span>
           <a [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">{{ s.family.name }}</a>
         }
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page" [attr.lang]="s.locale">{{ s.commonName }}</span>
       </nav>
 
       <article [attr.lang]="s.locale">
@@ -109,7 +111,12 @@
           <h2>{{ 'FISH.RELATED_TITLE' | translate }}</h2>
           @for (g of seeAlso(); track g.kind) {
             <section class="see-group" [attr.aria-labelledby]="'see-' + g.kind">
-              <h3 [id]="'see-' + g.kind">{{ (g.kind === 'family' ? 'FISH.SAME_FAMILY' : 'FISH.SAME_BIOME') | translate: { name: g.name } }}</h3>
+              <div class="see-head">
+                <h3 [id]="'see-' + g.kind">{{ (g.kind === 'family' ? 'FISH.SAME_FAMILY' : 'FISH.SAME_BIOME') | translate: { name: g.name } }}</h3>
+                <a class="see-all" [routerLink]="'/fish' | localize" [queryParams]="g.query">
+                  {{ (g.kind === 'family' ? 'FISH.SEE_FAMILY_FISH' : 'FISH.SEE_BIOME_FISH') | translate }} <span aria-hidden="true">→</span>
+                </a>
+              </div>
               <ul class="see-also">
                 @for (f of g.fish; track f.id) {
                   <li>
@@ -125,11 +132,6 @@
                   </li>
                 }
               </ul>
-              <p class="see-all">
-                <a [routerLink]="'/fish' | localize" [queryParams]="g.query">
-                  {{ (g.kind === 'family' ? 'FISH.SEE_FAMILY_FISH' : 'FISH.SEE_BIOME_FISH') | translate }} <span aria-hidden="true">→</span>
-                </a>
-              </p>
             </section>
           }
         }

@@ -90,6 +90,7 @@ describe('FishDetail', () => {
 
     expect(getSpecies).toHaveBeenCalledWith('betta-splendens');
     expect(spectator.query('h1')).toHaveText('Betta');
+    expect(spectator.query('.crumbs [aria-current="page"]')).toHaveExactText('Betta', { trim: true });
     const rows = spectator.queryAll('tbody tr').map((r) => r.textContent?.replace(/\s+/g, ' ').trim());
     expect(rows).toContain('Temperatura (°C)24 – 28 °C');
     expect(rows.find((r) => r?.startsWith('Temperamento'))).toContain('fêmea: Semiagressivo; macho: Agressivo');
@@ -97,11 +98,11 @@ describe('FishDetail', () => {
     expect(spectator.query('.traits')).toHaveText('Salta, então mantenha o aquário tampado.');
     const hrefs = spectator.queryAll('.see-group a').map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
+      '/fish?family=osphronemidae',
       '/fish/colisa',
       '/fish/gourami-mel',
-      '/fish?family=osphronemidae',
-      '/fish/arlequim',
       '/fish?biome=sudeste-asiatico',
+      '/fish/arlequim',
     ]);
     expect(spectator.queryAll('.related-posts h3 a').map((a) => a.getAttribute('href'))).toEqual([
       '/articles/betta-fish-7-care-tips',
