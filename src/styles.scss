@@ -175,6 +175,11 @@ html {
   background-color: var(--bg-page);
 }
 
+// O navegador não herda a fonte nos botões: sem isto, eles (ex.: Login) saem em Arial.
+button {
+  font-family: inherit;
+}
+
 /* Foco visível em tudo que é clicável (teclado). Componentes não devem tirar o outline sem substituto. */
 :focus-visible {
   outline: 3px solid var(--link);
