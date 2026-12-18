@@ -636,7 +636,9 @@
     "NOT_FOUND_TEXT": "Essa ficha não existe ou ainda não foi publicada.",
     "BACK": "Voltar ao catálogo",
     "IMAGE_ALT": "Ilustração: {{name}}",
-    "IMAGE_NOTE": "Imagem ilustrativa. Cor e padrão variam entre os exemplares."
+    "IMAGE_NOTE": "Imagem ilustrativa. Cor e padrão variam entre os exemplares.",
+    "RELATED_POSTS": "Artigos relacionados",
+    "SEE_FAMILY_FISH": "Ver os peixes desta família"
   },
   "ARTICLES_INDEX": {
     "TITLE": "Todos os artigos",

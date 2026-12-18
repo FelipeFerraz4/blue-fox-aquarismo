@@ -1,7 +1,7 @@
 .fish-page {
   display: flex;
   justify-content: center;
-  padding: 3rem 1.5rem 4rem;
+  padding: 1.5rem 1.5rem 4rem;
   background: var(--bg-page);
   color: var(--text);
 }
@@ -20,17 +20,20 @@ a {
   }
 }
 
-.crumbs a {
-  display: inline-block;
-  padding-block: 0.35rem; /* alvo de toque de pelo menos 24 px de altura */
-}
-
 .crumbs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
+  align-items: center;
+  column-gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem; /* alvo de toque de 24 px */
+  }
 }
 
 h1 {
@@ -121,7 +124,6 @@ table {
 }
 
 .traits,
-.related,
 .sources {
   padding-left: 1.25rem;
   line-height: 1.8;
@@ -139,6 +141,58 @@ table {
 
   .disclaimer {
     margin-top: 1rem;
+  }
+}
+
+.see-also,
+.related-posts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.see-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  .kind {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  strong {
+    color: var(--text-strong);
+    line-height: 1.35;
+  }
+
+  .action {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--link);
+  }
+}
+
+.related-posts {
+  margin-top: 2.5rem;
+
+  h2 {
+    margin-top: 0;
   }
 }
 

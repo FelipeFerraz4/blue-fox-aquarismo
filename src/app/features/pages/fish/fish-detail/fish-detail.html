@@ -107,22 +107,23 @@
 
         @if (s.family || s.biomes.length) {
           <h2>{{ 'FISH.RELATED_TITLE' | translate }}</h2>
-          <ul class="related">
+          <ul class="see-also">
             @if (s.family) {
               <li>
-                {{ 'FISH.FAMILY' | translate }}:
-                <a [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">{{ s.family.name }}</a>
+                <a class="see-card" [routerLink]="'/fish' | localize" [queryParams]="{ family: s.family.slug }">
+                  <span class="kind">{{ 'FISH.FAMILY' | translate }}</span>
+                  <strong>{{ s.family.name }}</strong>
+                  <span class="action">{{ 'FISH.SEE_FAMILY_FISH' | translate }} <span aria-hidden="true">→</span></span>
+                </a>
               </li>
             }
             @for (b of s.biomes; track b.id) {
               <li>
-                {{ 'FISH.BIOME' | translate }}:
-                @if (articleOf(b.slug); as article) {
-                  <a [routerLink]="'/articles/' + article | localize">{{ b.name }}</a>
-                } @else {
-                  {{ b.name }}
-                }
-                (<a [routerLink]="'/fish' | localize" [queryParams]="{ biome: b.slug }">{{ 'FISH.SEE_BIOME_FISH' | translate }}</a>)
+                <a class="see-card" [routerLink]="'/fish' | localize" [queryParams]="{ biome: b.slug }">
+                  <span class="kind">{{ 'FISH.BIOME' | translate }}</span>
+                  <strong>{{ b.name }}</strong>
+                  <span class="action">{{ 'FISH.SEE_BIOME_FISH' | translate }} <span aria-hidden="true">→</span></span>
+                </a>
               </li>
             }
           </ul>
@@ -145,6 +146,17 @@
 
         <app-report-error targetType="SPECIES" [targetSlug]="s.slug" [targetTitle]="s.commonName" />
       </article>
+
+      @if (related().length) {
+        <section class="related-posts" aria-labelledby="related-posts-title">
+          <h2 id="related-posts-title">{{ 'FISH.RELATED_POSTS' | translate }}</h2>
+          <ul>
+            @for (p of related(); track p.id) {
+              <li><app-article-card [post]="p" /></li>
+            }
+          </ul>
+        </section>
+      }
     } @else if (notFound()) {
       <h1>{{ 'FISH.NOT_FOUND_TITLE' | translate }}</h1>
       <p>{{ 'FISH.NOT_FOUND_TEXT' | translate }}</p>

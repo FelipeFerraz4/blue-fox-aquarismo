@@ -2,9 +2,9 @@ import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, OnDestroy, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, map, of, switchMap, tap } from 'rxjs';
+import { Observable, catchError, map, of, shareReplay, switchMap, tap } from 'rxjs';
 
 import { LanguageService } from '../../../../core/i18n/language-service';
 import { LocalDatePipe } from '../../../../core/i18n/local-date.pipe';
@@ -12,10 +12,15 @@ import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { ReportError } from '../../../../shared/components/general/report-error/report-error';
+import { PostService } from '../../../../core/services/post/post';
 import { Species } from '../../../../shared/model/types/aquarismo';
+import { ArticleCard } from '../../../../shared/components/post/article-card/article-card';
+import { Post } from '../../../../shared/model/types/post';
+import { publicArticleSlugs } from '../../articles/articles.routing';
+import { relatedArticles } from './related-articles';
 
 /** Artigo de cada bioma do catálogo (slug do bioma → slug do artigo). */
-const BIOME_ARTICLES: Record<string, string> = {
+export const BIOME_ARTICLES: Record<string, string> = {
   amazonia: 'amazon-biome-aquarium',
   'sudeste-asiatico': 'southeast-asia-biome-aquarium',
   'lagos-africanos': 'african-lakes-biome-aquarium',
@@ -30,7 +35,7 @@ const JSON_LD_ID = 'species-jsonld';
  */
 @Component({
   selector: 'app-fish-detail',
-  imports: [ImageSrcsetPipe, RouterLink, LocalizePipe, LocalDatePipe, TranslatePipe, ReportError],
+  imports: [ImageSrcsetPipe, RouterLink, LocalizePipe, LocalDatePipe, TranslatePipe, ReportError, ArticleCard],
   templateUrl: './fish-detail.html',
   styleUrl: './fish-detail.scss',
 })
@@ -40,10 +45,14 @@ export class FishDetail implements OnDestroy {
   private readonly translate = inject(TranslateService);
   private readonly language = inject(LanguageService);
   private readonly document = inject(DOCUMENT);
+  private readonly posts = inject(PostService);
 
   readonly species = signal<Species | null>(null);
   readonly loading = signal(true);
   readonly notFound = signal(false);
+  readonly related = signal<Post[]>([]);
+  /** Artigos publicados; carregados uma vez, ao mostrar a primeira ficha. */
+  private published$?: Observable<Post[]>;
 
   constructor() {
     inject(ActivatedRoute)
@@ -52,6 +61,7 @@ export class FishDetail implements OnDestroy {
         tap(() => {
           this.loading.set(true);
           this.notFound.set(false);
+          this.related.set([]);
         }),
         switchMap((slug) =>
           this.catalog.getSpecies(slug).pipe(
@@ -69,6 +79,24 @@ export class FishDetail implements OnDestroy {
         if (s) this.applySeo(s);
         else this.removeJsonLd();
       });
+
+    // Depois da ficha, sem atrasá-la: se a lista falhar, a página só fica sem os relacionados.
+    toObservable(this.species)
+      .pipe(
+        switchMap((s) =>
+          s ? this.publishedPosts().pipe(map((all) => relatedArticles(s, all, publicArticleSlugs()))) : of([]),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((list) => this.related.set(list));
+  }
+
+  private publishedPosts(): Observable<Post[]> {
+    this.published$ ??= this.posts.getPublishedPosts().pipe(
+      catchError(() => of([] as Post[])),
+      shareReplay(1),
+    );
+    return this.published$;
   }
 
   ngOnDestroy(): void {

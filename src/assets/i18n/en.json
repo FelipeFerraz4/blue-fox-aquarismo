@@ -636,7 +636,9 @@
     "NOT_FOUND_TEXT": "This profile does not exist or has not been published yet.",
     "BACK": "Back to the catalogue",
     "IMAGE_ALT": "Illustration: {{name}}",
-    "IMAGE_NOTE": "Illustrative image. Colour and pattern vary between individual fish."
+    "IMAGE_NOTE": "Illustrative image. Colour and pattern vary between individual fish.",
+    "RELATED_POSTS": "Related articles",
+    "SEE_FAMILY_FISH": "See the fish in this family"
   },
   "ARTICLES_INDEX": {
     "TITLE": "All articles",

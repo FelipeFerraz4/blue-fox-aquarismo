@@ -6,7 +6,12 @@ import { CatalogService } from '../../../../core/services/aquarismo/catalog-serv
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { ReportService } from '../../../../core/services/report/report-service';
 import { Species } from '../../../../shared/model/types/aquarismo';
+import { PostService } from '../../../../core/services/post/post';
+import { Post } from '../../../../shared/model/types/post';
 import { FishDetail } from './fish-detail';
+import { relatedArticles } from './related-articles';
+
+const post = (slug: string) => ({ id: slug, slug, title: slug, description: slug, readingTime: '4 min' }) as Post;
 
 const betta = {
   id: 's3',
@@ -52,12 +57,14 @@ describe('FishDetail', () => {
   let spectator: Spectator<FishDetail>;
   const getSpecies = jest.fn();
   const updateMetadata = jest.fn();
+  const published = [post('aquarium-tpa-guide'), post('betta-fish-7-care-tips'), post('community-aquarium-guide')];
 
   const createComponent = createComponentFactory({
     component: FishDetail,
     providers: [
       provideRouter([]),
       { provide: CatalogService, useValue: { getSpecies } },
+      { provide: PostService, useValue: { getPublishedPosts: () => of(published) } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ReportService, useValue: { contactEmail: 'x@y.z', mailtoLink: () => '' } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'betta-splendens' })) } },
@@ -83,8 +90,13 @@ describe('FishDetail', () => {
     expect(rows.find((r) => r?.startsWith('Temperamento'))).toContain('fêmea: Semiagressivo; macho: Agressivo');
     expect(spectator.query('.care')).toHaveText('Mínimo de 15 litros.');
     expect(spectator.query('.traits')).toHaveText('Salta, então mantenha o aquário tampado.');
-    const hrefs = spectator.queryAll('.related a').map((a) => a.getAttribute('href'));
-    expect(hrefs).toContain('/articles/southeast-asia-biome-aquarium');
+    const hrefs = spectator.queryAll('.see-also a').map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/fish?family=osphronemidae', '/fish?biome=sudeste-asiatico']);
+    expect(spectator.queryAll('.related-posts h3 a').map((a) => a.getAttribute('href'))).toEqual([
+      '/articles/betta-fish-7-care-tips',
+      '/articles/community-aquarium-guide',
+      '/articles/aquarium-tpa-guide',
+    ]);
     expect(spectator.query('.sources a')?.getAttribute('rel')).toContain('noopener');
     expect(spectator.query('.meta')).toHaveText('revisada em');
     expect(spectator.query('app-report-error')).toExist();
@@ -115,5 +127,20 @@ describe('FishDetail', () => {
     expect(spectator.query('h1')).toHaveText('Peixe não encontrado');
     expect(spectator.query('table')).toBeNull();
     expect(document.getElementById('species-jsonld')).toBeNull();
+  });
+});
+
+describe('relatedArticles', () => {
+  const routes = ['betta-fish-7-care-tips', 'southeast-asia-biome-aquarium', 'aquarium-cycling-guide'];
+
+  it('keeps only published articles that have a page, most specific first, up to the limit', () => {
+    const all = ['aquarium-cycling-guide', 'southeast-asia-biome-aquarium', 'betta-fish-7-care-tips', 'sem-rota'].map(post);
+    expect(relatedArticles(betta, all, routes).map((p) => p.slug)).toEqual([
+      'betta-fish-7-care-tips',
+      'southeast-asia-biome-aquarium',
+      'aquarium-cycling-guide',
+    ]);
+    expect(relatedArticles(betta, all, routes, 1)).toHaveLength(1);
+    expect(relatedArticles(betta, [], routes)).toEqual([]);
   });
 });
