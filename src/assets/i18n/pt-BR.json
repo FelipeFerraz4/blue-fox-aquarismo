@@ -628,7 +628,7 @@
       "EATS_PLANTS": "Come plantas."
     },
     "RELATED_TITLE": "Veja também",
-    "SEE_BIOME_FISH": "ver peixes deste bioma",
+    "SEE_BIOME_FISH": "Ver peixes deste bioma",
     "REVIEWED_ON": "Ficha revisada em {{date}}.",
     "SOURCES": "Fontes consultadas",
     "DISCLAIMER": "Faixas de referência para aquário doméstico. Cada exemplar é diferente. Confirme a espécie exata e observe os seus peixes.",
@@ -638,7 +638,9 @@
     "IMAGE_ALT": "Ilustração: {{name}}",
     "IMAGE_NOTE": "Imagem ilustrativa. Cor e padrão variam entre os exemplares.",
     "RELATED_POSTS": "Artigos relacionados",
-    "SEE_FAMILY_FISH": "Ver os peixes desta família"
+    "SEE_FAMILY_FISH": "Ver os peixes desta família",
+    "SAME_FAMILY": "Mesma família: {{name}}",
+    "SAME_BIOME": "Mesmo bioma: {{name}}"
   },
   "ARTICLES_INDEX": {
     "TITLE": "Todos os artigos",

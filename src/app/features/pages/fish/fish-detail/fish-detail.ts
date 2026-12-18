@@ -4,7 +4,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, OnDestroy, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Observable, catchError, map, of, shareReplay, switchMap, tap } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, shareReplay, switchMap, tap } from 'rxjs';
 
 import { LanguageService } from '../../../../core/i18n/language-service';
 import { LocalDatePipe } from '../../../../core/i18n/local-date.pipe';
@@ -13,11 +13,12 @@ import { CatalogService } from '../../../../core/services/aquarismo/catalog-serv
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { ReportError } from '../../../../shared/components/general/report-error/report-error';
 import { PostService } from '../../../../core/services/post/post';
-import { Species } from '../../../../shared/model/types/aquarismo';
+import { Species, SpeciesFilters } from '../../../../shared/model/types/aquarismo';
 import { ArticleCard } from '../../../../shared/components/post/article-card/article-card';
 import { Post } from '../../../../shared/model/types/post';
 import { publicArticleSlugs } from '../../articles/articles.routing';
 import { relatedArticles } from './related-articles';
+import { SeeAlsoGroup, seeAlsoGroups } from './see-also';
 
 /** Artigo de cada bioma do catálogo (slug do bioma → slug do artigo). */
 export const BIOME_ARTICLES: Record<string, string> = {
@@ -51,6 +52,7 @@ export class FishDetail implements OnDestroy {
   readonly loading = signal(true);
   readonly notFound = signal(false);
   readonly related = signal<Post[]>([]);
+  readonly seeAlso = signal<SeeAlsoGroup[]>([]);
   /** Artigos publicados; carregados uma vez, ao mostrar a primeira ficha. */
   private published$?: Observable<Post[]>;
 
@@ -62,6 +64,7 @@ export class FishDetail implements OnDestroy {
           this.loading.set(true);
           this.notFound.set(false);
           this.related.set([]);
+          this.seeAlso.set([]);
         }),
         switchMap((slug) =>
           this.catalog.getSpecies(slug).pipe(
@@ -89,6 +92,24 @@ export class FishDetail implements OnDestroy {
         takeUntilDestroyed(),
       )
       .subscribe((list) => this.related.set(list));
+
+    toObservable(this.species)
+      .pipe(
+        switchMap((s) =>
+          s
+            ? forkJoin([
+                this.speciesBy(s.family ? { family: s.family.slug } : null),
+                this.speciesBy(s.biomes[0] ? { biome: s.biomes[0].slug } : null),
+              ]).pipe(map(([family, biome]) => seeAlsoGroups(s, family, biome)))
+            : of([]),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((groups) => this.seeAlso.set(groups));
+  }
+
+  private speciesBy(filters: SpeciesFilters | null): Observable<Species[]> {
+    return filters ? this.catalog.listSpecies(filters).pipe(catchError(() => of([] as Species[]))) : of([]);
   }
 
   private publishedPosts(): Observable<Post[]> {
