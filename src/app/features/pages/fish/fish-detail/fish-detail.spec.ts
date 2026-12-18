@@ -82,7 +82,7 @@ describe('FishDetail', () => {
     expect(rows).toContain('Temperatura (°C)24 – 28 °C');
     expect(rows.find((r) => r?.startsWith('Temperamento'))).toContain('fêmea: Semiagressivo; macho: Agressivo');
     expect(spectator.query('.care')).toHaveText('Mínimo de 15 litros.');
-    expect(spectator.query('.traits')).toHaveText('Salta: mantenha o aquário tampado.');
+    expect(spectator.query('.traits')).toHaveText('Salta, então mantenha o aquário tampado.');
     const hrefs = spectator.queryAll('.related a').map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/articles/southeast-asia-biome-aquarium');
     expect(spectator.query('.sources a')?.getAttribute('rel')).toContain('noopener');
