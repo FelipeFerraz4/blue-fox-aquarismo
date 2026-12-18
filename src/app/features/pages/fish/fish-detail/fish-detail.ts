@@ -17,6 +17,7 @@ import { Species, SpeciesFilters } from '../../../../shared/model/types/aquarism
 import { ArticleCard } from '../../../../shared/components/post/article-card/article-card';
 import { Post } from '../../../../shared/model/types/post';
 import { publicArticleSlugs } from '../../articles/articles.routing';
+import { careParagraphs } from './care-text';
 import { relatedArticles } from './related-articles';
 import { SeeAlsoGroup, seeAlsoGroups } from './see-also';
 
@@ -48,6 +49,7 @@ export class FishDetail implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly posts = inject(PostService);
 
+  readonly careText = careParagraphs;
   readonly species = signal<Species | null>(null);
   readonly loading = signal(true);
   readonly notFound = signal(false);

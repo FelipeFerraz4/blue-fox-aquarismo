@@ -618,14 +618,25 @@
       "HARD": "Hard"
     },
     "TRAITS_TITLE": "Behaviour and care",
-    "TRAIT": {
-      "FIN_NIPPER": "Nips the fins of other fish.",
-      "LONG_FINNED": "Has long fins, a target for fin-nipping fish.",
-      "TERRITORIAL": "Territorial: needs space and hiding places.",
-      "JUMPS": "Jumps: keep the tank covered.",
-      "NEEDS_PLANTS": "Needs plants.",
-      "NEEDS_HIDING": "Needs hiding places.",
-      "EATS_PLANTS": "Eats plants."
+    "CARE_TEXT": {
+      "TEMPERAMENT": {
+        "PEACEFUL": "This is a calm fish that usually gets along with other peaceful species of a similar size.",
+        "SEMI_AGGRESSIVE": "It can be pushy at times, so choose its tank mates carefully.",
+        "AGGRESSIVE": "It can be quite aggressive, and any tank mate needs to be chosen with great care."
+      },
+      "SEXES": "Males and females do not behave the same way, so take sex into account before deciding how many to keep together.",
+      "SCHOOL": "It does best in a school of at least {{count}} fish of its own species. In smaller groups it tends to become skittish and stressed.",
+      "SMALL_GROUP": "Keeping at least {{count}} fish of the same species is recommended, while watching how they get along.",
+      "ALONE": "It does not depend on a group of its own species to live well.",
+      "TERRITORIAL": "Because it defends a territory, it needs plenty of room and visual breaks made of driftwood, rocks or plants to reduce disputes.",
+      "FIN_NIPPER": "It tends to nip fins, which makes slow or long-tailed fish risky companions.",
+      "LONG_FINNED": "Its long fins attract fin nippers, which should be kept out of the same tank.",
+      "TANK": "As an adult it reaches about {{size}} cm and needs a tank of at least {{volume}} litres and {{length}} cm in length.",
+      "NEEDS_PLANTS": "Plants are part of the environment it needs, as they offer shelter and help reduce stress.",
+      "NEEDS_HIDING": "Provide hiding places too, such as caves, driftwood or dense vegetation, where it can retreat.",
+      "EATS_PLANTS": "It usually eats plants, so pick hardy species or expect to replace some of them.",
+      "JUMPS": "This fish jumps, so always keep the tank covered.",
+      "BEFORE_ADDING": "Before adding it, make sure the tank is already cycled and that temperature and pH are within the ranges shown in the table."
     },
     "RELATED_TITLE": "See also",
     "SEE_BIOME_FISH": "See fish from this biome",
