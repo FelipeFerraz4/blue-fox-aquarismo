@@ -1,7 +1,7 @@
 .lang-switch {
   display: inline-flex;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--surface);
 
@@ -26,8 +26,8 @@
     }
 
     &[aria-current='true'] {
-      background: #004aad;
-      color: #fff;
+      background: #4fc3f7; // o azul claro dos destaques do site (botão Login)
+      color: var(--text-on-accent);
     }
   }
 }

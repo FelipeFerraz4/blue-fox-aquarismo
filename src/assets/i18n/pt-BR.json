@@ -36,7 +36,11 @@
     "ACCOUNT": "Minha conta",
     "FISH": "Peixes",
     "ARTICLES": "Artigos",
-    "BUILDER": "Monte seu aquário"
+    "BUILDER": "Monte seu aquário",
+    "PROFILE": "Perfil",
+    "ADMIN": "Painel administrativo",
+    "USER_MENU": "menu da conta",
+    "CLOSE_MENU": "Fechar menu"
   },
   "SEARCH": {
     "LABEL": "Pesquisar no blog",

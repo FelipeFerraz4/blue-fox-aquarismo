@@ -77,20 +77,13 @@
           </button>
           }
 
-          <!-- LOGADO -->
-          @if (auth.isLoggedIn()) {
-          <div class="user-info">
-            <a class="username" [routerLink]="'/account' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">
-              {{ 'NAV.HELLO' | translate: { name: auth.getUserFullName() || auth.getUsername() } }}<span class="sr-only"> — {{ 'NAV.ACCOUNT' | translate }}</span>
-            </a>
-
-            <button type="button" (click)="logout()" class="logout-btn">
-              {{ 'NAV.LOGOUT' | translate }}
-            </button>
-          </div>
-          }
         </div>
       </div>
     </nav>
+
+    <!-- Menu da conta: fora do <nav> para o ícone ficar visível na barra do celular -->
+    @if (auth.isLoggedIn()) {
+      <app-user-menu />
+    }
   </div>
 </header>

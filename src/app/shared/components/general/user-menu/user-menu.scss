@@ -1,0 +1,190 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.name {
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel {
+  visibility: hidden; // fora da tela ou escondido: não recebe foco nem é lido
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 14rem;
+  padding-top: 0.4rem; // ponte para o mouse sair do botão até o menu sem fechar
+
+  &.open {
+    visibility: visible;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+a,
+.logout {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    background: var(--surface-3);
+    color: var(--accent);
+  }
+}
+
+.separated {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.drawer-header,
+.backdrop {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Telas médias: só o ícone e a seta, para o menu principal caber numa linha.
+@media (min-width: 1201px) and (max-width: 1250px) {
+  .name {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .trigger {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+    border: none;
+  }
+
+  .icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .name,
+  .caret {
+    display: none;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: min(18rem, 85vw);
+    min-width: 0;
+    padding: 0.75rem;
+    overflow-y: auto;
+    background: var(--surface);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.3);
+    transform: translateX(105%);
+    transition: transform 0.25s ease, visibility 0.25s;
+
+    &.open {
+      transform: none;
+    }
+  }
+
+  ul {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0 0 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+  }
+
+  .close {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none !important;
+  }
+}
