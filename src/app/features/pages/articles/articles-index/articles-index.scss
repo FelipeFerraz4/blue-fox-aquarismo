@@ -8,7 +8,7 @@
 
 .content {
   width: 100%;
-  max-width: 52rem;
+  max-width: 70rem;
 }
 
 h1 {
@@ -23,11 +23,6 @@ h2 {
   font-size: 1.4rem;
   color: var(--text-strong);
   border-bottom: 1px solid var(--border);
-}
-
-h3 {
-  margin: 0;
-  font-size: 1.1rem;
 }
 
 a {
@@ -55,19 +50,9 @@ a {
 
 .list {
   display: grid;
-  gap: 1rem;
-  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
-}
-
-.desc {
-  margin: 0.25rem 0 0;
-  line-height: 1.6;
-}
-
-.meta {
-  margin: 0.25rem 0 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
 }

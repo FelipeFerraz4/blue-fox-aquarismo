@@ -9,6 +9,7 @@ import { PostService } from '../../../../core/services/post/post';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { Post } from '../../../../shared/model/types/post';
 import { publicArticleSlugs } from '../articles.routing';
+import { ArticleCard } from '../../../../shared/components/post/article-card/article-card';
 
 interface Group {
   category: string;
@@ -22,7 +23,7 @@ interface Group {
  */
 @Component({
   selector: 'app-articles-index',
-  imports: [RouterLink, LocalizePipe, TranslatePipe],
+  imports: [RouterLink, LocalizePipe, TranslatePipe, ArticleCard],
   templateUrl: './articles-index.html',
   styleUrl: './articles-index.scss',
 })

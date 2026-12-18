@@ -1,0 +1,12 @@
+<article class="card">
+  @if (post().imageUrl) {
+    <!-- Capa decorativa: o título logo abaixo já nomeia o link -->
+    <img class="cover" [srcset]="post().imageUrl | imageSrcset" sizes="(max-width: 700px) 92vw, 360px" [src]="post().imageUrl"
+      alt="" width="1080" height="600" [attr.loading]="eager() ? 'eager' : 'lazy'" />
+  }
+  <div class="body">
+    <h3><a [routerLink]="'/articles/' + post().slug | localize">{{ post().title }}</a></h3>
+    <p class="desc">{{ post().description }}</p>
+    <p class="meta"><span aria-hidden="true">⏱</span> {{ post().readingTime }}</p>
+  </div>
+</article>
