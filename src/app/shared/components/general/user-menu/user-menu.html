@@ -1,0 +1,31 @@
+<button #trigger type="button" class="trigger" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="user-menu-panel">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+  <span class="name">{{ 'NAV.HELLO' | translate: { name } }}</span>
+  <span class="caret" aria-hidden="true">▾</span>
+  <span class="sr-only">{{ 'NAV.USER_MENU' | translate }}</span>
+</button>
+
+@if (open()) {
+  <div class="backdrop" (click)="close()" aria-hidden="true"></div>
+}
+
+<div class="panel" id="user-menu-panel" [class.open]="open()">
+  <div class="drawer-header">
+    <span>{{ name }}</span>
+    <button type="button" class="close" (click)="close(true)" [attr.aria-label]="'NAV.CLOSE_MENU' | translate">✕</button>
+  </div>
+
+  <ul>
+    <li>
+      <a [routerLink]="'/account' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.PROFILE' | translate }}</a>
+    </li>
+    @if (canManageContent) {
+      <li>
+        <a [routerLink]="'/admin' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.ADMIN' | translate }}</a>
+      </li>
+    }
+    <li class="separated">
+      <button type="button" class="logout" (click)="logout()">{{ 'NAV.LOGOUT' | translate }}</button>
+    </li>
+  </ul>
+</div>

@@ -7,11 +7,12 @@ import { AuthService } from '../../../../core/services/auth/auth-service';
 import { FeatureService } from '../../../../core/services/feature/feature-service';
 import { NavbarSearch } from '../navbar-search/navbar-search';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
+import { UserMenu } from '../user-menu/user-menu';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [LocalizePipe, TranslatePipe, RouterModule, NavbarSearch, LanguageSwitcher],
+  imports: [LocalizePipe, TranslatePipe, RouterModule, NavbarSearch, LanguageSwitcher, UserMenu],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
@@ -61,9 +62,5 @@ export class Navbar implements OnInit {
 
   login() {
     this.auth.login();
-  }
-
-  logout() {
-    this.auth.logout();
   }
 }

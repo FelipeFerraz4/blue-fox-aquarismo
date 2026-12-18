@@ -119,10 +119,4 @@ describe('Navbar', () => {
 
     expect(mockAuthService.login).toHaveBeenCalled();
   });
-
-  it('should call logout', () => {
-    spectator.component.logout();
-
-    expect(mockAuthService.logout).toHaveBeenCalled();
-  });
 });

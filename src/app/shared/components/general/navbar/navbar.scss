@@ -18,7 +18,7 @@
   padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1rem;
 }
 
 /* Brand */
@@ -40,8 +40,16 @@
   }
 }
 
+@media (min-width: 1201px) {
+  .navbar-brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
 /* Menu */
 .navbar-menu {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -158,42 +166,26 @@
   font-size: 1.5rem;
 }
 
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.username {
-  font-size: 0.9rem;
-  color: var(--text-strong);
-  text-decoration: none;
-  border-radius: 4px;
-
-  &:hover,
-  &.active {
-    color: var(--accent);
-    text-decoration: underline;
-  }
-}
-
-.logout-btn {
-  background: transparent;
-  border-radius: 20px;
-  border: 1px solid #fff;
-  padding: 4px 8px;
-  cursor: pointer;
-  color: var(--text-strong);
-
-  &:hover {
-    background: #4fc3f7;
-    border-color: var(--accent);
-  }
-}
-
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .menu-toggle {
     display: block;
+  }
+
+  // Barra do celular: marca à esquerda; conta e ☰ à direita.
+  .navbar-container {
+    gap: 0.25rem;
+  }
+
+  .navbar-brand {
+    margin-right: auto;
+  }
+
+  app-user-menu {
+    order: 1;
+  }
+
+  .menu-toggle {
+    order: 2;
   }
 
   .navbar-menu {
@@ -273,7 +265,7 @@
   }
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .dropdown {
     display: none;
   }

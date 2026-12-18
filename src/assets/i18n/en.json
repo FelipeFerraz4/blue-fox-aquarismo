@@ -36,7 +36,11 @@
     "ACCOUNT": "My account",
     "FISH": "Fish",
     "ARTICLES": "Articles",
-    "BUILDER": "Build your aquarium"
+    "BUILDER": "Build your aquarium",
+    "PROFILE": "Profile",
+    "ADMIN": "Admin panel",
+    "USER_MENU": "account menu",
+    "CLOSE_MENU": "Close menu"
   },
   "SEARCH": {
     "LABEL": "Search the blog",
