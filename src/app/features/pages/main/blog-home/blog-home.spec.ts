@@ -36,4 +36,10 @@ describe('BlogHome', () => {
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
   });
+
+  it('asks the API again in the browser, so the lists are not the ones from the build', () => {
+    const posts = spectator.inject(PostService);
+    expect(posts.getMostRelevancePost).toHaveBeenCalledWith(4, true);
+    expect(posts.getLatestPosts).toHaveBeenCalledWith(6, true);
+  });
 });

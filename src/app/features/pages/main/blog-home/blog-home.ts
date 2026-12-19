@@ -84,10 +84,18 @@ export class BlogHome implements OnInit {
     this.setupSeo();
     this.loadFeaturedPost();
     this.loadLatestPosts();
+    if (this.isBrowser) {
+      this.loadFeaturedPost(true);
+      this.loadLatestPosts(true);
+    }
   }
 
-  loadFeaturedPost() {
-    this.postService.getMostRelevancePost(4).subscribe({
+  /**
+   * A home é pré-renderizada: a primeira resposta vem guardada do build (abre sem piscar) e, no
+   * navegador, uma segunda busca traz a lista atual. Se ela falhar, fica a que já está na tela.
+   */
+  loadFeaturedPost(fresh = false) {
+    this.postService.getMostRelevancePost(4, fresh).subscribe({
       next: (posts: Post[]) => {
         this.featuredPosts = posts;
         this.cdr.detectChanges();
@@ -98,8 +106,8 @@ export class BlogHome implements OnInit {
     });
   }
 
-  loadLatestPosts() {
-    this.postService.getLatestPosts(6).subscribe({
+  loadLatestPosts(fresh = false) {
+    this.postService.getLatestPosts(6, fresh).subscribe({
       next: (posts: Post[]) => {
         this.latest = posts;
         this.cdr.detectChanges();
