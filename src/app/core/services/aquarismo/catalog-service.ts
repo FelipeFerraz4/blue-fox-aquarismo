@@ -1,6 +1,7 @@
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { EMPTY, Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 import { LanguageService } from '../../i18n/language-service';
@@ -26,6 +27,7 @@ export class CatalogService {
   private http = inject(HttpClient);
   private language = inject(LanguageService);
   private preview = inject(PreviewContext);
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private baseUrl = `${environment.blogApi.urlBase}${environment.blogApi.request.aquarismo}`;
 
   listSpecies(filters: SpeciesFilters = {}, lang?: string): Observable<Species[]> {
@@ -34,6 +36,12 @@ export class CatalogService {
 
   getSpecies(slug: string, lang?: string): Observable<Species> {
     return this.http.get<Species>(`${this.baseUrl}/species/slug/${encodeURIComponent(slug)}`, this.opts(this.params({ lang })));
+  }
+
+  /** Conta uma visita à ficha; só no navegador e fora da prévia de editor, como nos artigos. */
+  incrementViews(slug: string): Observable<void> {
+    if (!this.isBrowser || this.preview.active()) return EMPTY;
+    return this.http.patch<void>(`${this.baseUrl}/species/views/${encodeURIComponent(slug)}`, {});
   }
 
   listFamilies(lang?: string): Observable<Family[]> {

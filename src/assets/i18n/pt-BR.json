@@ -551,6 +551,11 @@
     "NOTE": "Dados do catálogo Blue Fox Aquarismo. São faixas de referência; confirme a espécie exata antes de montar."
   },
   "FISH": {
+    "HIGHLIGHTS_TITLE": "Peixes do catálogo",
+    "HIGHLIGHT_RECENT": "Adicionados recentemente",
+    "HIGHLIGHT_VIEWED": "Mais vistos",
+    "HIGHLIGHT_RELATED": "Fichas recomendadas",
+    "SEE_CATALOG": "Ver o catálogo",
     "TITLE": "Catálogo de peixes",
     "LEAD": "Fichas de peixes de água doce com os dados que importam para montar um aquário, como tamanho, água, temperamento e espaço. Filtre pelo que o seu aquário oferece.",
     "FILTERS": "Filtros do catálogo",

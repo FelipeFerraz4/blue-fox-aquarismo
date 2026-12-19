@@ -16,6 +16,7 @@ import { PostService } from '../../../../core/services/post/post';
 import { LatestPosts } from '../../../../shared/components/post/latest-posts/latest-posts';
 import { FeaturedPost } from '../../../../shared/components/post/featured-post/featured-post';
 import { ImageCarousel } from '../../../../shared/components/general/image-carousel/image-carousel';
+import { SpeciesHighlights } from '../../../../shared/components/aquarismo/species-highlights/species-highlights';
 import { CarouselSlide } from '../../../../shared/model/types/carousel-slide';
 
 @Component({
@@ -26,7 +27,8 @@ import { CarouselSlide } from '../../../../shared/model/types/carousel-slide';
     RouterModule,
     LatestPosts,
     FeaturedPost,
-    ImageCarousel
+    ImageCarousel,
+    SpeciesHighlights
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './blog-home.html',
@@ -82,10 +84,18 @@ export class BlogHome implements OnInit {
     this.setupSeo();
     this.loadFeaturedPost();
     this.loadLatestPosts();
+    if (this.isBrowser) {
+      this.loadFeaturedPost(true);
+      this.loadLatestPosts(true);
+    }
   }
 
-  loadFeaturedPost() {
-    this.postService.getMostRelevancePost(4).subscribe({
+  /**
+   * A home é pré-renderizada: a primeira resposta vem guardada do build (abre sem piscar) e, no
+   * navegador, uma segunda busca traz a lista atual. Se ela falhar, fica a que já está na tela.
+   */
+  loadFeaturedPost(fresh = false) {
+    this.postService.getMostRelevancePost(4, fresh).subscribe({
       next: (posts: Post[]) => {
         this.featuredPosts = posts;
         this.cdr.detectChanges();
@@ -96,8 +106,8 @@ export class BlogHome implements OnInit {
     });
   }
 
-  loadLatestPosts() {
-    this.postService.getLatestPosts(6).subscribe({
+  loadLatestPosts(fresh = false) {
+    this.postService.getLatestPosts(6, fresh).subscribe({
       next: (posts: Post[]) => {
         this.latest = posts;
         this.cdr.detectChanges();
