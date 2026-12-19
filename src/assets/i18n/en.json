@@ -551,6 +551,11 @@
     "NOTE": "Data from the Blue Fox Aquarismo catalogue. These are reference ranges; confirm the exact species before setting up."
   },
   "FISH": {
+    "HIGHLIGHTS_TITLE": "Fish in the catalogue",
+    "HIGHLIGHT_RECENT": "Recently added",
+    "HIGHLIGHT_VIEWED": "Most viewed",
+    "HIGHLIGHT_RELATED": "Recommended fact sheets",
+    "SEE_CATALOG": "See the catalogue",
     "TITLE": "Fish catalogue",
     "LEAD": "Freshwater fish profiles with the data that matters when setting up a tank: size, water, temperament and space. Filter by what your aquarium offers.",
     "FILTERS": "Catalogue filters",

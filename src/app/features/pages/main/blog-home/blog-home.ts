@@ -16,6 +16,7 @@ import { PostService } from '../../../../core/services/post/post';
 import { LatestPosts } from '../../../../shared/components/post/latest-posts/latest-posts';
 import { FeaturedPost } from '../../../../shared/components/post/featured-post/featured-post';
 import { ImageCarousel } from '../../../../shared/components/general/image-carousel/image-carousel';
+import { SpeciesHighlights } from '../../../../shared/components/aquarismo/species-highlights/species-highlights';
 import { CarouselSlide } from '../../../../shared/model/types/carousel-slide';
 
 @Component({
@@ -26,7 +27,8 @@ import { CarouselSlide } from '../../../../shared/model/types/carousel-slide';
     RouterModule,
     LatestPosts,
     FeaturedPost,
-    ImageCarousel
+    ImageCarousel,
+    SpeciesHighlights
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './blog-home.html',

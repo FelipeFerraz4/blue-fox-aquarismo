@@ -1,0 +1,32 @@
+@if (lists().length) {
+  <section class="species-highlights">
+    <div class="container">
+      @if (heading(); as h) {
+        <h2 class="section-title">{{ h | translate }}</h2>
+      }
+      @for (list of lists(); track list.row) {
+        <div class="row">
+          <div class="row-head">
+            <h3>{{ list.title | translate }}</h3>
+            <a class="see-all" [routerLink]="'/fish' | localize">{{ 'FISH.SEE_CATALOG' | translate }} <span aria-hidden="true">→</span></a>
+          </div>
+          <ul>
+            @for (f of list.fish; track f.id) {
+              <li>
+                <a class="card" [routerLink]="'/fish/' + f.slug | localize">
+                  @if (f.imageUrl) {
+                    <img [srcset]="f.imageUrl | imageSrcset" sizes="(max-width: 700px) 45vw, 260px" [src]="f.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+                  }
+                  <span class="info">
+                    <strong>{{ f.commonName }}</strong>
+                    <em>{{ f.scientificName }}</em>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+}

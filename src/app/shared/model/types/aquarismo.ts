@@ -74,6 +74,8 @@ export interface Species extends CatalogItem {
   imageUrl: string | null;
   sources: string[];
   lastReviewedAt: string | null;
+  publishedAt: string | null;
+  views: number;
   familyId: string | null;
   family: { id: string; slug: string; scientificName: string; name: string } | null;
   biomes: { id: string; slug: string; name: string }[];
@@ -95,6 +97,8 @@ export interface SpeciesFilters {
   biome?: string;
   family?: string;
   noFinNippers?: boolean;
+  sort?: 'recent' | 'views';
+  limit?: number;
 }
 
 export interface Family {
