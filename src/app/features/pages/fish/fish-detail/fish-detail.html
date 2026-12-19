@@ -94,18 +94,31 @@
           </table>
         </div>
 
-        @if (s.finNipper || s.longFinned || s.territorial || s.jumps || s.needsPlants || s.needsHiding || s.eatsPlants) {
-          <h2>{{ 'FISH.TRAITS_TITLE' | translate }}</h2>
-          <ul class="traits">
-            @if (s.finNipper) { <li>{{ 'FISH.TRAIT.FIN_NIPPER' | translate }}</li> }
-            @if (s.longFinned) { <li>{{ 'FISH.TRAIT.LONG_FINNED' | translate }}</li> }
-            @if (s.territorial) { <li>{{ 'FISH.TRAIT.TERRITORIAL' | translate }}</li> }
-            @if (s.jumps) { <li>{{ 'FISH.TRAIT.JUMPS' | translate }}</li> }
-            @if (s.needsPlants) { <li>{{ 'FISH.TRAIT.NEEDS_PLANTS' | translate }}</li> }
-            @if (s.needsHiding) { <li>{{ 'FISH.TRAIT.NEEDS_HIDING' | translate }}</li> }
-            @if (s.eatsPlants) { <li>{{ 'FISH.TRAIT.EATS_PLANTS' | translate }}</li> }
-          </ul>
-        }
+        <h2>{{ 'FISH.TRAITS_TITLE' | translate }}</h2>
+        <div class="traits">
+          @for (paragraph of careText(s); track $index) {
+            <p>
+              @for (sentence of paragraph; track sentence.key) {
+                {{ sentence.key | translate: sentence.params }}
+              }
+            </p>
+          }
+        </div>
+
+        <footer class="meta">
+          @if (s.lastReviewedAt) {
+            <p>{{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}</p>
+          }
+          @if (s.sources.length) {
+            <p>{{ 'FISH.SOURCES' | translate }}:</p>
+            <ul class="sources">
+              @for (url of s.sources; track url) {
+                <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
+              }
+            </ul>
+          }
+          <p class="disclaimer">{{ 'FISH.DISCLAIMER' | translate }}</p>
+        </footer>
 
         @if (seeAlso().length) {
           <h2>{{ 'FISH.RELATED_TITLE' | translate }}</h2>
@@ -135,21 +148,6 @@
             </section>
           }
         }
-
-        <footer class="meta">
-          @if (s.lastReviewedAt) {
-            <p>{{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}</p>
-          }
-          @if (s.sources.length) {
-            <p>{{ 'FISH.SOURCES' | translate }}:</p>
-            <ul class="sources">
-              @for (url of s.sources; track url) {
-                <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
-              }
-            </ul>
-          }
-          <p class="disclaimer">{{ 'FISH.DISCLAIMER' | translate }}</p>
-        </footer>
 
         <app-report-error targetType="SPECIES" [targetSlug]="s.slug" [targetTitle]="s.commonName" />
       </article>

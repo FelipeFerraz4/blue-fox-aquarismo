@@ -8,6 +8,7 @@ import { ReportService } from '../../../../core/services/report/report-service';
 import { Species } from '../../../../shared/model/types/aquarismo';
 import { PostService } from '../../../../core/services/post/post';
 import { Post } from '../../../../shared/model/types/post';
+import { careParagraphs } from './care-text';
 import { FishDetail } from './fish-detail';
 import { relatedArticles } from './related-articles';
 import { seeAlsoGroups } from './see-also';
@@ -95,7 +96,8 @@ describe('FishDetail', () => {
     expect(rows).toContain('Temperatura (°C)24 – 28 °C');
     expect(rows.find((r) => r?.startsWith('Temperamento'))).toContain('fêmea: Semiagressivo; macho: Agressivo');
     expect(spectator.query('.care')).toHaveText('Mínimo de 15 litros.');
-    expect(spectator.query('.traits')).toHaveText('Salta, então mantenha o aquário tampado.');
+    expect(spectator.query('.traits')).toHaveText('É um peixe que salta, por isso mantenha o aquário sempre tampado.');
+    expect(spectator.queryAll('.traits p')).toHaveLength(2);
     const hrefs = spectator.queryAll('.see-group a').map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/fish?family=osphronemidae',
@@ -164,5 +166,18 @@ describe('seeAlsoGroups', () => {
     expect(seeAlsoGroups(betta, [fish('betta-splendens')], [])).toEqual([]);
     const groups = seeAlsoGroups(betta, [], [fish('arlequim')]);
     expect(groups.map((g) => g.kind)).toEqual(['biome']);
+  });
+});
+
+describe('careParagraphs', () => {
+  const keys = (s: Partial<Species>) => careParagraphs({ ...betta, ...s }).map((p) => p.map((x) => x.key.replace('FISH.CARE_TEXT.', '')));
+
+  it('uses the stronger temperament and mentions the difference between sexes', () => {
+    expect(keys({})[0]).toEqual(['TEMPERAMENT.AGGRESSIVE', 'SEXES', 'ALONE', 'TERRITORIAL', 'LONG_FINNED']);
+  });
+
+  it('tells a school from a small group', () => {
+    expect(keys({ minGroupSize: 8 })[0]).toContain('SCHOOL');
+    expect(keys({ minGroupSize: 2 })[0]).toContain('SMALL_GROUP');
   });
 });

@@ -618,14 +618,25 @@
       "HARD": "Difícil"
     },
     "TRAITS_TITLE": "Comportamento e cuidados",
-    "TRAIT": {
-      "FIN_NIPPER": "Belisca as nadadeiras de outros peixes.",
-      "LONG_FINNED": "Tem nadadeiras longas, alvo de peixes beliscadores.",
-      "TERRITORIAL": "É territorial, pois precisa de espaço e esconderijos.",
-      "JUMPS": "Salta, então mantenha o aquário tampado.",
-      "NEEDS_PLANTS": "Precisa de plantas.",
-      "NEEDS_HIDING": "Precisa de esconderijos.",
-      "EATS_PLANTS": "Come plantas."
+    "CARE_TEXT": {
+      "TEMPERAMENT": {
+        "PEACEFUL": "É um peixe de temperamento tranquilo, que costuma conviver bem com outras espécies calmas e de porte parecido.",
+        "SEMI_AGGRESSIVE": "Pode ser implicante em alguns momentos, por isso vale escolher os companheiros de aquário com atenção.",
+        "AGGRESSIVE": "Pode ser bastante agressivo, e a escolha de qualquer companheiro de aquário pede muito cuidado."
+      },
+      "SEXES": "Machos e fêmeas não se comportam da mesma forma, então leve o sexo em conta antes de decidir quantos manter juntos.",
+      "SCHOOL": "Vive melhor em cardume, com pelo menos {{count}} indivíduos da mesma espécie. Em grupos menores, tende a ficar arisco e estressado.",
+      "SMALL_GROUP": "O recomendado é manter pelo menos {{count}} indivíduos da mesma espécie, sempre observando como eles se relacionam.",
+      "ALONE": "Não depende de um grupo da própria espécie para viver bem.",
+      "TERRITORIAL": "Como defende território, precisa de espaço de sobra e de divisões visuais, feitas com troncos, rochas ou plantas, para reduzir as disputas.",
+      "FIN_NIPPER": "Tem o hábito de beliscar nadadeiras, o que torna arriscado juntá-lo a peixes lentos ou de cauda longa.",
+      "LONG_FINNED": "Suas nadadeiras longas chamam a atenção de peixes beliscadores, que devem ficar fora do mesmo aquário.",
+      "TANK": "Quando adulto, chega a cerca de {{size}} cm e precisa de um aquário com no mínimo {{volume}} litros e {{length}} cm de comprimento.",
+      "NEEDS_PLANTS": "As plantas fazem parte do ambiente de que precisa, pois oferecem abrigo e ajudam a diminuir o estresse.",
+      "NEEDS_HIDING": "Reserve também esconderijos, como tocas, troncos ou vegetação densa, onde possa se recolher.",
+      "EATS_PLANTS": "Costuma comer plantas, então prefira espécies resistentes ou conte com a reposição de algumas delas.",
+      "JUMPS": "É um peixe que salta, por isso mantenha o aquário sempre tampado.",
+      "BEFORE_ADDING": "Antes de introduzi-lo, confirme que o aquário já está ciclado e que a temperatura e o pH estão dentro das faixas indicadas na tabela."
     },
     "RELATED_TITLE": "Veja também",
     "SEE_BIOME_FISH": "Ver peixes deste bioma",
