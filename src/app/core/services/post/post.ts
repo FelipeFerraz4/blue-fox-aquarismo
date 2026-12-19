@@ -33,18 +33,23 @@ export class PostService {
     return this.http.get<Post[]>(this.postsApiUrl);
   }
 
+  /** `fresh` ignora a resposta guardada no HTML pré-renderizado e pergunta à API. */
+  private cache(fresh: boolean): { transferCache?: false } {
+    return fresh ? { transferCache: false } : {};
+  }
+
   /**
    * Search for the most relevant posts based on a specific criterion (e.g., views, likes, etc.).
    * @param limit The maximum number of relevant posts to retrieve. Default is 4.
    * @returns An Observable emitting an array of the most relevant posts.
    */
-  getMostRelevancePost(limit: number = 4): Observable<Post[]> {
+  getMostRelevancePost(limit: number = 4, fresh = false): Observable<Post[]> {
     const url = `${environment.blogApi.urlBase}${environment.blogApi.request.post}/most-relevance`;
 
     // Passa o limite como parâmetro de consulta (?limit=4)
     const params = new HttpParams().set('limit', limit.toString());
 
-    return this.http.get<Post[]>(url, { params });
+    return this.http.get<Post[]>(url, { params, ...this.cache(fresh) });
   }
 
   /**
@@ -60,8 +65,8 @@ export class PostService {
    * @param limit The maximum number of latest posts to retrieve. Default is 6.
    * @returns An Observable emitting an array of the latest posts.
    */
-  getLatestPosts(limit: number = 6): Observable<Post[]> {
-    return this.http.get<Post[]>(`${this.postsApiUrl}/latest?limit=${limit}`);
+  getLatestPosts(limit: number = 6, fresh = false): Observable<Post[]> {
+    return this.http.get<Post[]>(`${this.postsApiUrl}/latest?limit=${limit}`, this.cache(fresh));
   }
 
   getRecommendedPosts(slug: string): Observable<Post[]> {

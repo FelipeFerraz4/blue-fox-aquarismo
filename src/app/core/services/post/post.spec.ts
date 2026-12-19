@@ -135,4 +135,11 @@ describe('PostService', () => {
 
     httpMock.expectNone((req) => req.url.endsWith('/views/test-post'));
   });
+
+  it('skips the prerendered response only when a fresh list is requested', () => {
+    service.getLatestPosts(6, true).subscribe();
+    service.getMostRelevancePost(4).subscribe();
+    expect(httpMock.expectOne((r) => r.url.includes('/latest')).request.transferCache).toBe(false);
+    expect(httpMock.expectOne((r) => r.url.includes('/most-relevance')).request.transferCache).toBeUndefined();
+  });
 });
