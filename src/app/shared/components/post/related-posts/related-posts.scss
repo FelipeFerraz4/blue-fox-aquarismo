@@ -190,3 +190,13 @@
     }
   }
 }
+
+/* Dentro da seção de artigos, as fichas usam o espaçamento e o fundo dela. */
+app-species-highlights {
+  display: block;
+}
+
+:host ::ng-deep app-species-highlights .species-highlights {
+  padding: 2.5rem 0 0;
+  background: none;
+}

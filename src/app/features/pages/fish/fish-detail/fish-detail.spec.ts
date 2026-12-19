@@ -69,7 +69,7 @@ describe('FishDetail', () => {
     component: FishDetail,
     providers: [
       provideRouter([]),
-      { provide: CatalogService, useValue: { getSpecies, listSpecies } },
+      { provide: CatalogService, useValue: { getSpecies, listSpecies, incrementViews: () => of(undefined) } },
       { provide: PostService, useValue: { getPublishedPosts: () => of(published) } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ReportService, useValue: { contactEmail: 'x@y.z', mailtoLink: () => '' } },

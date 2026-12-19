@@ -81,8 +81,10 @@ export class FishDetail implements OnDestroy {
       .subscribe((s) => {
         this.species.set(s);
         this.loading.set(false);
-        if (s) this.applySeo(s);
-        else this.removeJsonLd();
+        if (s) {
+          this.applySeo(s);
+          this.catalog.incrementViews(s.slug).pipe(catchError(() => of(undefined))).subscribe();
+        } else this.removeJsonLd();
       });
 
     // Depois da ficha, sem atrasá-la: se a lista falhar, a página só fica sem os relacionados.

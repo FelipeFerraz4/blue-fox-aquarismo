@@ -25,6 +25,8 @@
     </div>
     }
 
+    <app-species-highlights [rows]="['related']" />
+
     @if (recommendedPosts.length > 0 && lastPosts.length > 0) {
     <hr class="spacer" />
     }
@@ -53,5 +55,7 @@
       }
     </div>
     }
+
+    <app-species-highlights [rows]="['recent']" />
   </div>
 </section>
