@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <section class="context">
                 <p>
                     The first question for anyone setting up an aquarium sounds simple: <strong>freshwater or saltwater?</strong>
@@ -150,7 +151,154 @@
                     <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech and high tech</a>.
                 </p>
             </section>
-        } @else {
+            } @case ('es') {
+            <section class="context">
+                <p>
+                    La primera pregunta para cualquiera que quiera montar un acuario parece sencilla: <strong>¿agua dulce o agua salada?</strong>
+                    Las fotos de arrecifes de coral son impresionantes, y es fácil pensar que "marino" es solo un paso más. En la
+                    práctica, ambos son pasatiempos muy diferentes en costo, mantenimiento y tolerancia a los errores.
+                </p>
+                <p>
+                    En esta guía vas a entender qué cambia realmente entre los dos, cuánto exige cada uno de un principiante y
+                    por qué Blue Fox recomienda empezar por el agua dulce.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué cambia, además de la sal?</h2>
+                <p>
+                    Un acuario marino no es un acuario de agua dulce con sal añadida: es otro sistema químico. El agua de mar
+                    contiene unos <strong>35 gramos de sal por litro</strong> (densidad en torno a 1,023 a 1,026) y, además de
+                    sal, necesita <strong>alcalinidad, calcio y magnesio</strong> en rangos estrechos, sobre todo cuando hay
+                    corales. Los animales consumen estos elementos, así que deben medirse y reponerse con regularidad.
+                </p>
+                <p>
+                    En agua dulce la química es mucho más tolerante: un
+                    <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambio parcial de agua semanal</a>
+                    y una buena <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtración</a>
+                    resuelven casi todo.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Punto</th>
+                                <th scope="col">Agua dulce</th>
+                                <th scope="col">Agua salada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Costo inicial</strong></td>
+                                <td>Bajo a medio</td>
+                                <td>Medio a alto</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Equipamiento extra</strong></td>
+                                <td>Poco: filtro, calentador, luz</td>
+                                <td>Refractómetro, bombas de circulación, a menudo skimmer, ósmosis inversa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agua de reposición</strong></td>
+                                <td>Agua del grifo tratada con acondicionador</td>
+                                <td>Agua de ósmosis inversa mezclada con sal marina</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parámetros a vigilar</strong></td>
+                                <td>Amoníaco, nitrito, nitrato, pH</td>
+                                <td>Los mismos, más salinidad, alcalinidad, calcio y magnesio</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerancia a errores</strong></td>
+                                <td>Mayor</td>
+                                <td>Menor: animales sensibles a pequeñas variaciones</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variedad accesible</strong></td>
+                                <td>Grande, con muchas especies criadas en cautiverio</td>
+                                <td>Grande, pero buena parte es capturada en la naturaleza y cuesta más</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; los precios y requisitos varían según el proyecto.</p>
+            </section>
+
+            <section>
+                <h2>Estabilidad: el punto decisivo</h2>
+                <p>
+                    En el mar, los animales evolucionaron en un entorno donde la temperatura y la salinidad apenas cambian. Un
+                    acuario marino debe reproducir esa constancia: olvidar reponer el agua evaporada eleva la salinidad, y un
+                    fallo del calentador puede salir caro. Por eso a los principiantes en agua salada se les suele recomendar
+                    <strong>paciencia y mucho volumen de agua</strong>, ya que los volúmenes mayores cambian más despacio.
+                </p>
+                <p>
+                    En agua dulce, muchos peces populares (como el Betta, los tetras comunes y las corydoras) perdonan pequeñas
+                    oscilaciones. Eso no elimina los cuidados necesarios en un
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario comunitario</a>,
+                    pero deja margen para aprender de los errores sin perder a todos los animales.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>El ciclado aplica a ambos.</strong> Tanto en agua dulce como en agua salada, un acuario nuevo debe
+                        establecer las bacterias que transforman el amoníaco en nitrato. Consulta la
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Costo y mantenimiento en el día a día</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Inversión:</strong> el marino requiere más equipamiento y animales más caros. Un error de compra
+                        (un coral que no se adapta, por ejemplo) pesa más en el bolsillo.</li>
+                    <li><strong>Rutina:</strong> en agua dulce la rutina cabe en un cambio parcial semanal, pruebas de nitrato y
+                        limpieza del filtro. En marino se suman la reposición diaria del agua evaporada y pruebas más frecuentes.</li>
+                    <li><strong>Origen de los animales:</strong> muchos peces de agua dulce a la venta son criados en cautiverio; en
+                        marino, la mayoría aún se captura en la naturaleza. Pregunta siempre por su procedencia.</li>
+                    <li><strong>Espacio y peso:</strong> el marino suele requerir sump, más circulación y más equipamiento, lo que
+                        ocupa más espacio en el mueble y en la habitación. La
+                        <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía para elegir un acuario</a>
+                        muestra lo que debe soportar el mueble.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>¿Cuándo tiene sentido pasar al agua salada?</h2>
+                <p>
+                    Un acuario marino es un excelente segundo paso. Considéralo cuando ya hayas pasado varios meses con un
+                    acuario de agua dulce <strong>estable</strong>, mantengas sin esfuerzo la rutina de cambios de agua, entiendas
+                    el ciclo del nitrógeno y sepas analizar el agua. En ese punto, la curva de aprendizaje de la química marina
+                    es mucho más suave.
+                </p>
+
+                <h3>Checklist para decidir</h3>
+                <ul class="article-list bullets checklist">
+                    <li>¿Has mantenido un acuario de agua dulce estable durante varios meses?</li>
+                    <li>¿Tienes presupuesto para equipamiento y para reponer animales?</li>
+                    <li>¿Puedes comprobar la salinidad y reponer la evaporación todos los días?</li>
+                    <li>¿Tienes acceso a agua de ósmosis inversa?</li>
+                    <li>¿Sabes de dónde proceden los animales que piensas comprar?</li>
+                </ul>
+                <p>Si alguna respuesta es "no", el agua dulce sigue siendo el camino más seguro.</p>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    El agua dulce es el mejor punto de partida: cuesta menos, perdona más y enseña los fundamentos que valen para
+                    cualquier acuario. El agua salada sigue siendo un objetivo legítimo, pero recompensa a quienes ya dominan lo
+                    básico.
+                </p>
+                <p>
+                    Por eso el alcance inicial de Blue Fox es el agua dulce. El agua salada llegará más adelante, cuando haya
+                    contenido revisado para ella. ¿Elegiste agua dulce? El siguiente paso es decidir entre
+                    <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech y high tech</a>.
+                </p>
+            </section>
+            } @default {
             <section class="context">
                 <p>
                     A primeira pergunta de quem quer montar um aquário parece simples: <strong>água doce ou água salgada?</strong>
@@ -295,6 +443,7 @@
                     <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech e high tech</a>.
                 </p>
             </section>
+            }
         }
     </article>
 </section>

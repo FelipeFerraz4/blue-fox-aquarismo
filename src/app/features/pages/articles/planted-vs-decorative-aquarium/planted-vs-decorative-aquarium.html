@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     Once you have settled the size and the type of water, another choice appears that changes both the look and the
@@ -139,7 +140,140 @@
                     <a [routerLink]="'/articles/hobby-vs-breeding-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">hobby or breeding</a>.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Una vez que decidiste el tamaño y el tipo de agua, aparece otra elección que cambia tanto la estética como la
+                    rutina del acuario: <strong>¿plantas vivas o decoración artificial?</strong> Cada camino tiene ventajas y
+                    desventajas, y ninguno es "incorrecto". Lo importante es saber qué estás intercambiando.
+                </p>
+                <p>
+                    En esta guía compararás el acuario plantado y el decorativo en costo, mantenimiento y bienestar de los peces,
+                    y verás cómo combinar ambos.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es cada uno?</h2>
+                <p>
+                    En un <strong>acuario plantado</strong>, las plantas vivas forman parte del sistema: absorben amonio y nitrato,
+                    compiten con las algas, dan refugio y oxigenan el agua de día. En un <strong>acuario decorativo</strong>, el
+                    aspecto proviene de troncos, rocas, cuevas y plantas artificiales, y el agua depende solo de la filtración y de
+                    los cambios de agua.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Punto</th>
+                                <th scope="col">Plantado</th>
+                                <th scope="col">Decorativo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Costo inicial</strong></td>
+                                <td>Medio (plantas, fertilizante, luz adecuada)</td>
+                                <td>Bajo a medio (elementos de decoración)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Calidad del agua</strong></td>
+                                <td>Ayuda: las plantas consumen nutrientes</td>
+                                <td>Depende solo del filtro y los cambios de agua</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Algas</strong></td>
+                                <td>Menos, si hay equilibrio entre luz y nutrientes</td>
+                                <td>Más fácil que aparezcan sobre los adornos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenimiento</strong></td>
+                                <td>Podas, fertilizante, control de la luz</td>
+                                <td>Limpieza de los elementos, sin podas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Curva de aprendizaje</strong></td>
+                                <td>Mayor</td>
+                                <td>Menor</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bienestar de los peces</strong></td>
+                                <td>Refugio natural y sombra</td>
+                                <td>Bueno, si los elementos son seguros</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; un buen acuario decorativo también puede ser muy saludable.</p>
+            </section>
+
+            <section>
+                <h2>Ventajas y desventajas de cada camino</h2>
+
+                <h3>Acuario plantado</h3>
+                <ul class="article-list bullets">
+                    <li><strong>Ventajas:</strong> agua más estable, menos algas, peces más tranquilos y coloridos y un aspecto natural.</li>
+                    <li><strong>Desventajas:</strong> exige elegir plantas compatibles con la luz, algunas plantas "se derriten" al principio
+                        y requiere paciencia. Las plantas fáciles (Anubias, helecho de Java, Vallisneria) reducen mucho el riesgo, como
+                        muestra la <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas acuáticas</a>.</li>
+                </ul>
+
+                <h3>Acuario decorativo</h3>
+                <ul class="article-list bullets">
+                    <li><strong>Ventajas:</strong> montaje rápido, sin podas ni fertilizante, y una buena opción para quien no tiene luz fuerte ni tiempo.</li>
+                    <li><strong>Desventajas:</strong> las plantas artificiales no absorben nutrientes, así que todo el peso de la calidad del agua
+                        recae en la filtración y los <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios de agua</a>.
+                        Las plantas de plástico rígido también pueden herir a peces de aletas largas como el Betta.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Elementos seguros.</strong> Sea plantado o decorativo, evita adornos con puntas, rebabas o agujeros
+                        estrechos. Una prueba sencilla es pasar una media de nailon por el objeto: si la tela se engancha, puede
+                        dañar las aletas.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>¿Se pueden mezclar?</h2>
+                <p>
+                    Sí, y es el camino más habitual. Muchos acuarios combinan <strong>troncos y rocas</strong> (hardscape) con
+                    <strong>plantas epífitas</strong> (Anubias, helecho de Java, musgo) sujetas a esa decoración, que no necesitan
+                    sustrato y crecen bien con poca luz. Consigues el refugio y la comodidad de los adornos y los beneficios de las
+                    plantas, sin la complejidad de un acuario con tapizantes e inyección de CO₂. También ayuda pensar en la
+                    <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">profundidad del acuario</a>
+                    al planificar las capas.
+                </p>
+                <p>
+                    Una buena receta para empezar es: hardscape + epífitas + algunas plantas flotantes + una o dos plantas de raíz
+                    fáciles, en el modelo <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Cómo elegir?</h2>
+                <ul class="article-list bullets checklist">
+                    <li>¿Quieres el acuario más estable y estás dispuesto a cuidar plantas? Plantado.</li>
+                    <li>¿Necesitas un montaje rápido y bajo mantenimiento? Decorativo, con filtración bien dimensionada.</li>
+                    <li>¿Vas a tener Betta o peces de aletas largas? Prefiere plantas vivas o artificiales suaves (de seda).</li>
+                    <li>¿Quieres un punto intermedio? Hardscape y epífitas.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Plantado o decorativo no es una competencia: es una elección de rutina, costo y estética. Las plantas ayudan al
+                    sistema, la decoración aporta sencillez y combinar ambos suele ser lo mejor para quienes empiezan.
+                </p>
+                <p>
+                    Queda una última pregunta básica: ¿el acuario es solo por hobby o también para cría? Consulta
+                    <a [routerLink]="'/articles/hobby-vs-breeding-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">hobby o cría</a>.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     Depois de decidir o tamanho e o tipo de água, aparece uma escolha que muda o visual e a rotina do aquário,
@@ -271,6 +405,7 @@
                     <a [routerLink]="'/articles/hobby-vs-breeding-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">hobby ou criação</a>.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     For beginners, "aquarium" almost always means a beautiful tank at home. But there is another, very different use:
@@ -126,7 +127,129 @@
                     <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a>.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Para quienes empiezan, "acuario" casi siempre significa un tanque bonito en casa. Pero existe otro uso, muy
+                    diferente: <strong>criar peces</strong>, ya sea para mantener una especie o para vender. El propósito cambia el
+                    equipo, el espacio, la rutina e incluso las obligaciones legales.
+                </p>
+                <p>
+                    En esta guía entenderás qué cambia entre un acuario de hobby y uno de cría, y por qué Blue Fox comienza por
+                    el hobby.
+                </p>
+            </section>
+
+            <section>
+                <h2>Hobby: el acuario como ambiente</h2>
+                <p>
+                    En el acuario de hobby, el objetivo es un ecosistema estable y bonito, con peces sanos y, como mucho, alguna
+                    reproducción ocasional. El foco está en el equilibrio: filtración, <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios de agua</a>,
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">compatibilidad entre especies</a>
+                    y decoración.
+                </p>
+
+                <h2>Cría: el acuario como "fábrica" de peces</h2>
+                <p>
+                    En la cría, el objetivo es producir alevines en cantidad y con calidad. El acuario deja de ser un escenario y
+                    se convierte en una <strong>estructura de manejo</strong>: varios tanques, reproductores separados, parideras
+                    y una rutina de alimentación y limpieza mucho más intensa. Cuando la cría es para venta, también entran en juego
+                    los costos, el mercado y las normas.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Punto</th>
+                                <th scope="col">Hobby</th>
+                                <th scope="col">Cría</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Objetivo</strong></td>
+                                <td>Ambiente bonito y saludable</td>
+                                <td>Producir alevines y peces adultos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estructura</strong></td>
+                                <td>1 acuario principal (más uno de cuarentena, si es posible)</td>
+                                <td>Varios tanques: reproductores, guardería y engorde</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estética</strong></td>
+                                <td>Importante</td>
+                                <td>Secundaria: tanques simples y fáciles de limpiar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rutina</strong></td>
+                                <td>Diaria ligera, cambio de agua semanal</td>
+                                <td>Varias veces al día: alimentación, limpieza y selección</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Materiales</strong></td>
+                                <td>El vidrio suele ser lo más usado</td>
+                                <td>Vidrio, polietileno y otros, por costo y practicidad</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Costo y riesgo</strong></td>
+                                <td>Moderados</td>
+                                <td>Mayores; las enfermedades pueden afectar a todo el plantel</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; la cría a pequeña escala, por hobby, queda entre ambos extremos.</p>
+            </section>
+
+            <section>
+                <h2>Qué cambia en el equipo y el espacio</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Filtración:</strong> en la cría, el <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro de esponja</a>
+                        es muy usado en los tanques de alevines porque no los succiona.</li>
+                    <li><strong>Materiales:</strong> las cajas de polietileno y los tanques simples son comunes, como en la
+                        <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía para elegir el acuario</a>.
+                        La forma importa menos que la facilidad de manejo.</li>
+                    <li><strong>Cuarentena:</strong> en cualquier modalidad es importante; en la cría, es indispensable.</li>
+                    <li><strong>Espacio:</strong> la cría ocupa mucha más superficie, con mayor volumen de agua y circulación.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Criar para vender no es solo montar tanques.</strong> Según el lugar y la especie, pueden existir
+                        requisitos de registro, sanidad y licencia ambiental. Infórmate con las autoridades competentes y con
+                        criadores con experiencia antes de invertir.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>¿Por qué empezar por el hobby?</h2>
+                <p>
+                    Casi toda buena cría nace de un hobby bien llevado. Mantener un acuario estable durante algunos meses enseña a
+                    cuidar el agua, reconocer enfermedades y entender el comportamiento de las especies, que es justamente lo que la
+                    cría exige a mayor escala. Por eso, el alcance inicial de Blue Fox es el acuario de hobby, y la cría y la venta
+                    quedan para una etapa futura del proyecto.
+                </p>
+                <p>
+                    Si ya sabes que quieres criar, conviene empezar en pequeño: elige una especie de reproducción comprobadamente
+                    sencilla, mantén una pareja en un tanque dedicado y aprende el manejo antes de ampliar.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Hobby y cría comparten la base (agua estable, filtración y cuidado), pero tienen objetivos y estructuras
+                    diferentes. Entender esa diferencia evita montar un tanque inadecuado para lo que buscas.
+                </p>
+                <p>
+                    La base de ambos es la misma: el acuario debe estar ciclado. Consulta la
+                    <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     Para quem está começando, "aquário" quase sempre significa um tanque bonito em casa. Mas existe outro uso, bem
@@ -248,6 +371,7 @@
                     <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a>.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

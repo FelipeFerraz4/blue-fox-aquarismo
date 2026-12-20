@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Most aquarium fish are tropical, and the water temperature follows the climate of your home. A heater with a thermostat keeps it steady, and that steadiness, more than the exact number, protects the fish.
@@ -92,7 +93,94 @@
         See also the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list by tank size</a> and the <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetra guide</a>, which shows how temperature affects fish.
     </p>
         </section>
-        } @else {
+        } @case ('es') {
+        <section class="context">
+            <p>
+        La mayoría de los peces de acuario son tropicales, y la temperatura del agua sigue el clima de tu hogar. Un calentador con termostato la mantiene estable, y esa estabilidad, más que el número exacto, protege a los peces.
+    </p>
+            <p>
+        En esta guía aprenderás cómo dimensionar el calentador, por qué importa el termostato, cuándo usar dos calentadores y cómo evitar accidentes.
+    </p>
+        </section>
+
+        <section>
+            <h2>Por qué calentar el agua</h2>
+            <p>
+        Los peces tropicales necesitan agua cálida y <strong>estable</strong>. Las bajadas bruscas, habituales de noche o en días fríos, estresan a los peces y abren la puerta a enfermedades como el punto blanco. Consulta la temperatura que necesita cada especie en su <a [routerLink]="'/fish' | localize" class="link">ficha del catálogo</a>: para la mayoría de los peces de acuario comunitario, entre 24 y 26 °C funciona bien.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cómo dimensionar la potencia</h2>
+            <p>
+        La regla práctica es de <strong>0,5 a 1 vatio por litro</strong>. En habitaciones frías o con el acuario cerca de ventanas y corrientes de aire, quédate cerca de 1 W/L; en lugares cálidos, más cerca de 0,5 W/L.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Volumen del tanque</th><th scope="col">Potencia de referencia</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>40 L</td><td>20 a 40 W</td></tr>
+                        <tr><td>100 L</td><td>50 a 100 W</td></tr>
+                        <tr><td>200 L</td><td>100 a 200 W</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Valores aproximados. Un calentador demasiado débil trabaja sin parar y nunca alcanza la temperatura; uno demasiado potente calienta muy rápido y, si se queda encendido por fallo, puede cocinar a los peces. Mantente dentro del rango.
+    </p>
+        </section>
+
+        <section>
+            <h2>El termostato</h2>
+            <ul class="article-list bullets">
+                <li><strong>Termostato ajustable:</strong> se enciende y apaga solo para mantener la temperatura que elijas. Este es el que debes comprar.</li>
+                <li><strong>Termostato fijo o sin termostato:</strong> evítalos; sin control, la temperatura depende solo de la habitación.</li>
+                <li><strong>Termómetro aparte:</strong> usa siempre uno, en el lado opuesto al calentador. El termostato propio del calentador puede descalibrarse con el tiempo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Un calentador o dos</h2>
+            <p>
+        En acuarios grandes, dos calentadores de la mitad de potencia, en puntos distintos, reparten mejor el calor y suman <strong>seguridad</strong>: si uno falla, el otro sostiene la temperatura mientras reemplazas el defectuoso.
+    </p>
+        </section>
+
+        <section>
+            <h2>Posición y cuidados</h2>
+            <ul class="article-list bullets">
+                <li>Colócalo cerca de la salida del filtro o de una bomba, donde el agua circula y reparte el calor (<a [routerLink]="'/articles/aquarium-pumps-aeration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">bombas y circulación</a>).</li>
+                <li>Sigue el manual: algunos modelos pueden ir acostados y totalmente sumergidos, otros deben ir verticales con la punta fuera del agua.</li>
+                <li>Desenchúfalo antes de hacer un cambio de agua (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de cambios de agua</a>). Un calentador encendido fuera del agua puede quebrarse.</li>
+                <li>Los peces que se apoyan en el calentador (como bettas y lochas) pueden quemarse: usa un protector.</li>
+                <li>Reemplaza el calentador al primer signo de fallo y, preferiblemente, cada pocos años.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>La potencia está entre 0,5 y 1 W por litro.</li>
+                <li>El calentador tiene termostato ajustable.</li>
+                <li>Tengo un termómetro aparte.</li>
+                <li>Está cerca del flujo de agua y protegido de peces curiosos.</li>
+                <li>Lo desenchufe antes de tocar el agua.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        El calentador adecuado tiene potencia dentro del rango, un termostato y un termómetro para verificar. En un acuario grande, dos más pequeños superan a uno grande.
+    </p>
+            <p>
+        Consulta también la <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">lista de compras por tamaño</a> y la <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de tetras</a>, que muestra cómo la temperatura afecta a los peces.
+    </p>
+        </section>
+        } @default {
         <section class="context">
             <p>
         A maioria dos peixes de aquário é tropical, e a temperatura da água oscila com o clima da sua casa. Um aquecedor com termostato mantém o valor estável, e é essa estabilidade, mais do que o número exato, que protege os peixes.
@@ -179,6 +267,7 @@
         Veja também o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras por tamanho</a> e o <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos tetras</a>, que mostra como a temperatura afeta os peixes.
     </p>
         </section>
+        }
         }
     </article>
 </section>

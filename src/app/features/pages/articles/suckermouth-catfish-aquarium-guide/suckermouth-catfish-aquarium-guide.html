@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
         <section class="context">
             <p>
         “I need a pleco to clean the glass.” It is one of the most common phrases in shops, and one of the most problematic: the fish grows, starves or overwhelms the tank with waste.
@@ -76,7 +77,78 @@
         See the profiles in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">suckermouth catfish list</a> and the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
     </p>
         </section>
-        } @else {
+            } @case ('es') {
+        <section class="context">
+            <p>
+        “Necesito un pleco para limpiar el cristal.” Es una de las frases más repetidas en las tiendas, y una de las más problemáticas: el pez crece, pasa hambre o satura el acuario de desechos.
+    </p>
+            <p>
+        En esta guía conocerás a los <strong>loricáridos</strong> (familia Loricariidae), la diferencia entre plecos y otocinclus, qué comen y qué esperar realmente de ellos.
+    </p>
+        </section>
+
+        <section>
+            <h2>¿Qué son los loricáridos?</h2>
+            <p>
+        Son bagres con boca en forma de <strong>ventosa</strong> con la que raspan algas y biopelícula de las superficies. Forman la familia de bagres más grande, con cientos de especies de tamaños muy distintos: desde otocinclus de pocos centímetros hasta plecos que superan los 30 cm y necesitan acuarios enormes.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>El tamaño es la trampa.</strong> Un pleco de 5 cm en la tienda puede convertirse en un pez de 30 cm o más. Pregunta (y comprueba en la ficha) el tamaño adulto antes de comprar y planifica el volumen del acuario para él (<a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">tamaños de acuario</a>).</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Otocinclus</h2>
+            <p>
+        Pequeño, pacífico y herbívoro, el otocinclus es excelente para mantener algas y biopelícula bajo control en acuarios plantados, pero es <strong>delicado</strong>: muchos llegan debilitados de la captura y mueren de hambre en acuarios nuevos sin biopelícula que raspar.
+    </p>
+            <ul class="article-list bullets">
+                <li>Solo en acuario maduro, meses después del ciclado (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>).</li>
+                <li>En grupo, tal como indica la ficha de la especie.</li>
+                <li>Con alimento complementario: pastillas vegetales y verduras escaldadas (calabacín, pepino).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Ancistrus</h2>
+            <p>
+        Es uno de los loricáridos más pequeños y, por ello, el más adecuado para acuarios domésticos. Come algas y madera, pero necesita alimento complementario como pastillas vegetales. Los machos tienen tentáculos en el hocico y defienden una cueva; la reproducción es sencilla, con el padre cuidando los huevos.
+    </p>
+            <ul class="article-list bullets">
+                <li>Ofrece troncos y cuevas.</li>
+                <li>Evita juntar dos machos en el mismo acuario pequeño.</li>
+                <li>No vive solo de algas: el cristal limpio no garantiza que el pez esté alimentado.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>¿Cuál elegir?</h2>
+            <p>
+        Para acuarios comunitarios medianos, el ancistrus. Para acuarios plantados maduros, otocinclus en grupo. <strong>Evita</strong> los plecos “comunes” de tienda sin identificar, porque pueden alcanzar un tamaño incompatible con el acuario. Consulta las opciones en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">lista de loricáridos</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Conozco el tamaño adulto del pez y el acuario lo soporta.</li>
+                <li>El acuario está maduro y tiene algas y biopelícula.</li>
+                <li>Le doy suplementos vegetales.</li>
+                <li>Tengo troncos y cuevas para los loricáridos.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Los loricáridos ayudan a mantener el acuario, pero no sustituyen la limpieza ni la alimentación. El secreto está en elegir la especie según su tamaño adulto y la madurez del acuario.
+    </p>
+            <p>
+        Consulta las fichas en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">lista de loricáridos</a> y las demás <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">familias de peces</a>.
+    </p>
+        </section>
+            } @default {
         <section class="context">
             <p>
         "Preciso de um cascudo para limpar o vidro." É uma das frases que mais se ouve nas lojas, e uma das que mais causam problemas, pois o peixe cresce, passa fome ou sufoca o aquário de sujeira.
@@ -147,6 +219,7 @@
         Veja as fichas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'loricariidae' }" class="link">lista de loricarídeos</a> e as demais <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
     </p>
         </section>
+            }
         }
     </article>
 </section>

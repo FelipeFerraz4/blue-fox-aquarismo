@@ -8,6 +8,7 @@
 export const SUPPORTED_LOCALES = [
   { code: 'pt-BR', label: 'Português', short: 'PT', dateLocale: 'pt-BR', urlPrefix: '', ogLocale: 'pt_BR' },
   { code: 'en', label: 'English', short: 'EN', dateLocale: 'en-US', urlPrefix: 'en', ogLocale: 'en_US' },
+  { code: 'es', label: 'Español', short: 'ES', dateLocale: 'es-ES', urlPrefix: 'es', ogLocale: 'es_ES' },
 ] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]['code'];

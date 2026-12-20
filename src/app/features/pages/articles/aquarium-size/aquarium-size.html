@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
   <article class="content" [attr.lang]="language.current()">
-    @if (language.current() === 'en') {
+    @switch (language.current()) {
+    @case ('en') {
         <section class="context">
           <p>
             Choosing the size of the aquarium is probably the most important decision a fishkeeper makes. We are often
@@ -364,7 +365,369 @@
             into a true living work of art.
           </p>
         </section>
-    } @else {
+    }
+    @case ('es') {
+        <section class="context">
+          <p>
+            Elegir el tamaño del acuario es, probablemente, la decisión más importante que toma un acuarista. A menudo nos
+            guiamos solo por la estética o por el espacio disponible en el salón, pero las dimensiones y proporciones del
+            tanque determinan desde la salud de los peces hasta la facilidad para mantener las plantas vivas; por eso este
+            paso merece atención y planificación. En esta guía veremos cómo planificar el formato ideal para que tu proyecto
+            tenga éxito a largo plazo.
+          </p>
+        </section>
+
+        <section>
+          <h2>El formato ideal del acuario</h2>
+
+          <section>
+            <h3>¿Por qué evitar los acuarios redondos?</h3>
+
+            <div class="image-block">
+              <img src="assets/images/aquariums/fishbowl-aquarium.webp" alt="Acuario redondo de bola" loading="lazy" width="1080" height="602" />
+              <p class="image-caption">Ejemplo de acuario redondo de bola.</p>
+            </div>
+
+            <p>
+              Aunque la clásica «pecera de bola» es icónica en películas y decoración, el acuarismo responsable la
+              desaconseja rotundamente, y los motivos van mucho más allá de la estética:
+            </p>
+            <ul class="article-list">
+              <li>
+                <strong>Distorsión visual y desorientación:</strong> El cristal curvo funciona como una lupa, creando una
+                percepción distorsionada del exterior. Esto impide que el pez vea correctamente lo que ocurre fuera del
+                tanque, causando estrés y desorientación constantes.
+              </li>
+              <li>
+                <strong>Estrés acústico:</strong> Las ondas sonoras y vibraciones de la estancia chocan contra las paredes
+                curvas y «rebotan» hacia el centro. Esto alcanza a menudo la línea lateral del pez, su principal órgano
+                sensorial, de forma amplificada, provocando un estado de alerta crónico.
+              </li>
+              <li>
+                <strong>Nado limitado y salud física:</strong> A diferencia del nado horizontal natural de los peces en
+                ríos, lagos y mares, que un formato rectangular tipo «pista» permite, una pecera redonda obliga al animal a
+                nadar en círculos constantes. A largo plazo, esto puede provocar deformaciones en la columna y atrofia
+                muscular.
+              </li>
+              <li>
+                <strong>Dificultad técnica:</strong> La forma circular hace casi imposible instalar equipos esenciales como
+                filtros, calentadores y pantallas de luz, comprometiendo la calidad del agua.
+              </li>
+            </ul>
+
+            <p>
+              En resumen, aunque los acuarios redondos puedan parecer encantadores, perjudican el bienestar de los peces y
+              dificultan mantener un entorno sano. Por eso elegir un formato rectangular es fundamental para garantizar la
+              calidad de vida de tus animales y el éxito de tu proyecto acuático.
+            </p>
+          </section>
+
+          <section>
+            <h3>Las ventajas del formato rectangular</h3>
+            <div class="image-block">
+              <img src="assets/images/aquariums/aquarium4.webp" alt="Acuario rectangular" loading="lazy" width="1080" height="602" />
+              <p class="image-caption">
+                Ejemplo de acuario rectangular con espacio para nadar y sensación de profundidad.
+              </p>
+            </div>
+            <p>
+              Si el formato redondo es el villano, el rectangular es el héroe del acuarismo. Es el estándar recomendado porque
+              equilibra la biología de los peces con la física del agua y la comodidad para el cuidador:
+            </p>
+
+            <div class="table-container">
+              <ul class="article-list">
+                <li>
+                  <strong>1. Mayor superficie (intercambio gaseoso):</strong>
+                  El agua se oxigena principalmente en la interfaz entre el agua y el aire. Un acuario rectangular ofrece una
+                  superficie amplia, permitiendo que entre el oxígeno (O<sub>2</sub>) y salga el dióxido de carbono
+                  (CO<sub>2</sub>) con mucha mayor eficiencia. Ten en cuenta, no obstante, que los tanques rectangulares
+                  altos y estrechos tienen poca superficie para mucha agua, lo que puede asfixiar a sus habitantes.
+                </li>
+                <li>
+                  <strong>2. Espacio de nado horizontal:</strong>
+                  La mayoría de los peces nadan de un lado a otro (horizontalmente), no de arriba abajo. El formato
+                  rectangular ofrece así una «pista de nado» esencial para:
+                  <ul class="article-list bullets">
+                    <li><strong>Ejercicio:</strong> Evita la atrofia muscular y el estrés.</li>
+                    <li>
+                      <strong>Disipar la agresividad:</strong> Los peces perseguidos pueden escapar y esconderse en
+                      extremos opuestos.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>3. Facilidad para colocar equipos:</strong>
+                  Los accesorios de mantenimiento están pensados para superficies planas. Los filtros encajan mejor en los
+                  bordes, los calentadores se sujetan bien con ventosas y las pantallas LED, por lo general rectas, reparten
+                  la luz de forma uniforme a lo largo de todo el acuario y se montan fácilmente en los laterales. Otro punto
+                  importante es que los limpiadores magnéticos no funcionan bien en cristales curvos y pueden dañarlos.
+                </li>
+                <li>
+                  <strong>4. Sensación de profundidad y estética:</strong>
+                  En paisajismo acuático, el cristal plano es esencial para crear capas (primer plano, plano medio y fondo).
+                  A diferencia del cristal curvo, el cristal recto no distorsiona el tamaño ni el color de los peces,
+                  ofreciendo una vista fiel del ecosistema que has creado.
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+
+        <section class="decision-section">
+          <h2>¿Por dónde empezar? Las dos estrategias</h2>
+          <p>
+            En acuarismo existen dos puntos de partida lógicos. Elegir el camino adecuado evita gastos innecesarios y
+            sufrimiento para los animales. Selecciona qué camino vas a seguir:
+          </p>
+
+          <div class="card-selector-container">
+            <input type="radio" name="path-selector" id="path-a" checked />
+            <label for="path-a" class="custom-card">
+              <div class="card-badge">Camino A</div>
+              <h3>Elegir primero los peces</h3>
+              <div class="card-details">
+                <p>
+                  Ideal para quienes desean especies concretas como <strong>Pez ángel (escalar)</strong> o
+                  <strong>Discos</strong>, este camino prioriza la biología de los peces, asegurando que el acuario tenga el
+                  tamaño adecuado a sus necesidades y suficiente espacio de nado en la etapa adulta.
+                </p>
+                <div class="consequence-box">
+                  <strong>La consecuencia:</strong>
+                  <p>
+                    El acuario debe planificarse en torno a las necesidades de la especie elegida. Los peces que crecen mucho
+                    necesitan espacio amplio, lo que puede ser un reto en estancias pequeñas. Además, las especies más activas
+                    requieren superficie suficiente para nadar y ejercitarse, mientras que otras prefieren entornos con
+                    escondites o un diseño más estructurado, algo difícil de reproducir en acuarios pequeños.
+                  </p>
+                </div>
+              </div>
+            </label>
+
+            <input type="radio" name="path-selector" id="path-b" />
+            <label for="path-b" class="custom-card">
+              <div class="card-badge">Camino B</div>
+              <h3>Elegir primero el acuario</h3>
+              <div class="card-details">
+                <p>
+                  Ideal para espacios limitados o muebles que ya tienes, este camino <strong>prioriza integrar el acuario
+                  con la estancia</strong>, guiando la elección de los habitantes según las dimensiones disponibles.
+                </p>
+                <div class="consequence-box">
+                  <strong>La consecuencia:</strong>
+                  <p>
+                    En este camino tus opciones son más limitadas. La fauna debe seleccionarse con cuidado para adaptarse al
+                    tamaño del acuario, evitando la sobrepoblación y problemas de calidad del agua. Las especies grandes o
+                    muy activas no suelen ser viables, por lo que conviene elegir peces más pequeños y compatibles, planificar
+                    bien el número de ejemplares y usar plantas y escondites para mantener el entorno equilibrado y sano.
+                  </p>
+                </div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Dimensiones: ¿qué afecta cada medida?</h2>
+          <div class="image-block">
+            <img src="assets/images/aquariums/aquarium-dimension-diagram.webp" alt="Diagrama de dimensiones del acuario"
+              loading="lazy" width="1080" height="603" />
+            <p class="image-caption">Diagrama de dimensiones del acuario.</p>
+          </div>
+          <p>
+            Diseñar las dimensiones de un acuario va mucho más allá de la estética o del hueco en el mueble. Cada eje —largo,
+            ancho y alto— determina qué especies pueden vivir en el ecosistema y qué complejidad tendrá su mantenimiento. En
+            la práctica, cada centímetro que cambia en el diseño redefine la dinámica biológica y visual del conjunto.
+          </p>
+
+          <section>
+            <h3>Largo: el horizonte de nado y el territorio</h3>
+            <p>
+              El largo del acuario es la dimensión de la libertad. Para peces de cardumen o especies más activas, el espacio
+              horizontal, el llamado «horizonte de nado», es esencial para su bienestar.
+            </p>
+
+            <p>
+              <strong>Nado libre:</strong> Especies como el cebrita (<em>Danio rerio</em>) y muchos tetras son nadadores
+              horizontales. En acuarios cortos no pueden desarrollar su patrón natural de nado y se ven obligados a «frenar»
+              constantemente, lo que puede provocar estrés.
+            </p>
+
+            <p>
+              <strong>Disipar la agresividad:</strong> En acuarios con especies territoriales, como los cíclidos, una mayor
+              longitud permite crear barreras visuales y zonas separadas. Esto reduce los conflictos, porque un pez
+              perseguido tiene espacio suficiente para alejarse y hacer que el agresor abandone la persecución.
+            </p>
+          </section>
+          <section>
+            <h3>Ancho (profundidad): perspectiva y diseño</h3>
+            <p>
+              En acuarismo, el ancho, también llamado profundidad (la distancia entre el cristal frontal y el trasero), es uno
+              de los factores más importantes para el aspecto y la funcionalidad del acuario. Define el potencial de
+              composición del diseño y la sensación de espacio.
+            </p>
+
+            <p>
+              <strong>Sensación de profundidad:</strong> Un acuario estrecho tiende a parecer una «pantalla plana», casi
+              bidimensional. Con una buena profundidad puedes crear capas con rocas, troncos y plantas, generando
+              perspectiva y la ilusión de un entorno mucho más grande y natural.
+            </p>
+
+            <p>
+              <strong>Circulación del agua:</strong> Los acuarios muy estrechos favorecen las «zonas muertas», áreas con
+              poca o ninguna circulación, normalmente detrás de la decoración. Estos puntos acumulan desechos y pueden
+              provocar picos de amoníaco que dañan a los peces.
+            </p>
+
+            <p>
+              <strong>Ocultar el equipamiento:</strong> Un mayor ancho también permite situar elementos del diseño, como
+              plantas altas y rocas, estratégicamente para ocultar equipos como filtros y calentadores, logrando un aspecto
+              más limpio, natural y armonioso.
+            </p>
+          </section>
+
+          <section>
+            <h3>Alto: el reto de la luz y la presión</h3>
+            <p>
+              Técnicamente, la altura es una de las dimensiones más exigentes y costosas de gestionar en un acuario. Afecta
+              directamente a la iluminación, al mantenimiento e incluso al equilibrio del sistema.
+            </p>
+
+            <p>
+              <strong>Penetración de la luz:</strong> El agua actúa como un filtro natural para la luz. En acuarios más
+              altos, la intensidad luminosa cae de forma notable al llegar al fondo. Por ejemplo, en un acuario de 60 cm de
+              alto, la luz disponible en el sustrato es mucho menor que en uno de 30 cm. Esto exige pantallas de alto
+              rendimiento, sobre todo para mantener sanas las plantas bajas (tapizantes).
+            </p>
+
+            <p>
+              <strong>Mantenimiento físico:</strong> La altura también influye directamente en la comodidad diaria. Los
+              acuarios de más de 60 cm dificultan tareas sencillas como plantar, podar o sifonar el sustrato, obligando a
+              menudo a sumergir casi todo el brazo o a usar herramientas especiales.
+            </p>
+
+            <p>
+              <strong>Intercambio gaseoso vs. volumen:</strong> Un acuario alto y estrecho puede contener un gran volumen de
+              agua pero tener una superficie relativamente pequeña. Esto reduce la eficiencia del intercambio de gases con el
+              aire y puede provocar niveles bajos de oxígeno si la filtración y la circulación no están bien
+              dimensionadas.
+            </p>
+          </section>
+
+          <section class="table-container">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dimensión</th>
+                  <th scope="col">Prioridad para...</th>
+                  <th scope="col">Reto principal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Largo</td>
+                  <td>Peces activos y cardúmenes</td>
+                  <td>Espacio físico en la estancia</td>
+                </tr>
+                <tr>
+                  <td>Ancho</td>
+                  <td>Estética y paisajismo acuático</td>
+                  <td>Peso sobre el mueble</td>
+                </tr>
+                <tr>
+                  <td>Alto</td>
+                  <td>Peces de cuerpo alto (ej. Discos, Escalares)</td>
+                  <td>Potencia de iluminación y poda</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <p class="table-note">
+            Cada dimensión afecta directamente tanto al bienestar de los peces como al aspecto y mantenimiento del acuario.
+          </p>
+
+          <div class="highlight-box inner">
+            <p>
+              <strong>La regla de la luz:</strong> La luz pierde intensidad de forma exponencial al atravesar la columna de
+              agua. En acuarios de más de 60 cm de alto, las lámparas convencionales no alcanzan a las plantas tapizantes del
+              fondo, por lo que se requieren LEDs de alto rendimiento (PAR elevado).
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Proporciones y la proporción áurea</h2>
+
+          <section>
+            <h3>Cómo usar la proporción áurea</h3>
+
+            <div class="image-block">
+              <img src="assets/images/aquariums/aquarium-and-golden-ratio.webp" alt="Acuario con proporciones de la razón áurea"
+                loading="lazy" width="1080" height="602" />
+              <p class="image-caption">Ejemplo de acuario con proporciones de la razón áurea.</p>
+            </div>
+
+            <p>
+              En acuarismo, especialmente en <strong>paisajismo acuático</strong>, la <strong>proporción áurea</strong> se
+              utiliza para crear acuarios visualmente armoniosos. Un acuario con proporciones basadas en 1 : 1,618 evita la
+              sensación de «caja cuadrada» y resulta natural y visualmente equilibrado. Esta configuración no solo es
+              agradable a la vista, sino que también facilita la distribución de la luz y la circulación del agua,
+              favoreciendo un entorno sano para peces y plantas.
+            </p>
+            <ul class="article-list bullets">
+              <li><strong>Equilibrio frontal:</strong> Largo ÷ Alto ≈ 1,618.</li>
+              <li>
+                <strong>Profundidad real:</strong> En el paisajismo acuático moderno, el ancho (profundidad) suele ser igual
+                o muy cercano a la altura para poder crear capas.
+              </li>
+            </ul>
+            <div>
+              <p>
+                <strong>Ejemplo armonizado:</strong> Para un acuario de <strong>60 cm</strong> de largo, la altura ideal
+                siguiendo la proporción áurea sería de unos 60 ÷ 1,618 ≈ <strong>37 cm</strong>, con un ancho sugerido de
+                <strong>35 a 40 cm</strong> para dar espacio suficiente a rocas, plantas y peces, evitando un diseño
+                apretado y permitiendo una circulación eficiente del agua.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h3>Proporciones populares por estilo</h3>
+            <ul class="article-list">
+              <li>
+                <strong>Principiantes:</strong> Suelen seguir el «estándar de tienda» (p. ej. 60 × 30 × 40 cm), pero es muy
+                recomendable empezar con acuarios de unos <strong>100 litros</strong> o más. El mayor volumen ofrece
+                parámetros de agua más estables, haciendo que el sistema perdone mejor los errores habituales al inicio.
+              </li>
+              <li>
+                <strong>Paisajismo acuático (Nature Aquarium):</strong> Suelen ser más anchos (profundos) y relativamente
+                bajos (p. ej. 60 × 45 × 45 cm o 90 × 45 × 45 cm). Estas proporciones favorecen las capas, mejoran la
+                perspectiva y permiten un crecimiento sano de las plantas.
+              </li>
+              <li>
+                <strong>Acuarios Jumbo:</strong> Diseñados para peces grandes, priorizan el largo y, sobre todo, el ancho
+                (p. ej. 200 × 60 × 60 cm o 200 × 80 × 70 cm). Este espacio extra es esencial para que los peces puedan
+                moverse libremente y girar sin riesgo de deformaciones ni estrés físico.
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <section>
+          <h2>Conclusión</h2>
+          <p>
+            Definir el tamaño de tu acuario es la base de tu éxito. Si quieres plantas tapizantes, evita acuarios muy altos.
+            Si quieres peces grandes, invierte en ancho. Recuerda: un acuario de 100 litros es mucho más fácil de cuidar que
+            uno de 20 litros, porque cuanto mayor es el volumen, más estables son los parámetros del agua.
+          </p>
+          <p>
+            Planifica la compra, respeta la naturaleza de los peces y usa las proporciones a tu favor para convertir tu
+            acuario en una auténtica obra de arte viva.
+          </p>
+        </section>
+    }
+    @default {
         <section class="context">
           <p>
             Escolher o tamanho do aquário é, provavelmente, a decisão mais importante de um aquarista.
@@ -754,6 +1117,7 @@
             transformar seu aquário em uma verdadeira obra de arte viva.
           </p>
         </section>
+    }
     }
   </article>
 </section>

@@ -18,10 +18,13 @@ describe('buildSitemap', () => {
     expect(entries(xml)).toHaveLength(pages.length * SUPPORTED_LOCALES.length);
     expect(locs(xml)).toContain(`${SITE_ORIGIN}/articles/aquarium-size`);
     expect(locs(xml)).toContain(`${SITE_ORIGIN}/en/articles/aquarium-size`);
+    expect(locs(xml)).toContain(`${SITE_ORIGIN}/es/articles/aquarium-size`);
     expect(locs(xml)).toContain(`${SITE_ORIGIN}/en`);
+    expect(locs(xml)).toContain(`${SITE_ORIGIN}/es`);
     const first = entries(xml)[0];
     expect(first).toContain('hreflang="pt-BR" href="https://bluefoxaquarismo.space/"');
     expect(first).toContain('hreflang="en" href="https://bluefoxaquarismo.space/en"');
+    expect(first).toContain('hreflang="es" href="https://bluefoxaquarismo.space/es"');
     expect(first).toContain('hreflang="x-default" href="https://bluefoxaquarismo.space/"');
   });
 

@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Cichlids have a reputation as “fish with personality”: they recognise their keeper, care for their young and defend territory. But it is a huge family, and the angelfish, the ram and the African lake cichlids have little in common beyond the name.
@@ -85,7 +86,89 @@
         See the species in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">cichlid list</a> and the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
     </p>
         </section>
-        } @else {
+        }
+        @case ('es') {
+        <section class="context">
+            <p>
+        Los cíclidos tienen fama de ser «peces con personalidad»: reconocen a su cuidador, cuidan de sus crías y defienden su territorio. Pero es una familia enorme, y el pez ángel (escalar), el ramirezi y los cíclidos de los lagos africanos tienen poco en común más allá del nombre.
+    </p>
+            <p>
+        En esta guía aprenderás qué define a los <strong>cíclidos</strong> (familia Cichlidae), cómo diferenciar los tres grupos más comunes en el acuario y qué necesita cada uno.
+    </p>
+        </section>
+
+        <section>
+            <h2>Qué une a los cíclidos</h2>
+            <p>
+        Son peces <strong>inteligentes y territoriales</strong> que eligen un espacio, lo defienden (sobre todo durante la reproducción) y cuidan de sus huevos y crías. Habitan en América del Sur y Central, África y Asia. Como la mayoría hace más «política» que cardumen, el espacio y los escondites importan más que el número de peces.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Regla de oro.</strong> Elige por el tamaño adulto y el temperamento, no por el color. Un cíclido pequeño en la tienda puede convertirse en un depredador de peces pequeños o en un pez agresivo en pocos meses. Consulta <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">cómo elegir peces compatibles</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Pez ángel o escalar (Sudamérica)</h2>
+            <p>
+        De cuerpo aplanado y aletas largas, crece en <strong>altura</strong>, por lo que necesita un acuario alto y de buen volumen. Forma parejas y puede comerse a peces muy pequeños (como los neones) cuando es adulto. Convive bien con peces pacíficos de tamaño medio, como corydoras y tetras más grandes. Sus aletas largas requieren cuidado con peces mordedores de aletas.
+    </p>
+        </section>
+
+        <section>
+            <h2>Ramirezi y otros cíclidos enanos</h2>
+            <p>
+        Pequeños, coloridos y relativamente pacíficos, los cíclidos enanos viven en el fondo y en la zona media del acuario. Son más <strong>exigentes</strong>: necesitan agua cálida, estable y limpia, y muchos ejemplares de cría comercial son frágiles. Para principiantes, es mejor elegir ejemplares de cría local y empezar con acuarios bien ciclados (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclado</a>).
+    </p>
+        </section>
+
+        <section>
+            <h2>Cíclidos de los lagos africanos</h2>
+            <p>
+        Originarios de los lagos Malawi y Tanganica, son coloridos y agresivos, y viven en <strong>agua dura y alcalina</strong> con rocas y cuevas. Necesitan acuarios más grandes, una filtración generosa y un grupo bien planificado para repartir la agresividad. No combinan con peces de agua blanda. Consulta el bioma <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Comparando los tres grupos</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Grupo</th><th scope="col">Agua</th><th scope="col">Temperamento</th><th scope="col">Consejo</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Pez ángel (escalar)</td><td>Blanda a moderada</td><td>Semiagresivo</td><td>Acuario alto; cuidado con peces muy pequeños</td></tr>
+                        <tr><td>Cíclidos enanos</td><td>Blanda y cálida</td><td>Pacífico, territorial en la cría</td><td>Agua estable; compra ejemplares sanos</td></tr>
+                        <tr><td>Africanos (lagos)</td><td>Dura y alcalina</td><td>Agresivo</td><td>Acuario grande, rocas y grupo planificado</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Los valores exactos de cada especie están en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">lista de cíclidos</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Lista de verificación</h2>
+
+            <ul class="checklist">
+                <li>Conozco el tamaño adulto y el acuario tiene capacidad para él.</li>
+                <li>El agua que tengo es adecuada para el grupo elegido.</li>
+                <li>Tengo escondites para dividir territorios.</li>
+                <li>No he mezclado cíclidos pequeños con depredadores.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Los cíclidos recompensan a quien planifica: con el acuario y el agua adecuados muestran un comportamiento fascinante. El error típico es comprar por el color y descubrir después el tamaño y la agresividad.
+    </p>
+            <p>
+        Consulta las especies en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">lista de cíclidos</a> y las demás <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">familias de peces</a>.
+    </p>
+        </section>
+        }
+        @default {
         <section class="context">
             <p>
         Os ciclídeos têm fama de "peixes de personalidade", pois reconhecem o dono, cuidam dos filhotes e defendem território. Mas é uma família enorme, e o acará-bandeira, o ramirezi e os ciclídeos dos lagos africanos têm pouco em comum além do nome.
@@ -165,6 +248,7 @@
         Veja as espécies na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cichlidae' }" class="link">lista de ciclídeos</a> e as demais <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
     </p>
         </section>
+        }
         }
     </article>
 </section>

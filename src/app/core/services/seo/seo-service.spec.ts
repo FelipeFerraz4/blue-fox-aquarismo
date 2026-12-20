@@ -39,7 +39,7 @@ describe('SeoService', () => {
     expect(meta.getTag("property='og:type'")?.content).toBe('article');
     expect(meta.getTag("property='og:url'")?.content).toBe('https://bluefoxaquarismo.space/about');
     expect(meta.getTag("property='og:locale'")?.content).toBe('pt_BR');
-    expect(meta.getTags("property='og:locale:alternate'").map((t) => t.content)).toEqual(['en_US']);
+    expect(meta.getTags("property='og:locale:alternate'").map((t) => t.content)).toEqual(['en_US', 'es_ES']);
     expect(meta.getTag("name='twitter:card'")?.content).toBe('summary_large_image');
   });
 
@@ -49,6 +49,7 @@ describe('SeoService', () => {
     expect(href("link[rel='canonical']")).toBe('https://bluefoxaquarismo.space/about');
     expect(href("link[hreflang='pt-BR']")).toBe('https://bluefoxaquarismo.space/about');
     expect(href("link[hreflang='en']")).toBe('https://bluefoxaquarismo.space/en/about');
+    expect(href("link[hreflang='es']")).toBe('https://bluefoxaquarismo.space/es/about');
     expect(href("link[hreflang='x-default']")).toBe('https://bluefoxaquarismo.space/about');
   });
 
@@ -58,7 +59,7 @@ describe('SeoService', () => {
     spectator.service.updateMetadata({ title: 'T', description: 'D', url: 'https://bluefoxaquarismo.space/' });
 
     expect(document.head.querySelectorAll("link[rel='canonical']")).toHaveLength(1);
-    expect(document.head.querySelectorAll("link[rel='alternate'][hreflang]")).toHaveLength(3);
+    expect(document.head.querySelectorAll("link[rel='alternate'][hreflang]")).toHaveLength(4);
     expect(href("link[rel='canonical']")).toBe('https://bluefoxaquarismo.space/en');
     expect(href("link[hreflang='pt-BR']")).toBe('https://bluefoxaquarismo.space/');
     expect(meta.getTag("property='og:locale'")?.content).toBe('en_US');

@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         The bottom and the decoration look like pure aesthetics, but they decide where food waste goes, how plants anchor and even the water’s pH. And they are hard to change once the tank is set up.
@@ -91,7 +92,95 @@
         To continue, see the <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">lighting guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
     </p>
         </section>
-        } @else {
+        }
+        @case ('es') {
+        <section class="context">
+            <p>
+        El fondo y la decoración parecen pura estética, pero deciden adónde van los restos de comida, cómo se anclan las plantas e incluso el pH del agua. Y cuesta mucho cambiarlos una vez que el acuario está montado.
+    </p>
+            <p>
+        En esta guía aprenderás las diferencias entre arena, grava y sustrato nutritivo, cuánto comprar y cómo elegir troncos y rocas sin sorpresas en el agua.
+    </p>
+        </section>
+
+        <section>
+            <h2>Inerte o nutritivo</h2>
+            <ul class="article-list bullets">
+                <li><strong>Inerte (arena, grava):</strong> no alimenta a las plantas ni altera el agua. Es barato y dura para siempre. Las plantas de raíz necesitan abono extra (pastillas de raíz).</li>
+                <li><strong>Nutritivo (sustrato para acuario plantado):</strong> libera nutrientes para las raíces y tiende a hacer el agua más blanda y ácida. Cuesta más y se agota con los años.</li>
+            </ul>
+            <p>
+        Para un acuario decorativo o un acuario plantado <strong>low-tech</strong> sencillo, la arena o la grava fina son suficientes. Consulta <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">plantado vs decorativo</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Grano: arena o grava</h2>
+            <p>
+        Los peces de fondo, como las <a [routerLink]="'/articles/corydoras-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">corydoras</a>, necesitan <strong>arena fina o grava lisa y redondeada</strong> que no lastime sus barbillones. La grava gruesa atrapa restos de comida entre las piedras y dificulta la limpieza.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cuánto usar</h2>
+            <p>
+        Haz una capa de <strong>3 a 5 cm</strong>, más fina delante y más alta detrás: aporta profundidad y deja ver los desechos. El cálculo depende de la superficie del fondo: largo × ancho × altura de la capa.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Ejemplo</th><th scope="col">Cálculo</th><th scope="col">Volumen de sustrato</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Acuario de 60 × 30 cm, capa de 4 cm</td><td>60 × 30 × 4 = 7.200 cm³</td><td>unos 7 litros (aproximadamente 10 kg de arena)</td></tr>
+                        <tr><td>Acuario de 100 × 40 cm, capa de 4 cm</td><td>100 × 40 × 4 = 16.000 cm³</td><td>unos 16 litros (aproximadamente 24 kg de arena)</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        La arena pesa alrededor de 1,5 kg por litro de material. Las cifras son aproximadas y varían según el producto.
+    </p>
+        </section>
+
+        <section>
+            <h2>Troncos</h2>
+            <ul class="article-list bullets">
+                <li>Usa madera <strong>específica para acuarios</strong> (como mopani o raíces de acuario). Nunca uses ramas de jardín ni madera tratada.</li>
+                <li>Muchas piezas liberan <strong>taninos</strong>, que tiñen el agua de amarillo y la vuelven ligeramente ácida. Es inofensivo e incluso beneficia a peces de agua blanda como los <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">tetras</a>; sumergir la madera varios días antes reduce el color.</li>
+                <li>Fíjala o apóyala bien para que no vuelque sobre los peces.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Rocas</h2>
+            <p>
+        Algunas rocas <strong>alteran el agua</strong>: las calizas suben el pH y la dureza, lo que es ideal para los <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>, pero malo para peces de agua blanda. Prueba la roca con unas gotas de vinagre: si hace burbujas, libera calcio. Evita rocas de origen desconocido, como piedras de playa, y lávalo todo antes de usar.
+    </p>
+        </section>
+
+        <section>
+            <h2>Lista de verificación</h2>
+
+            <ul class="checklist">
+                <li>El grano es adecuado para los peces de fondo.</li>
+                <li>He calculado la cantidad con largo × ancho × altura de la capa.</li>
+                <li>He usado madera específica para acuarios.</li>
+                <li>He probado las rocas con vinagre y sé cómo afectan al pH.</li>
+                <li>He lavado el sustrato y la decoración antes de montar.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        El sustrato y el hardscape son decisiones a largo plazo: el fondo adecuado protege a los peces, y las rocas y maderas bien elegidas no alteran el agua sin que lo notes.
+    </p>
+            <p>
+        Para continuar, consulta la <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de iluminación</a> y la <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">lista de compras</a>.
+    </p>
+        </section>
+        }
+        @default {
         <section class="context">
             <p>
         O fundo e a decoração parecem só estética, mas definem para onde vão os restos de comida, como as plantas se prendem e até o pH da água. E dá trabalho trocar depois que o aquário está montado.
@@ -177,6 +266,7 @@
         Para continuar, veja o <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de iluminação</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
     </p>
         </section>
+        }
         }
     </article>
 </section>

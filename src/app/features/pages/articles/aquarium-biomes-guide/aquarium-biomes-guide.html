@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     You have probably seen aquariums where everything seems to "match": the dark water and dry leaves on the bottom,
@@ -168,7 +169,172 @@
                     <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">African lakes</a>.
                 </p>
             </section>
-        } @else {
+        }
+        @case ('es') {
+            <section class="context">
+                <p>
+                    Seguro que has visto acuarios en los que todo parece «encajar»: el agua oscura y las hojas secas del fondo, los
+                    peces pequeños y brillantes, las plantas flotantes dando sombra. Eso rara vez es casualidad. Es un <strong>acuario de
+                    bioma</strong> (o de biotopo): un tanque montado a partir de un entorno real de la naturaleza.
+                </p>
+                <p>
+                    En esta guía entenderás qué significa un bioma en acuarismo, qué lo define, cómo elegir el tuyo y conocerás los
+                    tres que Blue Fox cubre primero: el <strong>Amazonas</strong>, el <strong>Sudeste Asiático</strong> y los
+                    <strong>lagos africanos</strong>.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es un acuario de bioma?</h2>
+                <p>
+                    Un bioma, aquí, es un tipo de entorno acuático con características propias: el tipo de agua, la temperatura, la
+                    corriente, la luz, el fondo y las plantas y peces que viven allí. Un acuario de bioma reproduce ese conjunto, en lugar
+                    de mezclar peces de cualquier procedencia.
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Biotopo «estricto»:</strong> solo peces y plantas que realmente conviven en la naturaleza, de una
+                        región específica.</li>
+                    <li><strong>Inspirado en un bioma:</strong> utiliza el clima, el agua y el aspecto del entorno, con especies
+                        compatibles y fáciles de encontrar. Es lo que propone Blue Fox, pensando en principiantes.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Por qué funciona.</strong> Los peces del mismo entorno toleran la misma agua, temperatura y corriente.
+                        Eso resuelve de golpe el principal problema de un
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario comunitario</a>:
+                        elegir peces cuyas necesidades coincidan.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Qué define un bioma</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Agua:</strong> pH, dureza y temperatura. Es lo que más pesa al elegir los peces.</li>
+                    <li><strong>Corriente:</strong> desde aguas quietas (arrozales) hasta ríos con flujo. Influye en el
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro</a> y la
+                        salida de agua.</li>
+                    <li><strong>Luz:</strong> sombreada, filtrada por el bosque o intensa, lo que también determina qué plantas
+                        crecen.</li>
+                    <li><strong>Fondo y hardscape:</strong> arena, lodo o grava; troncos, hojas o rocas.</li>
+                    <li><strong>Plantas y peces:</strong> las especies típicas, que el catálogo de Blue Fox organiza por bioma.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Los tres biomas del alcance inicial</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/aquariums/biomes-overview-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen a tamaño completo"><img src="assets/images/aquariums/biomes-overview-diagram.webp"
+                        alt="Gráfico con los rangos típicos de pH y temperatura de los biomas Amazonas, Sudeste Asiático y lagos africanos"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">Rangos de referencia de pH y temperatura de cada bioma (las etiquetas de la imagen están en portugués). <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Bioma</th>
+                                <th scope="col">Agua</th>
+                                <th scope="col">Aspecto</th>
+                                <th scope="col">Peces típicos</th>
+                                <th scope="col">Nivel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a [routerLink]="'/articles/amazon-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Amazonas</strong></a></td>
+                                <td>Blanda y ácida</td>
+                                <td>Troncos, hojas secas, sombra</td>
+                                <td>Tetras, corydoras, escalares</td>
+                                <td>Principiante a intermedio</td>
+                            </tr>
+                            <tr>
+                                <td><a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Sudeste Asiático</strong></a></td>
+                                <td>Cálida, quieta, ligeramente ácida a neutra</td>
+                                <td>Vegetación densa y plantas flotantes</td>
+                                <td>Betta, guramis, rasboras</td>
+                                <td>Principiante</td>
+                            </tr>
+                            <tr>
+                                <td><a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer"><strong>Lagos africanos</strong></a></td>
+                                <td>Dura y alcalina</td>
+                                <td>Rocas y arena, pocas plantas</td>
+                                <td>Cíclidos de Malawi y Tanganica</td>
+                                <td>Intermedio</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales. Cada artículo detalla el agua, el aspecto y las especies del bioma.</p>
+            </section>
+
+            <section>
+                <h2>Cómo elegir tu bioma</h2>
+                <p>
+                    El punto de partida no es el pez que más te gustó, sino el <strong>agua de tu grifo</strong>. Medir su pH y dureza
+                    muestra de qué lado estás: el agua blanda se acerca más al Amazonas; el agua dura y alcalina es la base de los
+                    lagos africanos. Corregir mucho el agua requiere productos, agua de ósmosis inversa y atención constante.
+                </p>
+
+                <h3>Lista de verificación para decidir</h3>
+                <ul class="article-list bullets checklist">
+                    <li>¿Has medido el pH y la dureza del agua del grifo?</li>
+                    <li>¿El bioma encaja con el tamaño de acuario que tienes? (consulta la
+                        <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de tamaños</a>)</li>
+                    <li>¿Prefieres peces pequeños y pacíficos o especies grandes y territoriales?</li>
+                    <li>¿Quieres plantas abundantes o un aspecto rocoso?</li>
+                    <li>¿El acuario ya está ciclado? (consulta la
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>)</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>No mezcles biomas.</strong> Los tetras amazónicos necesitan agua blanda y ácida; los cíclidos de Malawi,
+                        agua dura y alcalina. Mezclar ambos en un mismo acuario significa que una de las partes vivirá mal, por muy
+                        bonito que parezca el resultado.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>¿Plantado o decorativo?</h2>
+                <p>
+                    Cada bioma tiene una respuesta natural: el Amazonas y el Sudeste Asiático combinan bien con plantas (flotantes,
+                    epífitas, <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plantas fáciles</a>),
+                    mientras que los lagos africanos son sobre todo de rocas. Para elegir el equipamiento, consulta la guía de
+                    <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech y high tech</a>;
+                    los tres biomas funcionan muy bien en low tech.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Y los demás biomas?</h2>
+                <p>
+                    Hay muchos más entornos por explorar: arroyos brasileños y de la Mata Atlántica, América Central, ríos africanos y,
+                    en agua salada, el arrecife de coral (que exige otro nivel de experiencia, como explica la guía de
+                    <a [routerLink]="'/articles/freshwater-vs-saltwater-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">agua dulce o salada</a>).
+                    Irán llegando poco a poco conforme crezca el catálogo.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Montar un acuario a partir de un bioma es la forma más sencilla de acertar con la compatibilidad: el agua, la
+                    decoración y los peces cuentan la misma historia. Empieza por el agua de tu grifo, elige el bioma que encaje con
+                    ella y móntalo con calma.
+                </p>
+                <p>
+                    Elige uno de los tres y sigue leyendo: <a [routerLink]="'/articles/amazon-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Amazonas</a>,
+                    <a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Sudeste Asiático</a> o
+                    <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>.
+                </p>
+            </section>
+        }
+        @default {
             <section class="context">
                 <p>
                     Você já viu aquários em que tudo parece "combinar", a água escura e as folhas secas do fundo, os peixes pequenos
@@ -331,6 +497,7 @@
                     <a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

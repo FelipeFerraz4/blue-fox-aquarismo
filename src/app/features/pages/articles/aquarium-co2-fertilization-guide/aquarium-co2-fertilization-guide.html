@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Lush planted tanks, the magazine kind, almost always use CO₂ and fertiliser. But CO₂ is not mandatory, it needs equipment and attention and costs more, and a wrong dose can hurt the fish.
@@ -84,7 +85,86 @@
         See also the <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">lighting guide</a> and <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">planted vs decorative</a>.
     </p>
         </section>
-        } @else {
+        } @case ('es') {
+        <section class="context">
+            <p>
+        Los acuarios plantados exuberantes, esos de revista, casi siempre usan CO₂ y fertilizante. Pero el CO₂ no es obligatorio: exige equipo, atención y mayor costo, y una dosis incorrecta puede dañar a los peces.
+    </p>
+            <p>
+        En esta guía aprenderás cuándo vale la pena el CO₂, qué compone el sistema, cómo equilibrar luz, CO₂ y nutrientes, y cómo proteger a los peces.
+    </p>
+        </section>
+
+        <section>
+            <h2>¿Necesitas CO₂?</h2>
+            <p>
+        <strong>No, si el acuario es low tech.</strong> Con luz moderada, plantas de crecimiento lento (como Anubias, helecho de Java y criptocorinas) y plantas flotantes, el acuario se sostiene sin CO₂. Consulta <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech vs high tech</a>.
+    </p>
+            <p>
+        El CO₂ empieza a valer la pena cuando quieres plantas exigentes y de crecimiento rápido, tapizantes y luz intensa. Es el llamado acuario <strong>high-tech</strong>: más vistoso, pero con más equipo, costo y mantenimiento.
+    </p>
+        </section>
+
+        <section>
+            <h2>Los componentes</h2>
+            <ul class="article-list bullets">
+                <li><strong>Cilindro de CO₂</strong>, sujeto y en posición vertical.</li>
+                <li><strong>Regulador con solenoide</strong>, conectado a un temporizador: enciende y apaga el gas junto con la luz.</li>
+                <li><strong>Difusor</strong>, que disuelve el gas en burbujas muy finas.</li>
+                <li><strong>Drop checker</strong>, un indicador de color que muestra el nivel de CO₂ en el agua.</li>
+                <li><strong>Fertilizantes líquidos</strong>, con macronutrientes (nitrógeno, fósforo y potasio) y micronutrientes (hierro y otros).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Equilibrio entre luz, CO₂ y nutrientes</h2>
+            <p>
+        En un acuario plantado, <strong>luz, CO₂ y nutrientes suben juntos</strong>: aumentar la luz sin suficiente CO₂ ni fertilizante solo alimenta a las algas. La regla es cambiar una cosa a la vez y esperar una o dos semanas antes de tocar la siguiente. Más sobre plantas en la <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cómo ajustar el CO₂</h2>
+            <ul class="article-list bullets">
+                <li>El objetivo suele estar entre <strong>20 y 30 mg/L</strong> de CO₂ disuelto. Un <strong>drop checker verde lima</strong> al final del fotoperíodo indica el rango correcto (azul es poco; amarillo es demasiado).</li>
+                <li>Enciende el CO₂ entre 1 y 2 horas antes de la luz y apágalo antes de que se apague la luz.</li>
+                <li>Sube la tasa de burbujas <strong>poco a poco</strong>, cada pocos días, observando a los peces.</li>
+                <li>Una superficie demasiado agitada expulsa el gas; demasiado quieta lo acumula.</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Seguridad de los peces.</strong> El exceso de CO₂ asfixia: peces boqueando en la superficie, inmóviles o muy agitados son señal de cortar el gas y cambiar agua de inmediato. Nunca subas la dosis de noche ni cuando no puedas vigilar el acuario durante unas horas.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Fertilizar sin CO₂</h2>
+            <p>
+        En low tech, basta un poco de fertilizante líquido en dosis pequeñas y regulares, y pastillas de raíz para las plantas enraizadas. El exceso de fertilizante también alimenta algas: empieza con la mitad de la dosis indicada en la etiqueta.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Elegí conscientemente entre low tech y high tech.</li>
+                <li>El cilindro está firme y vertical, con regulador y solenoide en un temporizador.</li>
+                <li>Tengo un drop checker y observo a los peces durante los ajustes.</li>
+                <li>Aumento la luz, el CO₂ o el fertilizante de uno en uno.</li>
+                <li>Sé que si los peces boquean, apago el gas y cambio agua.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        El CO₂ y la fertilización logran acuarios plantados espectaculares, pero exigen equilibrio y atención. Si estás empezando, el low tech es un camino seguro y económico, y puedes dar el salto más adelante.
+    </p>
+            <p>
+        Consulta también la <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de iluminación</a> y <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">plantado vs decorativo</a>.
+    </p>
+        </section>
+        } @default {
         <section class="context">
             <p>
         Aquários plantados exuberantes, daqueles de revista, quase sempre usam CO₂ e adubo. Mas CO₂ não é obrigatório, exige equipamento, atenção e custa mais, e errar a dose pode machucar os peixes.
@@ -163,6 +243,7 @@
         Veja também o <a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de iluminação</a> e o <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">plantado × decorativo</a>.
     </p>
         </section>
+        }
         }
     </article>
 </section>

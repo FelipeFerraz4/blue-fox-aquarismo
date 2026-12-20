@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
   <article class="content" [attr.lang]="language.current()">
-    @if (language.current() === 'en') {
+    @switch (language.current()) {
+      @case ('en') {
         <div class="context">
           <p>
             Setting up an aquarium goes far beyond simply choosing a container and putting water and fish in it.
@@ -359,7 +360,366 @@
             an ornamental pond.
           </p>
         </section>
-    } @else {
+      } @case ('es') {
+        <div class="context">
+          <p>
+            Montar un acuario va mucho más allá de simplemente elegir un recipiente y poner agua y peces dentro. Elegir el
+            acuario ideal implica entender materiales, tamaños, proporciones y, por encima de todo, el bienestar de sus
+            habitantes. En este artículo veremos los puntos principales para ayudarte a elegir el acuario perfecto para tu
+            proyecto, de modo que sea tanto una pieza de diseño como un ecosistema equilibrado.
+          </p>
+
+          <div class="image-block">
+            <img src="assets/images/aquariums/aquarium1.webp" alt="Acuario de aquascaping" loading="lazy" width="1080" height="602" />
+            <p class="image-caption">Ejemplo de acuario bien planificado y equilibrado.</p>
+          </div>
+        </div>
+
+        <div>
+          <h2>Materiales de construcción: ¿cuál elegir?</h2>
+
+          <p>
+            Los acuarios pueden fabricarse con distintos materiales, cada uno con sus propias ventajas y desventajas. El
+            material influye directamente en la durabilidad, el peso y el aspecto final de tu acuario.
+          </p>
+
+          <section>
+            <h3>1. Vidrio</h3>
+            <p>
+              El vidrio es el material más utilizado para acuarios y lleva décadas siendo la opción habitual de acuaristas
+              de todos los niveles.
+            </p>
+
+            <div class="image-block">
+              <img src="assets/images/aquariums/aquariums3.webp" alt="Acuarios de vidrio" loading="lazy" width="1080" height="602" />
+              <p class="image-caption">Ejemplos de acuarios de vidrio.</p>
+            </div>
+
+            <div class="table-container">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ventajas</th>
+                    <th scope="col">Desventajas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Resistente a los arañazos (no se raya fácilmente)</td>
+                    <td>Más pesado en comparación con otros materiales</td>
+                  </tr>
+                  <tr>
+                    <td>No se deforma con el tiempo</td>
+                    <td>Más frágil ante impactos</td>
+                  </tr>
+                  <tr>
+                    <td>Apariencia clara y brillante</td>
+                    <td>Las juntas de silicona pueden quedar visibles</td>
+                  </tr>
+                  <tr>
+                    <td>Fácil de limpiar</td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <section>
+              <h4>Tipos de vidrio</h4>
+              <p>
+                Existen dos tipos principales de vidrio utilizados en la fabricación de acuarios: el <strong>vidrio
+                float</strong>, el más común en el mercado, y el <strong>vidrio extra claro</strong> (también conocido como
+                low iron). La diferencia principal entre ellos está en la transparencia y la fidelidad de los colores,
+                factores que influyen directamente en la estética del acuario.
+              </p>
+              <ul class="legal-list">
+                <li>
+                  <strong>Vidrio Float (Estándar):</strong>
+                  Es la opción más utilizada por ser resistente y económica. Presenta un ligero matiz verdoso,
+                  especialmente perceptible en los bordes, que puede afectar sutilmente a cómo se ven los colores en el
+                  interior.
+                </li>
+                <li>
+                  <strong>Vidrio Extra Claro (Low Iron):</strong>
+                  Tiene un bajo contenido de hierro, lo que se traduce en una transparencia muy superior. Ofrece colores
+                  más fieles y vibrantes, creando la sensación de que prácticamente no hay cristal entre tú y el acuario.
+                </li>
+              </ul>
+              <div class="highlight-box">
+                <p>
+                  <strong>Consejo:</strong> Si buscas un acuario centrado en la estética, como en el aquascaping, el
+                  vidrio extra claro marca una diferencia visual significativa.
+                </p>
+              </div>
+            </section>
+            <section>
+              <div>
+                <h4>Grosor recomendado del vidrio</h4>
+                <div class="table-container">
+                  <table class="comparison-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Altura del acuario</th>
+                        <th scope="col">Grosor mínimo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Hasta 30 cm</td>
+                        <td>4 mm</td>
+                      </tr>
+                      <tr>
+                        <td>Hasta 50 cm</td>
+                        <td>6 mm</td>
+                      </tr>
+                      <tr>
+                        <td>Hasta 70 cm</td>
+                        <td>10 mm</td>
+                      </tr>
+                      <tr>
+                        <td>Hasta 100 cm</td>
+                        <td>12 mm o más</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">
+                  Estos valores son referencias generales. El largo y el volumen total del acuario también influyen en el
+                  grosor necesario.
+                </p>
+              </div>
+            </section>
+            <section>
+              <div>
+                <h4>Tirantes perimetrales (refuerzo estructural)</h4>
+                <div class="image-grid">
+                  <div class="image-block2">
+                    <img src="assets/images/aquariums/euro-brace3.webp" alt="Tirante perimetral superior en un acuario"
+                      loading="lazy" width="1080" height="602" />
+                  </div>
+
+                  <div class="image-block2">
+                    <img src="assets/images/aquariums/euro-brace2.webp" alt="Tirante perimetral inferior en un acuario"
+                      loading="lazy" width="1080" height="602" />
+                  </div>
+
+                  <p class="image-caption2">Ejemplo de tirantes perimetrales</p>
+                </div>
+
+                <p>
+                  Los tirantes perimetrales son tiras de vidrio pegadas en la parte superior e inferior del acuario,
+                  utilizadas para aumentar la resistencia estructural y reducir la flexión causada por la presión del agua.
+                </p>
+                <ul class="legal-list">
+                  <li>Recomendados para acuarios de más de 50 cm de altura</li>
+                  <li>Esenciales en acuarios de más de 1 metro de longitud</li>
+                  <li>
+                    Ayudan a evitar el llamado "abombamiento" (deformación del cristal) y la rotura del tanque.
+                  </li>
+                </ul>
+                <div class="highlight-box inner">
+                  <p>
+                    <strong>Importante:</strong> El uso de tirantes puede ser decisivo para la seguridad del acuario,
+                    reduciendo el riesgo de grietas o fallos estructurales con el paso del tiempo.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section>
+            <h3>2. Acrílico: ligereza, resistencia y diseño avanzado</h3>
+            <p>
+              El acrílico es un material muy utilizado en acuarios de gama alta, especialmente en proyectos grandes
+              ("jumbo") y diseños a medida. Destaca por su resistencia y ligereza, lo que lo convierte en una alternativa
+              moderna al vidrio tradicional.
+            </p>
+            <p>
+              En comparación con el vidrio, el acrílico puede ser hasta <strong>17 veces más resistente a los
+              impactos</strong>, además de ser significativamente más ligero. Esto permite construir acuarios más
+              grandes, con formas curvas y sin uniones visibles, algo difícil de lograr con vidrio.
+            </p>
+
+            <div class="image-block">
+              <img src="assets/images/aquariums/aquarium2.webp" alt="Acuario acrílico curvo" loading="lazy" width="1080" height="820" />
+              <p class="image-caption">
+                Ejemplo de acuario de acrílico que permite diseños curvos y modernos.
+              </p>
+            </div>
+            <div class="table-container">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ventajas</th>
+                    <th scope="col">Desventajas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Más ligero que el vidrio</td>
+                    <td>Se raya con mucha facilidad</td>
+                  </tr>
+                  <tr>
+                    <td>Alta resistencia a los impactos (muy difícil de romper)</td>
+                    <td>Requiere cuidado extremo al limpiar</td>
+                  </tr>
+                  <tr>
+                    <td>Permite diseños curvos y personalizados</td>
+                    <td>Puede deformarse con el tiempo (presión o calor)</td>
+                  </tr>
+                  <tr>
+                    <td>Mejor transparencia que el vidrio estándar</td>
+                    <td>Costo elevado (puede llegar a costar hasta 3 veces más que el vidrio)</td>
+                  </tr>
+                  <tr>
+                    <td>Los arañazos leves se pueden pulir</td>
+                    <td>Menor resistencia a la abrasión (la arena puede dañarlo)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="highlight-box">
+              <p>
+                <strong>Consejo:</strong> El acrílico es ideal para acuarios grandes o proyectos de diseño (como tanques
+                curvos y panorámicos), pero exige un mantenimiento cuidadoso. Las esponjas inadecuadas o los granos de
+                arena pueden provocar arañazos permanentes.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h3>3. Hormigón / Cemento: estructuras permanentes y de gran porte</h3>
+            <div class="image-block">
+              <img src="assets/images/aquariums/ornamental_lake1.webp" alt="Estanque ornamental de hormigón" loading="lazy" width="1080" height="602" />
+              <p class="image-caption">Ejemplo de estanques ornamentales.</p>
+            </div>
+            <p>
+              El hormigón es bastante común en proyectos de grandes acuarios y estanques, especialmente por encima de los
+              1.000 litros o en estanques ornamentales. Permite crear estructuras totalmente personalizadas, incluso
+              integradas en la arquitectura de la casa, con alta durabilidad y excelente aislamiento térmico.
+            </p>
+            <p>
+              Sin embargo, el hormigón exige cuidados técnicos importantes. Durante el fraguado, el cemento libera
+              sustancias alcalinas que pueden elevar drásticamente el pH del agua, haciendo el entorno inadecuado para los
+              peces. Por eso es esencial un curado completo, junto con una impermeabilización específica como membranas
+              líquidas o resinas epoxi atóxicas.
+            </p>
+            <div class="highlight-box">
+              <p>
+                <strong>Consejo:</strong> Utiliza siempre una impermeabilización adecuada y mide el pH del agua antes de
+                introducir cualquier organismo en el sistema.
+              </p>
+            </div>
+            <div class="table-container">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ventajas</th>
+                    <th scope="col">Desventajas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Alta durabilidad y larga vida útil</td>
+                    <td>Puede alterar el pH del agua (alcalinización)</td>
+                  </tr>
+                  <tr>
+                    <td>Permite cualquier forma y tamaño</td>
+                    <td>Requiere impermeabilización adecuada</td>
+                  </tr>
+                  <tr>
+                    <td>Ideal para estanques y grandes volúmenes</td>
+                    <td>Construcción más compleja y laboriosa</td>
+                  </tr>
+                  <tr>
+                    <td>Buen aislamiento térmico</td>
+                    <td>Necesita tiempo de curado antes de su uso</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h3>4. Polietileno: practicidad y bajo costo</h3>
+            <p>
+              El polietileno, el material con el que se fabrican los depósitos de agua, es una solución práctica y
+              económica para sistemas acuáticos y se utiliza mucho en cría de peces, cuarentena y proyectos de
+              acuaponía. Sus principales ventajas son la fácil instalación y el bajo costo, lo que lo hace accesible para
+              principiantes y proyectos funcionales.
+            </p>
+            <p>
+              A pesar de su practicidad, el polietileno tiene limitaciones estéticas y técnicas. No todos los depósitos
+              están fabricados con materiales completamente seguros para peces, por lo que es fundamental comprobar que el
+              producto sea atóxico. Además, pueden ser necesarias adaptaciones para instalar sistemas de filtración y
+              circulación, según el proyecto.
+            </p>
+            <p>
+              Otro punto importante es que, aunque resiste bien los impactos, el material puede deformarse con el tiempo
+              cuando se expone a calor excesivo o a grandes volúmenes de agua sin el soporte adecuado.
+            </p>
+
+            <div class="image-block">
+              <img src="assets/images/aquariums/fish-farming1.webp" alt="Tanques de polietileno usados para cría de peces" loading="lazy" width="1080" height="608" />
+              <p class="image-caption">Ejemplo de tanques de polietileno para cría de peces</p>
+            </div>
+
+            <div class="table-container">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ventajas</th>
+                    <th scope="col">Desventajas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bajo costo y fácil de encontrar</td>
+                    <td>Estética limitada</td>
+                  </tr>
+                  <tr>
+                    <td>Ligero y fácil de instalar</td>
+                    <td>Puede requerir adaptaciones para la filtración</td>
+                  </tr>
+                  <tr>
+                    <td>Buena resistencia a los impactos</td>
+                    <td>No todos los modelos son atóxicos</td>
+                  </tr>
+                  <tr>
+                    <td>Ideal para sistemas funcionales</td>
+                    <td>Puede deformarse con el calor o la presión</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="highlight-box">
+              <p>
+                <strong>Mejor uso:</strong> Cría de peces, cuarentena, acuaponía y proyectos donde la funcionalidad importa
+                más que la estética.
+              </p>
+            </div>
+          </section>
+        </div>
+        <section>
+          <h2>Conclusión</h2>
+          <p>
+            Elegir el acuario ideal es mucho más que una cuestión estética: se trata de crear un entorno estable y
+            seguro, adecuado para los peces y las plantas que vivirán en él. Cada elección, desde el material hasta las
+            dimensiones y la iluminación, influye directamente en el equilibrio del sistema y en lo fácil que será
+            mantenerlo con el tiempo.
+          </p>
+          <p>
+            Para principiantes, soluciones más sencillas y consolidadas como los acuarios de vidrio ofrecen mayor
+            seguridad y previsibilidad. Para proyectos más avanzados, materiales como el acrílico, el hormigón o el
+            polietileno abren posibilidades interesantes, siempre que vayan acompañados del conocimiento técnico
+            necesario.
+          </p>
+          <p>
+            Más importante que buscar el "acuario perfecto" es alinear tus decisiones con tu objetivo, el espacio
+            disponible y el tipo de proyecto que quieres construir, ya sea un acuario plantado, un acuario comunitario o
+            incluso un estanque ornamental.
+          </p>
+        </section>
+      } @default {
         <!-- INTRODUÇÃO -->
         <div class="context">
           <p>
@@ -734,6 +1094,7 @@
             plantado, um comunitário ou até um lago ornamental.
           </p>
         </section>
+      }
     }
   </article>
 </section>

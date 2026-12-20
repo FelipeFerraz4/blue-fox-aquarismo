@@ -1,6 +1,7 @@
 <section class="legal-page">
     <div class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <h1>Terms of Service</h1>
             <p class="subtitle">Blue Fox Aquarismo · Rules of use and content licence</p>
 
@@ -86,7 +87,98 @@
                 <a [routerLink]="'/' | localize" routerLinkActive="active" class="btn primary">Back to the home page</a>
                 <a [routerLink]="'/privacy-policy' | localize" routerLinkActive="active" class="btn secondary">Privacy Policy</a>
             </div>
-        } @else {
+            }
+            @case ('es') {
+            <h1>Términos de Servicio</h1>
+            <p class="subtitle">Blue Fox Aquarismo · Reglas de uso y licencia de contenido</p>
+
+            <div class="disclaimer-card">
+                <strong>Aviso Importante:</strong>
+                Los contenidos de Blue Fox Aquarismo tienen carácter educativo e informativo y no sustituyen el
+                asesoramiento profesional especializado (como veterinarios o biólogos especializados en acuarismo).
+            </div>
+
+            <div class="legal-text">
+                <h2>1. Aceptación de los Términos</h2>
+                <p>
+                    Al acceder al sitio web de <strong>Blue Fox Aquarismo</strong>, aceptas cumplir estos términos de
+                    servicio, todas las leyes y regulaciones aplicables y aceptas que eres responsable de cumplir todas
+                    las leyes locales aplicables. Si no estás de acuerdo con alguno de estos términos, tienes prohibido usar
+                    o acceder a este sitio.
+                </p>
+
+                <h2>2. Licencia de Uso y Propiedad Intelectual</h2>
+                <p>
+                    Se concede permiso para descargar temporalmente una copia de los materiales (información o software) en
+                    el sitio web de Blue Fox Aquarismo, únicamente para visualización transitoria personal y no comercial.
+                </p>
+
+                <div class="highlight-box">
+                    <p>
+                        <strong>Libertad para Compartir:</strong> Está permitido citar, compartir, reproducir extractos y
+                        divulgar los contenidos de Blue Fox Aquarismo en videos, clases y redes sociales, siempre que se dé
+                        la <strong>debida atribución a la fuente original</strong> y que el contenido no se comercialice como
+                        material propio de terceros.
+                    </p>
+                </div>
+
+                <p>Bajo esta licencia, <strong>no</strong> puedes:</p>
+                <ul class="legal-list">
+                    <li>Modificar o copiar los materiales fuera de las condiciones de cita mencionadas anteriormente;</li>
+                    <li>Usar los materiales para cualquier finalidad comercial sin autorización;</li>
+                    <li>Intentar descompilar o aplicar ingeniería inversa a cualquier software contenido en el sitio;</li>
+                    <li>Eliminar cualquier aviso de derechos de autor u otras notaciones de propiedad de los materiales;</li>
+                    <li>Transferir los materiales a otra persona o "espejar" los materiales en cualquier otro servidor.
+                    </li>
+                </ul>
+
+                <h2>3. Exención de Responsabilidad</h2>
+                <p>
+                    Los materiales en el sitio web de Blue Fox Aquarismo se proporcionan "tal cual". El sitio no ofrece
+                    garantías, expresas o implícitas, y por la presente renuncia y niega todas las demás garantías,
+                    incluidas, sin limitación, garantías implícitas de comerciabilidad o idoneidad para un fin específico.
+                </p>
+
+                <h2>4. Limitaciones y Precisión</h2>
+                <p>
+                    En ningún caso Blue Fox Aquarismo o sus proveedores serán responsables de ningún daño derivado del uso o
+                    la imposibilidad de usar los materiales, incluso si se les notificó la posibilidad de tales daños.
+                </p>
+                <p>
+                    Los materiales pueden incluir errores técnicos, tipográficos o fotográficos. Blue Fox Aquarismo no
+                    garantiza que ninguno de los materiales sea exacto, completo o actual, y puede realizar cambios sin
+                    previo aviso.
+                </p>
+
+                <h2>5. Enlaces Externos</h2>
+                <p>
+                    Blue Fox Aquarismo no ha revisado todos los sitios vinculados a su dominio y no es responsable del
+                    contenido de ningún sitio vinculado. El uso de cualquier sitio vinculado es por cuenta y riesgo del
+                    usuario.
+                </p>
+
+                <h2>6. Modificaciones y Ley Aplicable</h2>
+                <p>
+                    Podemos revisar estos términos de servicio en cualquier momento sin previo aviso. Al usar este sitio,
+                    aceptas quedar vinculado por la versión actual de estos términos.
+                </p>
+                <p>
+                    Estos términos y condiciones se rigen e interpretan de acuerdo con las leyes vigentes y te sometes
+                    irrevocablemente a la jurisdicción exclusiva de los tribunales locales.
+                </p>
+
+                <p class="updated">
+                    Última actualización: <strong>2 de febrero de {{ currentYear }}</strong>. En caso de divergencia,
+                    prevalece la versión en portugués.
+                </p>
+            </div>
+
+            <div class="actions">
+                <a [routerLink]="'/' | localize" routerLinkActive="active" class="btn primary">Volver al inicio</a>
+                <a [routerLink]="'/privacy-policy' | localize" routerLinkActive="active" class="btn secondary">Política de Privacidad</a>
+            </div>
+            }
+            @default {
             <h1>Termos de Serviço</h1>
             <p class="subtitle">Blue Fox Aquarismo · Regras de uso e licença de conteúdo</p>
 
@@ -174,6 +266,7 @@
                 <a [routerLink]="'/' | localize" routerLinkActive="active" class="btn primary">Voltar para o início</a>
                 <a [routerLink]="'/privacy-policy' | localize" routerLinkActive="active" class="btn secondary">Política de Privacidade</a>
             </div>
+            }
         }
     </div>
 </section>

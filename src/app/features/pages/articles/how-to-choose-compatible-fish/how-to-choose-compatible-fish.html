@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     "Can these two live together?" is the question behind most failed community tanks. The answer is rarely
@@ -156,7 +157,158 @@
                     and when you are ready, browse the <a [routerLink]="'/fish' | localize" class="link">catalogue</a>.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    "¿Estos dos pueden vivir juntos?" es la pregunta detrás de la mayoría de los acuarios comunitarios que salen mal. La
+                    respuesta rara vez es "sí" o "no": depende del agua, el temperamento, el tamaño y el comportamiento, todo a la vez.
+                </p>
+                <p>
+                    En esta guía aprenderás las seis comprobaciones que debes hacer antes de añadir un pez, cómo la regla de Blue Fox
+                    las convierte en <strong>compatible</strong>, <strong>atención</strong> o <strong>incompatible</strong>, y por qué
+                    esa respuesta es un punto de partida, no una garantía.
+                </p>
+            </section>
+
+            <section>
+                <h2>Las seis comprobaciones</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/fish/how-to-choose-compatible-fish.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen en tamaño original"><img src="assets/images/fish/how-to-choose-compatible-fish.webp"
+                        alt="Seis tarjetas numeradas con las comprobaciones de compatibilidad: agua, temperamento, tamaño, aletas, grupo y espacio; debajo, los tres resultados posibles: compatible, atención e incompatible"
+                        width="1080" height="600" loading="lazy" /></a>
+                    <p class="image-caption">Las seis comprobaciones y los tres resultados posibles (las etiquetas de la imagen están en portugués). <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <h3>1. Agua: temperatura y pH</h3>
+                <p>
+                    Dos especies solo pueden compartir acuario si sus rangos tolerados se <strong>superponen</strong>. Si una pide de 20 a
+                    24 °C y la otra de 26 a 30 °C, no hay temperatura que sirva para ambas. Si la superposición existe pero es pequeña,
+                    una de ellas vivirá al límite de su bienestar. Lo mismo aplica para el pH y la dureza.
+                </p>
+
+                <h3>2. Temperamento</h3>
+                <p>
+                    Pacífico, semiagresivo y agresivo describen cómo trata un pez a los demás. Los peces pacíficos y agresivos no se
+                    mezclan. Un semiagresivo solo puede convivir con pacíficos si el acuario es grande, tiene escondites y los
+                    pacíficos no son tímidos ni demasiado pequeños.
+                </p>
+
+                <h3>3. Tamaño</h3>
+                <p>
+                    Juzga por el tamaño adulto. Como regla práctica, un pez que pueda meter a otro en la boca tarde o temprano lo
+                    intentará: cuando una especie es unas <strong>tres veces más grande</strong> que otra, trata a la menor como comida
+                    en potencia. Un pez ángel joven y un neón se llevan bien; uno adulto y un neón, quizá no.
+                </p>
+
+                <h3>4. Mordisqueadores y aletas largas</h3>
+                <p>
+                    Algunos peces mordisquean las aletas de peces lentos y de aletas largas (bettas, guppies machos, peces ángel).
+                    Nunca combines ambos grupos, por muy compatible que parezca el agua.
+                </p>
+
+                <h3>5. Grupo y comportamiento</h3>
+                <p>
+                    Los peces de cardumen necesitan grupo, por lo general 6 o más. Mantenidos de uno o dos, se vuelven tímidos o
+                    empiezan a perseguir a otros. Las especies cuyos machos pelean entre sí (como el betta) requieren lo contrario: solo
+                    un macho. Consulta el tamaño de grupo en la ficha de cada especie.
+                </p>
+
+                <h3>6. Espacio y nivel</h3>
+                <p>
+                    Los peces que usan la parte superior, media y baja del tanque comparten mejor el espacio. El acuario también debe
+                    cumplir con el <strong>volumen y la longitud mínimos</strong> de la especie más exigente, no el promedio (consulta los
+                    <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">tamaños de acuario</a>).
+                </p>
+            </section>
+
+            <section>
+                <h2>Cómo interpreta el resultado la regla de Blue Fox</h2>
+                <p>
+                    La regla que usa el catálogo (y más adelante la herramienta para armar el acuario) aplica las comprobaciones
+                    anteriores a cada par de especies e informa el peor resultado encontrado, siempre con el motivo.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Resultado</th>
+                                <th scope="col">Significado</th>
+                                <th scope="col">Ejemplos de detonantes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Compatible</strong></td>
+                                <td>Ningún problema conocido entre el par.</td>
+                                <td>Amplia superposición de temperatura y pH; ambos pacíficos; tamaño similar.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Atención</strong></td>
+                                <td>Puede funcionar con cuidado y el montaje adecuado.</td>
+                                <td>Superposición de temperatura menor a 2 °C; de pH menor a 0,5; semiagresivo con pacífico; una
+                                    especie unas 3 veces más grande.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Incompatible</strong></td>
+                                <td>Evita que compartan acuario.</td>
+                                <td>Sin superposición de temperatura o pH; agresivo con no agresivo; mordisqueador de aletas con pez
+                                    de aletas largas; machos que pelean entre sí.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Límites de la regla actual; pueden ajustarse conforme se revise el catálogo.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Ejemplo: el betta.</strong> El macho es agresivo y queda como "incompatible" con prácticamente cualquier
+                        otro pez, incluido otro macho. La hembra es semiagresiva y queda en "atención": las hembras pueden convivir con
+                        peces pacíficos, en un acuario grande, plantado y con cuidado. Lee los
+                        <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">cuidados del betta</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Lo que la regla no puede saber</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Personalidad individual.</strong> Dos peces de una especie "pacífica" aún pueden ser abusivos.</li>
+                    <li><strong>Tu acuario.</strong> Escondites, plantas y el orden en que añades los peces cambian el resultado.</li>
+                    <li><strong>El grupo completo.</strong> Un par puede estar bien y el conjunto, sobrepoblado. Combina esto con la
+                        rutina de filtración y cambios de agua
+                        (<a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtración</a>).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Checklist antes de añadir un pez</h2>
+                <ul class="checklist">
+                    <li>Los rangos de temperatura y pH se superponen con los de los peces actuales.</li>
+                    <li>El tamaño adulto no es tres veces mayor (ni menor) que el de un compañero.</li>
+                    <li>No hay mordisqueadores con peces de aletas largas.</li>
+                    <li>Puedes mantener el tamaño mínimo de grupo y el volumen mínimo del acuario.</li>
+                    <li>El acuario está ciclado
+                        (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>)
+                        y tiene escondites.</li>
+                    <li>Revisaste la ficha de la especie en el <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    La compatibilidad es la suma de seis comprobaciones, no una sola pregunta. Hazlas en orden, presta atención a los
+                    resultados de "atención" y planifica el acuario en torno al pez más exigente.
+                </p>
+                <p>
+                    Para conocer las familias detrás de estos patrones, lee
+                    <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">familias de peces</a>
+                    y, cuando estés listo, explora el <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     "Esses dois podem morar juntos?" é a pergunta por trás da maioria dos aquários comunitários que dão errado. A
@@ -310,6 +462,7 @@
                     e, quando estiver pronto, navegue pelo <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

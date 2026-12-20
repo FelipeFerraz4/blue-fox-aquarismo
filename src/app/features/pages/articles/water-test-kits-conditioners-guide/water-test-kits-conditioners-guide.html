@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Clear water is deceptive: many problems, such as ammonia and nitrite, have no colour or smell. Tests show what your eyes cannot, and conditioner makes tap water safe for the fish.
@@ -94,7 +95,98 @@
         See also the <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycling guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
     </p>
         </section>
-        } @else {
+        }
+        @case ('es') {
+        <section class="context">
+            <p>
+        El agua cristalina engaña: muchos problemas, como el amoníaco y el nitrito, no tienen color ni olor. Los test muestran lo que tus ojos no ven, y el acondicionador hace que el agua del grifo sea segura para los peces.
+    </p>
+            <p>
+        En esta guía aprenderás qué test comprar, con qué frecuencia medir, qué significan los resultados y para qué sirven los acondicionadores.
+    </p>
+        </section>
+
+        <section>
+            <h2>Qué medir</h2>
+            <ul class="article-list bullets">
+                <li><strong>Amoníaco:</strong> proviene de los desechos y restos de comida; es tóxico. El objetivo es <strong>cero</strong>.</li>
+                <li><strong>Nitrito:</strong> el producto intermedio del ciclo del nitrógeno; también tóxico. El objetivo es <strong>cero</strong>.</li>
+                <li><strong>Nitrato:</strong> el producto final, mucho menos tóxico, que se acumula y se retira con los cambios de agua. Preferiblemente por debajo de <strong>20 mg/L</strong>.</li>
+                <li><strong>pH:</strong> mide la acidez. Lo importante es la <strong>estabilidad</strong>, dentro del rango de tus peces.</li>
+                <li><strong>GH (dureza general) y KH:</strong> miden los minerales que estabilizan el pH. Útiles para elegir peces y plantas; mide el agua del grifo antes de montar el acuario.</li>
+            </ul>
+            <p>
+        Para entender de dónde salen el amoníaco, el nitrito y el nitrato, lee la <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Gotas o tiras</h2>
+            <p>
+        Los <strong>kits de gotas</strong> (líquidos) son más precisos y económicos por prueba. Las <strong>tiras</strong> son rápidas, pero dan una estimación aproximada. Si compras un solo tipo para amoníaco, nitrito y nitrato, prefiere las gotas. Revisa la fecha de caducidad: un reactivo caducado engaña.
+    </p>
+        </section>
+
+        <section>
+            <h2>Con qué frecuencia medir</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Momento</th><th scope="col">Frecuencia</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Durante el ciclado</td><td>Cada 1 o 2 días (amoníaco y nitrito)</td></tr>
+                        <tr><td>Acuario nuevo, peces recién añadidos</td><td>Semanal, durante unas semanas</td></tr>
+                        <tr><td>Acuario estable</td><td>Cada 2 a 4 semanas (nitrato, pH)</td></tr>
+                        <tr><td>Peces raros, boqueando o enfermos</td><td>De inmediato: primero amoníaco y nitrito</td></tr>
+                    </tbody>
+        </table>
+    </div>
+        </section>
+
+        <section>
+            <h2>Acondicionadores de agua</h2>
+            <ul class="article-list bullets">
+                <li><strong>Anticloro:</strong> neutraliza el cloro y la cloramina del agua del grifo, que matan las bacterias del filtro y dañan las branquias. Úsalo en cada cambio de agua (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de cambios de agua</a>).</li>
+                <li><strong>Neutralizador de amoníaco:</strong> ayuda de emergencia, pero no sustituye al filtro ni a los cambios de agua.</li>
+                <li><strong>Bacterias:</strong> los productos que prometen acelerar el ciclado ayudan, pero no sustituyen las mediciones.</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Más no es mejor.</strong> Sigue la dosis de la etiqueta y no mezcles varios productos sin necesidad: cada uno altera el agua. Y mide el agua del grifo de vez en cuando, porque también cambia.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Cómo actuar según los resultados</h2>
+            <ul class="article-list bullets">
+                <li><strong>Amoníaco o nitrito por encima de cero:</strong> cambia entre el 30% y el 50% del agua y revisa alimentación, filtro y población.</li>
+                <li><strong>Nitrato alto:</strong> aumenta la frecuencia o el volumen de los cambios de agua.</li>
+                <li><strong>pH que oscila:</strong> busca la causa (rocas, decoración, agua del grifo) antes de usar productos para corregirlo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Lista de verificación</h2>
+
+            <ul class="checklist">
+                <li>Tengo test de amoníaco, nitrito y nitrato (preferiblemente de gotas).</li>
+                <li>He comprobado la fecha de caducidad de los reactivos.</li>
+                <li>Uso anticloro en cada cambio de agua.</li>
+                <li>Sé qué hacer con cada resultado.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Medir es lo que convierte un acuario de una suposición en un sistema controlado. Con unos pocos test y la rutina adecuada, ves el problema antes de que lo sufran los peces.
+    </p>
+            <p>
+        Consulta también la <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a> y la <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">lista de compras</a>.
+    </p>
+        </section>
+        }
+        @default {
         <section class="context">
             <p>
         A água clara engana, pois muitos problemas, como amônia e nitrito, não têm cor nem cheiro. Os testes mostram o que seus olhos não veem, e o condicionador deixa a água da torneira segura para os peixes.
@@ -183,6 +275,7 @@
         Veja também o <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de ciclagem</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
     </p>
         </section>
+        }
         }
     </article>
 </section>

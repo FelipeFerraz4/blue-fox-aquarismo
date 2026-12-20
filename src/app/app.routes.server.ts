@@ -56,5 +56,6 @@ const withPrefix = (prefix: string) => (r: ServerRoute): ServerRoute => ({ ...r,
 export const serverRoutes: ServerRoute[] = [
   ...pages,
   ...pages.map(withPrefix('en')),
+  ...pages.map(withPrefix('es')),
   { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];
