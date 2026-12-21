@@ -23,7 +23,7 @@ function check(file, { needsFeatured = false } = {}) {
 }
 
 let articles = 0;
-for (const prefix of ['', 'en']) {
+for (const prefix of ['', 'en', 'es']) {
   const dir = join(root, prefix, 'articles');
   if (existsSync(join(root, prefix, 'index.html'))) check(join(root, prefix, 'index.html'), { needsFeatured: true });
   if (!existsSync(dir)) continue;
