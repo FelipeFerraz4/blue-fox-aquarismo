@@ -1,6 +1,7 @@
 <section class="legal-page">
   <div class="content" [attr.lang]="language.current()">
-    @if (language.current() === 'en') {
+    @switch (language.current()) {
+      @case ('en') {
         <h1>Terms of Use</h1>
         <p class="subtitle">Daily Habit · Rules of use and responsibilities</p>
 
@@ -85,7 +86,106 @@
         <div class="actions">
           <a [routerLink]="'/app/daily-habits/privacy-policy' | localize" class="btn secondary">Privacy Policy</a>
         </div>
-    } @else {
+      }
+      @case ('es') {
+        <h1>Términos de Uso</h1>
+        <p class="subtitle">Daily Habit · Reglas de uso y responsabilidades</p>
+
+        <div class="disclaimer-card">
+          <strong>Aviso Importante:</strong>
+          Daily Habit es una herramienta de productividad y organización personal. Sus contenidos y
+          funcionalidades no sustituyen el asesoramiento médico, psicológico o nutricional profesional.
+          Utiliza la información como guía para tu desarrollo personal.
+        </div>
+
+        <div class="legal-text">
+          <h2>1. Aceptación de los Términos</h2>
+          <p>
+            Al acceder y utilizar la aplicación <strong>Daily Habit</strong>, aceptas cumplir estos
+            términos de servicio, todas las leyes y regulaciones aplicables y aceptas que eres
+            responsable de cumplir todas las leyes locales. Si no estás de acuerdo con alguno de estos
+            términos, tienes prohibido usar o acceder a esta aplicación.
+          </p>
+
+          <h2>2. Licencia de Uso</h2>
+          <p>
+            Se concede permiso para descargar y utilizar una copia de Daily Habit para uso personal,
+            transitorio y no comercial. Esta es la concesión de una licencia, no una transferencia de
+            título.
+          </p>
+
+          <div class="highlight-box">
+            <p>
+              <strong>Enfoque en el Progreso:</strong> Daily Habit fue creada para fomentar la
+              constancia. ¡Siéntete libre de compartir capturas de tu progreso y logros en tus redes
+              sociales! Nos encanta verte crecer, siempre que el software en sí no sea modificado ni
+              revendido.
+            </p>
+          </div>
+
+          <p>Bajo esta licencia, <strong>no</strong> puedes:</p>
+          <ul class="legal-list">
+            <li>Modificar, copiar o intentar aplicar ingeniería inversa al código de la aplicación;</li>
+            <li>
+              Utilizar la aplicación para cualquier finalidad comercial o para exhibición pública sin
+              autorización;
+            </li>
+            <li>
+              Eliminar cualquier aviso de derechos de autor u otras notaciones de propiedad de los
+              materiales;
+            </li>
+            <li>
+              Transferir tus datos de acceso a otra persona o "espejar" la aplicación en otros
+              servidores.
+            </li>
+          </ul>
+
+          <h2>3. Exención de Responsabilidad</h2>
+          <p>
+            Daily Habit se proporciona "tal cual". No ofrecemos garantías, expresas o implícitas,
+            incluidas, sin limitación, garantías de comerciabilidad o idoneidad para un fin específico.
+            No garantizamos que el uso de la aplicación conduzca a resultados específicos de salud o
+            productividad.
+          </p>
+
+          <h2>4. Limitaciones y Datos</h2>
+          <p>
+            En ningún caso Daily Habit o sus desarrolladores serán responsables de ningún daño
+            (incluidos, sin limitación, daños por pérdida de datos o beneficios) derivado del uso o la
+            imposibilidad de usar el software, incluso si se les notificó la posibilidad de tales daños.
+          </p>
+          <p>
+            Aunque buscamos la perfección técnica, la aplicación puede contener errores tipográficos o
+            fallos. Podemos modificar las funcionalidades en cualquier momento para mejorar tu
+            experiencia.
+          </p>
+
+          <h2>5. Enlaces e Integraciones</h2>
+          <p>
+            Daily Habit puede contener enlaces a servicios externos (como copias de seguridad en la
+            nube). No somos responsables del contenido ni de las prácticas de privacidad de esos
+            servicios de terceros.
+          </p>
+
+          <h2>6. Modificaciones y Ley Aplicable</h2>
+          <p>
+            Podemos revisar estos términos de servicio en cualquier momento sin previo aviso. Al usar
+            esta aplicación, aceptas quedar vinculado por la versión actual de estos términos.
+          </p>
+
+          <p class="updated">
+            Esta política es efectiva a partir del <strong>2 de febrero de 2026</strong>. En caso de
+            divergencia, prevalece la versión en portugués.
+          </p>
+        </div>
+
+        <div class="actions">
+          <a [routerLink]="'/app/daily-habits/privacy-policy' | localize" class="btn secondary"
+            >Política de Privacidad</a
+          >
+        </div>
+      }
+      @default {
         <h1>Termos de Uso</h1>
         <p class="subtitle">Daily Habit · Regras de uso e responsabilidades</p>
 
@@ -178,6 +278,7 @@
             >Política de Privacidade</a
           >
         </div>
+      }
     }
   </div>
 </section>

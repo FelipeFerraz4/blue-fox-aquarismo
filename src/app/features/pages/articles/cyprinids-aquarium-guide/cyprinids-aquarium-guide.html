@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Rasboras, barbs and danios are among the most popular fish in shops: cheap, active and schooling. But although they look like close relatives, they have very different temperaments and needs.
@@ -79,7 +80,83 @@
         See the profiles in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">cyprinid list</a> and read about <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a> to compare with the others.
     </p>
         </section>
-        } @else {
+        }
+        @case ('es') {
+        <section class="context">
+            <p>
+        Las rasboras, los barbos y los danios están entre los peces más populares de las tiendas: son económicos, activos y de cardumen. Pero, aunque parezcan parientes cercanos, tienen temperamentos y necesidades muy diferentes.
+    </p>
+            <p>
+        En esta guía aprenderás qué une a los <strong>ciprínidos</strong> (familia Cyprinidae), cómo diferenciar rasboras, danios y barbos y qué cuidados aplican a todos.
+    </p>
+        </section>
+
+        <section>
+            <h2>Qué es la familia de los ciprínidos</h2>
+            <p>
+        Es la mayor familia de peces de agua dulce del mundo, con representantes en Asia, África y Europa (la carpa y el pez dorado o kinguio también son ciprínidos). En el acuario, los más comunes son pequeños peces asiáticos de cuerpo esbelto, <strong>sin dientes en la boca</strong> y sin estómago verdadero: comen pequeñas porciones varias veces al día y se benefician de un alimento de buena calidad.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Qué comparten.</strong> Casi todos son peces de cardumen activos y curiosos. En grupo muestran su comportamiento natural y sufren menos estrés. Consulta la regla general en <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">cómo elegir peces compatibles</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Rasboras, danios y barbos: las diferencias</h2>
+            <h3>Rasboras</h3>
+            <p>
+        Tranquilas, discretas y pequeñas. Prefieren acuarios plantados con luz suave y plantas flotantes, y conviven bien con peces pacíficos de otras familias. La rasbora arlequín es un excelente pez para empezar y aparece en el bioma del <a [routerLink]="'/articles/southeast-asia-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">Sudeste Asiático</a>.
+    </p>
+            <h3>Danios</h3>
+            <p>
+        Rápidos, resistentes y habitantes de la zona superior del acuario. Toleran temperaturas más bajas que la mayoría de los peces tropicales. En contrapartida, <strong>saltan</strong> con facilidad y pueden perseguir a peces de aletas largas cuando el grupo es pequeño.
+    </p>
+            <h3>Barbos</h3>
+            <p>
+        Es el grupo más variado. El barbo cereza es tímido y adecuado para acuarios comunitarios, mientras que otros barbos, como el barbo tigre (sumatrano), son conocidos por <strong>mordisquear las aletas</strong> de bettas, guppies machos y escalares. Consulta la ficha de la especie antes de comprar.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cuidados que aplican a todos</h2>
+            <ul class="article-list bullets">
+                <li><strong>Grupo:</strong> mantén al menos el tamaño de grupo indicado en la ficha; solos o en pareja se vuelven tímidos o agresivos.</li>
+                <li><strong>Espacio para nadar:</strong> son activos, por lo que los acuarios más largos funcionan mejor que los altos.</li>
+                <li><strong>Tapa:</strong> los danios y muchos barbos saltan. Sella las aberturas para evitar sorpresas.</li>
+                <li><strong>Agua:</strong> estable y bien ciclada (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>), con cambios de agua regulares (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de cambios de agua</a>).</li>
+                <li><strong>Alimentación:</strong> buenas escamas o gránulos en pequeñas porciones, con algún aporte ocasional de alimento congelado o vivo.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Compañeros de acuario</h2>
+            <p>
+        Las rasboras y el barbo cereza combinan con tetras, corydoras y guramis pacíficos. Los danios combinan con peces igualmente activos y de aletas cortas. Evita mezclar barbos mordedores de aletas con peces lentos o de aletas largas. Los peces de agua más dura (como los vivíparos) requieren atención al pH: usa la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">lista de ciprínidos</a> del catálogo para comparar rangos.
+    </p>
+        </section>
+
+        <section>
+            <h2>Lista de verificación</h2>
+
+            <ul class="checklist">
+                <li>He definido el grupo mínimo de la especie elegida.</li>
+                <li>El acuario es suficientemente largo y tiene tapa.</li>
+                <li>He comprobado si la especie mordisquea aletas antes de juntarla con peces de aletas largas.</li>
+                <li>La temperatura y el pH coinciden con los de los demás peces.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Los ciprínidos son activos y fáciles de mantener cuando tienen grupo, espacio y agua estable. La decisión principal es cuál se adapta a tu acuario: rasboras tranquilas para un acuario sosegado, danios para dar movimiento y barbos solo tras comprobar su temperamento.
+    </p>
+            <p>
+        Consulta las fichas en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">lista de ciprínidos</a> y lee sobre las <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">familias de peces</a> para compararlas con las demás.
+    </p>
+        </section>
+        }
+        @default {
         <section class="context">
             <p>
         Rasboras, barbos e danios estão entre os peixes mais populares das lojas, pois são baratos, ativos e andam em cardume. Mas, apesar de parecerem parentes próximos, têm temperamentos e exigências bem diferentes.
@@ -153,6 +230,7 @@
         Veja as fichas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'cyprinidae' }" class="link">lista de ciprinídeos</a> e leia também sobre as <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a> para comparar com as demais.
     </p>
         </section>
+        }
         }
     </article>
 </section>

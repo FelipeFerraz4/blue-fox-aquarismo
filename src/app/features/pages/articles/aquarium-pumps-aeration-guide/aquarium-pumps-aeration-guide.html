@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Still water collects waste and runs short of oxygen in the corners. Too much moving water tires calm fish. The balance comes from the right circulation, and the filter alone does not always deliver it.
@@ -73,7 +74,77 @@
         See the <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtration guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
     </p>
         </section>
-        } @else {
+        }
+        @case ('es') {
+        <section class="context">
+            <p>
+        El agua estancada acumula suciedad y se queda sin oxígeno en las esquinas. Demasiada agua en movimiento cansa a los peces tranquilos. El equilibrio viene de la circulación adecuada, y el filtro por sí solo no siempre lo consigue.
+    </p>
+            <p>
+        En esta guía aprenderás cuánta circulación necesita un acuario, cuándo conviene añadir una bomba, cómo funciona la aireación y cómo ajustar el flujo a las especies.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cuánta circulación</h2>
+            <p>
+        Suma el caudal del filtro y de las bombas: el total debe quedar entre <strong>5 y 10 veces el volumen del acuario por hora</strong>. En un acuario de 100 L, eso equivale a entre 500 y 1.000 L/h. Para elegir el filtro, consulta la <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtros</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Bomba de circulación (powerhead)</h2>
+            <p>
+        Solo añade una bomba si el filtro por sí solo no alcanza el caudal deseado o si quedan <strong>zonas muertas</strong>, como esquinas detrás de rocas y troncos. Dirige el chorro hacia el cristal lateral para que el agua se reparta en lugar de golpear directamente a los peces.
+    </p>
+        </section>
+
+        <section>
+            <h2>Aireación: piedra difusora y compresor</h2>
+            <p>
+        La <strong>aireación</strong> con compresor y piedra difusora agita la superficie y favorece el intercambio gaseoso: entra oxígeno y sale dióxido de carbono. Ayuda en acuarios muy poblados, en días calurosos (el agua caliente retiene menos oxígeno), durante tratamientos con medicamentos y por la noche, cuando las plantas dejan de producir oxígeno.
+    </p>
+            <ul class="article-list bullets">
+                <li>Coloca el compresor <strong>por encima del nivel del agua</strong> o usa una válvula antirretorno para que el agua no vuelva por el tubo.</li>
+                <li>Los compresores hacen ruido: apóyalos sobre goma y lejos de la cabecera de la cama.</li>
+                <li>En acuarios con <strong>CO₂</strong>, no airees: el gas se escaparía (<a [routerLink]="'/articles/aquarium-co2-fertilization-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">CO₂ y fertilización</a>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Adecuar el flujo a los peces</h2>
+            <ul class="article-list bullets">
+                <li><strong>Peces tranquilos de aletas largas</strong>, como bettas y escalares, sufren con corrientes fuertes: reduce el caudal (<a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">cuidados del betta</a>).</li>
+                <li><strong>Tetras y otros peces de aguas tranquilas o lentas</strong> prefieren un flujo moderado (<a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de tetras</a>).</li>
+                <li><strong>Peces de ríos y lagos movidos</strong>, como muchos cíclidos africanos, toleran mayor flujo (<a [routerLink]="'/articles/african-lakes-biome-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">lagos africanos</a>).</li>
+            </ul>
+            <div class="highlight-box inner">
+        <p><strong>Cómo saber si está bien.</strong> Peces nadando relajados y plantas que se mecen suavemente indican un buen flujo. Peces pegados en las esquinas luchando contra la corriente, o plantas maltratadas, indican exceso de flujo.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Lista de verificación</h2>
+
+            <ul class="checklist">
+                <li>El caudal total (filtro más bombas) está entre 5 y 10 veces el volumen por hora.</li>
+                <li>No hay esquinas muertas con suciedad acumulada.</li>
+                <li>Los peces nadan relajados, sin luchar contra la corriente.</li>
+                <li>El compresor está por encima del agua o tiene válvula antirretorno.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Una buena circulación reparte el agua y el oxígeno por todo el acuario sin estresar a sus habitantes. Empieza por el filtro y añade una bomba o aireación solo cuando lo necesites.
+    </p>
+            <p>
+        Consulta la <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtración</a> y la <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">lista de compras</a>.
+    </p>
+        </section>
+        }
+        @default {
         <section class="context">
             <p>
         Água parada acumula sujeira e fica sem oxigênio nos cantos. Água demais em movimento cansa peixes calmos. O equilíbrio vem da circulação certa, e o filtro, sozinho, nem sempre a entrega.
@@ -141,6 +212,7 @@
         Veja o <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de filtragem</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
     </p>
         </section>
+        }
         }
     </article>
 </section>

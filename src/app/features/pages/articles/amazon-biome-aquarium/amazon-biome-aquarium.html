@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <section class="context">
                 <p>
                     The Amazon basin is the origin of many of the most loved fish in fishkeeping: neon tetras, cardinals,
@@ -159,7 +160,162 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>.
                 </p>
             </section>
-        } @else {
+            } @case ('es') {
+            <section class="context">
+                <p>
+                    La cuenca amazónica es el origen de muchos de los peces más queridos de la acuariofilia: tetras neón,
+                    cardenales, corydoras, escalares y muchos más. Montar un acuario inspirado en el Amazonas significa
+                    reproducir el agua blanda, la luz filtrada por la selva y el fondo cubierto de hojas y ramas donde viven
+                    estos peces.
+                </p>
+                <p>
+                    En esta guía entenderás cómo es el entorno, cómo montar el acuario (agua, decoración, plantas y
+                    equipamiento), qué peces elegir y qué evitar.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Cómo es el Amazonas?</h2>
+                <p>
+                    Los ríos y arroyos amazónicos tienen dos aspectos principales. En el <strong>agua negra</strong>, teñida de
+                    marrón por los taninos de las hojas en descomposición, el pH es muy ácido y el agua muy blanda. En el
+                    <strong>agua clara</strong>, el pH es menos ácido y el agua un poco menos blanda. En ambos, la corriente es
+                    suave cerca de las orillas y la luz llega filtrada por las copas de los árboles.
+                </p>
+
+                <h2>Parámetros del bioma</h2>
+                <p>
+                    El agua es lo que más pesa. La tabla siguiente proviene del catálogo de Blue Fox, y el cuadro de referencia
+                    general está en la
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de biomas</a>.
+                </p>
+
+                <app-biome-data slug="amazonia" />
+            </section>
+
+            <section>
+                <h2>Cómo montar el acuario amazónico</h2>
+
+                <section>
+                    <h3>Agua</h3>
+                    <p>
+                        Si el agua de tu grifo es dura, la opción más segura es elegir especies criadas en cautiverio, que se
+                        adaptan mejor a valores más altos, y evitar corregir el pH con productos, porque las oscilaciones hacen
+                        más daño que un pH ligeramente fuera de rango. Para peces capturados en la naturaleza (como el cardenal),
+                        conviene mezclar agua de ósmosis inversa con agua del grifo para ablandarla.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Fondo y decoración</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Sustrato:</strong> arena fina y clara, que imita el lecho de los ríos y protege los
+                            barbillones de las corydoras.</li>
+                        <li><strong>Troncos y raíces:</strong> crean refugio y liberan taninos, que oscurecen ligeramente el
+                            agua.</li>
+                        <li><strong>Hojas secas:</strong> las hojas de almendro indio (catappa) y de otros árboles son típicas.
+                            Albergan microorganismos que alimentan a los alevines y tienen un efecto protector.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Plantas y luz</h3>
+                    <p>
+                        La luz en el Amazonas llega filtrada, y el acuario lo acompaña con <strong>plantas flotantes</strong> que
+                        dan sombra a la superficie. En el fondo funcionan bien plantas tolerantes a poca luz, como Anubias,
+                        helecho de Java y Cryptocoryne, sujetas o plantadas en un montaje
+                        <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech</a>.
+                        Consulta la
+                        <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas acuáticas</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Equipamiento</h3>
+                    <p>
+                        Un filtro con <strong>caudal suave</strong> (esponja, canister regulado o salida difusa), un calentador
+                        con termostato e iluminación de intensidad baja a media. La
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtros</a>
+                        te ayuda a elegir.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Peces típicos</h2>
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Pez</th>
+                                <th scope="col">Estrato</th>
+                                <th scope="col">Grupo mínimo</th>
+                                <th scope="col">Nota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tetra neón</strong><br><em>Paracheirodon innesi</em></td>
+                                <td>Medio</td>
+                                <td>6 a 10</td>
+                                <td>Pacífico; consulta la <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de tetras</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tetra cardenal</strong><br><em>Paracheirodon axelrodi</em></td>
+                                <td>Medio</td>
+                                <td>6 a 10</td>
+                                <td>Más sensible; prefiere agua blanda y ácida</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Corydoras</strong><br><em>Corydoras</em></td>
+                                <td>Fondo</td>
+                                <td>6</td>
+                                <td>Pacíficas, viven en grupo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escalar</strong><br><em>Pterophyllum</em></td>
+                                <td>Medio</td>
+                                <td>1 a 2 (o un grupo, en un tanque grande)</td>
+                                <td>Crece mucho y se come a los peces pequeños; necesita un acuario alto y grande</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; confirma la especie y el tamaño adulto con el vendedor. Al
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">montar un acuario comunitario</a>,
+                    suma los tamaños adultos antes de mezclar.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Cuidado con las mezclas.</strong> Un escalar adulto se come a los tetras pequeños como el Neón. En
+                        un acuario amazónico con tetras, elige uno u otro.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Errores comunes</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Demasiada luz:</strong> el Amazonas es sombreado; la luz fuerte provoca algas.</li>
+                    <li><strong>Corregir el agua con productos todos los días:</strong> prefiere la estabilidad a un valor perfecto.</li>
+                    <li><strong>Pocos peces:</strong> los tetras y las corydoras necesitan grupo.</li>
+                    <li><strong>Saltarse el ciclado:</strong> los peces sensibles como el Cardenal no lo perdonan. Consulta la
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    El acuario amazónico combina agua blanda, sombra, troncos y hojas con peces pacíficos de cardumen. Es un
+                    bioma acogedor para principiantes, siempre que el agua esté estable y el acuario ya esté ciclado.
+                </p>
+                <p>
+                    ¿Quieres comparar con otros entornos? Consulta la
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de biomas</a>.
+                </p>
+            </section>
+            } @default {
             <section class="context">
                 <p>
                     A bacia amazônica é a origem de boa parte dos peixes mais queridos do aquarismo, como tetras-neon, cardinais,
@@ -311,6 +467,7 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>.
                 </p>
             </section>
+            }
         }
     </article>
 </section>

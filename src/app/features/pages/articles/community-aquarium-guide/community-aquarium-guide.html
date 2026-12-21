@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     A community aquarium is many people's dream: a tank full of life, with colourful shoals swimming in the
@@ -284,7 +285,288 @@
                     patience, you will have a stable, beautiful ecosystem full of life for many years.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Un acuario comunitario es el sueño de mucha gente: un tanque lleno de vida, con cardúmenes coloridos nadando
+                    en el medio, peces de fondo explorando el sustrato y plantas por todas partes. Lo que muchos no perciben es
+                    que su armonía no ocurre por casualidad: se <strong>planifica</strong> incluso antes de que entre el primer
+                    pez.
+                </p>
+                <p>
+                    En esta guía paso a paso aprenderás a elegir el tamaño del tanque, dimensionar la filtración, ciclar el
+                    acuario, combinar las especies adecuadas y poblar el acuario sin prisas, evitando los errores más comunes de
+                    principiante.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es un acuario comunitario?</h2>
+                <p>
+                    Es un acuario que alberga <strong>varias especies distintas conviviendo en armonía</strong>. Para que funcione,
+                    los peces deben ser compatibles en cuatro aspectos:
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Temperamento:</strong> todos pacíficos, sin depredadores ni peces muy territoriales.</li>
+                    <li><strong>Tamaño adulto:</strong> ningún pez debe caber en la boca de otro cuando crezca.</li>
+                    <li><strong>Parámetros del agua:</strong> rangos de temperatura y pH que se superpongan.</li>
+                    <li><strong>Capa de nado:</strong> las especies que ocupan distintas zonas del acuario compiten menos por el
+                        espacio.</li>
+                </ul>
+
+                <div class="image-block">
+                    <a href="assets/images/aquariums/community-tank-zones-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen en tamaño original"><img src="assets/images/aquariums/community-tank-zones-diagram.webp"
+                        alt="Corte transversal de un acuario que muestra las tres capas: superficie, zona media de la columna de agua y fondo, con ejemplos de peces para cada una"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">Las tres capas de un acuario comunitario y los peces que suelen ocupar cada una. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Paso a paso para montar tu acuario comunitario</h2>
+
+                <section>
+                    <h3>Paso 1: Elige el tamaño adecuado</h3>
+                    <p>
+                        Cuanto mayor es el volumen de agua, más estables se mantienen los parámetros y más tolerante es el sistema
+                        ante errores. Por eso la recomendación es empezar con un acuario de alrededor de
+                        <strong>100 litros o más</strong>, como explicamos en la
+                        <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía de dimensiones y proporciones</a>.
+                    </p>
+                    <div class="highlight-box inner">
+                        <p>
+                            Un acuario estándar de tienda de 60 × 30 × 40 cm (unos 60 litros reales) es el mínimo razonable para un
+                            comunitario pequeño. Por debajo de eso, la lista de especies posibles se reduce mucho y cualquier descuido
+                            en el mantenimiento se convierte rápido en un problema.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Paso 2: Reúne el equipo</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Filtro:</strong> dimensiona el caudal de 5 a 10 veces el volumen del acuario por hora, como
+                            explicamos en la
+                            <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank"
+                                rel="noopener noreferrer">guía para elegir filtro</a>. Invierte en buen material biológico (consulta la <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtración</a>).
+                        </li>
+                        <li><strong>Calentador con termostato:</strong> como punto de partida, de 0,5 a 1 vatio por litro, según el
+                            clima de tu zona. Mantén la temperatura entre 24 y 26 °C.</li>
+                        <li><strong>Termómetro:</strong> revisa la temperatura todos los días.</li>
+                        <li><strong>Iluminación LED con temporizador:</strong> de 6 a 8 horas al día es suficiente y previene algas.
+                        </li>
+                        <li><strong>Tapa:</strong> algunos peces saltan, y además reduce la evaporación.</li>
+                        <li><strong>Sustrato:</strong> arena o grava fina, preferiblemente oscura, para realzar los colores y no
+                            lastimar a los peces de fundo.</li>
+                        <li><strong>Decoración segura:</strong> troncos, rocas y plantas, siempre sin puntas ni aristas cortantes.
+                            Los escondites reducen mucho el estrés.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Paso 3: Monta el acuario y cíclalo</h3>
+                    <p>
+                        Con todo instalado, llena el acuario con agua tratada con acondicionador y enciende el equipo. Ahora llega
+                        la etapa en la que mucha gente falla: el <strong>ciclado</strong>. Sin productos aceleradores tarda de 1 a 2
+                        meses, el tiempo que tardan las bacterias beneficiosas en colonizar el filtro y el sustrato en el proceso
+                        llamado ciclo del nitrógeno.
+                    </p>
+                    <p>
+                        El proceso es sencillo: añade una fuente de amoníaco (una pequeña cantidad de comida o amoníaco puro para
+                        este fin) y haz seguimiento con los tests. El amoníaco sube y luego baja, el nitrito sube y luego baja, y
+                        empieza a aparecer nitrato. El ciclado termina cuando, 24 horas después de añadir la fuente de amoníaco,
+                        <strong>amoníaco y nitrito vuelven a cero</strong> y hay nitrato presente.
+                    </p>
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>Sin prisas.</strong> Saltarse el ciclado es la causa más común de muerte de peces en el primer
+                            mes. Es mejor esperar semanas con el acuario vacío que perder tus peces en pocos días.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Paso 4: Planifica la población</h3>
+                    <p>
+                        Antes de comprar cualquier pez, anota la lista completa de lo que vivirá en el acuario y comprueba el
+                        tamaño adulto, el temperamento y los parámetros de cada especie. Empieza por los peces de cardumen de la
+                        zona media, que dan vida al acuario, y complétalo con peces de fondo y, si quieres, de superficie.
+                    </p>
+
+                    <div class="table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Capa</th>
+                                    <th scope="col">Especie</th>
+                                    <th scope="col">Grupo mínimo</th>
+                                    <th scope="col">Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Medio</strong></td>
+                                    <td>Tetra neón</td>
+                                    <td>6 a 10</td>
+                                    <td>Cardume pacífico y colorido (ver la <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de tetras</a>)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Medio</strong></td>
+                                    <td>Rasbora arlequín</td>
+                                    <td>6 a 8</td>
+                                    <td>Pacífica y resistente</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Medio y superficie</strong></td>
+                                    <td>Guppy y Platy</td>
+                                    <td>3 a 5</td>
+                                    <td>Resistentes y prolíficos: cuidado con la reproducción excesiva</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fondo</strong></td>
+                                    <td>Corydoras</td>
+                                    <td>6</td>
+                                    <td>Viven en grupo y rebuscan en el sustrato</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fondo</strong></td>
+                                    <td>Locha kuhli (<em>Pangio kuhlii</em>)</td>
+                                    <td>5</td>
+                                    <td>Tímida y nocturna; vive en grupo y se esconde en sustrato fino</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="table-note">Referencias generales. Confirma la especie exacta, el tamaño adulto y los parámetros con
+                        el vendedor.</p>
+
+                    <h4>Ejemplo de población para un acuario de unos 100 litros</h4>
+                    <ul class="article-list bullets">
+                        <li>10 tetras neón</li>
+                        <li>6 rasboras arlequín</li>
+                        <li>6 corydoras (<em>Corydoras aeneus</em>)</li>
+                        <li>5 lochas kuhli (<em>Pangio kuhlii</em>)</li>
+                    </ul>
+                    <p>
+                        Todos conviven bien entre 24 y 26 °C y en pH ligeramente ácido a neutro, y ocupan distintas capas del
+                        acuario. Es un ejemplo de punto de partida que puede ajustarse con ayuda del vendedor.
+                    </p>
+
+                    <h4>Combinaciones que suelen salir mal</h4>
+                    <ul class="article-list bullets">
+                        <li><strong>Peces de agua fría con tropicales:</strong> el pez dorado, por ejemplo, no vive bien a
+                            temperaturas de acuario tropical.</li>
+                        <li><strong>Peces que crecen mucho:</strong> óscares y peces ángel adultos se comen peces pequeños y
+                            necesitan acuarios mucho más grandes.</li>
+                        <li><strong>Mordisqueadores con peces de aletas largas:</strong> el barbo tigre, por ejemplo, suele dañar
+                            las aletas de Bettas y machos de Guppy.</li>
+                        <li><strong>Machos territoriales:</strong> los Bettas machos nunca deben estar juntos, y en comunitarios
+                            pequeños es mejor evitarlos.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Paso 5: Puebla el acuario poco a poco</h3>
+
+                    <div class="image-block">
+                        <a href="assets/images/aquariums/community-setup-timeline.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen en tamaño original"><img src="assets/images/aquariums/community-setup-timeline.webp"
+                            alt="Línea temporal de un acuario comunitario: montaje, ciclado y tres tandas de peces a lo largo de diez semanas"
+                            loading="lazy" width="1080" height="600" /></a>
+                        <p class="image-caption">Ejemplo de cronograma: desde el montaje hasta la última tanda de peces. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                    </div>
+
+                    <p>
+                        Nunca añadas todos los peces de golpe. El filtro necesita tiempo para adaptarse a los desechos extra. La
+                        sugerencia es dividirlos en <strong>tandas</strong>, con dos semanas de diferencia, empezando por los más
+                        resistentes:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>1.ª tanda:</strong> el primer grupo de peces pequeños y resistentes.</li>
+                        <li><strong>2.ª tanda:</strong> el cardumen de especies más sensibles, tras confirmar que amoníaco y nitrito
+                            siguen en cero.</li>
+                        <li><strong>3.ª tanda:</strong> los peces de fondo, que dependen de un sustrato ya limpio y estable.
+                        </li>
+                    </ul>
+                    <p>
+                        <strong>Aclimatación siempre:</strong> deja flotar la bolsa de 15 a 20 minutos y añade poco a poco agua del
+                        acuario a la bolsa antes de soltar los peces con un vaso o red. Y, si es posible, mantén los peces nuevos
+                        en un tanque de <strong>cuarentena</strong> aparte durante 2 a 4 semanas para no llevar enfermedades al
+                        acuario principal.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Paso 6: Crea una rutina de mantenimiento</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Todos los días:</strong> observa a los peces y da porciones pequeñas que se consuman en unos 2
+                            minutos.</li>
+                        <li><strong>Cada semana:</strong> haz un <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambio de agua</a> del 20% al 30% del volumen, usando siempre
+                            acondicionador.</li>
+                        <li><strong>Cada 2 a 4 semanas:</strong> enjuaga la esponja del filtro en agua sacada del propio acuario.
+                        </li>
+                        <li><strong>Cada mes:</strong> mide amoníaco, nitrito y nitrato y revisa el equipo.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <section>
+                <h2>Errores comunes que evitarás</h2>
+                <ul class="article-list">
+                    <li><strong>Sobrepoblar:</strong> demasiados peces producen más desechos de los que el filtro puede procesar.
+                        Empieza con menos peces de los que el acuario soporta.</li>
+                    <li><strong>Comprar por impulso:</strong> un pez bonito en la tienda puede crecer mucho, ser agresivo o tener
+                        necesidades que tu acuario no cubre.</li>
+                    <li><strong>Saltarse el ciclado:</strong> sin bacterias, el amoníaco y el nitrito se acumulan rápido.
+                    </li>
+                    <li><strong>Sobrealimentar:</strong> la comida sobrante se pudre, contamina el agua y favorece algas.</li>
+                    <li><strong>Mezclar especies sin investigar:</strong> cada especie tiene sus requisitos de temperatura, pH y
+                        comportamiento.</li>
+                    <li><strong>Olvidar los cambios de agua:</strong> ningún filtro sustituye el cambio parcial de agua semanal.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Consejos de experto: lo que nadie te cuenta en la tienda</h2>
+
+                <section>
+                    <h3>Peces de cardumen en grupo, siempre</h3>
+                    <p>
+                        Neones, rasboras y corydoras solo muestran un comportamiento natural en grupo. Es mejor tener menos especies
+                        en mayor número que muchas especies con uno o dos ejemplares de cada una.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Las plantas hacen el acuario más estable</h3>
+                    <p>
+                        Las <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plantas</a> absorben amoníaco y nitrato, dan escondites y ayudan a prevenir algas. Para un acuario
+                        comunitario fácil de cuidar, especies resistentes como Anubias, helecho de Java y Vallisneria son una gran
+                        elección.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Un acuario vivo cambia con el tiempo</h3>
+                    <p>
+                        Los peces crecen, las plantas se extienden y los hábitos cambian. Observa el comportamiento y ajusta la
+                        decoración, la alimentación y, si hace falta, la población con el paso de los meses.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Montar un acuario comunitario no es difícil, pero exige planificación: un tanque de buen tamaño, filtración
+                    bien dimensionada, ciclado completo y una lista de peces compatibles introducidos de forma gradual.
+                </p>
+                <p>
+                    Respeta el ritmo del acuario, observa a tus peces todos los días y mantén la rutina de cambios de agua. Con
+                    paciencia, tendrás un ecosistema estable, bonito y lleno de vida durante muchos años.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     O aquário comunitário é o sonho de muita gente, um tanque cheio de vida, com cardumes coloridos
@@ -566,6 +848,7 @@
                     paciência, você terá um ecossistema estável, bonito e cheio de vida por muitos anos.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

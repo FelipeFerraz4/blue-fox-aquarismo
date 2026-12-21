@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     You have set up the aquarium, the water is crystal clear and the fish are in the bag, eager to go in. This is
@@ -170,7 +171,174 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">aquarium biomes</a>.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Has montado el acuario, el agua está cristalina y los peces están en la bolsa, listos para entrar. Aquí es
+                    exactamente donde la mayoría de los principiantes pierde a sus primeros peces. El motivo es invisible: un
+                    acuario nuevo aún no tiene las bacterias que mantienen el agua segura. Tardan semanas en establecerse, y ese
+                    proceso se llama <strong>ciclado</strong>.
+                </p>
+                <p>
+                    En esta guía entenderás el ciclo del nitrógeno, verás cómo ciclar un acuario en pasos claros, sabrás cuándo
+                    está listo y aprenderás qué hacer si ya añadiste peces.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es el ciclo del nitrógeno?</h2>
+                <p>
+                    Los peces, los restos de comida y las plantas en descomposición liberan <strong>amoníaco</strong>, que es muy
+                    tóxico. Las bacterias beneficiosas lo transforman en <strong>nitrito</strong> (también tóxico), y otro grupo de
+                    bacterias convierte el nitrito en <strong>nitrato</strong>, mucho menos peligroso. El nitrato sale con los
+                    <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios parciales de agua</a>
+                    y es consumido por las plantas.
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/nitrogen-cycle-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen en tamaño original"><img src="assets/images/equipment/nitrogen-cycle-diagram.webp"
+                        alt="Esquema del ciclo del nitrógeno en el acuario: los desechos se convierten en amoníaco, luego en nitrito y finalmente en nitrato"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">El ciclo del nitrógeno. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <p>
+                    Estas bacterias viven adheridas a las superficies del acuario, principalmente en los materiales filtrantes
+                    biológicos del <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro</a>.
+                    Sin ellas, el amoníaco se acumula en pocos días.
+                </p>
+            </section>
+
+            <section>
+                <h2>Cómo ciclar un acuario, paso a paso</h2>
+
+                <section>
+                    <h3>1. Monta todo y enciende el equipo</h3>
+                    <p>
+                        Llena el acuario con agua tratada con acondicionador, enciende el filtro y el calentador y mantén la
+                        temperatura entre 24 y 26 °C. Las bacterias se desarrollan mejor en agua templada y bien oxigenada. Si
+                        todavía estás eligiendo equipo, empieza por la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtros</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>2. Aporta una fuente de amoníaco</h3>
+                    <p>
+                        Las bacterias necesitan "alimento". Hay dos formas de ciclar sin peces:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Amoníaco puro</strong> (apto para acuario, sin aditivos): controlas la concentración con el
+                            test y la mantienes entre 2 y 4 mg/L.</li>
+                        <li><strong>Comida para peces:</strong> una pequeña pizca cada día; al descomponerse libera amoníaco. Es
+                            más simple, pero menos predecible.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Analiza el agua y sigue el ciclo</h3>
+                    <p>
+                        Usa un kit de tests (los de gotas son más fiables que las tiras) para medir amoníaco, nitrito y nitrato
+                        cada 2 o 3 días. El patrón habitual es: el amoníaco sube y luego baja; aparece el nitrito, sube y luego
+                        baja; el nitrato empieza a marcarse.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>4. Espera a que termine el ciclo</h3>
+                    <p>
+                        Sin productos aceleradores, el proceso suele tardar <strong>de 4 a 6 semanas</strong>, y puede ser más rápido
+                        en un acuario tropical cálido o mucho más lento en agua fría, un tanque pequeño o un KH bajo. La paciencia es
+                        el ingrediente principal.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>5. Confirma que está listo</h3>
+                    <p>
+                        El acuario está ciclado cuando, <strong>24 horas después de añadir la fuente de amoníaco</strong>, el
+                        amoníaco y el nitrito vuelven a <strong>cero</strong> y hay presencia de nitrato. Haz un cambio de agua
+                        amplio para bajar el nitrato antes de introducir los primeros peces.
+                    </p>
+                </section>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Etapa</th>
+                                <th scope="col">Qué muestran los tests</th>
+                                <th scope="col">Qué hacer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Inicio</strong></td>
+                                <td>Sube el amoníaco; nitrito y nitrato en cero</td>
+                                <td>Mantener la fuente de amoníaco; no cambiar agua salvo que supere 4 mg/L</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mitad</strong></td>
+                                <td>Baja el amoníaco; sube el nitrito</td>
+                                <td>Esperar; medir cada 2 o 3 días</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Final</strong></td>
+                                <td>Amoníaco y nitrito en cero; nitrato presente</td>
+                                <td>Cambio de agua amplio y población gradual</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Valores de referencia. Los tiempos varían de un acuario a otro.</p>
+            </section>
+
+            <section>
+                <h2>Ciclado con peces (si ya los añadiste)</h2>
+                <p>
+                    Si los peces ya están en el acuario, la prioridad es protegerlos: mide el agua todos los días y haz
+                    <strong>cambios de agua del 30% al 50%</strong> cada vez que suban el amoníaco o el nitrito. Usa siempre
+                    acondicionador y alimenta poco. Esto mantiene vivos a los peces mientras crecen las bacterias. Es trabajoso y
+                    estresante para los animales, por eso ciclar sin peces es siempre la mejor opción.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Cómo acelerar de forma segura.</strong> Puedes usar una esponja o material biológico de un acuario
+                        ya ciclado y sano, o un producto de bacterias. Ayudan, pero aun así debes medir el agua para confirmar que
+                        el ciclo se cerró.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Errores comunes</h2>
+                <ul class="article-list">
+                    <li><strong>Añadir peces demasiado pronto:</strong> es la causa más común de muertes en el primer mes.</li>
+                    <li><strong>Lavar el filtro con agua del grifo:</strong> el cloro mata las bacterias.</li>
+                    <li><strong>Apagar el filtro muchas horas:</strong> sin oxígeno, las bacterias mueren.</li>
+                    <li><strong>Cambiar todo el material biológico de golpe:</strong> pierdes la colonia.</li>
+                    <li><strong>Poblar todo de una vez tras ciclar:</strong> la carga repentina de desechos puede saturar el
+                        filtro. Hazlo por tandas, como en la
+                        <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía del acuario comunitario</a>.</li>
+                    <li><strong>Saltarse los tests:</strong> el agua cristalina engaña.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    El ciclado es la base de todo acuario, de agua dulce o salada, plantado o decorativo, de hobby o de cría. Es
+                    un tiempo de espera que parece perdido, pero es lo que separa un acuario que dura de uno que pierde peces en
+                    el primer mes.
+                </p>
+                <p>
+                    Con el acuario ciclado estás listo para elegir tus peces. Si quieres un montaje inspirado en la naturaleza,
+                    consulta los
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomas de acuariofilia</a>.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     Você montou o aquário, a água está cristalina e os peixes estão na sacola, ansiosos para entrar. É exatamente
@@ -336,6 +504,7 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomas do aquarismo</a>.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

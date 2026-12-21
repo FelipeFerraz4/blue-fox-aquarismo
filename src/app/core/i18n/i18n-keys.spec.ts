@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import en from '../../../assets/i18n/en.json';
+import es from '../../../assets/i18n/es.json';
 import ptBR from '../../../assets/i18n/pt-BR.json';
 import { SUPPORTED_LOCALES } from './locales';
 
@@ -13,7 +14,7 @@ import { SUPPORTED_LOCALES } from './locales';
 interface Dict {
   [k: string]: string | Dict;
 }
-const FILES: Record<string, Dict> = { 'pt-BR': ptBR, en };
+const FILES: Record<string, Dict> = { 'pt-BR': ptBR, en, es };
 
 function flatten(d: Dict, prefix = ''): string[] {
   return Object.entries(d).flatMap(([k, v]) => (typeof v === 'string' ? [prefix + k] : flatten(v, `${prefix}${k}.`)));

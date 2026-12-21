@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <section class="context">
                 <p>
                     A planted aquarium is much more than a pretty aquarium. Plants absorb fish waste, provide shelter, compete
@@ -438,7 +439,442 @@
                     aquarium feel much more alive.
                 </p>
             </section>
-        } @else {
+            } @case ('es') {
+            <section class="context">
+                <p>
+                    Un acuario plantado es mucho más que un acuario bonito. Las plantas absorben los desechos de los peces,
+                    ofrecen refugio, compiten con las algas por los nutrientes y convierten el tanque en un verdadero
+                    ecosistema. Pero los principiantes suelen enfrentarse a la misma escena: plantas que se marchitan, hojas que
+                    se deshacen y algas invadiendo el cristal.
+                </p>
+                <p>
+                    En esta guía entenderás los tres pilares de un acuario plantado (luz, CO₂ y nutrientes), conocerás las
+                    plantas más fáciles para empezar, aprenderás dónde y cómo plantarlas y descubrirás cómo evitar las algas.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Por qué tener plantas en el acuario?</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Absorben amoníaco y nitrato:</strong> ayudan al filtro y hacen el agua más estable, aunque no
+                        lo sustituyen.</li>
+                    <li><strong>Compiten con las algas:</strong> usan los mismos nutrientes y la misma luz, y cuanto más sanas
+                        estén, menos espacio queda para las algas.</li>
+                    <li><strong>Oxigenan el agua:</strong> liberan oxígeno durante el día mediante la fotosíntesis. Por la
+                        noche consumen un poco, lo cual es normal.</li>
+                    <li><strong>Dan refugio y bienestar:</strong> los peces con lugares donde esconderse sufren menos estrés y
+                        muestran colores más vivos. La
+                        <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía de cuidados del Betta</a> muestra lo importante que es esto para esa
+                        especie.
+                    </li>
+                    <li><strong>Embellecen el acuario:</strong> y permiten crear composiciones, lo que se conoce como
+                        aquascaping.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Los 3 pilares: luz, CO₂ y nutrientes</h2>
+
+                <p>
+                    Las plantas crecen bien cuando luz, CO₂ y nutrientes están en equilibrio, porque cada uno depende de los
+                    otros para ser aprovechado. Cuando falta uno, limita el crecimiento y las plantas dejan de aprovechar los
+                    otros dos. Lo que sobra, como el exceso de luz o de nutrientes, acaba alimentando a las algas.
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/aquariums/plants-balance-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen a tamaño completo"><img src="assets/images/aquariums/plants-balance-diagram.webp"
+                        alt="Triángulo de equilibrio del acuario plantado con luz, CO₂ y nutrientes en los vértices"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">Luz, CO₂ y nutrientes deben ir juntos. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <section>
+                    <h3>Luz</h3>
+                    <p>
+                        Usa una pantalla <strong>LED de espectro completo</strong> (en torno a 6.000 a 7.000 K) con
+                        temporizador, encendida de <strong>6 a 8 horas al día</strong>. En acuarios de principiantes, el exceso
+                        de luz es una de las mayores causas de algas. Si tienes dudas, empieza con menos horas y ve subiendo
+                        poco a poco.
+                    </p>
+                    <p>
+                        Recuerda también que cuanto más profundo sea el acuario, menos luz llega al sustrato, como explicamos en
+                        la
+                        <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía de dimensiones y proporciones</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>CO₂</h3>
+                    <p>
+                        El carbono es la base de la fotosíntesis y el CO₂ es la fuente de las plantas. Sin inyección solo usan
+                        el CO₂ ya presente en el agua (de la respiración de los peces y la descomposición) y crecen más
+                        despacio. Con inyección, el CO₂ se añade de forma controlada, lo que acelera mucho el crecimiento, pero
+                        exige equipamiento y control diario.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Nutrientes</h3>
+                    <p>
+                        Las plantas necesitan macronutrientes (nitrógeno, fósforo y potasio) y micronutrientes (como el hierro).
+                        Una parte viene de los propios peces, otra del sustrato y otra de la fertilización:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Fertilizante líquido:</strong> alimenta a las plantas que absorben por las hojas y la
+                            columna de agua. Sigue la dosis de la etiqueta y empieza con menos.</li>
+                        <li><strong>Pastillas de raíz:</strong> se entierran cerca de las plantas que se alimentan por las
+                            raíces, como las espadas amazónicas y las Cryptocoryne.</li>
+                        <li><strong>Sustrato nutritivo:</strong> los suelos específicos para acuario aportan nutrientes durante
+                            meses, pero suelen liberar amoníaco en las primeras semanas.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <section>
+                <h2>Low-tech o high-tech: ¿cuál elegir?</h2>
+                <p>
+                    Existen dos formas principales de montar un acuario plantado, y la diferencia está en cuánta "tecnología" se
+                    aplica. Para principiantes la recomendación es clara: empieza con <strong>low-tech</strong>.
+                </p>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Característica</th>
+                                <th scope="col">Low-tech</th>
+                                <th scope="col">High-tech</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Iluminación</strong></td>
+                                <td>Baja a moderada</td>
+                                <td>Fuerte</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CO₂</strong></td>
+                                <td>Presente de forma natural en el agua, sin inyección</td>
+                                <td>Inyectado, con cilindro y regulador</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fertilización</strong></td>
+                                <td>Ligera</td>
+                                <td>Regular y más precisa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Crecimiento</strong></td>
+                                <td>Lento y constante</td>
+                                <td>Rápido</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenimiento</strong></td>
+                                <td>Más sencillo</td>
+                                <td>Requiere rutina y podas frecuentes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Indicado para</strong></td>
+                                <td>Principiantes</td>
+                                <td>Quienes ya dominan lo básico</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Plantas fáciles para empezar</h2>
+
+                <p>
+                    Elegir plantas resistentes es la mejor manera de ganar confianza. Las especies siguientes toleran errores,
+                    crecen sin CO₂ inyectado y se adaptan bien a luz baja o moderada:
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Planta</th>
+                                <th scope="col">Dificultad</th>
+                                <th scope="col">Luz</th>
+                                <th scope="col">Dónde plantar</th>
+                                <th scope="col">Nota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Anubias</strong><br><em>Anubias barteri</em></td>
+                                <td>Fácil</td>
+                                <td>Baja</td>
+                                <td>Tronco o roca</td>
+                                <td>No enterrar el rizoma; crecimiento lento</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Helecho de Java</strong><br><em>Microsorum pteropus</em></td>
+                                <td>Fácil</td>
+                                <td>Baja</td>
+                                <td>Tronco o roca</td>
+                                <td>Mismos cuidados del rizoma que la Anubias</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Musgo de Java</strong><br><em>Taxiphyllum barbieri</em></td>
+                                <td>Fácil</td>
+                                <td>Baja a media</td>
+                                <td>Tronco o roca</td>
+                                <td>Excelente refugio para alevines y gambas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cryptocoryne</strong><br><em>C. wendtii</em></td>
+                                <td>Fácil a media</td>
+                                <td>Baja a media</td>
+                                <td>Plano medio</td>
+                                <td>Puede "deshacerse" tras un cambio de entorno y luego recuperarse</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Espada amazónica</strong><br><em>Echinodorus</em></td>
+                                <td>Fácil a media</td>
+                                <td>Media</td>
+                                <td>Fondo o plano medio</td>
+                                <td>Grande; necesita nutrientes en las raíces</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vallisneria</strong></td>
+                                <td>Fácil</td>
+                                <td>Baja a media</td>
+                                <td>Fondo y laterales</td>
+                                <td>Crece rápido y forma una "cortina"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hygrophila</strong></td>
+                                <td>Fácil</td>
+                                <td>Media</td>
+                                <td>Fondo</td>
+                                <td>Crecimiento rápido, ideal contra las algas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ludwigia</strong><br><em>L. repens</em></td>
+                                <td>Fácil a media</td>
+                                <td>Media a alta</td>
+                                <td>Fondo o plano medio</td>
+                                <td>Se vuelve rojiza con más luz</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lechuga de agua y Salvinia</strong></td>
+                                <td>Fácil</td>
+                                <td>Media</td>
+                                <td>Superficie</td>
+                                <td>Plantas flotantes: dan sombra al tanque y absorben nutrientes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Valores de referencia. Las necesidades varían según la especie, la variedad y las
+                    condiciones de tu acuario.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Ten cuidado al desechar plantas.</strong> Nunca tires plantas acuáticas, ni siquiera los restos
+                        de poda, a ríos, lagos o al desagüe. Algunas especies se propagan con facilidad y pueden volverse
+                        invasoras. Tíralas a la basura doméstica, bien secas.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Dónde plantar cada tipo de planta</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/aquariums/plants-planting-zones-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen a tamaño completo"><img src="assets/images/aquariums/plants-planting-zones-diagram.webp"
+                        alt="Vista lateral de un acuario plantado mostrando el fondo, el plano medio, el primer plano, la decoración con epífitas y las plantas flotantes"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">Cómo organizar las plantas en capas, desde el fondo hasta la superficie. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <ul class="article-list bullets">
+                    <li><strong>Fondo:</strong> plantas altas como Vallisneria y plantas de tallo (Ludwigia e Hygrophila), que
+                        ocultan equipos y crean profundidad.</li>
+                    <li><strong>Plano medio:</strong> plantas de roseta como Cryptocoryne y espadas amazónicas, que llenan el
+                        centro del acuario.</li>
+                    <li><strong>Primer plano:</strong> plantas bajas. Los tapetes densos son bonitos, pero requieren más luz y
+                        CO₂, y no se recomiendan para principiantes.</li>
+                    <li><strong>Troncos y rocas:</strong> las epífitas (Anubias, helecho de Java y musgo de Java) no necesitan
+                        sustrato y pueden fijarse a la decoración.</li>
+                    <li><strong>Superficie:</strong> las plantas flotantes dan sombra al acuario y absorben nutrientes
+                        directamente del agua.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Cómo plantar: paso a paso</h2>
+
+                <section>
+                    <h3>1. Prepara el sustrato</h3>
+                    <p>
+                        Para plantas enraizadas, usa una capa de <strong>5 a 7 cm</strong>, más alta atrás y más baja adelante,
+                        lo que crea sensación de profundidad. Si usas suelo nutritivo, cúbrelo con una capa de arena o grava fina
+                        para retener los nutrientes.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>2. Planifica el diseño</h3>
+                    <p>
+                        Dibuja antes dónde irá cada planta. Evita poner las más altas delante y deja espacio abierto para que
+                        naden los peces. Componer con la proporción áurea ayuda a lograr un aspecto armonioso, como muestra la
+                        <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía de dimensiones y proporciones</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>3. Limpia las plantas nuevas</h3>
+                    <p>
+                        Retira la maceta y la lana de roca, enjuaga bien las raíces y quita las hojas dañadas. Las plantas de
+                        tienda pueden traer caracoles, huevos y algas: si es posible, déjalas en cuarentena en un cubo durante
+                        unos días antes de meterlas en el acuario.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>4. Planta cada tipo de la forma adecuada</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Plantas de tallo:</strong> retira las hojas inferiores y entierra solo el tallo, con cuidado
+                            de no aplastarlo.</li>
+                        <li><strong>Rosetas (Cryptocoryne, espadas amazónicas):</strong> entierra las raíces pero deja la corona
+                            (el punto de donde nacen las hojas) por encima del sustrato.</li>
+                        <li><strong>Epífitas (Anubias, helecho de Java):</strong> fíjalas con hilo de nailon o pegamento en gel
+                            de cianoacrilato. Nunca entierres el rizoma, ya que se pudrirá.</li>
+                        <li><strong>Musgos:</strong> átalos con hilo fino a troncos o rocas.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>5. Planta abundante desde el inicio</h3>
+                    <p>
+                        Los acuarios densamente plantados desde el primer día tienen muchos menos problemas de algas, porque las
+                        plantas consumen los nutrientes antes de que las algas puedan aprovecharlos. Usa bastantes plantas de
+                        crecimiento rápido, como tallos y flotantes, mientras las demás se establecen.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>6. Ten paciencia en las primeras semanas</h3>
+                    <p>
+                        Empieza con un fotoperíodo reducido de 6 horas y auméntalo gradualmente. Haz cambios de agua frecuentes
+                        en las dos primeras semanas, sobre todo si usas sustrato nutritivo. Y no te alarmes si algunas plantas
+                        pierden hojas: muchas se cultivan fuera del agua y necesitan adaptarse a la vida sumergida.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Mantenimiento del acuario plantado</h2>
+                <ul class="article-list bullets">
+                    <li><strong><a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Cambio de agua</a> semanal del 20% al 30%:</strong> mantiene el agua limpia y repone
+                        minerales. Con plantas, es mejor no remover el sustrato.</li>
+                    <li><strong>Podas regulares:</strong> corta las puntas de las plantas de tallo y replántalas, lo que crea
+                        nuevas plantas y mantiene el acuario ordenado.</li>
+                    <li><strong>Retira las hojas muertas:</strong> se pudren y alimentan a las algas.</li>
+                    <li><strong>Fertiliza con moderación:</strong> siempre poco a poco, observando cómo responden las plantas.</li>
+                    <li><strong>Elige un buen filtro:</strong> para acuarios plantados un canister suele ser una excelente
+                        opción, como explicamos en la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía para elegir un filtro</a>.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Algas: cómo evitar el dolor de cabeza</h2>
+                <p>
+                    Las algas casi siempre indican un <strong>desequilibrio</strong> entre luz, CO₂ y nutrientes. Las causas
+                    más comunes y sus soluciones son:
+                </p>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Causa</th>
+                                <th scope="col">Qué hacer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Demasiada luz</strong></td>
+                                <td>Acorta el fotoperíodo y usa un temporizador</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exceso de nutrientes</strong></td>
+                                <td>Haz cambios de agua, alimenta menos y reduce la fertilización</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pocas plantas o plantas débiles</strong></td>
+                                <td>Planta más e incluye especies de crecimiento rápido</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Materia orgánica acumulada</strong></td>
+                                <td>Sifona el fondo, limpia el filtro y retira las hojas muertas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Cambia un factor a la vez.</strong> Si cambias luz, fertilización y cambios de agua todo al
+                        mismo tiempo, no sabrás qué fue lo que lo resolvió. Haz un cambio y observa durante una o dos semanas.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Consejos de experto: lo que nadie te cuenta en la tienda</h2>
+
+                <section>
+                    <h3>Elige peces que respeten las plantas</h3>
+                    <p>
+                        <a [routerLink]="'/articles/tetra-fish-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Tetras</a>, rasboras, corydoras y gambas conviven muy bien con las plantas (consulta la <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía del acuario comunitario</a>). Evita peces que comen o arrancan la vegetación, como los peces dorados, los pacús y los cíclidos excavadores, que destruyen tu trabajo.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Empieza con pocas especies</h3>
+                    <p>
+                        En lugar de una planta de cada tipo, usa pocas especies en mayor cantidad. El resultado visual es más
+                        bonito y el mantenimiento es más sencillo.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Las plantas flotantes salvan acuarios nuevos</h3>
+                    <p>
+                        Absorben nutrientes directamente del agua y dan sombra al tanque, reduciendo las algas mientras las
+                        demás plantas se establecen. Cuando el acuario madure, solo retira el exceso.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Dale tiempo</h3>
+                    <p>
+                        En las primeras semanas la planta invierte en raíces, no en hojas. El acuario realmente muestra su mejor
+                        aspecto después de dos o tres meses, y merece la pena la espera.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Un acuario plantado exitoso nace del equilibrio entre luz, CO₂ y nutrientes, plantas resistentes elegidas
+                    para tu nivel de experiencia y una rutina sencilla de mantenimiento. Empieza en low-tech, planta abundante y
+                    corrige un factor a la vez.
+                </p>
+                <p>
+                    Con paciencia tendrás un ecosistema estable, con peces más sanos, agua más limpia y un aspecto que hace que
+                    cualquier acuario se sienta mucho más vivo.
+                </p>
+            </section>
+            } @default {
             <section class="context">
                 <p>
                     Um aquário plantado é muito mais do que um aquário bonito. As plantas absorvem os resíduos dos peixes,
@@ -873,6 +1309,7 @@
                     que deixa qualquer aquário muito mais vivo.
                 </p>
             </section>
+            }
         }
     </article>
 </section>

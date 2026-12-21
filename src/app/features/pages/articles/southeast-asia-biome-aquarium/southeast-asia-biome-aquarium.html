@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <section class="context">
                 <p>
                     Flooded rice paddies, shallow canals and swamps of warm, still water: this is the environment the Betta,
@@ -150,7 +151,157 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>.
                 </p>
             </section>
-        } @else {
+            } @case ('es') {
+            <section class="context">
+                <p>
+                    Arrozales inundados, canales poco profundos y pantanos de agua cálida y tranquila: este es el entorno del que
+                    proceden el Betta, los guramis y muchas rasboras. Un acuario inspirado en el Sudeste Asiático es uno de los
+                    mejores para principiantes, porque estos peces aceptan bien el agua del grifo de muchas regiones y adoran los
+                    acuarios llenos de plantas.
+                </p>
+                <p>
+                    En esta guía conocerás el entorno, verás cómo montar el acuario (agua, plantas, corriente y equipamiento),
+                    elegirás los peces y evitarás los errores más comunes.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Cómo es el Sudeste Asiático?</h2>
+                <p>
+                    En Tailandia, Camboya, Laos y Vietnam, gran parte del hábitat de estos peces es <strong>agua poco profunda,
+                    cálida y casi quieta</strong>, con mucha vegetación, hojas en el fondo y barro oscuro. Como el agua retiene
+                    poco oxígeno, muchos peces de la región (los <em>laberíntidos</em>, como el Betta y los guramis) también
+                    respiran aire de la superficie. Por eso el acuario debe dejar libre el acceso a la superficie.
+                </p>
+
+                <h2>Parámetros del bioma</h2>
+                <p>
+                    Los datos siguientes proceden del catálogo de Blue Fox. El cuadro general con los demás biomas está en la
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de biomas</a>.
+                </p>
+
+                <app-biome-data slug="sudeste-asiatico" />
+            </section>
+
+            <section>
+                <h2>Cómo montar el acuario asiático</h2>
+
+                <section>
+                    <h3>Agua y temperatura</h3>
+                    <p>
+                        Agua templada, de ligeramente ácida a neutra, mantenida con <strong>calentador y termostato</strong> y
+                        comprobada con termómetro. Una temperatura estable importa más que el valor exacto, sobre todo para el
+                        Betta, como muestra la
+                        <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de cuidados del Betta</a>.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Plantas y decoración</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Vegetación densa:</strong> es la base de la estética. Las plantas de tallo de crecimiento
+                            rápido y las plantas fáciles encajan con el modelo
+                            <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech</a>.</li>
+                        <li><strong>Plantas flotantes:</strong> dan sombra, absorben nutrientes y ofrecen refugio; deja huecos
+                            abiertos para que los peces puedan respirar en la superficie.</li>
+                        <li><strong>Fondo oscuro:</strong> arena o sustrato oscuro, con hojas secas y ramas.</li>
+                        <li><strong>Escondites:</strong> troncos y plantas de hoja ancha crean las "camas" donde descansa el
+                            Betta. Consulta la <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas</a>.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Corriente y equipamiento</h3>
+                    <p>
+                        Los peces laberíntidos, especialmente los de aletas largas, lo pasan mal en corrientes fuertes. Prefiere
+                        un <strong>filtro de esponja</strong> o un filtro con la salida bien regulada, como se explica en la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtros</a>
+                        y en la <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtración</a>.
+                        Usa una <strong>tapa</strong> dejando una pequeña abertura: el aire justo encima del agua debe ser cálido
+                        y húmedo, y los peces pueden saltar.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Peces típicos</h2>
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Pez</th>
+                                <th scope="col">Estrato</th>
+                                <th scope="col">Grupo mínimo</th>
+                                <th scope="col">Nota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Betta</strong><br><em>Betta splendens</em></td>
+                                <td>Superficie y medio</td>
+                                <td>1</td>
+                                <td>Los machos son territoriales; las hembras pueden convivir con cuidado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gurami perla</strong><br><em>Trichopodus leerii</em></td>
+                                <td>Medio y superficie</td>
+                                <td>1 a 2</td>
+                                <td>Pacífico; necesita un acuario de al menos 100 L</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rasbora arlequín</strong><br><em>Trigonostigma heteromorpha</em></td>
+                                <td>Medio</td>
+                                <td>6 a 8</td>
+                                <td>Pacífica y resistente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Locha kuhli</strong><br><em>Pangio kuhlii</em></td>
+                                <td>Fondo</td>
+                                <td>5</td>
+                                <td>Tímida y nocturna; vive en grupo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; confirma la especie y el tamaño adulto con el vendedor.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>El Betta es un caso aparte.</strong> El macho ve a otros peces de colores vivos o aletas largas
+                        como rivales; en un acuario comunitario suele ser el último en entrar, y solo en tanques grandes. Consulta
+                        la <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía del acuario comunitario</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Errores comunes</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Corriente fuerte:</strong> cansa a los peces de aletas largas.</li>
+                    <li><strong>Tapa totalmente hermética:</strong> el aire frío y seco justo encima del agua daña el órgano
+                        del laberinto.</li>
+                    <li><strong>Poca vegetación:</strong> sin escondites los peces se estresan.</li>
+                    <li><strong>Juntar dos machos Betta:</strong> la pelea puede ser mortal.</li>
+                    <li><strong>Olvidar el ciclado y los cambios de agua:</strong> incluso un pez resistente sufre en mala
+                        agua. Consulta la
+                        <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>
+                        y la <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de cambios de agua</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    El bioma del Sudeste Asiático es uno de los caminos más sencillos para principiantes: agua cálida y
+                    tranquila, muchas plantas, caudal suave y peces con gran comportamiento. Solo hay que cuidar la corriente,
+                    la temperatura y el acceso a la superficie.
+                </p>
+                <p>
+                    Descubre otros entornos en la
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de biomas</a>.
+                </p>
+            </section>
+            } @default {
             <section class="context">
                 <p>
                     Arrozais alagados, canais rasos e pântanos de água parada e morna. É o ambiente de onde vêm o Betta, os gouramis
@@ -295,6 +446,7 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>.
                 </p>
             </section>
+            }
         }
     </article>
 </section>

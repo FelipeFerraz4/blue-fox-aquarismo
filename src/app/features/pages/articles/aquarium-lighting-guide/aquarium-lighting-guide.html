@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
         <section class="context">
             <p>
         Light shows off the fish, makes plants grow and, in excess, fills the tank with algae. Choosing lighting well is finding the balance between those three things.
@@ -74,7 +75,76 @@
         To choose plants, see the <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plants guide</a>, and for the whole equipment set, the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list by tank size</a>.
     </p>
         </section>
-        } @else {
+        } @case ('es') {
+        <section class="context">
+            <p>
+        La luz realza a los peces, hace crecer las plantas y, en exceso, llena el tanque de algas. Elegir bien la iluminación es encontrar el equilibrio entre esas tres cosas.
+    </p>
+            <p>
+        En esta guía aprenderás qué tipo de luz usar, cuánta potencia es razonable, cuántas horas dejarla encendida y cómo cambia la luz entre un acuario decorativo y uno plantado.
+    </p>
+        </section>
+
+        <section>
+            <h2>El LED es el estándar</h2>
+            <p>
+        Hoy dominan las pantallas <strong>LED</strong>: consumen poca energía, se calientan poco, duran años y hay modelos para todos los tamaños. Prefiere modelos fabricados para acuarios, con tapa o soporte adecuado, y elige uno con control de intensidad y temporizador si es posible.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cuánta potencia</h2>
+            <p>
+        Para LED en un acuario <strong>low-tech</strong>, una referencia es <strong>0,25 a 0,5 vatios por litro</strong>. Es solo un punto de partida: lo que cuenta es el flujo luminoso del fabricante, la altura del tanque (cuanto más profundo, menos luz llega al fondo) y las plantas que quieres mantener. Muchos fabricantes indican la potencia en lúmenes: para plantas de luz baja a media, unos <strong>20 a 40 lúmenes por litro</strong> es una referencia habitual. Consulta <a [routerLink]="'/articles/low-tech-vs-high-tech-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">low tech vs high tech</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Temperatura de color</h2>
+            <p>
+        Medida en kelvin (K), define si la luz es más cálida o más azulada. Para acuarios plantados, entre <strong>5.500 y 7.000 K</strong> muestra colores naturales y favorece a las plantas. Una luz muy azulada realza el color de los peces, pero aporta poco a las plantas.
+    </p>
+        </section>
+
+        <section>
+            <h2>Fotoperíodo: cuántas horas</h2>
+            <ul class="article-list bullets">
+                <li><strong>Acuario low-tech o decorativo:</strong> 6 a 8 horas al día.</li>
+                <li><strong>Empieza con menos</strong> (por ejemplo, 6 horas) y sube despacio, solo si las plantas lo piden.</li>
+                <li><strong>Usa un temporizador.</strong> La luz irregular es una de las causas más comunes de algas.</li>
+                <li>Las plantas flotantes dan sombra al agua y reducen la necesidad de luz (<a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas</a>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Algas: la señal de que algo está desequilibrado</h2>
+            <p>
+        Las algas aparecen cuando hay <strong>demasiada luz para las plantas y nutrientes disponibles</strong>. Antes de culpar a la lámpara, reduce las horas, limpia el filtro, mantén los cambios de agua al día (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de cambios de agua</a>) y comprueba que las plantas estén sanas. En un acuario decorativo sin plantas vivas, la luz sirve solo para ver a los peces: menos es más.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>La luz es LED, fabricada para acuarios.</li>
+                <li>La potencia está dentro de la referencia y el tanque no es demasiado profundo para ella.</li>
+                <li>Uso un temporizador de 6 a 8 horas.</li>
+                <li>Empecé con poca luz y solo aumento si las plantas lo piden.</li>
+                <li>El acuario no recibe sol directo de una ventana.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Una buena iluminación es moderada y regular: un LED adecuado, un temporizador y una cantidad de horas que las plantas puedan aprovechar sin alimentar algas.
+    </p>
+            <p>
+        Para elegir plantas, consulta la <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas</a>, y para el conjunto completo de equipo, la <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">lista de compras por tamaño</a>.
+    </p>
+        </section>
+        } @default {
         <section class="context">
             <p>
         A luz mostra os peixes, faz as plantas crescer e, em excesso, enche o aquário de algas. Escolher bem a iluminação é achar o ponto entre essas três coisas.
@@ -143,6 +213,7 @@
         Para escolher as plantas, veja o <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de plantas</a>, e para o conjunto de equipamentos, o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras por tamanho</a>.
     </p>
         </section>
+        }
         }
     </article>
 </section>

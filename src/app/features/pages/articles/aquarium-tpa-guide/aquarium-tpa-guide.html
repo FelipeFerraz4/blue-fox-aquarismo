@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     The water is clear, the fish swim calmly and the filter runs quietly. So why change the water? Almost every
@@ -328,7 +329,333 @@
                     the routine becomes automatic, and your aquarium will thank you.
                 </p>
             </section>
-        } @else {
+        }
+        @case ('es') {
+            <section class="context">
+                <p>
+                    El agua está cristalina, los peces nadan tranquilos y el filtro funciona en silencio. Entonces, ¿por qué cambiar el
+                    agua? Casi todos los principiantes se hacen esta pregunta, y también es el origen de uno de los mayores errores en
+                    acuarismo: creer que <strong>agua clara es agua limpia</strong>.
+                </p>
+                <p>
+                    El <strong>cambio parcial de agua</strong> es la rutina más sencilla e importante de un acuario sano. En esta guía
+                    entenderás por qué es indispensable, cuánto y con qué frecuencia cambiar, y cómo hacer cada paso sin estresar a los
+                    peces.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es un cambio parcial de agua y por qué es indispensable?</h2>
+
+                <p>
+                    Un cambio parcial de agua consiste en retirar parte del agua del acuario y reponerla con agua nueva y tratada. El
+                    <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">filtro</a>
+                    se encarga del amoníaco y del nitrito, pero el producto final de ese proceso, el <strong>nitrato</strong>, no
+                    desaparece solo: únicamente sale del sistema mediante los cambios de agua (o al ser consumido por las plantas).
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/nitrate-accumulation-chart.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen a tamaño completo"><img src="assets/images/equipment/nitrate-accumulation-chart.webp"
+                        alt="Gráfico ilustrativo que muestra cómo sube el nitrato sin cambios de agua y se estabiliza con cambios semanales"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">Gráfico ilustrativo: sin cambios de agua el nitrato solo sube; con cambios semanales se
+                        estabiliza en un valor seguro. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <p>
+                    Además de mantener el nitrato bajo control, los cambios de agua cumplen otras funciones importantes:
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Reponen minerales y oligoelementos:</strong> que consumen peces y plantas y que el filtro no
+                        devuelve al agua.</li>
+                    <li><strong>Diluyen compuestos disueltos:</strong> como taninos, hormonas y materia orgánica, invisibles a simple
+                        vista pero que se acumulan con el tiempo.</li>
+                    <li><strong>Previenen las algas:</strong> el exceso de nutrientes en el agua es combustible para las algas.</li>
+                    <li><strong>Mantienen la estabilidad:</strong> cambios pequeños y regulares son mucho más seguros que cambios
+                        grandes y poco frecuentes.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        Un nitrato alto durante mucho tiempo rara vez mata de inmediato, pero estresa a los peces, debilita su sistema
+                        inmunitario y favorece las enfermedades. Es un problema silencioso, por eso los cambios de agua deben ser una
+                        <strong>rutina</strong>, no una reacción ante un problema.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>¿Cuánto y con qué frecuencia cambiar?</h2>
+
+                <p>
+                    El estándar que funciona para la gran mayoría de los acuarios es cambiar del
+                    <strong>20% al 30% del volumen total una vez por semana</strong>. Es la misma recomendación que en nuestra
+                    <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank"
+                        rel="noopener noreferrer">guía de cuidados del Betta</a>, y aplica a casi todos los peces comunitarios.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Situación</th>
+                                <th scope="col">Volumen por cambio</th>
+                                <th scope="col">Frecuencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Acuario establecido, población moderada</strong></td>
+                                <td>20% a 30%</td>
+                                <td>Semanal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Muchos peces o especies grandes y «sucias» (cíclidos, peces dorados)</strong></td>
+                                <td>30% a 50%</td>
+                                <td>Semanal, o incluso dos veces por semana</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pico de amoníaco o nitrito con peces en el acuario</strong></td>
+                                <td>30% a 50%</td>
+                                <td>Repetir según los test hasta que amoníaco y nitrito lleguen a cero</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acuario nuevo en ciclado, sin peces</strong></td>
+                                <td>Normalmente ninguno</td>
+                                <td>Solo si los test muestran valores muy altos</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Valores de referencia. Lo ideal es ajustarlos según el test de nitrato de tu acuario.</p>
+
+                <section>
+                    <h3>Deja que el nitrato te guíe</h3>
+                    <p>
+                        El test de nitrato es la mejor brújula para tu rutina. En un <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario comunitario</a>, lo ideal es mantener el
+                        nitrato por debajo de <strong>20 mg/L</strong> (también escrito como 20 ppm). Si los valores se acercan a
+                        <strong>40 mg/L</strong>, es señal de que debes cambiar más agua, con mayor frecuencia, o reducir la
+                        alimentación y la población.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Cómo calcular el volumen a cambiar</h3>
+                    <p>
+                        Calcula el <strong>volumen real de agua</strong>, no el de la etiqueta. Un acuario de 60 × 30 × 40 cm tiene
+                        una capacidad bruta de 72 litros, pero el sustrato y la decoración ocupan espacio: en la práctica contiene unos
+                        60 litros de agua. Por regla general, resta entre un 10% y un 20% al volumen bruto.
+                    </p>
+                    <div class="table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Volumen real de agua</th>
+                                    <th scope="col">Cambio del 20%</th>
+                                    <th scope="col">Cambio del 30%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>50 L</td>
+                                    <td>10 L</td>
+                                    <td>15 L</td>
+                                </tr>
+                                <tr>
+                                    <td>80 L</td>
+                                    <td>16 L</td>
+                                    <td>24 L</td>
+                                </tr>
+                                <tr>
+                                    <td>100 L</td>
+                                    <td>20 L</td>
+                                    <td>30 L</td>
+                                </tr>
+                                <tr>
+                                    <td>200 L</td>
+                                    <td>40 L</td>
+                                    <td>60 L</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <h2>Qué vas a necesitar</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Sifón limpiafondos con manguera:</strong> retira agua y aspira la suciedad del sustrato al mismo
+                        tiempo.</li>
+                    <li><strong>Cubos de uso exclusivo para el acuario:</strong> nunca uses un cubo que haya tenido jabón, detergente
+                        o productos de limpieza, ya que los residuos son tóxicos para los peces.</li>
+                    <li><strong>Acondicionador de agua (anticloro):</strong> neutraliza el cloro y las cloraminas del agua del grifo.
+                    </li>
+                    <li><strong>Termómetro:</strong> para igualar la temperatura del agua nueva con la del acuario.</li>
+                    <li><strong>Kit de test:</strong> al menos para <strong>nitrato</strong> y <strong>pH</strong>. El nitrato
+                        muestra si los cambios bastan para controlar la acumulación; el pH te ayuda a detectar si el agua nueva es
+                        muy distinta a la del acuario y evitar cambios bruscos que estresen a los peces.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Dejar «reposar» el agua no lo resuelve todo.</strong> El cloro libre sí se evapora con el tiempo,
+                        pero las <strong>cloraminas</strong> que utilizan muchas compañías de agua no. Un acondicionador de agua
+                        sigue siendo indispensable.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Paso a paso: cómo hacer bien un cambio de agua</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/water-change-steps-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen a tamaño completo"><img src="assets/images/equipment/water-change-steps-diagram.webp"
+                        alt="Resumen ilustrado en seis pasos de cómo hacer un cambio parcial de agua"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">La rutina completa de cambio de agua en seis pasos. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <p>
+                    <strong>Antes de empezar:</strong> mide el nitrato y la temperatura. Con ese registro descubrirás con el tiempo
+                    si tu volumen y frecuencia de cambio son los adecuados.
+                </p>
+
+                <section>
+                    <h3>1. Apaga el calentador y el filtro</h3>
+                    <p>
+                        Apaga ambos antes de bajar el nivel del agua. Un calentador fuera del agua puede agrietarse o
+                        sobrecalentarse, y un filtro funcionando en seco puede quemar su motor. Si es posible, deja enfriar el
+                        calentador unos minutos antes de tocarlo.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>2. Sifona el fondo y retira el agua</h3>
+                    <p>
+                        Pasa el sifón sobre el sustrato, aspirando la suciedad acumulada, hasta retirar el volumen planificado. Ten
+                        cuidado según el tipo de sustrato:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Grava:</strong> puedes hundir el sifón en el sustrato, lo que libera la suciedad atrapada entre
+                            los granos.</li>
+                        <li><strong>Arena:</strong> pasa justo por encima de la superficie para aspirar la suciedad sin succionar la
+                            arena.</li>
+                        <li><strong><a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Acuario plantado</a> con sustrato nutritivo:</strong> no remuevas el sustrato. Aspira
+                            solo la suciedad de la superficie.</li>
+                        <li><strong>Alevines y gambas (si tienes):</strong> coloca una media fina o malla en la punta del sifón para
+                            que no sean aspirados.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Prepara el agua nueva</h3>
+                    <p>
+                        Llena el cubo y lleva el agua a la <strong>misma temperatura que el acuario</strong>, con una diferencia de
+                        1 a 2 °C como máximo. Añade el acondicionador en la dosis de la etiqueta, según el volumen que se repone (o
+                        el volumen total del acuario, según el producto). Mezcla bien.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>4. Rellena despacio</h3>
+                    <p>
+                        Vierte el agua sobre un plato, una bolsa o la palma de la mano para que el chorro no remueva el sustrato,
+                        desentierre plantas ni asuste a los peces. Nunca viertas el agua directamente sobre ellos.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>5. Vuelve a encender el equipo y comprueba</h3>
+                    <p>
+                        Una vez restablecido el nivel, vuelve a encender el filtro (comprueba que no quede aire atrapado) y luego el
+                        calentador. Media hora después, verifica que la temperatura haya vuelto a la normalidad y que los peces se
+                        comporten tranquilos.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>6. Toma notas y termina el mantenimiento</h3>
+                    <p>
+                        Anota la fecha, el volumen cambiado y el nitrato. Aprovecha para limpiar los cristales, podar las plantas y
+                        retirar hojas muertas. Si toca limpiar el filtro esa semana, hazlo en otro momento y con agua del acuario,
+                        nunca del grifo.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Errores comunes que perjudican a los peces</h2>
+                <ul class="article-list">
+                    <li><strong>Cambiar el 100% del agua:</strong> provoca un cambio brusco de temperatura y parámetros, estresa a
+                        los peces y puede causar un choque. Prefiere cambios parciales y regulares.</li>
+                    <li><strong>Usar agua del grifo sin acondicionador:</strong> el cloro y las cloraminas irritan las branquias y
+                        matan las bacterias del filtro.</li>
+                    <li><strong>Agua mucho más fría o caliente que el acuario:</strong> el cambio térmico estresa a los peces y
+                        favorece enfermedades.</li>
+                    <li><strong>Esperar a que el agua se ponga turbia:</strong> cuando el problema es visible, lleva semanas
+                        acumulándose.</li>
+                    <li><strong>Confiar solo en el filtro:</strong> como explicamos en la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía para elegir un filtro</a>, ningún filtro sustituye los cambios de agua.
+                    </li>
+                    <li><strong>Usar un cubo que haya tenido jabón:</strong> los restos de detergente son tóxicos incluso en
+                        cantidades mínimas.</li>
+                    <li><strong>Remover el sustrato de acuarios plantados:</strong> libera nutrientes de golpe al agua y puede
+                        desencadenar brotes de algas.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Consejos de experto: lo que nadie te cuenta en la tienda</h2>
+
+                <section>
+                    <h3>Crea una rutina fija</h3>
+                    <p>
+                        Elige un día de la semana y convierte el cambio de agua en un hábito, con un recordatorio en el móvil. La
+                        constancia importa más que la cantidad: cambios pequeños y regulares mantienen estables los parámetros.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Conoce el agua de tu grifo</h3>
+                    <p>
+                        Mide el pH, GH y KH del agua de tu grifo al menos una vez. Si es muy distinta del agua del acuario
+                        (especialmente para especies sensibles), haz cambios más pequeños y frecuentes para que la variación sea
+                        gradual.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>El agua de ósmosis inversa necesita remineralizarse</h3>
+                    <p>
+                        Si usas agua de ósmosis inversa, de lluvia o destilada, no puedes añadirla pura: carece de los minerales que
+                        necesitan peces y plantas. Debe remineralizarse con productos específicos antes de usarla.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Las especies sensibles necesitan un rellenado lento</h3>
+                    <p>
+                        Las gambas, los discos y muchos peces de agua blanda sufren con cambios rápidos de parámetros. En esos casos,
+                        conviene añadir el agua nueva por goteo a través de un tubo fino de aire durante 30 a 60 minutos.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    El cambio parcial de agua es el hábito más barato, sencillo y eficaz para mantener un acuario sano. Elimina lo
+                    que el filtro no puede, repone lo que el agua pierde y mantiene el entorno estable para tus peces y plantas.
+                </p>
+                <p>
+                    Define un volumen, elige un día fijo, usa siempre acondicionador de agua y vigila el nitrato. En pocas semanas
+                    la rutina se vuelve automática y tu acuario te lo agradecerá.
+                </p>
+            </section>
+        }
+        @default {
             <section class="context">
                 <p>
                     A água está transparente, os peixes nadam tranquilos e o filtro funciona sem barulho. Então por que
@@ -655,6 +982,7 @@
                     semanas, a rotina vira automática, e o aquário agradece.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

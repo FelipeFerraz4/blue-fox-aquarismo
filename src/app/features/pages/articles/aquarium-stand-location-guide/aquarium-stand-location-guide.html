@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
         <section class="context">
             <p>
         Almost every aquarium is chosen for its size and price, and only afterwards does someone find out the furniture cannot take the weight or the only free spot gets sun all day. That is an expensive mistake: redoing the set-up means emptying everything.
@@ -88,7 +89,90 @@
         See also the <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing an aquarium</a>, the <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">size guide</a> and the <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">shopping list</a>.
     </p>
         </section>
-        } @else {
+            } @case ('es') {
+        <section class="context">
+            <p>
+        Casi todo acuario se elige por su tamaño y su precio, y solo después alguien descubre que el mueble no soporta el peso o que el único sitio libre recibe sol todo el día. Es un error caro: rehacer el montaje significa vaciarlo todo.
+    </p>
+            <p>
+        En esta guía aprenderás cuánto pesa un acuario lleno, cómo elegir un mueble y cómo encontrar el mejor lugar de la casa.
+    </p>
+        </section>
+
+        <section>
+            <h2>Cuánto pesa un acuario</h2>
+            <p>
+        Un litro de agua pesa alrededor de 1 kg, y además hay vidrio, sustrato, rocas y equipamiento. En la práctica, calcula de <strong>1,3 a 1,5 kg por litro</strong> del acuario montado.
+    </p>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Volumen</th><th scope="col">Peso total aproximado</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>40 L</td><td>52 a 60 kg</td></tr>
+                        <tr><td>100 L</td><td>130 a 150 kg</td></tr>
+                        <tr><td>200 L</td><td>260 a 300 kg</td></tr>
+                        <tr><td>400 L</td><td>520 a 600 kg</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Valores aproximados: las rocas y el sustrato grueso pesan más. El peso se concentra en un área pequeña, lo que importa para el suelo.
+    </p>
+        </section>
+
+        <section>
+            <h2>El mueble</h2>
+            <ul class="article-list bullets">
+                <li><strong>Fabricado para acuarios:</strong> los muebles comunes (mesas, estanterías, muebles de TV) no fueron diseñados para cargas concentradas y húmedas. Comprueba la carga máxima indicada por el fabricante.</li>
+                <li><strong>Apoyo en toda la base:</strong> el fondo del cristal debe descansar por completo. Los huecos bajo el cristal crean puntos de tensión y pueden agrietar el tanque (<a [routerLink]="'/articles/aquarium-glass-bowing-danger' | localize" class="link" target="_blank" rel="noopener noreferrer">el peligro del cristal abombado</a>).</li>
+                <li><strong>Nivelado:</strong> usa un nivel de burbuja. Un acuario torcido fuerza el cristal y las juntas.</li>
+                <li><strong>Resistente al agua:</strong> elige un material que no se hinche con las salpicaduras (el MDF sin protección se deforma).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>El mejor lugar de la casa</h2>
+            <ul class="article-list bullets">
+                <li><strong>Lejos del sol directo:</strong> las ventanas y el sol de la tarde calientan el agua y llenan el acuario de algas (<a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">iluminación</a>).</li>
+                <li><strong>Lejos de corrientes de aire, aire acondicionado, radiadores y puertas:</strong> los cambios bruscos de temperatura estresan a los peces (<a [routerLink]="'/articles/aquarium-heater-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">calentador</a>).</li>
+                <li><strong>Lejos de vibraciones y ruidos:</strong> altavoces, portazos y paso constante de niños asustan a los peces.</li>
+                <li><strong>Cerca de enchufes:</strong> el tanque usa filtro, calentador, luz y a veces bomba. Deja una curva en el cable (el “bucle de goteo”) para que el agua que escurra por el cable no llegue al enchufe.</li>
+                <li><strong>Con acceso:</strong> deja espacio para cambiar agua, limpiar y manipular equipos sin tener que vaciar el acuario.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>El suelo y el edificio</h2>
+            <p>
+        En una casa en planta baja con losa, la mayoría de los acuarios domésticos son seguros. En <strong>pisos</strong>, comprueba qué permite el edificio y prefiere colocar el tanque sobre o cerca de una <strong>pared maestra</strong>. Para acuarios grandes (a partir de varios cientos de litros), consulta a un profesional antes de comprar.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Calculé el peso del acuario montado (1,3 a 1,5 kg por litro).</li>
+                <li>El mueble es específico para acuarios y soporta ese peso.</li>
+                <li>El acuario apoya en toda la base y está nivelado.</li>
+                <li>El lugar no recibe sol directo ni corrientes de aire.</li>
+                <li>Hay enchufes cerca y espacio para el mantenimiento.</li>
+                <li>Confirmé que el suelo (y el edificio) lo soportan.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Elegir el mueble y el lugar antes de comprar el acuario evita los problemas más caros del hobby. Peso, nivelación y ubicación son la base de todo lo que viene después.
+    </p>
+            <p>
+        Consulta también la <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía para elegir un acuario</a>, la <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de tamaños</a> y la <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">lista de compras</a>.
+    </p>
+        </section>
+            } @default {
         <section class="context">
             <p>
         Quase todo aquário é escolhido pelo tamanho e pelo preço, e só depois alguém descobre que o móvel não aguenta o peso ou que o único lugar livre recebe sol o dia inteiro. Esse é um erro caro, pois refazer a montagem significa esvaziar tudo.
@@ -171,6 +255,7 @@
         Veja também o <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia para escolher o aquário</a>, o <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">guia de tamanhos</a> e o <a [routerLink]="'/articles/aquarium-shopping-list-by-size' | localize" class="link" target="_blank" rel="noopener noreferrer">kit de compras</a>.
     </p>
         </section>
+            }
         }
     </article>
 </section>

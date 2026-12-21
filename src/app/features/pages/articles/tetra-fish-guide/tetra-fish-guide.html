@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <section class="context">
                 <p>
                     Small, colourful and always on the move, tetras are the fish that catch the eye of anyone walking into an
@@ -321,7 +322,328 @@
                     time to settle in. The reward is a lively, colourful aquarium full of movement.
                 </p>
             </section>
-        } @else {
+            } @case ('es') {
+            <section class="context">
+                <p>
+                    Pequeños, coloridos y siempre en movimiento, los tetras son los peces que llaman la atención de cualquiera
+                    que entra en una tienda de acuariofilia. También están entre los peces más comprados por impulso, y ahí es
+                    donde empieza el problema: un hermoso cardumen en la tienda puede convertirse en un grupo enfermo y apagado
+                    en casa si el acuario no está listo.
+                </p>
+                <p>
+                    En esta guía aprenderás cómo viven los tetras, por qué necesitan un cardumen, qué tamaño de acuario y qué
+                    parámetros del agua importan realmente, y qué comprobar antes de comprar.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué son los tetras?</h2>
+
+                <p>
+                    "Tetra" es un <strong>nombre común</strong>, no un único grupo científico. Se usa para decenas de especies
+                    de peces pequeños de cardumen, en su mayoría del orden Characiformes, originarios de Sudamérica y África.
+                    Los más conocidos en acuarios domésticos son el Neón, el Cardenal, el Borrachito, el Tetra limón, el
+                    Serpae y el Monjita.
+                </p>
+                <p>
+                    En la naturaleza, la mayoría vive en ríos y arroyos de selva con <strong>agua blanda, ligeramente ácida y
+                        sombreada</strong>, llenos de ramas, hojas y vegetación en las orillas. Entender este hábitat es la
+                    clave para montar un acuario donde se sientan seguros.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>No todos los tetras son igual de resistentes.</strong> Las especies criadas en cautiverio
+                        durante muchas generaciones, como el Neón de cría y el Monjita, son más tolerantes. El Cardenal y el
+                        Borrachito, en cambio, suelen ser capturados en la naturaleza y son mucho más sensibles a los cambios en
+                        el agua.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>El cardumen no es opcional, es una necesidad</h2>
+
+                <p>
+                    Los tetras son peces de cardumen: su instinto les dice que la seguridad está en el grupo. Mantenidos solos
+                    o en pareja se vuelven tímidos y se esconden, con colores apagados y mucho más estrés, lo que los deja
+                    vulnerables a las enfermedades.
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/fish/tetra-schooling-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen a tamaño completo"><img src="assets/images/fish/tetra-schooling-diagram.webp"
+                        alt="Comparación entre un grupo pequeño, tímido y disperso de tetras y un cardumen grande nadando junto"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">Ilustración esquemática: el tamaño del grupo cambia el comportamiento de los tetras. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <ul class="article-list bullets">
+                    <li><strong>Al menos 6 peces</strong> de la misma especie; idealmente <strong>10 o más</strong>.</li>
+                    <li><strong>Más peces, comportamiento más natural:</strong> en grupos grandes nadan juntos, exploran el
+                        acuario y muestran sus verdaderos colores.</li>
+                    <li><strong>Especies que mordisquean aletas:</strong> en grupos pequeños, el Serpae y el Monjita tienden a
+                        mordisquear las aletas de otros peces. Un cardumen grande reduce mucho este comportamiento.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>¿Cuál es el tamaño ideal del acuario?</h2>
+                <p>
+                    Como los tetras viven en grupo, lo que importa es el espacio para <strong>todo el cardumen</strong>. Como
+                    referencia, considera:
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Especies pequeñas</strong> (Neón, Cardenal, Borrachito, Tetra limón): un acuario de al menos
+                        <strong>60 a 80 litros</strong> para un cardumen de 6 a 10 peces. Cuanto más grande, mejor.</li>
+                    <li><strong>Especies más grandes y activas</strong> (Monjita, Serpae): a partir de
+                        <strong>80 a 100 litros</strong>.</li>
+                    <li><strong>Prefiere acuarios largos:</strong> los tetras nadan en horizontal, por lo que el largo (a partir
+                        de 60 cm) importa más que la altura.</li>
+                </ul>
+                <p>
+                    Para entender mejor cómo afectan las dimensiones a los peces y al mantenimiento, lee la
+                    <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">
+                        guía de dimensiones y proporciones</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>Conoce las especies más comunes</h2>
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre común</th>
+                                <th scope="col">Nombre científico</th>
+                                <th scope="col">Tamaño adulto*</th>
+                                <th scope="col">Temperatura*</th>
+                                <th scope="col">Comportamiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Neón</strong></td>
+                                <td><em>Paracheirodon innesi</em></td>
+                                <td>3 a 4 cm</td>
+                                <td>20 a 26 °C</td>
+                                <td>Pacífico</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cardenal</strong></td>
+                                <td><em>Paracheirodon axelrodi</em></td>
+                                <td>4 a 5 cm</td>
+                                <td>24 a 28 °C</td>
+                                <td>Pacífico, más sensible</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Borrachito</strong></td>
+                                <td><em>Hemigrammus rhodostomus</em> y especies cercanas</td>
+                                <td>4 a 5 cm</td>
+                                <td>24 a 28 °C</td>
+                                <td>Pacífico, cardumen muy compacto</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tetra limón</strong></td>
+                                <td><em>Hyphessobrycon pulchripinnis</em></td>
+                                <td>4 a 5 cm</td>
+                                <td>23 a 28 °C</td>
+                                <td>Pacífico</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Serpae</strong></td>
+                                <td><em>Hyphessobrycon eques</em></td>
+                                <td>3,5 a 4 cm</td>
+                                <td>22 a 28 °C</td>
+                                <td>Puede mordisquear aletas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Monjita</strong></td>
+                                <td><em>Gymnocorymbus ternetzi</em></td>
+                                <td>hasta 6 cm</td>
+                                <td>20 a 26 °C</td>
+                                <td>Activo, puede mordisquear aletas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">*Valores aproximados, solo como referencia. Confirma la especie exacta y su procedencia
+                    con el vendedor antes de comprar.</p>
+            </section>
+
+            <section>
+                <h2>Parámetros del agua</h2>
+
+                <p>
+                    Este es el punto más importante para la salud de los tetras: <strong>la estabilidad importa más que el valor
+                        exacto</strong>. Los cambios bruscos de temperatura, pH o dureza hacen mucho más daño que un pH
+                    ligeramente fuera del rango ideal.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Parámetro</th>
+                                <th scope="col">Referencia para tetras comunes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Temperatura</strong></td>
+                                <td>De 24 a 26 °C sirve para la mayoría de las especies, con calentador y termostato</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pH</strong></td>
+                                <td>Idealmente de 5,5 a 7,0 (ligeramente ácido a neutro). Los peces criados en cautiverio se adaptan mejor a valores más altos, pero evita oscilaciones bruscas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dureza</strong></td>
+                                <td>Baja a media; las especies capturadas en la naturaleza prefieren agua más blanda</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amoníaco y nitrito</strong></td>
+                                <td>Siempre cero</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nitrato</strong></td>
+                                <td>Preferiblemente por debajo de 20 mg/L (mantenido con <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios de agua</a> semanales)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Nunca pongas tetras en un acuario recién montado.</strong> El tanque debe haber terminado el
+                        ciclado (sin productos, de 1 a 2 meses) y mostrar amoníaco y nitrito en cero. Los peces pequeños y
+                        delicados sufren mucho con cualquier fluctuación en estos valores.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Cómo montar el entorno ideal</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Plantas y escondites:</strong> los acuarios plantados con troncos y raíces hacen que los tetras
+                        se sientan más seguros y muestren más color. Consulta la <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas acuáticas</a>.</li>
+                    <li><strong>Iluminación suave:</strong> luz moderada y plantas flotantes que den sombra a parte de la
+                        superficie imitan los ríos de los que proceden.</li>
+                    <li><strong>Hojas secas de almendro indio (catappa):</strong> liberan taninos que vuelven el agua ligeramente
+                        ámbar y ácida, como la de sus ríos nativos, y además tienen un efecto protector.</li>
+                    <li><strong>Sustrato oscuro:</strong> realza los colores, especialmente los del Neón y el Cardenal.</li>
+                    <li><strong>Corriente moderada:</strong> les gusta nadar, pero no en corrientes fuertes. Consulta la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía para elegir un filtro</a> para dimensionar el caudal.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Alimentación</h2>
+                <p>
+                    Los tetras son <strong>omnívoros</strong> con bocas muy pequeñas. Ofréceles escamas pequeñas o
+                    microgránulos, complementados una o dos veces por semana con alimento vivo o congelado como artemia y
+                    dafnia. Dales raciones pequeñas dos veces al día que se consuman en unos 2 minutos, igual que se recomienda
+                    para el Betta.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Con quiénes conviven bien?</h2>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Buenos compañeros</th>
+                                <th scope="col">Evitar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Corydoras, ancistrus (<em>Ancistrus</em>) y otocinclus</td>
+                                <td>Escalares adultos y otros cíclidos grandes, que se comen a los tetras pequeños</td>
+                            </tr>
+                            <tr>
+                                <td>Rasboras y otros peces pacíficos de cardumen</td>
+                                <td>Peces dorados (goldfish), por la diferencia de temperatura y estilo de nado</td>
+                            </tr>
+                            <tr>
+                                <td>Gambas adultas (las crías pueden ser comidas)</td>
+                                <td>Peces de aletas largas junto con especies que mordisquean aletas (Serpae, Monjita)</td>
+                            </tr>
+                            <tr>
+                                <td>Peces pacíficos de tamaño similar al de los tetras</td>
+                                <td>Especies agresivas o peces mucho más grandes que el cardumen</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Consejos de experto: lo que nadie te cuenta en la tienda</h2>
+
+                <section>
+                    <h3>Elige la tienda y los peces con cuidado</h3>
+                    <p>
+                        Observa el acuario antes de comprar: evita tiendas con peces muertos, aislados en el fondo, delgados o
+                        con manchas blanquecinas. Los peces deben nadar en grupo, con colores vivos y el vientre lleno.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Aclimata despacio</h3>
+                    <p>
+                        Deja la bolsa flotando en el acuario durante 15 a 20 minutos para igualar la temperatura. Luego añade
+                        pequeñas cantidades de agua del acuario a la bolsa cada pocos minutos durante unos 30 a 60 minutos.
+                        Suelta los peces con un vaso o una red, sin verter el agua de la tienda en el acuario.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>La cuarentena evita lo peor</h3>
+                    <p>
+                        La llamada <strong>enfermedad del neón</strong> (causada por un parásito) es contagiosa e incurable, y
+                        provoca pérdida de color, manchas blanquecinas y nado errático. Lo ideal es mantener los peces nuevos en
+                        un acuario de cuarentena separado durante 2 a 4 semanas antes de juntarlos con los demás.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>No añadas todo el cardumen de golpe en un acuario recién estabilizado</h3>
+                    <p>
+                        Incluso después de completar el ciclado, el filtro necesita tiempo para adaptarse a la carga extra de
+                        desechos. Si es posible, divide la compra en dos grupos, con una o dos semanas de diferencia.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Checklist antes de comprar</h2>
+                <ul class="article-list bullets checklist">
+                    <li>¿El acuario ha terminado el ciclado, con amoníaco y nitrito en cero?</li>
+                    <li>¿Hay espacio y volumen suficientes para un cardumen de 6 a 10 peces?</li>
+                    <li>¿Tienes calentador con termostato y termómetro?</li>
+                    <li>¿El acuario tiene plantas, troncos o escondites?</li>
+                    <li>¿Has medido el pH y la dureza de tu agua?</li>
+                    <li>¿Los demás peces del acuario son compatibles con los tetras?</li>
+                    <li>¿Tienes un plan de cuarentena para los peces nuevos?</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Los tetras son peces estupendos para principiantes, siempre que el acuario esté planificado para ellos: un
+                    cardumen de al menos seis ejemplares, agua estable en un tanque ya ciclado, un entorno con plantas y
+                    escondites, y buena procedencia.
+                </p>
+                <p>
+                    Prepara el acuario antes de comprar, elige una especie acorde a tu nivel de experiencia y dale tiempo al
+                    cardumen para adaptarse. La recompensa es un acuario vivo, colorido y lleno de movimiento.
+                </p>
+            </section>
+            } @default {
             <section class="context">
                 <p>
                     Pequenos, coloridos e sempre em movimento, os tetras são o peixe que mais enche os olhos de quem entra
@@ -641,6 +963,7 @@
                     para que o cardume se adapte. A recompensa é um aquário vivo, colorido e cheio de movimento.
                 </p>
             </section>
+            }
         }
     </article>
 </section>

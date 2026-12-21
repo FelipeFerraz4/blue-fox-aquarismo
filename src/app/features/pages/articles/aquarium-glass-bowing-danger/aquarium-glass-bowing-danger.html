@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     Have you ever looked at your aquarium glass from the side and had the impression that it was "bulging"?
@@ -318,7 +319,322 @@
                     worth every extra millimetre of glass.
                 </p>
             </section>
-        } @else {
+        }
+        @case ('es') {
+            <section class="context">
+                <p>
+                    ¿Alguna vez has mirado el cristal de tu acuario de lado y has tenido la impresión de que estaba «abombado»?
+                    Este fenómeno, conocido como <strong>abombamiento o efecto barriga</strong>, es una de las señales de alerta más
+                    críticas en acuarismo. Ignorar esa curvatura no es solo una cuestión estética: supone un riesgo real para la
+                    seguridad de tu hogar y la vida de tus peces. En esta guía entenderemos la física detrás del problema y cómo
+                    asegurarte de que tu cristal siga recto y seguro.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es el abombamiento del cristal del acuario?</h2>
+
+                <section>
+                    <h3>Entender la física de la presión hidrostática</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/aquariums/hydrostatic-pressure-aquarium.webp"
+                            alt="Ilustración de la presión del agua empujando contra las paredes de cristal" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación de la presión hidrostática sobre el cristal frontal.
+                        </p>
+                    </div>
+
+                    <p>
+                        El agua pesa y, dentro de un acuario, ese peso genera lo que llamamos <strong>presión
+                            hidrostática</strong>. A diferencia de un objeto sólido, el agua empuja en todas direcciones a la vez.
+                        Cuanto más alto es el acuario, mayor es la presión en la base y en el centro de los cristales.
+                    </p>
+
+                    <p>
+                        Sin el soporte adecuado (como tirantes o el grosor de cristal correcto), la fuerza del agua empuja la parte
+                        central del panel hacia fuera. Como los bordes están sujetos con silicona a los otros cristales, el centro se
+                        convierte en el punto más débil y cede, creando la temida «barriga».
+                    </p>
+
+                    <h3>¿Por qué el cristal se «dobla o estira»?</h3>
+                    <p>
+                        Mucha gente cree que el cristal es totalmente rígido, pero tiene un margen mínimo de
+                        <strong>elasticidad</strong>. Antes de romperse, el cristal puede curvarse ligeramente bajo tensión. El
+                        problema es que trabajar al límite de esa elasticidad fatiga el material y la silicona, acercando el acuario al
+                        colapso estructural.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Cómo saber si el cristal de tu acuario está abombado</h2>
+
+                    <div class="image-block">
+                        <img src="assets/images/aquariums/ruler-test-aquarium.webp"
+                            alt="Persona midiendo el cristal del acuario con una regla" loading="lazy" width="1080" height="719" />
+                        <p class="image-caption">
+                            La prueba de la regla es la forma más sencilla de detectar curvaturas de unos pocos milímetros.
+                        </p>
+                    </div>
+
+                    <p>
+                        El abombamiento no siempre es visible a simple vista en sus fases iniciales. Para salir de dudas, puedes
+                        realizar tres pruebas sencillas:
+                    </p>
+
+                    <ul class="article-list">
+                        <li>
+                            <strong>La prueba de la regla (efecto «balancín»):</strong> Toma una regla larga y perfectamente recta y
+                            apóyala horizontalmente contra el centro del cristal frontal. Si la regla toca el centro del cristal pero
+                            ves un hueco entre la regla y el cristal en los extremos, tu acuario se está deformando. Cuanto mayor sea
+                            el hueco en los extremos, mayor es la curvatura.
+                        </li>
+                        <li>
+                            <strong>La prueba del hilo tenso:</strong> Es la prueba más precisa para medir la flecha (la profundidad
+                            de la curva). Tensa muy bien un hilo de nailon, pegándolo con cinta exactamente en las dos esquinas
+                            laterales del acuario. Como el hilo va recto entre ambos extremos, si el cristal está curvado «empujará»
+                            el hilo en el centro, o habrá un hueco de unos milímetros entre el hilo y el cristal en la parte central
+                            del tanque.
+                        </li>
+                        <li>
+                            <strong>La prueba de distorsión de la imagen:</strong> Mira el acuario desde una esquina. Si las plantas o
+                            los peces se ven «estirados» o distorsionados a través del centro del cristal en comparación con los
+                            bordes, la curvatura ya está afectando a la refracción de la luz.
+                        </li>
+                    </ul>
+                </section>
+            </section>
+
+            <section>
+                <h2>Los peligros de ignorar el abombamiento</h2>
+                <div class="image-block">
+                    <video #videoPlayer loop muted playsinline width="100%">
+                        <source src="assets/videos/exploding-aquarium.webm" type="video/webm">
+                        Tu navegador no admite vídeos.
+                    </video>
+                    <p class="image-caption">El colapso de un acuario fatigado es instantáneo.</p>
+                </div>
+
+                <p>
+                    Un acuario abombado es una bomba de relojería. El cristal no suele avisar con una grieta lenta; cuando se alcanza
+                    el límite de fatiga, el colapso suele ser <strong>instantáneo y explosivo</strong>.
+                </p>
+
+                <div class="table-container">
+                    <ul class="article-list">
+                        <li>
+                            <strong>1. Fatiga del cristal:</strong>
+                            El cristal bajo tensión constante se vuelve más vulnerable a cualquier pequeño golpe o cambio brusco de
+                            temperatura. Un toque accidental que sería inofensivo en un cristal recto puede provocar la rotura en un
+                            cristal curvado.
+                        </li>
+                        <li>
+                            <strong>2. Despegue de la silicona:</strong>
+                            Las juntas de silicona están diseñadas para soportar esfuerzos cortantes y tensión lineal. Cuando el
+                            cristal se dobla, «tira» de la silicona de forma desigual, creando microburbujas que se convierten en
+                            fugas silenciosas o en el desprendimiento completo del panel frontal.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>¿Por qué ocurre? Causas principales</h2>
+                <p>
+                    Identificar el origen del problema es el primer paso para evitar un desastre. El error suele producirse en el
+                    diseño o en una instalación descuidada:
+                </p>
+
+                <ul class="article-list">
+                    <li>
+                        <strong>1. Cristal subdimensionado:</strong>
+                        La causa más común. Ocurre cuando, por ejemplo, se usa cristal de 6 mm en un proyecto que necesitaría 8 mm o
+                        10 mm. El cristal no tiene rigidez estructural suficiente para contener la columna de agua y trabaja siempre
+                        al límite de su elasticidad.
+                    </li>
+                    <li>
+                        <strong>2. Falta o fallo de tirantes:</strong>
+                        Los acuarios largos (más de 60-80 cm) necesitan <strong>tirantes perimetrales o transversales</strong>.
+                        Funcionan como tensores que impiden que los cristales opuestos se separen. Sin ellos, toda la presión recae
+                        sobre las juntas de silicona de las esquinas.
+                    </li>
+                    <li>
+                        <strong>3. Mueble desnivelado o irregular:</strong>
+                        Si la superficie sobre la que apoya el acuario no es perfectamente plana, el peso del agua no se repartirá de
+                        forma uniforme. Esto puede retorcer la estructura del acuario, forzando a uno de los cristales a curvarse más
+                        que los demás.
+                    </li>
+                    <li>
+                        <strong>4. Envejecimiento de la silicona:</strong>
+                        Con los años (normalmente más de 10), la silicona puede perder parte de su elasticidad y adherencia. Si el
+                        cristal ya trabajaba al límite, esa pérdida de sujeción puede aumentar repentinamente la curvatura.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Cómo prevenir y solucionar el problema</h2>
+
+                <section>
+                    <h3>El Factor de Seguridad (FS): la ciencia detrás del cristal</h3>
+                    <p>
+                        Diseñar un acuario no es cuestión de adivinar. Los ingenieros y fabricantes profesionales utilizan el
+                        <strong>Factor de Seguridad (S)</strong> para asegurarse de que el cristal soporte no solo el uso diario,
+                        sino también pequeños percances, como un golpe leve o una vibración en la estancia.
+                    </p>
+
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>Consejo de oro:</strong> La fórmula del Factor de Seguridad es:
+                            <br><br>
+                            <code
+                                style="display: block; text-align: center; font-size: 1.2rem; background: rgba(0,0,0,0.05); padding: 10px; border-radius: 5px;">
+                    S = &sigma;<sub>rotura</sub> / &sigma;<sub>trabajo</sub>
+                </code>
+                            <br>
+                            Donde <strong>&sigma; (sigma)</strong> representa la tensión.
+                        </p>
+                    </div>
+
+                    <section>
+                        <h4>¿Qué significan estos términos?</h4>
+                        <ul class="article-list">
+                            <li>
+                                <strong>&sigma;<sub>rotura</sub> (Tensión de rotura):</strong> Lo máximo que soporta el cristal
+                                antes de romperse. Es una propiedad del material (el cristal estándar suele rondar entre 19,3 y
+                                28,4 MPa (megapascales)).
+                            </li>
+                            <li>
+                                <strong>&sigma;<sub>trabajo</sub> (Tensión de trabajo):</strong> La fuerza real que el agua ejerce
+                                sobre tu cristal en este momento. Aumenta drásticamente con la <strong>altura</strong> del
+                                acuario.
+                            </li>
+                            <li>
+                                <strong>El valor de S:</strong> Si el resultado es <strong>1,0</strong>, el cristal está justo en el
+                                límite de rotura. Cualquier vibración lo haría estallar. Por eso se utilizan márgenes mayores.
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h4>¿Cuál es el valor ideal para tu proyecto?</h4>
+                        <p>
+                            Según el estilo de tu acuario, el requisito cambia:
+                        </p>
+                        <div class="table-container">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Factor de Seguridad</th>
+                                        <th scope="col">Nivel de riesgo</th>
+                                        <th scope="col">Recomendación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Por debajo de 2,0</td>
+                                        <td>Crítico</td>
+                                        <td><strong>Peligroso.</strong> El cristal se abombará visiblemente y tiene alta probabilidad
+                                            de colapso repentino.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2,5</td>
+                                        <td>Seguro (Estándar)</td>
+                                        <td>El estándar para acuarios con tirantes bien dimensionados. Ofrece buen equilibrio entre
+                                            coste y seguridad.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3,0 a 3,8</td>
+                                        <td>Alta seguridad</td>
+                                        <td>Obligatorio para acuarios <strong>rimless</strong> (sin tirantes) o en hogares con niños
+                                            y mascotas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <p>
+                        <strong>Recuerda:</strong> La altura es el factor más peligroso. Un acuario de 50 cm de alto necesita un
+                        cristal mucho más grueso que uno de 40 cm, aunque el volumen total en litros sea el mismo. Esto se debe a que
+                        la presión del agua en la base del cristal aumenta de forma lineal con la profundidad.
+                    </p>
+                </section>
+                <section>
+                    <h3>Tipos de tirantes</h3>
+                    <div class="image-grid">
+                        <div class="image-block2">
+                            <img src="assets/images/aquariums/euro-brace3.webp" alt="Tirante perimetral superior en un acuario"
+                                loading="lazy" width="1080" height="602" />
+                        </div>
+
+                        <div class="image-block2">
+                            <img src="assets/images/aquariums/euro-brace2.webp" alt="Tirante perimetral inferior en un acuario"
+                                loading="lazy" width="1080" height="602" />
+                        </div>
+
+                        <p class="image-caption2">Ejemplo de tirante perimetral y tirante transversal</p>
+                    </div>
+                    <div class="table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tipo de tirante</th>
+                                    <th scope="col">Cómo funciona</th>
+                                    <th scope="col">Ideal para...</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Perimetral (euro brace)</td>
+                                    <td>Tiras de cristal pegadas alrededor de todo el perímetro (arriba y/o abajo).</td>
+                                    <td>Acuarios plantados y de tamaño medio.</td>
+                                </tr>
+                                <tr>
+                                    <td>Tirante transversal</td>
+                                    <td>Un puente de cristal que une el frente con la parte trasera por el centro.</td>
+                                    <td>Acuarios largos (de más de 1 metro).</td>
+                                </tr>
+                                <tr>
+                                    <td>Estilo Euro</td>
+                                    <td>Una combinación de tirantes dobles reforzados.</td>
+                                    <td>Acuarios grandes y «jumbo».</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>¿Qué hacer si el acuario ya está abombado?</h3>
+                    <p>
+                        Si has detectado un abombamiento pronunciado (más de 2 o 3 mm de flecha), actúa de inmediato:
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Vacíalo parcialmente:</strong> Baja el nivel del agua entre un 30% y un 50% de inmediato para
+                            aliviar la presión.</li>
+                        <li><strong>Refuerzo de emergencia:</strong> Si es posible, añade tirantes transversales (con el acuario
+                            vacío o con poca agua).</li>
+                        <li><strong>Sustitución:</strong> Cuando el cristal es demasiado fino y no hay solución técnica, la mejor
+                            opción es trasladar los peces y sustituir el tanque por uno con el grosor correcto.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <section>
+                <h2>Conclusión: la seguridad es lo primero</h2>
+                <p>
+                    En acuarismo, ahorrar en el grosor del cristal o prescindir de un tirante bien hecho es un caso clásico de «lo
+                    barato sale caro». Un acuario bien construido que cumple las normas técnicas ofrece algo impagable:
+                    <strong>tranquilidad</strong>.
+                </p>
+                <p>
+                    Antes de montar tu próximo proyecto o al comprar un acuario de segunda mano, haz la prueba de la regla e insiste
+                    siempre en un factor de seguridad adecuado. Dormir tranquilo sabiendo que tus peces y tu salón están a salvo
+                    vale cada milímetro extra de cristal.
+                </p>
+            </section>
+        }
+        @default {
             <section class="context">
                 <p>
                     Você já parou para observar o vidro do seu aquário de perfil e teve a impressão de que ele estava
@@ -635,6 +951,7 @@
                     cada centímetro extra de vidro.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

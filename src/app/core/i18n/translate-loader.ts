@@ -3,6 +3,7 @@ import { TranslateLoader, TranslationObject } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 
 import en from '../../../assets/i18n/en.json';
+import es from '../../../assets/i18n/es.json';
 import ptBR from '../../../assets/i18n/pt-BR.json';
 import { DEFAULT_LOCALE, SupportedLocale } from './locales';
 
@@ -13,6 +14,7 @@ import { DEFAULT_LOCALE, SupportedLocale } from './locales';
 const TRANSLATIONS: Record<SupportedLocale, TranslationObject> = {
   'pt-BR': ptBR as TranslationObject,
   en: en as TranslationObject,
+  es: es as TranslationObject,
 };
 
 @Injectable()

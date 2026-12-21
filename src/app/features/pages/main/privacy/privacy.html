@@ -1,6 +1,7 @@
 <section class="legal-page">
     <div class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <h1>Privacy Policy</h1>
             <p class="subtitle">Blue Fox Aquarismo · Education, practice and responsibility in fishkeeping</p>
 
@@ -110,7 +111,121 @@
                 <a [routerLink]="'/' | localize" routerLinkActive="active" class="btn primary">Back to the home page</a>
                 <a [routerLink]="'/terms-of-use' | localize" routerLinkActive="active" class="btn secondary">Terms of Use</a>
             </div>
-        } @else {
+            }
+            @case ('es') {
+            <h1>Política de Privacidad</h1>
+            <p class="subtitle">Blue Fox Aquarismo · Educación, práctica y responsabilidad en el acuarismo</p>
+
+            <div class="disclaimer-card">
+                <strong>Aviso Importante:</strong>
+                Los contenidos de Blue Fox Aquarismo tienen carácter educativo e informativo y no sustituyen el
+                asesoramiento profesional especializado.
+            </div>
+
+            <div class="legal-text">
+                <p>
+                    Tu privacidad es importante para nosotros. Es política de <strong>Blue Fox Aquarismo</strong> respetar
+                    tu privacidad respecto a cualquier información tuya que podamos recopilar en el sitio web de Blue Fox
+                    Aquarismo y en otros sitios que poseemos y operamos.
+                </p>
+
+                <p>
+                    Solo solicitamos información personal cuando realmente la necesitamos para prestarte un servicio. La
+                    recopilamos por medios justos y legales, con tu conocimiento y consentimiento. También te informamos por
+                    qué la recopilamos y cómo se utilizará.
+                </p>
+
+                <p>
+                    Solo conservamos la información recopilada durante el tiempo necesario para prestar el servicio
+                    solicitado. Cuando almacenamos datos, los protegemos dentro de medios comercialmente aceptables para
+                    evitar pérdidas y robos, así como el acceso, divulgación, copia, uso o modificación no autorizados.
+                </p>
+
+                <p>
+                    No compartimos información de identificación personal públicamente ni con terceros, salvo cuando lo
+                    exija la ley.
+                </p>
+
+                <h2>Enlaces Externos y Terceros</h2>
+                <p>
+                    Nuestro sitio web puede incluir enlaces a sitios externos que no son operados por nosotros. Ten en
+                    cuenta que no tenemos control sobre el contenido y las prácticas de esos sitios y no podemos asumir
+                    responsabilidad por sus respectivas políticas de privacidad.
+                </p>
+
+                <p>
+                    Eres libre de rechazar nuestra solicitud de información personal, entendiendo que es posible que no
+                    podamos ofrecerte algunos de los servicios deseados.
+                </p>
+
+                <h2>Google AdSense y Cookies</h2>
+                <p>
+                    El servicio Google AdSense que utilizamos para mostrar publicidad utiliza una cookie de DoubleClick
+                    para mostrar anuncios más relevantes en toda la Web y limitar el número de veces que se te muestra un
+                    anuncio determinado.
+                </p>
+                <p>
+                    Utilizamos anuncios para compensar los costos de funcionamiento de este sitio y financiar futuros
+                    desarrollos. Las cookies de publicidad conductual rastrean de forma anónima tus intereses para
+                    presentarte contenidos similares que puedan ser de tu interés.
+                </p>
+
+                <h2>Compromiso del Usuario</h2>
+                <p>El usuario se compromete a hacer un uso adecuado de los contenidos y la información que Blue Fox
+                    Aquarismo ofrece, lo que incluye, entre otros:</p>
+
+                <ul class="legal-list">
+                    <li><strong>A)</strong> No participar en actividades que sean ilegales o contrarias a la buena fe y al
+                        orden público;</li>
+                    <li><strong>B)</strong> No difundir propaganda o contenidos de naturaleza racista o xenófoba, juegos de
+                        azar, pornografía ilegal o apología del terrorismo;</li>
+                    <li><strong>C)</strong> No causar daños a los sistemas físicos (hardware) y lógicos (software) de Blue
+                        Fox Aquarismo o de terceros.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p>
+                        Está permitido citar, compartir, reproducir extractos y divulgar los contenidos de Blue Fox
+                        Aquarismo en videos, clases y redes sociales, siempre que se dé la <strong>debida atribución a la
+                            fuente original</strong> y que el contenido no se comercialice como material propio de terceros.
+                    </p>
+                </div>
+
+                <h2>Reportes de errores y contacto</h2>
+                <p>
+                    Cuando utilizas el botón <strong>Reportar error</strong> o la página de
+                    <a [routerLink]="'/contact' | localize">Contacto y correcciones</a>, guardamos lo que escribiste (el
+                    error, la corrección sugerida y la fuente), la página desde la que se envió el aviso y, si lo
+                    proporcionas, tu correo electrónico.
+                </p>
+                <ul class="legal-list">
+                    <li><strong>Para qué:</strong> revisar y corregir el contenido y, si dejaste un correo electrónico,
+                        responder a tu aviso. El correo electrónico es opcional y no se utiliza para ningún otro fin.</li>
+                    <li><strong>Quién lo ve:</strong> únicamente el equipo editorial de Blue Fox Aquarismo. Los reportes no
+                        se publican ni se comparten con terceros.</li>
+                    <li><strong>Tus derechos:</strong> puedes solicitar ver, corregir o eliminar los datos de un reporte que
+                        enviaste escribiendo al correo electrónico indicado en la página de contacto.</li>
+                </ul>
+
+                <h2>Más información</h2>
+                <p>
+                    Esperamos que todo haya quedado claro y, como se mencionó anteriormente, si hay algo de lo que no estés
+                    seguro de necesitar, por lo general es más seguro dejar las cookies activadas por si interactúan con
+                    alguna de las funciones que utilizas en nuestro sitio.
+                </p>
+
+                <p class="updated">
+                    Esta política es efectiva a partir del <strong>2 de febrero de 2026</strong>, con la sección de reportes
+                    de error añadida el 20 de noviembre de 2026. En caso de divergencia, prevalece la versión en portugués.
+                </p>
+            </div>
+
+            <div class="actions">
+                <a [routerLink]="'/' | localize" routerLinkActive="active" class="btn primary">Volver al inicio</a>
+                <a [routerLink]="'/terms-of-use' | localize" routerLinkActive="active" class="btn secondary">Términos de Uso</a>
+            </div>
+            }
+            @default {
             <h1>Política de Privacidade</h1>
             <p class="subtitle">Blue Fox Aquarismo · Educação, prática e responsabilidade no aquarismo</p>
 
@@ -220,6 +335,7 @@
                 <a [routerLink]="'/' | localize" routerLinkActive="active" class="btn primary">Voltar para o início</a>
                 <a [routerLink]="'/terms-of-use' | localize" routerLinkActive="active" class="btn secondary">Termos de Uso</a>
             </div>
+            }
         }
     </div>
 </section>

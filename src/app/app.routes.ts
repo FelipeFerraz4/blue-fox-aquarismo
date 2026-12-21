@@ -76,6 +76,7 @@ const pageRoutes: Routes = [
 export const routes: Routes = [
   ...pageRoutes,
   { path: 'en', children: pageRoutes },
+  { path: 'es', children: pageRoutes },
   {
     path: '**',
     loadComponent: () =>

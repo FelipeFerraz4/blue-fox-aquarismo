@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
         <section class="context">
             <p>
         The guppy is many people’s first fish, for good reasons: it is colourful, hardy and breeds on its own. But that easy breeding catches beginners off guard, with dozens of fry within weeks.
@@ -79,7 +80,81 @@
         Compare the profiles in the <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">livebearer list</a> and see the other <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">fish families</a>.
     </p>
         </section>
-        } @else {
+            } @case ('es') {
+        <section class="context">
+            <p>
+        El guppy es el primer pez de mucha gente, y por buenas razones: es colorido, resistente y se reproduce solo. Pero esa facilidad para reproducirse toma por sorpresa a los principiantes, con decenas de alevines en pocas semanas.
+    </p>
+            <p>
+        En esta guía aprenderás cómo funcionan los <strong>poecílidos</strong> (familia Poeciliidae), qué agua necesitan y cómo mantener guppys, platys, mollys y xiphos sin sobrepoblar el acuario.
+    </p>
+        </section>
+
+        <section>
+            <h2>¿Qué son los peces ovovivíparos?</h2>
+            <p>
+        A diferencia de la mayoría de los peces, que ponen huevos, los poecílidos <strong>paren alevines completamente formados</strong> que nadan y comen de inmediato. La hembra puede almacenar esperma y tener varias puestas a partir de un solo apareamiento, por lo que un acuario con hembras adultas casi siempre tendrá alevines.
+    </p>
+            <div class="highlight-box inner">
+        <p><strong>Atención al agua.</strong> Proceden de aguas más duras y alcalinas que los tetras. Mezclarlos con peces de agua blanda y ácida es uno de los errores más comunes; revisa los rangos en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">lista de poecílidos</a> y lee sobre <a [routerLink]="'/articles/how-to-choose-compatible-fish' | localize" class="link" target="_blank" rel="noopener noreferrer">compatibilidad</a>.</p>
+    </div>
+        </section>
+
+        <section>
+            <h2>Guppy, platy, molly y xipho</h2>
+            <ul class="article-list bullets">
+                <li><strong>Guppy:</strong> el más pequeño y colorido; los machos tienen colas amplias que atraen a los peces mordisqueadores.</li>
+                <li><strong>Platy:</strong> robusto, tranquilo y tolerante con los errores de principiante; aguanta temperaturas algo más bajas.</li>
+                <li><strong>Molly:</strong> más grande, le gustan las algas y los vegetales y prefiere agua muy dura; puede tolerar un poco de sal.</li>
+                <li><strong>Xipho (pez espada):</strong> esbelto y activo, el más grande del grupo; salta, y los machos compiten por territorio.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Proporción entre machos y hembras</h2>
+            <p>
+        Los machos persiguen a las hembras casi constantemente. Para repartir ese acoso, mantén <strong>más hembras que machos</strong> (dos o tres por cada macho) y ofrece plantas densas donde puedan esconderse. En acuarios solo de machos las peleas son raras, pero se mantienen los colores y el cortejo.
+    </p>
+        </section>
+
+        <section>
+            <h2>Qué hacer con los alevines</h2>
+            <ul class="article-list bullets">
+                <li><strong>Dejarlos en el acuario:</strong> con plantas flotantes y muchos escondites algunos alevines sobreviven, pero la población crece.</li>
+                <li><strong>Separarlos:</strong> una paridera o un segundo acuario permite criar a los alevines, siempre que tengas espacio.</li>
+                <li><strong>Controlar la población:</strong> mantener un solo sexo, o combinar con peces que coman alevines (una decisión para pensar bien, no una solución automática).</li>
+                <li><strong>Reubicarlos:</strong> acuerda con la tienda o con otros acuaristas antes de que nazca la camada. Nunca liberes peces en la naturaleza.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Cuidados generales</h2>
+            <p>
+        Todos aceptan una dieta variada y comen bien escamas y gránulos, con vegetales para el molly. Se benefician de filtración constante y acuarios <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclados</a>. Para cría comercial, consulta la diferencia en <a [routerLink]="'/articles/hobby-vs-breeding-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">hobby vs. cría</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>El agua del acuario es lo bastante dura y alcalina para la especie.</li>
+                <li>Tengo más hembras que machos.</li>
+                <li>Sé adónde irán los alevines.</li>
+                <li>El acuario es largo, tiene plantas densas y tapa (los xiphos y mollys saltan).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Los poecílidos son ideales para principiantes siempre que el agua sea la adecuada y se planifique qué hacer con los alevines. Elige según el agua que tienes: suele decidir entre guppy, platy, molly o xipho más que el color.
+    </p>
+            <p>
+        Compara las fichas en la <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">lista de poecílidos</a> y descubre las demás <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">familias de peces</a>.
+    </p>
+        </section>
+            } @default {
         <section class="context">
             <p>
         O guppy é o primeiro peixe de muita gente, e por bons motivos, pois é colorido, resistente e se reproduz sozinho. Mas é justamente essa reprodução fácil que pega os iniciantes de surpresa, com dezenas de filhotes em poucas semanas.
@@ -153,6 +228,7 @@
         Compare as fichas na <a [routerLink]="'/fish' | localize" [queryParams]="{ family: 'poeciliidae' }" class="link">lista de poecilídeos</a> e veja as outras <a [routerLink]="'/articles/fish-families-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">famílias de peixes</a>.
     </p>
         </section>
+            }
         }
     </article>
 </section>

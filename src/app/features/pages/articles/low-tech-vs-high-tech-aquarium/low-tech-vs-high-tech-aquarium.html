@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
             <section class="context">
                 <p>
                     When you start researching planted aquariums, two terms keep coming up: <strong>low tech</strong> and
@@ -141,7 +142,143 @@
                     <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">planted and decorative aquariums</a>.
                 </p>
             </section>
-        } @else {
+            } @case ('es') {
+            <section class="context">
+                <p>
+                    Cuando empiezas a investigar sobre acuarios plantados, aparecen dos términos todo el tiempo: <strong>low tech</strong> y
+                    <strong>high tech</strong>. No dicen si un acuario es bueno o malo; dicen <em>cuánta tecnología</em>
+                    utiliza para hacer crecer las plantas, y eso cambia el costo, la rutina y el riesgo de algas.
+                </p>
+                <p>
+                    En esta guía vas a entender qué exige cada modelo, cuánto cuesta cada uno en tiempo y dinero, y cuál tiene
+                    más sentido para quien está empezando.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Qué es low tech y qué es high tech?</h2>
+                <p>
+                    En el <strong>low tech</strong>, el acuario depende de lo que la naturaleza ya ofrece: luz moderada, el CO₂
+                    que ya existe en el agua (procedente de los peces y la descomposición) y poca fertilización. Las plantas
+                    crecen despacio y el mantenimiento es sencillo.
+                </p>
+                <p>
+                    En el <strong>high tech</strong>, todo se ajusta para un crecimiento rápido: luz fuerte,
+                    <strong>CO₂ inyectado</strong> mediante cilindro y regulador, y fertilización regular y medida. El resultado
+                    son plantas exuberantes, incluidas las exigentes, pero también más puntos que pueden fallar.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Característica</th>
+                                <th scope="col">Low tech</th>
+                                <th scope="col">High tech</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Luz</strong></td>
+                                <td>Baja a moderada</td>
+                                <td>Fuerte</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CO₂</strong></td>
+                                <td>Natural, sin inyección</td>
+                                <td>Inyectado y controlado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fertilización</strong></td>
+                                <td>Ligera o nula</td>
+                                <td>Regular y más precisa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Crecimiento</strong></td>
+                                <td>Lento</td>
+                                <td>Rápido</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Costo inicial</strong></td>
+                                <td>Menor</td>
+                                <td>Mayor (cilindro, regulador, pantalla potente)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenimiento</strong></td>
+                                <td>Sencillo: cambio parcial semanal y podas espaciadas</td>
+                                <td>Rutina diaria de ajuste y podas frecuentes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerancia a errores</strong></td>
+                                <td>Mayor</td>
+                                <td>Menor: cualquier desequilibrio se convierte en algas rápido</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; existe un término medio (luz media, fertilización ligera y, a veces, carbono líquido).</p>
+            </section>
+
+            <section>
+                <h2>Equipamiento: qué cambia en la práctica</h2>
+                <ul class="article-list bullets">
+                    <li><strong>En común:</strong> acuario, filtro, calentador y pantalla de luz. Para el filtro, consulta la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de elección</a>.</li>
+                    <li><strong>Solo en high tech:</strong> cilindro de CO₂, regulador con válvula solenoide, difusor,
+                        cuentaburbujas y, a menudo, un indicador de CO₂ ("drop checker").</li>
+                    <li><strong>Iluminación:</strong> en low tech basta una pantalla LED moderada, encendida de 6 a 8 horas. En
+                        high tech la luz es más intensa, lo que exige CO₂ y nutrientes en la proporción adecuada.</li>
+                    <li><strong>Sustrato:</strong> un sustrato nutritivo ayuda en ambos, pero pesa más en el high tech.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Luz, CO₂ y nutrientes van de la mano.</strong> Aumentar la luz sin aumentar el CO₂ y los
+                        nutrientes es la receta clásica para las algas. Los tres pilares se explican en la
+                        <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas acuáticas</a>.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>¿Cuál elegir para empezar?</h2>
+                <p>
+                    Para quienes empiezan, la recomendación es el <strong>low tech</strong>. Enseña a leer el acuario (luz,
+                    crecimiento, algas) sin exigir equipos caros, y las plantas fáciles (Anubias, helecho de Java, Vallisneria,
+                    Cryptocoryne) funcionan muy bien en él. También es la elección natural para el
+                    <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario comunitario</a>
+                    de principiante y para peces como el <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank" rel="noopener noreferrer">Betta</a>.
+                </p>
+                <p>
+                    El high tech compensa cuando quieres plantas exigentes, tapizantes densas y una estética de aquascaping
+                    elaborada, y estás dispuesto a vigilar el acuario todos los días. También es posible dar el salto poco a
+                    poco: empieza en low tech, aprende y ve subiendo la luz, la fertilización y, por último, el CO₂.
+                </p>
+
+                <h3>Preguntas para decidir</h3>
+                <ul class="article-list bullets checklist">
+                    <li>¿Aceptas plantas de crecimiento lento a cambio de poco mantenimiento?</li>
+                    <li>¿Tienes tiempo para ajustar CO₂, luz y abono con frecuencia?</li>
+                    <li>¿Quieres plantas exigentes o tapizantes en el primer plano?</li>
+                    <li>¿El presupuesto cubre cilindro, regulador y una pantalla más potente?</li>
+                </ul>
+                <p>Si la mayoría de las respuestas es "no", elige el low tech.</p>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Low tech y high tech no son niveles de calidad, sino de compromiso. El low tech es sencillo, económico y
+                    perdona errores; el high tech ofrece más crecimiento, pero exige atención diaria. Elegir bien es alinear
+                    el modelo con tu tiempo y tu objetivo.
+                </p>
+                <p>
+                    Definido eso, falta decidir cómo será el aspecto: con plantas naturales o con decoración artificial. Es el
+                    tema de la guía sobre
+                    <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario plantado y decorativo</a>.
+                </p>
+            </section>
+            } @default {
             <section class="context">
                 <p>
                     Quando você começa a pesquisar aquários plantados, aparecem dois termos o tempo todo, que são <strong>low tech</strong> e
@@ -277,6 +414,7 @@
                     <a [routerLink]="'/articles/planted-vs-decorative-aquarium' | localize" class="link" target="_blank" rel="noopener noreferrer">aquário plantado e decorativo</a>.
                 </p>
             </section>
+            }
         }
     </article>
 </section>

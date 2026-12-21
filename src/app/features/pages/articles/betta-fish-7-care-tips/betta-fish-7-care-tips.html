@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     For many people, the Betta fish (<em>Betta splendens</em>) is the gateway into fishkeeping. Its mesmerising
@@ -205,7 +206,213 @@
                     Respect your fish's nature and it will repay you with all its elegance and liveliness.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Para muchas personas, el pez Betta (<em>Betta splendens</em>) es la puerta de entrada a la acuariofilia. Su
+                    belleza hipnótica y sus colores vibrantes esconden una triste realidad: al ser un pez extremadamente resistente,
+                    a menudo se lo mantiene en condiciones precarias. Sin embargo, "sobrevivir" es muy distinto de "vivir con
+                    salud". En esta guía veremos 7 pilares fundamentales para que tu Betta no solo dure, sino que prospere durante
+                    muchos años.
+                </p>
+            </section>
+            <section>
+                <h2>1. El fin del mito de la "bettera"</h2>
+
+                <section>
+                    <h3>El espacio es calidad de vida</h3>
+                    <div class="image-block">
+                        <img src="assets/images/fish/betta_fish_natural_habitat.webp" alt="Hábitat natural del Betta"
+                            loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">El hábitat natural del Betta: aguas poco profundas de pequeños arroyos del
+                            Sudeste Asiático.</p>
+                    </div>
+                    <p>
+                        Aunque en la naturaleza los Bettas viven en arrozales y aguas someras, esos entornos son amplios y el agua
+                        se renueva constantemente. Mantener un Betta en recipientes muy pequeños, como vasos o "betteras" de 1 a 2
+                        litros, perjudica directamente su salud, exponiéndolo al estrés y a la acumulación de sustancias tóxicas.
+                    </p>
+                    <p>
+                        Un acuario de 15 a 20 litros es el punto de partida ideal, ya que ofrece mayor estabilidad química y
+                        espacio suficiente para nadar. Como se detalla en la
+                        <a [routerLink]="'/articles/aquarium-size' | localize" routerLinkActive="active" class="link" target="_blank"
+                            rel="noopener noreferrer">
+                            Guía de Dimensiones y Proporciones del Acuario
+                        </a>, el formato rectangular es el más recomendable porque facilita que el pez suba a la superficie a
+                        respirar sin esfuerzo excesivo.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>2. Control de temperatura: el villano invisible</h2>
+                <p>
+                    El Betta es un animal <strong>ectotérmico</strong>, lo que significa que no produce calor corporal; su energía
+                    vital depende por completo del entorno. Cuando se mantiene en agua fría (por debajo de 24 °C), el "motor" del
+                    pez se frena drásticamente: el sistema inmunitario falla, la digestión se vuelve peligrosamente lenta y el
+                    animal entra en un estado de letargo que abre la puerta a hongos y bacterias.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>La regla de oro:</strong> el secreto no es solo agua cálida, sino agua <strong>estable</strong>.
+                        Mantener el acuario entre 26 °C y 28 °C es esencial para la salud del Betta. Por eso un calentador con
+                        termostato es indispensable: evita las bajadas bruscas durante la noche, momento en que la mayoría de los
+                        Bettas enferma por choque térmico.
+                    </p>
+                </div>
+            </section>
+            <section>
+                <h2>3. Filtración y ciclo del nitrógeno</h2>
+                <p>
+                    Mucha gente cree que los Bettas no necesitan filtro porque tienen el laberinto, un órgano que les permite
+                    respirar aire atmosférico. Sin embargo, poder respirar aire no protege al pez contra la toxicidad química del
+                    agua en la que vive. Es clave entender que un filtro hace mucho más que oxigenar: actúa como el sistema
+                    inmunitario del acuario.
+                </p>
+
+                <p>
+                    El equipo realiza <strong>filtración mecánica</strong>, reteniendo partículas sólidas antes de que se
+                    descompongan, y <strong>filtración química</strong>, eliminando impurezas y olores. El filtro también aloja
+                    las colonias de bacterias beneficiosas que llevan a cabo el <strong>ciclo del nitrógeno</strong> (filtración
+                    biológica). Sin este proceso, el amoníaco de los desechos se acumula rápido, quemando branquias y aletas: un
+                    envenenamiento silencioso que es la principal causa de muerte prematura en la especie.
+                </p>
+
+                <p>
+                    La elección exige cuidado, eso sí: los Bettas ornamentales tienen aletas largas que dificultan el nado. Con
+                    corrientes fuertes, el pez lucha contra el flujo todo el tiempo, lo que provoca agotamiento físico y estrés
+                    severo. Lo ideal es un sistema de <strong>bajo caudal</strong>, como filtros de esponja o filtros externos de
+                    mochila regulables, que mantienen el agua limpia sin crear turbulencia.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Consejo técnico:</strong> si tu Betta pasa escondido detrás de la decoración donde el agua se mueve
+                        menos, el caudal es demasiado fuerte. El agua debe circular para evitar "zonas muertas", pero sin impedir
+                        que el pez descanse tranquilo en la superficie.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>4. Alimentación: la variedad es la clave</h2>
+                <p>
+                    No te limites a escamas o gránulos genéricos de baja calidad. El Betta es carnívoro por naturaleza y su dieta
+                    se basa en pequeños insectos y larvas. Una alimentación pobre, o basada solo en carbohidratos, conduce
+                    inevitablemente a problemas digestivos graves como el estreñimiento y la hidropesía (fallo orgánico), que
+                    suelen ser mortales.
+                </p>
+                <ul class="article-list bullets">
+                    <li>
+                        <strong>Alimento específico:</strong> prioriza piensos desarrollados específicamente para la especie, que
+                        incluyan proteína de pescado o insecto como primeros ingredientes. Evita productos con exceso de harina de
+                        maíz o soja: una mejor nutrición se nota directamente en colores más vivos y una regeneración más rápida
+                        de las aletas.
+                    </li>
+                    <li>
+                        <strong>Alimento vivo y congelado:</strong> ofrecer artemia, dafnia o larvas rojas de mosquito una o dos
+                        veces por semana es esencial para romper la monotonía y estimular el instinto de caza. Son fuentes ricas
+                        en fibra natural y aminoácidos que fortalecen el sistema inmunitario frente a enfermedades oportunistas.
+                    </li>
+                    <li>
+                        <strong>La regla de la saciedad:</strong> sobrealimentar es un error común; recuerda que el estómago de un
+                        Betta es diminuto, del tamaño aproximado de su propio ojo. Ofrece una cantidad que pueda comer por
+                        completo en dos minutos, para que no queden restos que se pudran y suban el amoníaco del acuario.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. Decoración y enriquecimiento ambiental</h2>
+                <div class="image-block">
+                    <img src="assets/images/fish/betta-fish2.webp" alt="Plantas vivas en un acuario de Betta" loading="lazy" width="1080" height="589" />
+                    <p class="image-caption">Los acuarios plantados ofrecen el soporte ideal para el comportamiento exploratorio
+                        del Betta.</p>
+                </div>
+                <p>
+                    Los Bettas son peces notablemente inteligentes con un fuerte impulso exploratorio. Mantener uno en un tanque
+                    vacío, sin estímulos visuales ni texturas, favorece el estrés crónico y el aburrimiento, que suelen derivar en
+                    automutilación de las aletas. El enriquecimiento ambiental replica la complejidad del hábitat natural,
+                    manteniendo al pez activo y psicológicamente sano.
+                </p>
+                <ul class="article-list">
+                    <li>
+                        <strong>Plantas vivas y "zonas de descanso":</strong> las especies de hoja ancha, como las del género
+                        <em>Anubias</em> o <em>Microsorum</em>, son esenciales porque funcionan como verdaderas "camas" donde el
+                        pez descansa cerca de la superficie. A diferencia de las plantas de plástico rígido, cuyos bordes pueden
+                        rasgar el tejido delicado de las aletas, las plantas vivas son suaves y seguras, y además ayudan con la
+                        oxigenación y la filtración biológica.
+                    </li>
+                    <li>
+                        <strong>Zonas de sombra y escondites:</strong> los troncos naturales y cuevas de cerámica permiten que el
+                        Betta establezca su territorio y tenga refugios para descansar de noche. Asegúrate de que no tengan
+                        agujeros estrechos ni rebabas; una prueba práctica es pasar una media de nailon por el objeto: si la tela
+                        se engancha, la decoración es peligrosa para las aletas de tu pez.
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>6. Cambios de agua: la renovación vital del ecosistema</h2>
+                <p>
+                    Muchos principiantes cometen el error de creer que el agua cristalina es agua limpia. Sin embargo, la
+                    filtración biológica transforma el amoníaco en nitrato, un compuesto que, aunque menos tóxico, sigue
+                    acumulándose y solo puede retirarse mediante <strong><a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios parciales de agua</a></strong>.
+                    Los cambios de agua no solo eliminan estos contaminantes; son la vía principal para reponer los minerales y
+                    oligoelementos esenciales que peces y plantas consumen para mantener un metabolismo sano.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Frecuencia y seguridad:</strong> el estándar recomendado es cambiar entre el 20% y el 30% del
+                        volumen total cada semana. Un buen acondicionador de agua es indispensable para neutralizar el cloro, las
+                        cloraminas y los metales pesados del agua del grifo. Recuerda: el cloro no solo daña la mucosa del Betta,
+                        sino que también acaba con las colonias bacterianas de tu filtro, destruyendo el equilibrio biológico que
+                        has construido.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>7. Comportamiento y convivencia: ¿solo o acompañado?</h2>
+                <p>
+                    El nombre de "pez luchador de Siam" no es solo un apodo; refleja la naturaleza estrictamente
+                    <strong>territorial</strong> de la especie. Los Bettas machos son solitarios y ven a cualquier otro pez con
+                    aletas largas o colores vibrantes como un rival directo por el territorio. Mantener dos machos juntos es un
+                    error fatal que termina en una pelea a muerte. No obstante, la agresividad del Betta es en gran medida visual:
+                    si un compañero de tanque no "parece" un Betta, las probabilidades de paz aumentan considerablemente.
+                </p>
+
+                <p>
+                    Si quieres un <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario comunitario</a>, la regla de oro es el <strong>espacio</strong>. En tanques
+                    pequeños (menos de 40 litros), el Betta debe estar solo. En montajes más grandes puedes añadir compañeros que
+                    queden "fuera del radar del Betta", como <strong>Corydoras</strong> (peces de fondo rápidos y pacíficos) o
+                    invertebrados como el <strong>Caracol Manzana</strong>. Estos animales usan zonas de nado distintas y no
+                    tienen los colores ni la silueta que disparan el ataque del Betta.
+                </p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Consejo de introducción:</strong> si vas a montar un acuario comunitario, añade el Betta al final.
+                        Así evitas que reclame todo el tanque como su territorio antes de que lleguen los demás habitantes,
+                        facilitando que acepte a sus nuevos vecinos.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Tener un Betta significa asumir la responsabilidad de una vida que depende por completo de ti. Al seguir
+                    estos 7 pasos, centrándote en espacio, temperatura y calidad del agua, conviertes tu acuario en un hábitat
+                    digno. Un Betta bien cuidado puede vivir de 3 a 5 años, mostrando colores y comportamientos que nunca verías
+                    en una simple bettera.
+                </p>
+                <p>
+                    Respeta la naturaleza de tu pez y te lo devolverá con toda su elegancia y vitalidad.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     O Peixe Betta (<em>Betta splendens</em>) é, para muitos, a porta de entrada no aquarismo. Sua beleza
@@ -418,6 +625,7 @@
                     Respeite a natureza do seu peixe e ele retribuirá com toda a sua elegância e vivacidade.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

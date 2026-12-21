@@ -1,6 +1,7 @@
 <section class="legal-page">
   <div class="content" [attr.lang]="language.current()">
-    @if (language.current() === 'en') {
+    @switch (language.current()) {
+      @case ('en') {
         <h1>Privacy Policy</h1>
         <p class="subtitle">Daily Habit · Simplicity, consistency and personal growth</p>
 
@@ -98,7 +99,112 @@
         <div class="actions">
           <a [routerLink]="'/app/daily-habits/terms-of-use' | localize" class="btn secondary">Terms of Use</a>
         </div>
-    } @else {
+      }
+      @case ('es') {
+        <h1>Política de Privacidad</h1>
+        <p class="subtitle">Daily Habit · Simplicidad, constancia y crecimiento personal</p>
+
+        <div class="disclaimer-card">
+          <strong>Aviso Importante:</strong>
+          Daily Habit es una aplicación de productividad personal y no sustituye el asesoramiento
+          profesional en salud, fitness o bienestar mental.
+        </div>
+
+        <div class="legal-text">
+          <p>
+            Tu privacidad es importante para nosotros. Esta Política de Privacidad explica cómo
+            <strong>Daily Habit</strong> recopila, utiliza y protege tu información al utilizar la
+            aplicación.
+          </p>
+
+          <h2>Recopilación de Datos</h2>
+          <p>
+            Daily Habit está diseñada para recopilar únicamente los datos necesarios para ofrecer sus
+            funcionalidades principales. Esto puede incluir:
+          </p>
+
+          <ul class="legal-list">
+            <li>Hábitos creados por el usuario</li>
+            <li>Registros de progreso diario (hábitos completados, metas y seguimiento)</li>
+            <li>Estadísticas y datos de uso para visualización (como mapas de calor y gráficos)</li>
+          </ul>
+
+          <p>
+            Nosotros <strong>no recopilamos datos personales sensibles</strong>, como contraseñas
+            externas, información financiera o documentos de identificación personal.
+          </p>
+
+          <h2>Cómo se Utilizan los Datos</h2>
+          <p>Los datos recopilados se utilizan exclusivamente para:</p>
+
+          <ul class="legal-list">
+            <li>Hacer seguimiento de tus hábitos y metas</li>
+            <li>Generar estadísticas e información visual (gráficos y mapas de calor)</li>
+            <li>Mejorar tu experiencia dentro de la aplicación</li>
+          </ul>
+
+          <h2>Almacenamiento de Datos</h2>
+          <p>
+            Tus datos pueden almacenarse localmente en tu dispositivo o de forma segura en servicios
+            en la nube (como Firebase o iCloud), según la versión y configuración de la aplicación.
+          </p>
+
+          <p>
+            Tomamos medidas razonables para proteger tus datos contra el acceso no autorizado, la
+            pérdida o el uso indebido.
+          </p>
+
+          <h2>Compartición de Datos</h2>
+          <p>
+            Daily Habit <strong>no vende, alquila ni comparte tus datos personales</strong> con terceros
+            con fines de marketing, salvo cuando lo exija la ley.
+          </p>
+
+          <h2>Servicios de Terceros</h2>
+          <p>
+            La aplicación puede utilizar servicios de terceros (como Google Analytics para Firebase) que
+            pueden recopilar datos de uso anónimos para ayudarnos a entender cómo se utiliza la app y
+            mejorar su estabilidad.
+          </p>
+
+          <h2>Control del Usuario</h2>
+          <p>Tienes control total sobre tus datos. Puedes:</p>
+
+          <ul class="legal-list">
+            <li>Crear, editar o eliminar tus hábitos en cualquier momento</li>
+            <li>Solicitar la eliminación de tu cuenta (si aplica) y de todos los datos asociados</li>
+          </ul>
+
+          <div class="highlight-box">
+            <p>
+              Daily Habit fue creada para ser simple y respetuosa con tu privacidad. Tus datos existen
+              para ayudarte a mejorar tus hábitos, nada más.
+            </p>
+          </div>
+
+          <h2>Contacto</h2>
+          <p>
+            Si tienes alguna duda sobre esta política, contáctanos por correo electrónico:
+            <strong>blue.fox.group.contact&#64;gmail.com</strong>.
+          </p>
+
+          <h2>Actualizaciones de esta Política</h2>
+          <p>
+            Esta Política de Privacidad puede actualizarse con el tiempo. Recomendamos revisar esta
+            página periódicamente.
+          </p>
+
+          <p class="updated">
+            Esta política es efectiva a partir del <strong>2 de febrero de 2026</strong>. En caso de
+            divergencia, prevalece la versión en portugués.
+          </p>
+        </div>
+
+        <div class="actions">
+          <a [routerLink]="'/app/daily-habits/terms-of-use' | localize" class="btn secondary">Términos de Uso</a>
+        </div>
+      }
+      @default {
         <h1>Política de Privacidade</h1>
         <p class="subtitle">Daily Habit · Simplicidade, consistência e crescimento pessoal</p>
 
@@ -201,6 +307,7 @@
         <div class="actions">
           <a [routerLink]="'/app/daily-habits/terms-of-use' | localize" class="btn secondary">Termos de Uso</a>
         </div>
+      }
     }
   </div>
 </section>

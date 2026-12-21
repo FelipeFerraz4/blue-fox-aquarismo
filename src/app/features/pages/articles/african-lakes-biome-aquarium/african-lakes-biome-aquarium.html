@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     The great lakes of Africa's Rift Valley, <strong>Malawi</strong> and <strong>Tanganyika</strong>, are almost
@@ -171,7 +172,176 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">biomes guide</a>.
                 </p>
             </section>
-        } @else {
+        }
+        @case ('es') {
+            <section class="context">
+                <p>
+                    Los grandes lagos del Valle del Rift africano, <strong>Malawi</strong> y <strong>Tanganica</strong>, son casi
+                    mares de agua dulce: enormes, profundos y muy antiguos. Sus cíclidos son famosos por sus colores intensos y su
+                    comportamiento activo. Un acuario inspirado en estos lagos es muy distinto a los demás biomas: el agua es dura y
+                    alcalina, el aspecto es rocoso y apenas hay plantas.
+                </p>
+                <p>
+                    En esta guía entenderás el entorno, cómo montar el acuario (agua, rocas, filtración y peces), por qué no encaja en
+                    un acuario comunitario común y qué errores evitar.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Cómo son los lagos africanos?</h2>
+                <p>
+                    El agua de los lagos Malawi y Tanganica es <strong>dura, alcalina y estable</strong>, rica en minerales disueltos.
+                    Las orillas son rocosas, con acumulaciones de piedras, cuevas y un fondo de arena clara. La vegetación sumergida es
+                    escasa; el alimento proviene principalmente de las algas que cubren las rocas.
+                </p>
+
+                <h2>Parámetros del bioma</h2>
+                <p>
+                    Los valores siguientes proceden del catálogo de Blue Fox. Observa el contraste con el Amazonas: aquí el pH y la
+                    dureza se sitúan en el otro extremo de la escala. La
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de biomas</a>
+                    muestra la comparación.
+                </p>
+
+                <app-biome-data slug="lagos-africanos" />
+            </section>
+
+            <section>
+                <h2>Montaje del acuario africano</h2>
+
+                <section>
+                    <h3>Agua</h3>
+                    <p>
+                        Si el agua de tu grifo ya es dura y alcalina, partes con ventaja. De lo contrario, lo habitual es usar un
+                        <strong>sustrato o material filtrante que libere minerales</strong> (arena de aragonita, coral triturado) para
+                        elevar el pH y la dureza de forma estable. Evita productos que «bajen el pH»: estos lagos necesitan lo opuesto
+                        a las aguas amazónicas.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Rocas y fondo</h3>
+                    <ul class="article-list bullets">
+                        <li><strong>Rocas:</strong> usa piedras estables, apiladas con cuidado y apoyadas directamente sobre el cristal del
+                            fondo (no sobre la arena) para evitar derrumbes. Crean las cuevas y los territorios.</li>
+                        <li><strong>Arena clara:</strong> como las orillas de los lagos; adecuada para peces excavadores.</li>
+                        <li><strong>Espacio abierto:</strong> deja zonas despejadas para nadar.</li>
+                    </ul>
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>Seguridad del cristal.</strong> Las pilas de piedras pesan mucho y pueden agrietar el cristal si se
+                            apoyan de forma irregular. Consulta la
+                            <a [routerLink]="'/articles/aquarium-glass-bowing-danger' | localize" class="link" target="_blank" rel="noopener noreferrer">guía sobre el abombamiento del cristal</a>
+                            y la <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía para elegir un acuario</a>.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>Plantas e iluminación</h3>
+                    <p>
+                        Las plantas son escasas y resistentes: Anubias y helechos de Java sujetos a las rocas toleran el agua dura, y los
+                        peces que excavan y mordisquean suelen destruir el resto. La luz puede ser moderada; demasiada luz favorece las
+                        algas sobre las piedras (que los propios peces consumen en parte).
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Filtración y cambios de agua</h3>
+                    <p>
+                        Los cíclidos africanos son activos y generan muchos desechos, por lo que la filtración debe ser generosa. Un filtro
+                        canister bien dimensionado (consulta la
+                        <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtros</a>) y
+                        <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios de agua frecuentes</a>,
+                        del 30% al 50% semanal, mantienen el agua sana. Un ciclado completo es indispensable
+                        (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">mira cómo</a>).
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Peces y convivencia</h2>
+                <p>
+                    Los cíclidos más populares son los <strong>mbunas</strong> del Malawi: pequeños, coloridos y muy territoriales.
+                    En lugar de pocos peces grandes, lo habitual es mantener un grupo numeroso de varias especies del mismo lago, de modo
+                    que la agresividad se reparta entre muchos. Eso exige un <strong>acuario grande</strong>, por lo general a partir de
+                    200 litros, y una elección cuidadosa de las especies.
+                </p>
+
+                <div class="table-container">
+                    <table class="comparison-table aligned">
+                        <thead>
+                            <tr>
+                                <th scope="col">Aspecto</th>
+                                <th scope="col">Lagos africanos</th>
+                                <th scope="col">Acuario comunitario común</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Agua</strong></td>
+                                <td>Dura y alcalina</td>
+                                <td>Blanda a neutra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Temperamento</strong></td>
+                                <td>Territorial y activo</td>
+                                <td>Pacífico</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Convivencia con otros peces</strong></td>
+                                <td>Solo con especies del mismo bioma</td>
+                                <td>Varias especies pacíficas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aspecto</strong></td>
+                                <td>Rocas y arena</td>
+                                <td>Plantas y troncos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tamaño recomendado</strong></td>
+                                <td>A partir de unos 200 L</td>
+                                <td>A partir de unos 100 L</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">Referencias generales; confirma la especie exacta y el tamaño adulto con el vendedor.</p>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>No mezclar con peces de otros biomas.</strong> Los tetras, las rasboras, el Betta y la mayoría de los
+                        peces de <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">acuario comunitario</a>
+                        no toleran el agua dura y serían perseguidos por los cíclidos.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Errores comunes</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Acuario pequeño:</strong> la agresividad territorial no tiene adónde ir.</li>
+                    <li><strong>Mezclar lagos:</strong> Malawi y Tanganica tienen agua y comportamientos distintos.</li>
+                    <li><strong>Intentar bajar el pH:</strong> es lo opuesto a lo que necesita el bioma.</li>
+                    <li><strong>Rocas mal apoyadas:</strong> un derrumbe hiere a los peces y agrieta el cristal.</li>
+                    <li><strong>Filtración escasa:</strong> muchos peces activos producen muchos desechos.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    El acuario de los lagos africanos es el contraste perfecto con el Amazonas y el Sudeste Asiático: agua dura, rocas y
+                    cíclidos activos. Es un bioma hermoso e interesante que exige más espacio, más filtración y una selección cuidadosa
+                    de los peces. Por eso, es un mejor paso tras adquirir algo de experiencia.
+                </p>
+                <p>
+                    Compáralo con los demás entornos en la
+                    <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de biomas</a>.
+                </p>
+            </section>
+        }
+        @default {
             <section class="context">
                 <p>
                     Os grandes lagos do Vale do Rift africano, <strong>Malawi</strong> e <strong>Tanganica</strong>, são quase mares
@@ -338,6 +508,7 @@
                     <a [routerLink]="'/articles/aquarium-biomes-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia dos biomas</a>.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

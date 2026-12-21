@@ -2,7 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /en/admin
+Disallow: /es/admin
 Disallow: /account
 Disallow: /en/account
+Disallow: /es/account
 
 Sitemap: https://bluefoxaquarismo.space/sitemap.xml

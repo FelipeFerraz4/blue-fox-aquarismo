@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     When someone talks about an "aquarium filter", they are almost always thinking of the equipment: the box
@@ -329,7 +330,335 @@
                     no filtration removes nitrate: for that, the <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">water change</a> is still irreplaceable.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Cuando alguien habla de un "filtro de acuario", casi siempre piensa en el equipo: la caja con motor que cuelga
+                    del vidrio o se esconde en el mueble. Pero lo que mantiene el agua sana no es la caja, sino los
+                    <strong>procesos</strong> que ocurren en su interior. Esos procesos se llaman <strong>filtración</strong>, y
+                    cada uno resuelve un problema distinto.
+                </p>
+                <p>
+                    En esta guía entenderás qué son la filtración mecánica, biológica, química y ultravioleta, cómo combinarlas
+                    en el orden correcto y por qué la más importante de todas es precisamente la que no puedes ver. Si todavía
+                    estás eligiendo el equipo, lee primero la
+                    <a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank"
+                        rel="noopener noreferrer">guía para elegir el mejor tipo de filtro</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>¿Por qué necesita filtración un acuario?</h2>
+
+                <p>
+                    En un río, la corriente arrastra los desechos de los peces y la enorme cantidad de agua diluye cualquier
+                    sustancia tóxica. Nada de eso pasa en un acuario: es un <strong>sistema cerrado</strong>, con poca agua para
+                    muchos residuos. Los restos de comida, las heces y las hojas muertas se descomponen y liberan
+                    <strong>amoníaco</strong>, y los propios peces también lo excretan por las branquias.
+                </p>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/nitrogen-cycle-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen en tamaño original"><img src="assets/images/equipment/nitrogen-cycle-diagram.webp"
+                        alt="Esquema del ciclo del nitrógeno en el acuario: los desechos se convierten en amoníaco, luego en nitrito y finalmente en nitrato"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">El ciclo del nitrógeno: el amoníaco se convierte en nitrito y luego en nitrato. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <p>
+                    Por suerte, la naturaleza nos da una solución: colonias de bacterias beneficiosas que transforman esos
+                    compuestos en sustancias cada vez menos peligrosas. Este camino se conoce como el <strong>ciclo del
+                    nitrógeno</strong>:
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Amoníaco:</strong> extremadamente tóxico; quema branquias y aletas incluso en concentraciones
+                        bajas.</li>
+                    <li><strong>Nitrito:</strong> también muy tóxico, ya que impide que la sangre del pez transporte oxígeno.</li>
+                    <li><strong>Nitrato:</strong> mucho menos tóxico, pero se <strong>acumula</strong> con el tiempo y solo sale
+                        del sistema con los <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios parciales de agua</a> o consumido por las plantas.</li>
+                </ul>
+
+                <div class="highlight-box inner">
+                    <p>
+                        <strong>Un acuario nuevo necesita ciclado.</strong> Las bacterias no vienen listas: sin productos
+                        aceleradores tardan de 1 a 2 meses en colonizar el filtro y el sustrato. Añadir peces antes provoca el
+                        llamado "síndrome del acuario nuevo", con picos de amoníaco y nitrito que matan a los peces más
+                        sensibles.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Los 4 tipos de filtración</h2>
+
+                <div class="image-block">
+                    <a href="assets/images/equipment/filtration-stages-diagram.webp" target="_blank" rel="noopener noreferrer" class="zoom-link" title="Abrir la imagen en tamaño original"><img src="assets/images/equipment/filtration-stages-diagram.webp"
+                        alt="Esquema de las etapas de filtración: mecánica, biológica, química y, como complemento, UV"
+                        loading="lazy" width="1080" height="600" /></a>
+                    <p class="image-caption">El agua atraviesa las etapas en secuencia, de la más gruesa a la más fina. <span class="zoom-hint">Toca o haz clic en la imagen para ampliarla.</span></p>
+                </div>
+
+                <section>
+                    <h3>1. Filtración mecánica: el tamiz</h3>
+                    <p>
+                        Es la etapa más fácil de entender: el filtro actúa como un colador que <strong>retiene partículas
+                        sólidas</strong> flotando en el agua, como restos de comida, heces y trozos de hojas. Además de dejar el
+                        agua cristalina, protege las demás etapas para que no se obstruyan.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Materiales:</strong> esponjas de poro grueso, esponjas de poro fino y perlón (guata acrílica).</li>
+                        <li><strong>Mantenimiento:</strong> enjuágalo cuando notes que el caudal ha bajado. De media ocurre cada
+                            2 a 4 semanas, pero el intervalo varía de un tanque a otro (ver abajo). Aprieta la esponja en un cubo
+                            con agua del propio acuario.</li>
+                        <li><strong>Atención:</strong> la suciedad retenida sigue descomponiéndose dentro del filtro y
+                            liberando amoníaco. Por eso hay que retirarla, no solo "esconderla".</li>
+                    </ul>
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>¿Cada cuánto debes enjuagarla? Depende de tu acuario.</strong> Eso de "2 a 4 semanas" es solo
+                            un promedio. Lo que manda es el caudal del filtro, y la rapidez con la que se satura la esponja
+                            depende de:
+                        </p>
+                        <ul class="article-list bullets">
+                            <li><strong>Cantidad y tamaño de los peces:</strong> más peces (y más grandes) producen más heces y
+                                restos de comida.</li>
+                            <li><strong>Volumen del acuario:</strong> en un acuario pequeño, la misma suciedad se acumula más
+                                rápido respecto al filtro.</li>
+                            <li><strong>Tipo y tamaño del filtro:</strong> un canister con mucho volumen de esponja tarda más en
+                                obstruirse que un filtro interno pequeño o un hang-on.</li>
+                            <li><strong>Cantidad y tipo de alimento:</strong> sobrealimentar y los alimentos que se deshacen en el
+                                agua ensucian más.</li>
+                            <li><strong>Plantas y decoración:</strong> las hojas que se sueltan y el polvo de un sustrato nuevo
+                                también terminan en la esponja.</li>
+                            <li><strong>Peces que remueven el fondo:</strong> cíclidos y otros peces que excavan el sustrato
+                                levantan mucha suciedad.</li>
+                        </ul>
+                        <p>
+                            <strong>Ejemplo 1:</strong> un acuario de 100 L con 8 peces pequeños y un canister grande. La esponja
+                            puede tardar de 4 a 6 semanas o más en saturarse.
+                        </p>
+                        <p>
+                            <strong>Ejemplo 2:</strong> un acuario de 40 L con un filtro interno pequeño y peces grandes, como
+                            algunos cíclidos. El caudal puede caer en 1 o 2 semanas, y hay que enjuagar más a menudo.
+                        </p>
+                        <p>
+                            Estos números son solo orientativos. En la práctica, observa: si el chorro de salida del filtro se ve
+                            claramente más débil, es momento de enjuagar.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>2. Filtración biológica: el corazón del sistema</h3>
+                    <p>
+                        Esta es la etapa que de verdad mantiene vivos a los peces, y es invisible. Aquí, las <strong>bacterias
+                        nitrificantes</strong> convierten el amoníaco en nitrito y luego en nitrato. Viven adheridas a cualquier
+                        superficie, pero el filtro las concentra en materiales porosos: cuanta más superficie disponible, más
+                        bacterias caben.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Materiales:</strong> cerámicas porosas (los famosos canutillos), roca volcánica, esponjas y
+                            el propio sustrato.</li>
+                        <li><strong>Necesitan oxígeno:</strong> las bacterias dependen del agua en movimiento. Si el filtro se
+                            detiene muchas horas, parte de ellas muere.</li>
+                        <li><strong>Nunca laves con agua del grifo:</strong> el cloro y las cloraminas arrasan la colonia. Usa
+                            siempre agua sacada del acuario.</li>
+                        <li><strong>Nunca cambies todo el material de golpe:</strong> si necesitas renovarlo, sustituye solo una
+                            parte y deja el material viejo mezclado con el nuevo para que las bacterias lo colonicen.</li>
+                    </ul>
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>El material biológico casi nunca necesita cambiarse.</strong> En la mayoría de los casos basta
+                            con un enjuague suave en agua del acuario cuando esté muy sucio.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>3. Filtración química: el pulido</h3>
+                    <p>
+                        Aquí entran sustancias que <strong>adsorben</strong> (retienen en su superficie) compuestos disueltos en
+                        el agua, algo que las esponjas y las cerámicas no pueden hacer. Es una parte clave del conjunto: da el
+                        pulido final y mantiene el agua cristalina, sin olor y sin tono amarillento.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Carbón activado:</strong> elimina olores, el tono amarillento del agua y restos de
+                            medicamentos. Se satura en unas 2 a 4 semanas; después debe desecharse.</li>
+                        <li><strong>Resinas y zeolita:</strong> se usan, por ejemplo, para capturar amoníaco en emergencias de
+                            agua dulce mientras se recupera la filtración biológica.</li>
+                        <li><strong>Cuándo evitarla:</strong> durante un tratamiento con medicamentos (el carbón retira el
+                            fármaco del agua) y, de forma continua, en acuarios plantados fertilizados, donde puede absorber
+                            nutrientes que las plantas necesitan.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>4. Filtración UV: esterilización</h3>
+                    <p>
+                        Un esterilizador UV es un tubo sellado con una <strong>lámpara ultravioleta (UV-C)</strong>. Al pasar el
+                        agua por él, los microorganismos flotantes —como las algas unicelulares que ponen el agua verde ("sopa
+                        de guisantes")— sufren daño en su material genético y dejan de reproducirse.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Qué resuelve:</strong> agua verde y organismos libres en la columna de agua.</li>
+                        <li><strong>Qué no resuelve:</strong> algas adheridas a los cristales, decoración y hojas, y nunca
+                            sustituye a la filtración mecánica ni a la biológica.</li>
+                        <li><strong>El caudal importa:</strong> cuanto más lento pasa el agua, mayor es el tiempo de contacto y
+                            más alta la eficacia.</li>
+                        <li><strong>Mantenimiento:</strong> la lámpara pierde potencia con el tiempo aunque siga encendida. Se
+                            recomienda cambiarla cada 9 a 12 meses.</li>
+                        <li><strong>Seguridad:</strong> la luz UV-C es dañina para los ojos y la piel. Usa siempre el equipo con
+                            la carcasa cerrada y nunca mires la lámpara encendida.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <section>
+                <h2>Resumen: cada tipo de filtración y qué hace</h2>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Qué resuelve</th>
+                                <th scope="col">Materiales comunes</th>
+                                <th scope="col">Mantenimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Mecánica</strong></td>
+                                <td>Partículas visibles</td>
+                                <td>Esponja, perlón</td>
+                                <td>Enjuagar en agua del acuario cuando baja el caudal (de media cada 2 a 4 semanas)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Biológica</strong></td>
+                                <td>Amoníaco y nitrito</td>
+                                <td>Cerámicas, esponja, roca volcánica</td>
+                                <td>Enjuagar suavemente solo si está muy sucio; nunca cambiarlo todo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Química</strong></td>
+                                <td>Olores, color y medicamentos</td>
+                                <td>Carbón activado, resinas</td>
+                                <td>Cambiar el carbón de media cada 2 a 4 semanas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UV</strong></td>
+                                <td>Algas en suspensión (agua verde)</td>
+                                <td>Lámpara UV-C</td>
+                                <td>Cambiar la lámpara cada 9 a 12 meses</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Cómo ordenar las etapas dentro del filtro</h2>
+                <p>
+                    La regla es sencilla: el agua debe pasar <strong>de la filtración más gruesa a la más fina</strong>. La
+                    mecánica va siempre primero, para proteger a las demás; luego la biológica, donde viven las bacterias; y la
+                    química al final.
+                </p>
+                <ul class="article-list bullets">
+                    <li><strong>Hang-on:</strong> esponja o perlón en la entrada, cerámicas en el medio y, si hace falta, un
+                        cartucho de carbón al final.</li>
+                    <li><strong>Canister:</strong> esponjas gruesas en la primera cesta, cerámicas en las cestas intermedias y
+                        perlón fino de pulido al final, para atrapar las partículas que se escaparon.</li>
+                    <li><strong>Filtro de esponja:</strong> la propia espuma cumple ambas funciones, mecánica y biológica, al
+                        mismo tiempo.</li>
+                </ul>
+                <div class="highlight-box inner">
+                    <p>
+                        Recuerda la regla de caudal de la guía de filtros: el equipo debe mover de <strong>5 a 10 veces el
+                        volumen del acuario por hora</strong>. Sin caudal suficiente, el agua no llega a los materiales con la
+                        frecuencia necesaria.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Consejos de experto: lo que nadie te cuenta en la tienda</h2>
+
+                <section>
+                    <h3>Nunca limpies todo el mismo día</h3>
+                    <p>
+                        Limpiar todo el filtro de una sola vez elimina gran parte de las bacterias de golpe y puede provocar un
+                        pico de amoníaco. Alterna las tareas: una semana enjuaga la esponja mecánica; a la siguiente, enjuaga
+                        suavemente el material biológico; cambia el carbón (si lo usas) en otro momento.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Usa agua del cambio de agua para lavar el filtro</h3>
+                    <p>
+                        Durante el cambio parcial de agua, aparta un cubo con agua del propio acuario y enjuaga allí los
+                        materiales. Así quitas la suciedad sin exponer a las bacterias al cloro del grifo.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>¿Corte de luz? Que no cunda el pánico</h3>
+                    <p>
+                        Cortes breves de pocas horas no suelen causar problemas. Si el filtro estuvo apagado mucho tiempo y los
+                        materiales huelen a huevo podrido, enjuaga la esponja mecánica en agua del acuario antes de encenderlo de
+                        nuevo y mide amoníaco y nitrito en los días siguientes.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Mide, no adivines</h3>
+                    <p>
+                        El agua cristalina engaña. Ten en casa un kit de test de amoníaco, nitrito y nitrato (los líquidos suelen
+                        ser más fiables que las tiras). En un acuario nuevo, mide dos veces por semana; en uno establecido,
+                        controla el nitrato para decidir el volumen y la frecuencia de los cambios de agua.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Las plantas son aliadas, pero no sustituyen al filtro</h3>
+                    <p>
+                        Las <a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">plantas acuáticas</a> absorben amoníaco y nitrato y ayudan a mantener el agua estable. Aun
+                        así, no sustituyen a la filtración biológica, especialmente en acuarios con muchos peces.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>¿Qué combinación deberías usar?</h2>
+                <ul class="article-list bullets">
+                    <li><strong>Acuario comunitario:</strong> las tres etapas (mecánica, biológica y química), bien
+                        dimensionadas. La <a [routerLink]="'/articles/community-aquarium-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía del acuario comunitario</a> muestra cómo armar el conjunto.</li>
+                    <li><strong>Acuario plantado:</strong> las tres etapas, eligiendo con cuidado el material químico: el carbón
+                        activado continuo puede retirar nutrientes que las plantas necesitan.</li>
+                    <li><strong>Bettas y nadadores tranquilos:</strong> las tres etapas (mecánica, biológica y química), pero
+                        con flujo suave, como un filtro de esponja o una salida difusora. La
+                        <a [routerLink]="'/articles/betta-fish-7-care-tips' | localize" class="link" target="_blank"
+                            rel="noopener noreferrer">guía de cuidados del Betta</a> lo detalla.
+                    </li>
+                    <li><strong>Muchos peces o especies grandes:</strong> refuerza la etapa mecánica (más volumen de esponja) y
+                        la biológica, y haz cambios de agua más frecuentes.</li>
+                    <li><strong>Tanque hospital o cuarentena:</strong> un filtro de esponja y, después del tratamiento, carbón
+                        activado para retirar restos de medicamento.</li>
+                    <li><strong>Agua verde que vuelve una y otra vez:</strong> el UV ayuda, pero corrige también la causa, que
+                        suele ser exceso de luz o de nutrientes.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    Filtrar un acuario no es trabajo solo del equipo: es una combinación de procesos que se complementan. La
+                    mecánica retira la suciedad visible, la biológica neutraliza lo invisible y mortal, la química pule el agua y
+                    el UV resuelve casos concretos de agua verde.
+                </p>
+                <p>
+                    Cuida a tus bacterias como cuidas a tus peces, nunca limpies todo el filtro de golpe y recuerda que ninguna
+                    filtración elimina el nitrato: para eso, el <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambio de agua</a> sigue siendo insustituible.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     Quando alguém fala em "filtro de aquário", quase sempre está pensando no equipamento, a caixa com motor
@@ -660,6 +989,7 @@
                     nenhuma filtragem remove o nitrato. Para isso, a <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">TPA</a> continua sendo insubstituível.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

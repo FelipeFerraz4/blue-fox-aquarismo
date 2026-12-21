@@ -1,15 +1,44 @@
-<nav class="lang-switch" [attr.aria-label]="'LANGUAGE.LABEL' | translate">
-  @for (l of locales; track l.code) {
-    <a
-      [routerLink]="hrefFor(l.code)"
-      [attr.hreflang]="l.code"
-      [attr.lang]="l.code"
-      [attr.title]="l.label"
-      [attr.aria-current]="language.current() === l.code ? 'true' : null"
-      (click)="remember(l.code)"
-    >
-      <!-- Nome acessível "PT, Português": contém o texto visível (WCAG 2.5.3) -->
-      {{ l.short }}<span class="sr-only">, {{ l.label }}</span>
-    </a>
-  }
-</nav>
+<div class="lang-switch">
+  <button
+    #trigger
+    type="button"
+    class="lang-trigger"
+    aria-haspopup="true"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="('LANGUAGE.LABEL' | translate) + ': ' + currentLocale().label"
+    [attr.title]="currentLocale().label"
+    (click)="toggle()"
+  >
+    <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+    <span class="lang-code">{{ currentLocale().short }}</span>
+    <svg class="chevron-icon" [class.rotated]="open()" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+
+  <nav
+    class="lang-panel"
+    [class.open]="open()"
+    [attr.aria-label]="'LANGUAGE.LABEL' | translate"
+  >
+    <ul class="lang-list">
+      @for (l of locales; track l.code) {
+        <li>
+          <a
+            [routerLink]="hrefFor(l.code)"
+            [attr.hreflang]="l.code"
+            [attr.lang]="l.code"
+            [attr.aria-current]="language.current() === l.code ? 'true' : null"
+            (click)="select(l.code)"
+          >
+            <span class="item-short">{{ l.short }}</span>
+            <span class="item-label">{{ l.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>

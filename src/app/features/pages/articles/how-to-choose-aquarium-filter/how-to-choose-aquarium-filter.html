@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+        @case ('en') {
             <section class="context">
                 <p>
                     If the aquarium is a closed ecosystem, the filter is its heart. However, walking into an aquarium shop and
@@ -377,7 +378,380 @@
                     mechanical, biological, chemical and UV filtration.
                 </p>
             </section>
-        } @else {
+        } @case ('es') {
+            <section class="context">
+                <p>
+                    Si el acuario es un ecosistema cerrado, el filtro es su corazón. Sin embargo, entrar en una tienda de
+                    acuariofilia y encontrarse con decenas de modelos puede resultar paralizante para quien empieza. Elegir el
+                    filtro equivocado no es solo desperdiciar dinero; es poner en riesgo la salud de tus peces.
+                </p>
+                <p>
+                    En este artículo desmitificaremos los principales tipos de filtro, entenderemos por qué la "carcasa" importa
+                    menos que lo que va dentro y aprenderemos la regla de oro para no volver a fallar con el caudal de tu sistema.
+                </p>
+            </section>
+
+            <section>
+                <h2>Tipos de filtro: ¿cuál se adapta a tu proyecto?</h2>
+
+                <section>
+                    <h3>1. Hang-on (Filtro de cascada)</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/hang-on-filter3.webp"
+                            alt="Representación visual de un filtro de cascada hang-on" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro de cascada hang-on.</p>
+                    </div>
+
+                    <p>
+                        Como su nombre indica, estos filtros <strong>cuelgan</strong> directamente del vidrio del acuario (por lo
+                        general en la parte trasera o lateral), dejando el cuerpo del equipo por fuera del tanque.
+                    </p>
+                    <p>
+                        Funciona succionando el agua por un tubo, haciéndola pasar por los componentes internos y devolviéndola al
+                        tanque en forma de pequeña cascada, creando el famoso efecto de caída que ayuda a oxigenar el agua.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> instalación instantánea, mantenimiento muy sencillo y no ocupa un espacio
+                            valioso dentro del tanque para peces y plantas.</li>
+                        <li><strong>Desventaja:</strong> espacio limitado para material biológico (cerámicas) en comparación con
+                            modelos externos más grandes, y no puede usarse en acuarios con tapa totalmente cerrada.</li>
+                        <li><strong>Ideal para:</strong> acuarios pequeños y medianos (hasta 100 litros), tanques bien
+                            dimensionados para Betta y montajes que buscan una estética más limpia.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>2. Canister</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/canister-filter2.webp"
+                            alt="Representación visual de un filtro canister" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro canister.</p>
+                    </div>
+
+                    <p>
+                        Considerado por muchos el "estándar de oro" de la acuariofilia, el canister es un sistema de filtración
+                        cerrado y presurizado. A diferencia de los filtros colgados, suele colocarse debajo del acuario, dentro
+                        del mueble, y se conecta al tanque mediante mangueras.
+                    </p>
+                    <p>
+                        Al ser un <strong>sistema sellado</strong>, la bomba impulsa el agua a través de varias cestas de
+                        materiales filtrantes con gran presión, logrando una filtración sumamente eficiente y silenciosa.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> un volumen enorme para material biológico y una estética impecable, ya que
+                            dentro del acuario solo se ven dos tubos discretos (entrada y salida).</li>
+                        <li><strong>Desventaja:</strong> el costo inicial más alto, y un mantenimiento más laborioso: hay que
+                            desconectar y abrir el filtro para limpiar esponjas y materiales.</li>
+                        <li><strong>Ideal para:</strong> acuarios grandes (más de 100 litros), paisajismo acuático profesional,
+                            acuarios densamente plantados y peces que exigen alta calidad de agua, como Discos y Peces Dorados.
+                        </li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Hang-on Canister (El híbrido moderno)</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/hang-on-canister-filter1.webp"
+                            alt="Representación visual de un filtro hang-on canister" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro hang-on canister.</p>
+                    </div>
+
+                    <p>
+                        Una evolución que se ha vuelto muy popular entre quienes tienen acuarios medianos. Como dice su nombre, es
+                        un "híbrido": se instala como un <strong>hang-on</strong> (colgado del vidrio), pero tiene el cuerpo y el
+                        funcionamiento interno de un <strong>canister</strong> (vertical y presurizado).
+                    </p>
+                    <p>
+                        A diferencia del modelo de cascada común, que es poco profundo, el hang-on canister cuenta con un "cubo"
+                        vertical externo que permite que el agua atraviese varias capas de material filtrante de abajo hacia
+                        arriba, aprovechando cada centímetro.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> mucho mayor volumen de materiales que un hang-on convencional, con cestas o
+                            compartimentos modulares que organizan con claridad la filtración mecánica, química y biológica.</li>
+                        <li><strong>Desventaja:</strong> al pesar más cuando está lleno de agua y cerámicas, exige vidrios de buen
+                            grosor y refuerzos; además, el mantenimiento es algo más lento que en un filtro de cascada simple.
+                        </li>
+                        <li><strong>Ideal para:</strong> quien busca el rendimiento de un canister en acuarios de 60 a 120 litros
+                            pero no tiene espacio ni un mueble adecuado para colocar el equipo en el suelo.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>4. Sump</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/sump-filter1.webp" alt="Representación visual de un filtro sump"
+                            loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro sump.</p>
+                    </div>
+
+                    <p>
+                        Un sump no es solo un filtro, sino un tanque auxiliar conectado al acuario principal mediante tuberías.
+                        Por lo general <strong>oculto dentro del mueble</strong>, funciona con un ciclo de gravedad y retorno: el
+                        agua baja del acuario principal por un rebosadero, pasa por varias cámaras en el sump y regresa arriba
+                        impulsada por una bomba de subida.
+                    </p>
+                    <p>
+                        Al ser un depósito abierto y amplio, permite personalizar cada etapa de la filtración con volúmenes
+                        enormes de cerámicas, y es el lugar perfecto para hacer mantenimiento sin estresar a los peces del tanque
+                        principal.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> aumenta drásticamente el volumen total de agua (aportando mayor estabilidad
+                            química) y permite "esconder" calentadores, sensores y skimmers, dejando el acuario principal
+                            totalmente limpio a la vista.</li>
+                        <li><strong>Desventaja:</strong> instalación compleja que requiere perforar el vidrio o usar cajas de
+                            <em>overflow</em>, riesgo de desbordamiento si el diseño falla y puede ser más ruidoso por la caída de
+                            agua.
+                        </li>
+                        <li><strong>Ideal para:</strong> acuarios marinos, acuarios de agua dulce de gran tamaño (más de 250 L) o
+                            proyectos de alta tecnología que necesitan mucho equipo adicional.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>5. Hang-on Sump (Organización modular)</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/hang-on-sump-filter1.webp"
+                            alt="Representación visual de un filtro hang-on sump" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro hang-on sump.</p>
+                    </div>
+
+                    <p>
+                        El hang-on sump es la solución ideal para quienes quieren la organización de un sump sin la complejidad de
+                        perforar el vidrio. Imagina una "mochila" de acrílico o vidrio dividida en secciones: <strong>el agua pasa
+                        por cada compartimento de forma individual</strong>, logrando una separación mucho más eficiente entre
+                        filtración mecánica, química y biológica.
+                    </p>
+                    <p>
+                        Los modelos más populares se centran en maximizar el espacio para cerámicas y carbón activado de manera
+                        ultraorganizada, y las versiones más grandes permiten incluso "esconder" el calentador o crear un pequeño
+                        refugio para plantas, sacando toda la técnica fuera del acuario principal.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> mejor compartimentación que un filtro simple, facilitando la limpieza de cada
+                            etapa sin mezclar los materiales.</li>
+                        <li><strong>Desventaja:</strong> al ser un sistema abierto, la evaporación se nota más, y conviene vigilar
+                            el peso sobre el vidrio trasero, sobre todo en los modelos grandes.</li>
+                        <li><strong>Ideal para:</strong> acuaristas amantes del orden que quieren un sistema de filtración limpio,
+                            modular y con gran capacidad para cerámicas.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>6. Filtro interno</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/internal-aquarium-filter1.webp"
+                            alt="Representación visual de un filtro interno" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro interno.</p>
+                    </div>
+
+                    <p>
+                        Como indica su nombre, este filtro va totalmente sumergido dentro del acuario. Suele fijarse con ventosas,
+                        aspira el agua por la base y la expulsa por arriba. Aunque es muy habitual en kits de iniciación, conviene
+                        usarlo con cautela.
+                    </p>
+                    <p>
+                        El punto clave a tener en cuenta es que, a diferencia de los filtros externos, toda la suciedad que
+                        atrapa permanece <strong>dentro del volumen de agua del acuario</strong> hasta que sacas la unidad para
+                        limpiarla. Además, el espacio para material biológico suele sacrificarse en favor de una bomba más
+                        potente.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> bajo costo de compra, instalación sumamente sencilla y excelente capacidad
+                            para generar movimiento de agua y oxigenación.</li>
+                        <li><strong>Desventaja:</strong> ocupa un espacio valioso en el montaje, resulta poco estético y tiene una
+                            cámara de materiales muy reducida, por lo que exige limpiezas más frecuentes.</li>
+                        <li><strong>Ideal para:</strong> acuarios hospital o de cuarentena, tanques auxiliares y como filtración
+                            de apoyo para mejorar la circulación en acuarios grandes.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Extra: Filtro de esponja</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/sponge-filter1.webp"
+                            alt="Representación visual de un filtro de esponja" loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un filtro de esponja.</p>
+                    </div>
+
+                    <p>
+                        A diferencia de los demás modelos de esta lista, el filtro de esponja no tiene motor propio. Es un
+                        accesorio que debe conectarse a un <strong>compresor de aire externo</strong>. El aire sube por el tubo
+                        central, generando succión que obliga al agua a atravesar los poros de la esponja.
+                    </p>
+                    <p>
+                        Aunque parezca sencillo, la esponja trabaja en dos frentes: realiza <strong>filtración mecánica</strong>
+                        al retener partículas finas y una <strong>filtración biológica excepcional</strong>, ya que la estructura
+                        porosa de la espuma es el hogar perfecto para colonias de bacterias beneficiosas.
+                    </p>
+                    <ul class="article-list bullets">
+                        <li><strong>Ventaja:</strong> flujo de agua muy suave y seguridad total; es el único que garantiza que
+                            alevines o camarones no sean succionados por el sistema.</li>
+                        <li><strong>Desventaja:</strong> filtración mecánica limitada (no puede con suciedad pesada) y mayor
+                            impacto visual, ya que el equipo y las burbujas ocupan espacio dentro del tanque.</li>
+                        <li><strong>Ideal para:</strong> tanques de cría, alevines, gambarios y montajes de cuarentena.</li>
+                    </ul>
+                </section>
+
+            </section>
+
+            <section>
+                <h2>Consejos de experto: lo que nadie te cuenta en la tienda</h2>
+
+                <section>
+                    <h3>La regla del 5x al 10x (Cálculo de caudal)</h3>
+                    <p>
+                        Mucha gente compra un filtro mirando solo el "tamaño de acuario" en la caja. Olvídate de eso. Lo que
+                        importa es el <strong>caudal real en litros por hora (L/h)</strong>.
+                    </p>
+                    <div class="highlight-box inner">
+                        <p>
+                            Para un acuario sano, tu filtro debe mover al menos <strong>5 veces el volumen total del acuario por
+                            hora</strong>. Ejemplo: si tienes 100 litros, necesitas un filtro de 500 L/h. Para acuarios muy
+                            poblados o con peces grandes, apunta a 10 veces (1.000 L/h).
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3>El mito del "filtro que limpia el agua"</h3>
+                    <p>
+                        ¡Cuidado con el marketing! Un filtro no es un portal mágico que hace desaparecer la suciedad. Solo la
+                        aparta de la vista (filtración mecánica) y procesa compuestos invisibles (filtración biológica y química).
+                    </p>
+                    <p>
+                        <strong>Ningún filtro sustituye los <a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios parciales de agua</a>.</strong> El nitrato, producto
+                        final del ciclo, sigue acumulándose en el agua y solo sale con los cambios de agua.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Los componentes internos: el corazón del sistema</h3>
+                    <p>
+                        Una de las mayores claves que separa a un principiante de un acuarista con experiencia es entender que
+                        <strong>el filtro es solo la carcasa; lo que limpia el agua son los componentes de su interior.</strong>
+                        Piensa en el filtro como el motor de un coche: aporta la fuerza (caudal), pero lo que garantiza un viaje
+                        seguro (calidad del agua) son las cerámicas, el carbón activado y el perlón, cada uno en su función.
+                    </p>
+
+                    <div class="highlight-box inner">
+                        <p>
+                            <strong>Materiales vs Equipo:</strong> es mucho mejor tener un filtro sencillo (como un hang-on) lleno de
+                            cerámicas de alta porosidad que un canister carísimo relleno solo con esponjas corrientes.
+                        </p>
+                    </div>
+
+                    <p>
+                        No escatimes en los <strong>componentes internos</strong>. La filtración mecánica (perlón) retira la
+                        suciedad visible y la filtración química (carbón activado) elimina olores y ciertas sustancias no
+                        deseadas, pero es en el material biológico donde viven las bacterias que evitan que tus peces mueran
+                        intoxicados por amoníaco. Invierte en lo que va dentro del filtro tanto (o más) que en el filtro mismo.
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Bomba de aire vs Filtro</h3>
+
+                    <div class="image-block">
+                        <img src="assets/images/equipment/aquarium-air-pump1.webp" alt="Representación visual de un compresor de aire"
+                            loading="lazy" width="1080" height="602" />
+                        <p class="image-caption">Representación visual de un compresor de aire.</p>
+                    </div>
+
+                    <p>
+                        Una duda habitual: "¿Necesito un compresor de aire?". La mayoría de las veces, si tu filtro mueve la
+                        superficie del agua, el intercambio gaseoso ya se está produciendo. El compresor de aire no es un filtro;
+                        solo ayuda con la oxigenación. Úsalo si notas peces boqueando en la superficie o si tu filtro es interno y
+                        no agita la superficie.
+                    </p>
+                </section>
+            </section>
+
+            <section>
+                <h2>Resumen comparativo: ¿cuál te conviene más?</h2>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Punto fuerte</th>
+                                <th scope="col">Punto débil</th>
+                                <th scope="col">Escenario ideal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hang-on</strong></td>
+                                <td>Practicidad y estética</td>
+                                <td>Espacio limitado para materiales</td>
+                                <td>Acuarios de hasta 100 L / Principiantes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hang-on Canister</strong></td>
+                                <td>Equilibrio entre costo, practicidad y espacio para materiales</td>
+                                <td>Peso sobre el vidrio trasero</td>
+                                <td>Acuarios de 60 L a 120 L</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Canister</strong></td>
+                                <td>Alto rendimiento y silencio</td>
+                                <td>Precio y mantenimiento complejo</td>
+                                <td>Acuarios plantados y medianos/grandes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sump</strong></td>
+                                <td>Gran volumen y estabilidad</td>
+                                <td>Instalación compleja</td>
+                                <td>Proyectos grandes y marinos (más de 250 L)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hang-on Sump</strong></td>
+                                <td>Organización modular de materiales</td>
+                                <td>Alta tasa de evaporación</td>
+                                <td>Orden y ocultación de equipo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Interno</strong></td>
+                                <td>Bajo costo y oxigenación</td>
+                                <td>Ocupa espacio, poca estética, la suciedad queda en el agua</td>
+                                <td>Tanque hospital o auxiliar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Filtro de esponja</strong></td>
+                                <td>Seguridad total para alevines</td>
+                                <td>Filtración mecánica limitada</td>
+                                <td>Cría y camarones</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <p>
+                    No existe "el mejor filtro", sino el filtro adecuado para tu etapa y para los habitantes de tu acuario. Una
+                    vez que entiendes que la calidad del agua depende más de lo que pones dentro del filtro que de su marca, ya
+                    vas un paso por delante de la mayoría de los aficionados.
+                </p>
+                <p>
+                    Invierte en buenos materiales filtrantes, respeta la regla de caudal y, sobre todo, ¡no dejes de hacer tus
+                    cambios de agua semanales!
+                </p>
+                <p>
+                    ¿Quieres entender cada etapa a fondo? Consulta la <a [routerLink]="'/articles/aquarium-filtration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de filtración</a>, que cubre la
+                    filtración mecánica, biológica, química y UV.
+                </p>
+            </section>
+        } @default {
             <section class="context">
                 <p>
                     Se o aquário é um ecossistema fechado, o filtro é o seu coração. No entanto, entrar em uma loja de
@@ -764,6 +1138,7 @@
                     tipos mecânico, biológico, químico e UV.
                 </p>
             </section>
+        }
         }
     </article>
 </section>

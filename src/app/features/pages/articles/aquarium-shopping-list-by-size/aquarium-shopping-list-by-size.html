@@ -5,7 +5,8 @@
 
 <section class="article-section bf-article">
     <article class="content" [attr.lang]="language.current()">
-        @if (language.current() === 'en') {
+        @switch (language.current()) {
+            @case ('en') {
         <section class="context">
             <p>
         Whoever sets up a first aquarium usually forgets half the things, or buys too much equipment for the size. A list by size solves both.
@@ -97,7 +98,99 @@
         To go further, start with the <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guide to choosing an aquarium</a> and then run the <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cycle</a> before stocking.
     </p>
         </section>
-        } @else {
+            } @case ('es') {
+        <section class="context">
+            <p>
+        Quien monta su primer acuario suele olvidar la mitad de las cosas, o comprar demasiado equipamiento para el tamaño. Una lista por tamaño resuelve ambas cosas.
+    </p>
+            <p>
+        En esta guía verás el kit completo, con la regla de dimensionamiento para cada equipo y ejemplos para acuarios de 40, 100 y 200 litros.
+    </p>
+        </section>
+
+        <section>
+            <h2>Las reglas en resumen</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Equipamiento</th><th scope="col">Regla de referencia</th><th scope="col">Guía</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Filtro</td><td>5 a 10 veces el volumen por hora</td><td><a [routerLink]="'/articles/how-to-choose-aquarium-filter' | localize" class="link" target="_blank" rel="noopener noreferrer">Filtros</a></td></tr>
+                        <tr><td>Calentador</td><td>0,5 a 1 W por litro</td><td><a [routerLink]="'/articles/aquarium-heater-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Calentador</a></td></tr>
+                        <tr><td>Iluminación (LED, low tech)</td><td>0,25 a 0,5 W por litro; 6 a 8 horas al día</td><td><a [routerLink]="'/articles/aquarium-lighting-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Iluminación</a></td></tr>
+                        <tr><td>Circulación total</td><td>5 a 10 veces el volumen por hora (filtro + bombas)</td><td><a [routerLink]="'/articles/aquarium-pumps-aeration-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Bombas y aireación</a></td></tr>
+                        <tr><td>Sustrato</td><td>Una capa de 3 a 5 cm</td><td><a [routerLink]="'/articles/aquarium-substrate-hardscape-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Sustrato</a></td></tr>
+                        <tr><td>Peso del acuario montado</td><td>1,3 a 1,5 kg por litro</td><td><a [routerLink]="'/articles/aquarium-stand-location-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">Mueble y ubicación</a></td></tr>
+                    </tbody>
+        </table>
+    </div>
+        </section>
+
+        <section>
+            <h2>Ejemplos por tamaño</h2>
+            <div class="table-container">
+        <table class="comparison-table">
+            <thead>
+                <tr><th scope="col">Elemento</th><th scope="col">40 L</th><th scope="col">100 L</th><th scope="col">200 L</th></tr>
+            </thead>
+            <tbody>
+                        <tr><td>Filtro (caudal)</td><td>200 a 400 L/h</td><td>500 a 1.000 L/h</td><td>1.000 a 2.000 L/h</td></tr>
+                        <tr><td>Calentador</td><td>20 a 40 W</td><td>50 a 100 W</td><td>100 a 200 W (o dos de 50 a 100 W)</td></tr>
+                        <tr><td>Luz LED (referencia)</td><td>10 a 20 W</td><td>25 a 50 W</td><td>50 a 100 W</td></tr>
+                        <tr><td>Peso del acuario montado</td><td>52 a 60 kg</td><td>130 a 150 kg</td><td>260 a 300 kg</td></tr>
+                    </tbody>
+        </table>
+    </div>
+            <p>
+        Valores aproximados: la potencia real depende del modelo, la altura del acuario y las plantas.
+    </p>
+        </section>
+
+        <section>
+            <h2>El kit completo</h2>
+            <ul class="article-list bullets">
+                <li><strong>Acuario</strong> con tapa o cubierta (<a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cómo elegir</a> y <a [routerLink]="'/articles/aquarium-size' | localize" class="link" target="_blank" rel="noopener noreferrer">tamaños</a>).</li>
+                <li><strong>Mueble</strong> apto para el peso y un lugar sin sol directo (<a [routerLink]="'/articles/aquarium-stand-location-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía</a>).</li>
+                <li><strong>Filtro</strong> dentro del rango de caudal.</li>
+                <li><strong>Calentador con termostato</strong> y un <strong>termómetro</strong> aparte.</li>
+                <li><strong>Iluminación LED</strong> con temporizador.</li>
+                <li><strong>Sustrato</strong> y <strong>hardscape</strong> (troncos y rocas seguras).</li>
+                <li><strong>Plantas</strong> (<a [routerLink]="'/articles/aquatic-plants-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de plantas</a>).</li>
+                <li><strong>Anticloro</strong> y <strong>tests</strong> de amoníaco, nitrito y nitrato (<a [routerLink]="'/articles/water-test-kits-conditioners-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía</a>).</li>
+                <li><strong>Sifón, un cubo exclusivo y una red</strong> para el mantenimiento (<a [routerLink]="'/articles/aquarium-tpa-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">cambios de agua</a>).</li>
+                <li><strong>Alimento</strong> adecuado para la especie elegida.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Antes de añadir el primer pez</h2>
+            <p>
+        Monta todo, pon en marcha el filtro y <strong>cicla el acuario</strong> antes de poblarlo (<a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía de ciclado</a>). Elige los peces según el agua y el espacio que tienes, en el <a [routerLink]="'/fish' | localize" class="link">catálogo</a>.
+    </p>
+        </section>
+
+        <section>
+            <h2>Checklist</h2>
+
+            <ul class="checklist">
+                <li>Calculé filtro, calentador y luz con las reglas anteriores.</li>
+                <li>Comprobé el peso del acuario y el mueble.</li>
+                <li>Tengo anticloro, tests, sifón y un cubo exclusivo.</li>
+                <li>Planifiqué el ciclado antes de los peces.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Conclusión</h2>
+            <p>
+        Con las reglas de dimensionamiento, el kit adecuado se adapta a cualquier tamaño de acuario. El secreto es comprar dentro del rango, sin que falte ni sobre nada.
+    </p>
+            <p>
+        Para profundizar, empieza por la <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guía para elegir un acuario</a> y luego completa el <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclo</a> antes de poblar.
+    </p>
+        </section>
+            } @default {
         <section class="context">
             <p>
         Quem monta o primeiro aquário costuma esquecer metade das coisas, ou comprar equipamento demais para o tamanho. Uma lista por tamanho resolve as duas coisas.
@@ -189,6 +282,7 @@
         Para ir além, comece pelo <a [routerLink]="'/articles/aquarium-selection-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">guia para escolher o aquário</a> e depois monte o <a [routerLink]="'/articles/aquarium-cycling-guide' | localize" class="link" target="_blank" rel="noopener noreferrer">ciclo</a> antes de povoar.
     </p>
         </section>
+            }
         }
     </article>
 </section>
