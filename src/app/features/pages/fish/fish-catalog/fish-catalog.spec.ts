@@ -20,6 +20,7 @@ const neon = {
   phMax: 7,
   temperament: 'PEACEFUL',
   difficulty: 'BEGINNER',
+  imageUrl: 'assets/images/fish/paracheirodon-innesi.webp',
   family: { id: 'f1', slug: 'characidae', scientificName: 'Characidae', name: 'Caracídeos' },
 } as unknown as Species;
 
@@ -58,6 +59,41 @@ describe('FishCatalog', () => {
     expect(spectator.query('.card h2 a')?.getAttribute('href')).toBe('/fish/paracheirodon-innesi');
     expect(spectator.query('.card .facts')).toHaveText('20–26 °C');
     expect(spectator.query('.count')).toHaveText('1 peixe(s)');
+  });
+
+  it('shows the photo in the card and makes the whole card a single link', () => {
+    listSpecies.mockReturnValue(of([neon, { ...neon, id: 's2', slug: 'sem-foto', imageUrl: null }]));
+    spectator = createComponent();
+    spectator.detectChanges();
+    jest.advanceTimersByTime(300);
+    spectator.detectChanges();
+
+    const [first, second] = spectator.queryAll('.card');
+    const img = first.querySelector('.media img');
+    expect(img?.getAttribute('src')).toBe('assets/images/fish/paracheirodon-innesi.webp');
+    expect(img?.getAttribute('srcset')).toContain('720w');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(first.querySelectorAll('a')).toHaveLength(1);
+    expect(first.querySelector('a')).toHaveClass('card-link');
+    expect(second.querySelector('.media img')).toBeNull();
+  });
+
+  it('keeps search, family, biome and difficulty in view and the rest under "More filters"', () => {
+    listSpecies.mockReturnValue(of([]));
+    spectator = createComponent();
+    spectator.detectChanges();
+    jest.advanceTimersByTime(300);
+    spectator.detectChanges();
+
+    expect(spectator.queryAll('.main-filters select').map((e) => e.id)).toEqual(['f-family', 'f-biome', 'f-difficulty']);
+    expect(spectator.queryAll('details.more .extra-filters :is(input, select)').map((e) => e.id)).toEqual(['f-temperament', 'f-layer', 'f-volume', 'f-temperature', 'f-ph']);
+    expect(spectator.query('details.more')?.hasAttribute('open')).toBe(false);
+    expect(spectator.query('.more-count')).toBeNull();
+
+    spectator.component.form.patchValue({ ph: '7', layer: 'BOTTOM', family: 'characidae' });
+    spectator.detectChanges();
+    expect(spectator.component.activeExtraFilters).toBe(2);
+    expect(spectator.query('.more-count')).toHaveText('2 ativo(s)');
   });
 
   it('turns the filter fields into API filters, ignoring empty and invalid numbers', () => {

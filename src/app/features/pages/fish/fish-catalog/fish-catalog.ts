@@ -6,6 +6,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, debounceTime, of, startWith, switchMap, tap } from 'rxjs';
 
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
+import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { Biome, Family, Species, SpeciesFilters } from '../../../../shared/model/types/aquarismo';
@@ -14,10 +15,14 @@ import { Biome, Family, Species, SpeciesFilters } from '../../../../shared/model
  * Catálogo de peixes: lista as espécies publicadas e filtra pelos campos estruturados do catálogo
  * (a mesma API que a ferramenta "Monte seu aquário" vai usar). Os filtros viram a query da API;
  * `?family=` e `?biome=` na URL já chegam preenchidos (links das fichas e dos artigos).
+ * Busca, família, bioma e dificuldade ficam à vista; os demais filtros, no acordeão "Mais filtros".
  */
+/** Campos que ficam no acordeão "Mais filtros". */
+const EXTRA_FILTERS = ['temperament', 'layer', 'volume', 'temperature', 'ph'] as const;
+
 @Component({
   selector: 'app-fish-catalog',
-  imports: [ReactiveFormsModule, RouterLink, LocalizePipe, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, LocalizePipe, ImageSrcsetPipe, TranslatePipe],
   templateUrl: './fish-catalog.html',
   styleUrl: './fish-catalog.scss',
 })
@@ -84,6 +89,12 @@ export class FishCatalog implements OnInit {
 
   get hasFilters(): boolean {
     return Object.values(this.form.getRawValue()).some((v) => v !== '');
+  }
+
+  /** Filtros preenchidos dentro do acordeão "Mais filtros" (o resumo mostra quantos, mesmo fechado). */
+  get activeExtraFilters(): number {
+    const v = this.form.getRawValue();
+    return EXTRA_FILTERS.filter((k) => v[k] !== '').length;
   }
 
   clear(): void {

@@ -4,81 +4,95 @@
     <p class="lead">{{ 'FISH.LEAD' | translate }}</p>
 
     <form class="filters" [formGroup]="form" role="search" [attr.aria-label]="'FISH.FILTERS' | translate" (submit)="$event.preventDefault()">
-      <div class="field wide">
+      <div class="field search">
         <label for="f-q">{{ 'FISH.SEARCH' | translate }}</label>
         <input id="f-q" type="search" formControlName="q" autocomplete="off" [placeholder]="'FISH.SEARCH_PLACEHOLDER' | translate" />
       </div>
 
-      <div class="field">
-        <label for="f-family">{{ 'FISH.FAMILY' | translate }}</label>
-        <select id="f-family" formControlName="family">
-          <option value="">{{ 'FISH.ANY' | translate }}</option>
-          @for (f of families(); track f.id) {
-            <option [value]="f.slug">{{ f.name }}</option>
+      <div class="main-filters">
+        <div class="field">
+          <label for="f-family">{{ 'FISH.FAMILY' | translate }}</label>
+          <select id="f-family" formControlName="family">
+            <option value="">{{ 'FISH.ANY' | translate }}</option>
+            @for (f of families(); track f.id) {
+              <option [value]="f.slug">{{ f.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-biome">{{ 'FISH.BIOME' | translate }}</label>
+          <select id="f-biome" formControlName="biome">
+            <option value="">{{ 'FISH.ANY' | translate }}</option>
+            @for (b of biomes(); track b.id) {
+              <option [value]="b.slug">{{ b.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-difficulty">{{ 'FISH.DIFFICULTY' | translate }}</label>
+          <select id="f-difficulty" formControlName="difficulty">
+            <option value="">{{ 'FISH.ANY' | translate }}</option>
+            @for (d of ['BEGINNER', 'INTERMEDIATE', 'ADVANCED']; track d) {
+              <option [value]="d">{{ 'FISH.DIFFICULTY_VALUE.' + d | translate }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <details class="more">
+        <summary>
+          <span class="more-label">{{ 'FISH.MORE_FILTERS' | translate }}</span>
+          @if (activeExtraFilters > 0) {
+            <span class="more-count">{{ 'FISH.ACTIVE_FILTERS' | translate: { count: activeExtraFilters } }}</span>
           }
-        </select>
-      </div>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+        </summary>
 
-      <div class="field">
-        <label for="f-biome">{{ 'FISH.BIOME' | translate }}</label>
-        <select id="f-biome" formControlName="biome">
-          <option value="">{{ 'FISH.ANY' | translate }}</option>
-          @for (b of biomes(); track b.id) {
-            <option [value]="b.slug">{{ b.name }}</option>
-          }
-        </select>
-      </div>
+        <div class="extra-filters">
+          <div class="field">
+            <label for="f-temperament">{{ 'FISH.TEMPERAMENT' | translate }}</label>
+            <select id="f-temperament" formControlName="temperament">
+              <option value="">{{ 'FISH.ANY' | translate }}</option>
+              @for (t of ['PEACEFUL', 'SEMI_AGGRESSIVE', 'AGGRESSIVE']; track t) {
+                <option [value]="t">{{ 'FISH.TEMPERAMENT_VALUE.' + t | translate }}</option>
+              }
+            </select>
+          </div>
 
-      <div class="field">
-        <label for="f-temperament">{{ 'FISH.TEMPERAMENT' | translate }}</label>
-        <select id="f-temperament" formControlName="temperament">
-          <option value="">{{ 'FISH.ANY' | translate }}</option>
-          @for (t of ['PEACEFUL', 'SEMI_AGGRESSIVE', 'AGGRESSIVE']; track t) {
-            <option [value]="t">{{ 'FISH.TEMPERAMENT_VALUE.' + t | translate }}</option>
-          }
-        </select>
-      </div>
+          <div class="field">
+            <label for="f-layer">{{ 'FISH.LAYER' | translate }}</label>
+            <select id="f-layer" formControlName="layer">
+              <option value="">{{ 'FISH.ANY' | translate }}</option>
+              @for (l of ['SURFACE', 'MIDDLE', 'BOTTOM']; track l) {
+                <option [value]="l">{{ 'FISH.LAYER_VALUE.' + l | translate }}</option>
+              }
+            </select>
+          </div>
 
-      <div class="field">
-        <label for="f-difficulty">{{ 'FISH.DIFFICULTY' | translate }}</label>
-        <select id="f-difficulty" formControlName="difficulty">
-          <option value="">{{ 'FISH.ANY' | translate }}</option>
-          @for (d of ['BEGINNER', 'INTERMEDIATE', 'ADVANCED']; track d) {
-            <option [value]="d">{{ 'FISH.DIFFICULTY_VALUE.' + d | translate }}</option>
-          }
-        </select>
-      </div>
+          <div class="field">
+            <label for="f-volume">{{ 'FISH.VOLUME' | translate }}</label>
+            <input id="f-volume" type="number" inputmode="numeric" min="1" formControlName="volume" aria-describedby="f-volume-hint" />
+            <span class="hint" id="f-volume-hint">{{ 'FISH.VOLUME_HINT' | translate }}</span>
+          </div>
 
-      <div class="field">
-        <label for="f-layer">{{ 'FISH.LAYER' | translate }}</label>
-        <select id="f-layer" formControlName="layer">
-          <option value="">{{ 'FISH.ANY' | translate }}</option>
-          @for (l of ['SURFACE', 'MIDDLE', 'BOTTOM']; track l) {
-            <option [value]="l">{{ 'FISH.LAYER_VALUE.' + l | translate }}</option>
-          }
-        </select>
-      </div>
+          <div class="field">
+            <label for="f-temperature">{{ 'FISH.TEMPERATURE' | translate }}</label>
+            <input id="f-temperature" type="number" inputmode="decimal" step="0.5" formControlName="temperature" aria-describedby="f-temp-hint" />
+            <span class="hint" id="f-temp-hint">{{ 'FISH.TEMPERATURE_HINT' | translate }}</span>
+          </div>
 
-      <div class="field">
-        <label for="f-volume">{{ 'FISH.VOLUME' | translate }}</label>
-        <input id="f-volume" type="number" inputmode="numeric" min="1" formControlName="volume" aria-describedby="f-volume-hint" />
-        <span class="hint" id="f-volume-hint">{{ 'FISH.VOLUME_HINT' | translate }}</span>
-      </div>
-
-      <div class="field">
-        <label for="f-temperature">{{ 'FISH.TEMPERATURE' | translate }}</label>
-        <input id="f-temperature" type="number" inputmode="decimal" step="0.5" formControlName="temperature" aria-describedby="f-temp-hint" />
-        <span class="hint" id="f-temp-hint">{{ 'FISH.TEMPERATURE_HINT' | translate }}</span>
-      </div>
-
-      <div class="field">
-        <label for="f-ph">pH</label>
-        <input id="f-ph" type="number" inputmode="decimal" step="0.1" min="0" max="14" formControlName="ph" aria-describedby="f-ph-hint" />
-        <span class="hint" id="f-ph-hint">{{ 'FISH.PH_HINT' | translate }}</span>
-      </div>
+          <div class="field">
+            <label for="f-ph">pH</label>
+            <input id="f-ph" type="number" inputmode="decimal" step="0.1" min="0" max="14" formControlName="ph" aria-describedby="f-ph-hint" />
+            <span class="hint" id="f-ph-hint">{{ 'FISH.PH_HINT' | translate }}</span>
+          </div>
+        </div>
+      </details>
 
       @if (hasFilters) {
-        <div class="field actions">
+        <div class="actions">
           <button type="button" class="clear" (click)="clear()">{{ 'FISH.CLEAR' | translate }}</button>
         </div>
       }
@@ -99,37 +113,56 @@
     }
 
     <ul class="cards">
-      @for (s of species(); track s.id) {
+      @for (s of species(); track s.id; let i = $index) {
         <li class="card">
-          <h2>
-            <a [routerLink]="'/fish/' + s.slug | localize">{{ s.commonName }}</a>
-          </h2>
-          <p class="scientific"><em>{{ s.scientificName }}</em></p>
-          @if (s.family) {
-            <p class="family">{{ s.family.name }}</p>
-          }
-          <dl class="facts">
-            <div>
-              <dt>{{ 'FISH.SIZE' | translate }}</dt>
-              <dd>{{ s.adultSizeCm }} cm</dd>
+          <div class="media">
+            @if (s.imageUrl) {
+              <img
+                [srcset]="s.imageUrl | imageSrcset"
+                sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
+                [src]="s.imageUrl"
+                alt=""
+                width="1080"
+                height="600"
+                [attr.loading]="i < 3 ? null : 'lazy'"
+                decoding="async"
+              />
+            }
+          </div>
+          <div class="body">
+            <h2>
+              <a class="card-link" [routerLink]="'/fish/' + s.slug | localize">{{ s.commonName }}</a>
+            </h2>
+            <p class="scientific"><em>{{ s.scientificName }}</em></p>
+            @if (s.family) {
+              <p class="family">{{ s.family.name }}</p>
+            }
+            <dl class="facts">
+              <div>
+                <dt>{{ 'FISH.SIZE' | translate }}</dt>
+                <dd>{{ s.adultSizeCm }} cm</dd>
+              </div>
+              <div>
+                <dt>{{ 'FISH.MIN_VOLUME' | translate }}</dt>
+                <dd>{{ s.minVolumeL }} L</dd>
+              </div>
+              <div>
+                <dt>{{ 'FISH.TEMPERATURE_SHORT' | translate }}</dt>
+                <dd>{{ s.tempMinC }}–{{ s.tempMaxC }} °C</dd>
+              </div>
+              <div>
+                <dt>pH</dt>
+                <dd>{{ s.phMin }}–{{ s.phMax }}</dd>
+              </div>
+            </dl>
+            <div class="footer">
+              <p class="badges">
+                <span class="badge" [attr.data-level]="s.difficulty">{{ 'FISH.DIFFICULTY_VALUE.' + s.difficulty | translate }}</span>
+                <span class="badge">{{ 'FISH.TEMPERAMENT_VALUE.' + s.temperament | translate }}</span>
+              </p>
+              <span class="go" aria-hidden="true">{{ 'FISH.OPEN_PROFILE' | translate }} →</span>
             </div>
-            <div>
-              <dt>{{ 'FISH.TEMPERATURE_SHORT' | translate }}</dt>
-              <dd>{{ s.tempMinC }}–{{ s.tempMaxC }} °C</dd>
-            </div>
-            <div>
-              <dt>pH</dt>
-              <dd>{{ s.phMin }}–{{ s.phMax }}</dd>
-            </div>
-            <div>
-              <dt>{{ 'FISH.MIN_VOLUME' | translate }}</dt>
-              <dd>{{ s.minVolumeL }} L</dd>
-            </div>
-          </dl>
-          <p class="badges">
-            <span class="badge">{{ 'FISH.TEMPERAMENT_VALUE.' + s.temperament | translate }}</span>
-            <span class="badge">{{ 'FISH.DIFFICULTY_VALUE.' + s.difficulty | translate }}</span>
-          </p>
+          </div>
         </li>
       }
     </ul>
