@@ -82,7 +82,7 @@
     "LEGAL": "Legal",
     "HOME": "Home",
     "ABOUT": "About",
-    "CONTACT": "Contact and corrections",
+    "CONTACT": "Contact",
     "TERMS": "Terms of Service",
     "PRIVACY": "Privacy Policy"
   },
@@ -191,8 +191,8 @@
     "EXPLORE": "Explore Content →"
   },
   "CONTACT": {
-    "TITLE": "Contact and corrections",
-    "LEAD": "All Blue Fox Aquarismo content is reviewed, but something can always slip through. If you found wrong or outdated information, let us know: every report is read and, when it is correct, the page is fixed.",
+    "TITLE": "Contact",
+    "LEAD": "Want to talk to Blue Fox Aquarismo, send a suggestion or report wrong information? Use the form below. All content is reviewed, but something can always slip through, so every message is read and, when it is correct, the page is fixed.",
     "HOW_TITLE": "How to send a correction",
     "STEP1": "On any article, use the <strong>Report an error</strong> button at the end of the page: the article is sent along with it.",
     "STEP2": "Or use the form below and tell us which page has the problem.",
@@ -200,7 +200,7 @@
     "FORM_TITLE": "Form",
     "PRIVACY_NOTE": "Your e-mail is optional and only used to reply to your report. Learn more in our",
     "PRIVACY_LINK": "Privacy Policy",
-    "PAGE_TITLE": "Contact and corrections"
+    "PAGE_TITLE": "Contact"
   },
   "REPORT": {
     "CTA": "Found an error in this content? Let us know.",
@@ -241,8 +241,8 @@
     "SEARCH_DESCRIPTION": "Search articles, guides and content about fishkeeping.",
     "SEARCH_TERM_TITLE": "Search for “{{term}}” | Blue Fox Aquarismo",
     "SEARCH_TERM_DESCRIPTION": "Search results for “{{term}}” in the Blue Fox Aquarismo library.",
-    "CONTACT_TITLE": "Contact and corrections | Blue Fox Aquarismo",
-    "CONTACT_DESCRIPTION": "Found wrong information? Send a correction to Blue Fox Aquarismo through the form or by e-mail.",
+    "CONTACT_TITLE": "Contact | Blue Fox Aquarismo",
+    "CONTACT_DESCRIPTION": "Get in touch with Blue Fox Aquarismo. Send a suggestion, a question or a correction through the form or by e-mail.",
     "TERMS_TITLE": "Terms of Use - Blue Fox Aquarismo",
     "TERMS_DESCRIPTION": "Read the terms of use of the Blue Fox Aquarismo platform.",
     "PRIVACY_TITLE": "Privacy Policy - Blue Fox Aquarismo",

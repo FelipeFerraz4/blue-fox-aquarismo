@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { ReportError } from '../../../../shared/components/general/report-error/report-error';
 
-/** Contato e correções: formulário de relato (privado) e o e-mail como alternativa. */
+/** Contato: formulário de relato (privado) e o e-mail como alternativa. */
 @Component({
   selector: 'app-contact',
   imports: [LocalizePipe, TranslatePipe, ReportError, RouterLink],

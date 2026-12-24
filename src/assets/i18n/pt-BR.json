@@ -82,7 +82,7 @@
     "LEGAL": "Legal",
     "HOME": "Início",
     "ABOUT": "Sobre",
-    "CONTACT": "Contato e correções",
+    "CONTACT": "Contato",
     "TERMS": "Termos de Serviço",
     "PRIVACY": "Política de Privacidade"
   },
@@ -191,8 +191,8 @@
     "EXPLORE": "Explorar Conteúdos →"
   },
   "CONTACT": {
-    "TITLE": "Contato e correções",
-    "LEAD": "Todo o conteúdo da Blue Fox Aquarismo é revisado, mas algo sempre pode escapar. Se você encontrou uma informação errada ou desatualizada, conte para a gente, pois cada aviso é lido e, quando procede, a página é corrigida.",
+    "TITLE": "Contato",
+    "LEAD": "Quer falar com a Blue Fox Aquarismo, mandar uma sugestão ou avisar sobre uma informação errada? Use o formulário abaixo. Todo o conteúdo é revisado, mas algo sempre pode escapar, por isso cada aviso é lido e, quando procede, a página é corrigida.",
     "HOW_TITLE": "Como enviar uma correção",
     "STEP1": "Em qualquer artigo, use o botão <strong>Relatar erro</strong> no fim da página, pois o artigo já vai junto.",
     "STEP2": "Ou use o formulário abaixo e diga qual página tem o problema.",
@@ -200,7 +200,7 @@
     "FORM_TITLE": "Formulário",
     "PRIVACY_NOTE": "Seu e-mail é opcional e usado só para responder ao seu aviso. Saiba mais na",
     "PRIVACY_LINK": "Política de Privacidade",
-    "PAGE_TITLE": "Contato e correções"
+    "PAGE_TITLE": "Contato"
   },
   "REPORT": {
     "CTA": "Encontrou um erro neste conteúdo? Avise a gente.",
@@ -241,8 +241,8 @@
     "SEARCH_DESCRIPTION": "Busque artigos, guias e conteúdos sobre aquarismo.",
     "SEARCH_TERM_TITLE": "Busca por “{{term}}” | Blue Fox Aquarismo",
     "SEARCH_TERM_DESCRIPTION": "Resultados da pesquisa por “{{term}}” no acervo do Blue Fox Aquarismo.",
-    "CONTACT_TITLE": "Contato e correções | Blue Fox Aquarismo",
-    "CONTACT_DESCRIPTION": "Encontrou uma informação errada? Envie uma correção pelo formulário ou por e-mail para a Blue Fox Aquarismo.",
+    "CONTACT_TITLE": "Contato | Blue Fox Aquarismo",
+    "CONTACT_DESCRIPTION": "Fale com a Blue Fox Aquarismo. Envie uma sugestão, uma dúvida ou a correção de uma informação errada pelo formulário ou por e-mail.",
     "TERMS_TITLE": "Termos de Uso - Blue Fox Aquarismo",
     "TERMS_DESCRIPTION": "Leia os termos de uso da plataforma Blue Fox Aquarismo.",
     "PRIVACY_TITLE": "Política de Privacidade - Blue Fox Aquarismo",
