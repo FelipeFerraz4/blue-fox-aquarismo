@@ -107,17 +107,31 @@
 
         <footer class="meta">
           @if (s.lastReviewedAt) {
-            <p>{{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}</p>
+            <p class="reviewed">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              {{ 'FISH.REVIEWED_ON' | translate: { date: (s.lastReviewedAt | localDate) } }}
+            </p>
           }
           @if (s.sources.length) {
-            <p>{{ 'FISH.SOURCES' | translate }}:</p>
-            <ul class="sources">
-              @for (url of s.sources; track url) {
-                <li><a [href]="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>
-              }
-            </ul>
+            <div class="sources-block">
+              <p class="meta-label" id="fish-sources-label">{{ 'FISH.SOURCES' | translate }}</p>
+              <ul class="sources" aria-labelledby="fish-sources-label">
+                @for (url of s.sources; track url) {
+                  <li>
+                    <a class="source" [href]="url" [title]="url" target="_blank" rel="noopener noreferrer">
+                      {{ sourceLabel(url) }}
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                      <span class="sr-only">{{ 'FISH.NEW_TAB' | translate }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
           }
-          <p class="disclaimer">{{ 'FISH.DISCLAIMER' | translate }}</p>
+          <p class="disclaimer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.01" /></svg>
+            <span>{{ 'FISH.DISCLAIMER' | translate }}</span>
+          </p>
         </footer>
 
         @if (seeAlso().length) {

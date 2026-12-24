@@ -30,6 +30,23 @@ export const BIOME_ARTICLES: Record<string, string> = {
 
 const JSON_LD_ID = 'species-jsonld';
 
+/** Nome de exibição das fontes mais usadas no catálogo; as demais mostram o domínio. */
+const SOURCE_NAMES: Record<string, string> = {
+  'seriouslyfish.com': 'Seriously Fish',
+  'fishbase.se': 'FishBase',
+  'fishbase.org': 'FishBase',
+};
+
+/** Rótulo curto de uma fonte: nome conhecido, senão o domínio sem "www.", senão a própria URL. */
+export function sourceLabel(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return SOURCE_NAMES[host] ?? host;
+  } catch {
+    return url;
+  }
+}
+
 /**
  * Ficha da espécie: parâmetros em tabela (vindos do catálogo, fonte única dos dados), cuidados,
  * ligação com família e bioma, fontes e data de revisão, e "relatar erro". Só espécies publicadas
@@ -131,6 +148,8 @@ export class FishDetail implements OnDestroy {
   articleOf(biomeSlug: string): string | null {
     return BIOME_ARTICLES[biomeSlug] ?? null;
   }
+
+  readonly sourceLabel = sourceLabel;
 
   /** Temperamento do macho quando difere do da fêmea (ex.: Betta). */
   hasMaleDifference(s: Species): boolean {
