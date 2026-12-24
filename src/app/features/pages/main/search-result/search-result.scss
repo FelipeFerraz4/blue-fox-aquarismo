@@ -411,3 +411,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.group-title {
+  margin: 0 0 1rem;
+  font-family: 'Outfit', 'Outfit Fallback', sans-serif;
+  font-size: 1.25rem;
+  color: var(--text-strong);
+}

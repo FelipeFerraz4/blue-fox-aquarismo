@@ -1,0 +1,45 @@
+@if (species().length) {
+  <section class="group" aria-labelledby="search-species-title">
+    <h2 id="search-species-title">{{ 'SEARCH_PAGE.SPECIES_TITLE' | translate }} ({{ species().length }})</h2>
+    <ul class="grid">
+      @for (s of species(); track s.id) {
+        <li class="item">
+          @if (s.imageUrl) {
+            <img [srcset]="s.imageUrl | imageSrcset" sizes="6rem" [src]="s.imageUrl" alt="" width="1080" height="600" loading="lazy" decoding="async" />
+          }
+          <div class="text">
+            <h3><a [routerLink]="'/fish/' + s.slug | localize">{{ s.commonName }}</a></h3>
+            <p class="sub"><i>{{ s.scientificName }}</i></p>
+            @if (s.family) {
+              <p class="sub">{{ s.family.name }}</p>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+@if (biomes().length) {
+  <section class="group" aria-labelledby="search-biomes-title">
+    <h2 id="search-biomes-title">{{ 'SEARCH_PAGE.BIOMES_TITLE' | translate }} ({{ biomes().length }})</h2>
+    <ul class="grid">
+      @for (b of biomes(); track b.id) {
+        <li class="item">
+          @if (b.imageUrl) {
+            <img [srcset]="b.imageUrl | imageSrcset" sizes="6rem" [src]="b.imageUrl" alt="" width="1080" height="600" loading="lazy" decoding="async" />
+          }
+          <div class="text">
+            <h3>
+              <a [routerLink]="'/fish' | localize" [queryParams]="{ biome: b.slug }">{{ b.name }}</a>
+            </h3>
+            @if (b.region) {
+              <p class="sub">{{ b.region }}</p>
+            }
+            <p class="sub link-hint">{{ 'SEARCH_PAGE.BIOME_FISH' | translate }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}

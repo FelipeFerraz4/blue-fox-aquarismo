@@ -12,19 +12,44 @@ import {
   Inject,
   OnInit,
   PLATFORM_ID,
+  computed,
   inject,
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subscription, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { Post } from '../../../../shared/model/types/post';
+import { Biome, Species } from '../../../../shared/model/types/aquarismo';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { PostService } from '../../../../core/services/post/post';
+import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
+import { FeatureService } from '../../../../core/services/feature/feature-service';
+import { CatalogResults } from './catalog-results/catalog-results';
+
+/** Ignora acentos e caixa: "amazonia" encontra "Amazônia". */
+function fold(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+/** Biomas cujo nome ou região contém o termo (são poucos, então o filtro fica no front). */
+export function matchBiomes(biomes: Biome[], term: string): Biome[] {
+  const q = fold(term.trim());
+  if (!q) return [];
+  return biomes.filter((b) => fold(`${b.name} ${b.region ?? ''}`).includes(q));
+}
+
+interface CatalogMatches {
+  species: Species[];
+  biomes: Biome[];
+}
+
+const NO_CATALOG: CatalogMatches = { species: [], biomes: [] };
 
 @Component({
   selector: 'app-search-result',
   standalone: true,
-  imports: [ImageSrcsetPipe, LocalizePipe, LocalDatePipe, TranslatePipe, CommonModule, RouterModule],
+  imports: [CatalogResults, ImageSrcsetPipe, LocalizePipe, LocalDatePipe, TranslatePipe, CommonModule, RouterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './search-result.html',
   styleUrl: './search-result.scss',
@@ -35,6 +60,9 @@ export class SearchResult implements OnInit {
   private router = inject(Router);
   private language = inject(LanguageService);
   private postService = inject(PostService);
+  private catalog = inject(CatalogService);
+  private features = inject(FeatureService);
+  private searchSub?: Subscription;
   private seo = inject(SeoService);
   private destroyRef = inject(DestroyRef);
 
@@ -42,6 +70,10 @@ export class SearchResult implements OnInit {
 
   query = signal('');
   posts = signal<Post[]>([]);
+  species = signal<Species[]>([]);
+  biomes = signal<Biome[]>([]);
+  /** Artigos + fichas + biomas encontrados. */
+  total = computed(() => this.posts().length + this.species().length + this.biomes().length);
   isLoading = signal(false);
   hasSearched = signal(false);
 
@@ -60,7 +92,8 @@ export class SearchResult implements OnInit {
         if (q) {
           this.executeSearch(q);
         } else {
-          this.posts.set([]);
+          this.searchSub?.unsubscribe();
+          this.setResults([], NO_CATALOG);
           this.hasSearched.set(false);
           this.seo.updateMetadata({
             title: this.translate.instant('META.SEARCH_TITLE'),
@@ -81,16 +114,38 @@ export class SearchResult implements OnInit {
       url: `https://bluefoxaquarismo.space/search?q=${encodeURIComponent(term)}`,
     });
 
-    this.postService.searchPosts(term, 20).subscribe({
-      next: (results) => {
-        this.posts.set(results);
-        this.isLoading.set(false);
-      },
-      error: () => {
-        this.posts.set([]);
-        this.isLoading.set(false);
-      },
+    // Uma busca nova cancela a anterior, para um resultado atrasado não sobrescrever o atual
+    this.searchSub?.unsubscribe();
+    this.searchSub = forkJoin({
+      posts: this.postService.searchPosts(term, 20).pipe(catchError(() => of([] as Post[]))),
+      catalog: this.searchCatalog(term),
+    }).subscribe(({ posts, catalog }) => {
+      this.setResults(posts, catalog);
+      this.isLoading.set(false);
     });
+  }
+
+  /** Fichas e biomas publicados; nada enquanto o catálogo estiver desligado em /admin/features. */
+  private searchCatalog(term: string) {
+    return this.features.load().pipe(
+      switchMap((flags) =>
+        flags.catalog !== true
+          ? of(NO_CATALOG)
+          : forkJoin({
+              species: this.catalog.listSpecies({ q: term }).pipe(catchError(() => of([] as Species[]))),
+              biomes: this.catalog.listBiomes().pipe(
+                map((all) => matchBiomes(all, term)),
+                catchError(() => of([] as Biome[])),
+              ),
+            }),
+      ),
+    );
+  }
+
+  private setResults(posts: Post[], catalog: CatalogMatches): void {
+    this.posts.set(posts);
+    this.species.set(catalog.species);
+    this.biomes.set(catalog.biomes);
   }
 
   onSearchSubmit(inputVal: string) {

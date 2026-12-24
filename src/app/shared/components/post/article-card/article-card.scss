@@ -1,5 +1,6 @@
 :host {
   display: block;
+  height: 100%; // ocupa a célula do grid: cards da mesma linha com a mesma altura
 }
 
 .card {

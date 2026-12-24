@@ -57,18 +57,21 @@
     } @else if (hasSearched()) {
       <!-- Barra de Status dos Resultados -->
       <div class="results-header">
-        <h2 class="results-count">
+        <p class="results-count" role="status">
           <!-- Texto puro (sem innerHTML): a busca digitada entra como parâmetro -->
-          @if (posts().length > 0) {
-            {{ (posts().length === 1 ? 'SEARCH_PAGE.FOUND_ONE' : 'SEARCH_PAGE.FOUND_OTHER') | translate: { count: posts().length, q: query() } }}
+          @if (total() > 0) {
+            {{ (total() === 1 ? 'SEARCH_PAGE.FOUND_ONE' : 'SEARCH_PAGE.FOUND_OTHER') | translate: { count: total(), q: query() } }}
           } @else {
             {{ 'SEARCH_PAGE.NO_RESULTS' | translate: { q: query() } }}
           }
-        </h2>
+        </p>
       </div>
+
+      <app-catalog-results [species]="species()" [biomes]="biomes()" />
 
       <!-- Lista/Grid de Cards -->
       @if (posts().length > 0) {
+        <h2 class="group-title">{{ 'SEARCH_PAGE.ARTICLES_TITLE' | translate }} ({{ posts().length }})</h2>
         <div class="articles-grid">
           @for (post of posts(); track post.id) {
             <article class="article-search-card">
@@ -105,7 +108,7 @@
             </article>
           }
         </div>
-      } @else {
+      } @else if (total() === 0) {
         <!-- Estado Vazio -->
         <div class="empty-state">
           <div class="empty-illustration" aria-hidden="true">🐠🔍</div>
