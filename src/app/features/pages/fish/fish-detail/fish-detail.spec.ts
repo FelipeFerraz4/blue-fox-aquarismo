@@ -9,7 +9,7 @@ import { Species } from '../../../../shared/model/types/aquarismo';
 import { PostService } from '../../../../core/services/post/post';
 import { Post } from '../../../../shared/model/types/post';
 import { careParagraphs } from './care-text';
-import { FishDetail } from './fish-detail';
+import { FishDetail, sourceLabel } from './fish-detail';
 import { relatedArticles } from './related-articles';
 import { seeAlsoGroups } from './see-also';
 
@@ -111,7 +111,10 @@ describe('FishDetail', () => {
       '/articles/community-aquarium-guide',
       '/articles/aquarium-tpa-guide',
     ]);
-    expect(spectator.query('.sources a')?.getAttribute('rel')).toContain('noopener');
+    const source = spectator.query('.sources a');
+    expect(source?.getAttribute('rel')).toContain('noopener');
+    expect(source).toHaveText('FishBase');
+    expect(source?.getAttribute('title')).toBe('https://www.fishbase.se/summary/Betta-splendens.html');
     expect(spectator.query('.meta')).toHaveText('revisada em');
     expect(spectator.query('app-report-error')).toExist();
   });
@@ -141,6 +144,15 @@ describe('FishDetail', () => {
     expect(spectator.query('h1')).toHaveText('Peixe não encontrado');
     expect(spectator.query('table')).toBeNull();
     expect(document.getElementById('species-jsonld')).toBeNull();
+  });
+});
+
+describe('sourceLabel', () => {
+  it('shows a known name, otherwise the domain without www, otherwise the raw text', () => {
+    expect(sourceLabel('https://www.seriouslyfish.com/species/betta-splendens/')).toBe('Seriously Fish');
+    expect(sourceLabel('https://www.fishbase.se/summary/Betta-splendens.html')).toBe('FishBase');
+    expect(sourceLabel('https://www.example.org/fish')).toBe('example.org');
+    expect(sourceLabel('não é url')).toBe('não é url');
   });
 });
 
