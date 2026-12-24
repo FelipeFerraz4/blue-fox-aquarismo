@@ -144,7 +144,13 @@ table {
 }
 
 .traits p {
+  margin: 0;
   line-height: 1.7;
+
+  /* Espaço claro entre os parágrafos: com a margem padrão (1em) e linhas altas, pareciam um só */
+  & + p {
+    margin-top: 1.5rem;
+  }
 }
 
 /* Rodapé da ficha: data de revisão, fontes e aviso, num cartão discreto */
