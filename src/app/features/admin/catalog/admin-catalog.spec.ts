@@ -59,11 +59,11 @@ describe('AdminCatalog', () => {
     expect(titles()).toHaveLength(4);
   });
 
-  it('offers edit only where there is an edit screen, and the right publication action', () => {
+  it('offers edit, preview and the right publication action on every kind', () => {
     expect([...buttons(0)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Publicar']);
     expect([...buttons(1)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Tirar do ar']);
-    expect([...buttons(2)].map((b) => b.textContent?.trim())).toEqual(['Ver guia', 'Publicar']);
-    expect([...buttons(3)].map((b) => b.textContent?.trim())).toEqual(['Marcar revisado', 'Publicar']);
+    expect([...buttons(2)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Publicar']);
+    expect([...buttons(3)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Marcar revisado', 'Publicar']);
   });
 
   it('publishes after confirming and updates only the status on the card', () => {
@@ -83,7 +83,7 @@ describe('AdminCatalog', () => {
   it('reports a failure and keeps the status', () => {
     api.setEquipmentPublication.mockReturnValue(throwError(() => new Error('500')));
     jest.spyOn(window, 'confirm').mockReturnValue(true);
-    spectator.click(buttons(3)[1] as HTMLElement);
+    spectator.click(buttons(3)[3] as HTMLElement);
     expect(api.setEquipmentPublication).toHaveBeenCalledWith('e1', 'PUBLISHED');
     expect(spectator.query('.status-line .error-text')).toHaveText('Não foi possível atualizar Aquecedor');
     expect(spectator.queryAll('.item-card')[3].querySelector('.state')).toHaveText('Rascunho');

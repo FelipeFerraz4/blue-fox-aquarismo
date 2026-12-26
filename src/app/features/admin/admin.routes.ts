@@ -3,6 +3,8 @@ import { Routes } from '@angular/router';
 import { CONTENT_MANAGER_ROLES } from '../../core/auth/roles.constants';
 import { roleGuard } from '../../core/guards/role.guard';
 import { articlePreviewRoutes } from '../pages/articles/articles.routing';
+import { biomeRoutes } from '../pages/biomes/biomes.routing';
+import { equipmentRoutes } from '../pages/equipment/equipment.routing';
 import { fishRoutes } from '../pages/fish/fish.routing';
 
 /**
@@ -19,6 +21,8 @@ export const adminRoutes: Routes = [
     children: [
       { path: 'articles', children: articlePreviewRoutes },
       { path: 'fish', children: fishRoutes },
+      { path: 'biomes', children: biomeRoutes },
+      { path: 'equipment', children: equipmentRoutes },
       { path: 'builder', loadComponent: () => import('../pages/builder/builder').then((m) => m.Builder) },
     ],
   },
@@ -34,6 +38,14 @@ export const adminRoutes: Routes = [
       {
         path: 'catalog/species/:slug',
         loadComponent: () => import('./species-edit/admin-species-edit').then((m) => m.AdminSpeciesEdit),
+      },
+      {
+        path: 'catalog/biomes/:slug',
+        loadComponent: () => import('./biome-edit/admin-biome-edit').then((m) => m.AdminBiomeEdit),
+      },
+      {
+        path: 'catalog/equipment/:slug',
+        loadComponent: () => import('./equipment-edit/admin-equipment-edit').then((m) => m.AdminEquipmentEdit),
       },
       { path: 'features', loadComponent: () => import('./features/admin-features').then((m) => m.AdminFeatures) },
       { path: 'posts', loadComponent: () => import('./posts/admin-posts').then((m) => m.AdminPosts) },

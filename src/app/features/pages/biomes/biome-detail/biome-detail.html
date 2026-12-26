@@ -1,0 +1,86 @@
+<section class="catalog-page">
+  <div class="content">
+    @if (loading()) {
+      <p role="status">{{ 'BIOME_PAGE.LOADING' | translate }}</p>
+    } @else if (biome(); as b) {
+      <nav class="crumbs" [attr.aria-label]="'FISH.BREADCRUMB' | translate">
+        <a [routerLink]="'/fish' | localize">{{ 'FISH.TITLE' | translate }}</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page" [attr.lang]="b.locale">{{ b.name }}</span>
+      </nav>
+
+      <article [attr.lang]="b.locale">
+        <header>
+          <h1>{{ b.name }}</h1>
+          @if (b.region) {
+            <p class="subtitle">{{ b.region }}</p>
+          }
+        </header>
+
+        @if (b.imageUrl) {
+          <figure class="figure">
+            <img [srcset]="b.imageUrl | imageSrcset" sizes="(max-width: 900px) 92vw, 800px" [src]="b.imageUrl" fetchpriority="high" [alt]="'BIOME_PAGE.IMAGE_ALT' | translate: { name: b.name }" width="1080" height="600" />
+            <figcaption>{{ 'FISH.IMAGE_NOTE' | translate }}</figcaption>
+          </figure>
+        }
+
+        <p class="description">{{ b.description }}</p>
+
+        <h2>{{ 'BIOME_PAGE.DATA_TITLE' | translate }}</h2>
+        <div class="table-container">
+          <table>
+            <caption class="sr-only">{{ 'BIOME_DATA.CAPTION' | translate: { name: b.name } }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'BIOME_DATA.PARAMETER' | translate }}</th>
+                <th scope="col">{{ 'BIOME_DATA.VALUE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">{{ 'BIOME_DATA.TEMPERATURE' | translate }}</th><td>{{ b.tempMinC }} – {{ b.tempMaxC }} °C</td></tr>
+              <tr><th scope="row">pH</th><td>{{ b.phMin }} – {{ b.phMax }}</td></tr>
+              @if (b.ghMin !== null && b.ghMax !== null) {
+                <tr><th scope="row">{{ 'BIOME_DATA.HARDNESS' | translate }}</th><td>{{ b.ghMin }} – {{ b.ghMax }} °dGH</td></tr>
+              }
+              <tr><th scope="row">{{ 'BIOME_DATA.CURRENT' | translate }}</th><td>{{ 'BIOME_DATA.LEVEL.' + b.current | translate }}</td></tr>
+              <tr><th scope="row">{{ 'BIOME_DATA.LIGHT' | translate }}</th><td>{{ 'BIOME_DATA.LEVEL.' + b.light | translate }}</td></tr>
+              <tr><th scope="row">{{ 'BIOME_DATA.TECH' | translate }}</th><td>{{ 'BIOME_DATA.TECH_LEVEL.' + b.techLevel | translate }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        @if (b.substrate) {
+          <h2>{{ 'BIOME_PAGE.SUBSTRATE' | translate }}</h2>
+          <div class="text-block"><p>{{ b.substrate }}</p></div>
+        }
+        @if (b.hardscape) {
+          <h2>{{ 'BIOME_PAGE.HARDSCAPE' | translate }}</h2>
+          <div class="text-block"><p>{{ b.hardscape }}</p></div>
+        }
+        @if (b.plants) {
+          <h2>{{ 'BIOME_PAGE.PLANTS' | translate }}</h2>
+          <div class="text-block"><p>{{ b.plants }}</p></div>
+        }
+
+        @if (b.species.length) {
+          <h2>{{ 'BIOME_PAGE.SPECIES' | translate }}</h2>
+          <ul class="links">
+            @for (s of b.species; track s.id) {
+              <li><a [routerLink]="'/fish/' + s.slug | localize">{{ s.commonName }} (<em>{{ s.scientificName }}</em>)</a></li>
+            }
+          </ul>
+        }
+
+        @if (guide(); as g) {
+          <p class="guide"><a [routerLink]="'/articles/' + g | localize">{{ 'BIOME_PAGE.GUIDE' | translate }} →</a></p>
+        }
+
+        <p class="disclaimer">{{ 'BIOME_DATA.NOTE' | translate }}</p>
+      </article>
+    } @else {
+      <h1>{{ 'BIOME_PAGE.NOT_FOUND_TITLE' | translate }}</h1>
+      <p>{{ 'BIOME_PAGE.NOT_FOUND_TEXT' | translate }}</p>
+      <p><a [routerLink]="'/fish' | localize">{{ 'FISH.BACK' | translate }}</a></p>
+    }
+  </div>
+</section>

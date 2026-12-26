@@ -9,7 +9,6 @@ import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { ImageSrcsetPipe } from '../../../shared/pipes/image-srcset.pipe';
 import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
-import { articlePreviewRoutes } from '../../pages/articles/articles.routing';
 import {
   CatalogFilters,
   CatalogItem,
@@ -28,7 +27,7 @@ export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING',
 
 /**
  * Catálogo no painel: espécies, biomas e equipamentos numa só tela, com busca, filtros e cards.
- * Cada card abre a edição (hoje só as espécies têm tela própria), a página do site e muda a publicação.
+ * Cada card abre a edição, a prévia da página do site e muda a publicação.
  * Os filtros ficam na URL, então voltar da edição devolve a lista como estava.
  */
 @Component({
@@ -54,13 +53,11 @@ export class AdminCatalog implements OnInit {
   readonly busy = signal<ReadonlySet<string>>(new Set());
   readonly status = signal<{ text: string; ok: boolean } | null>(null);
 
-  private readonly guides = articlePreviewRoutes.map((r) => r.path ?? '');
-
   readonly loaded = computed(() => this.species() !== null && this.biomes() !== null && this.equipment() !== null);
   readonly items = computed<CatalogItem[]>(() => [
     ...(this.species() ?? []).map(speciesItem),
-    ...(this.biomes() ?? []).map((b) => biomeItem(b, this.guides)),
-    ...(this.equipment() ?? []).map((e) => equipmentItem(e, this.guides)),
+    ...(this.biomes() ?? []).map(biomeItem),
+    ...(this.equipment() ?? []).map(equipmentItem),
   ]);
   readonly shown = computed(() => filterItems(this.items(), this.filters()));
   readonly counts = computed(() => {

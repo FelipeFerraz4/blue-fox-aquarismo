@@ -1,4 +1,3 @@
-import { BIOME_GUIDES } from '../../../shared/model/article-species';
 import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
 
 export type CatalogKind = 'species' | 'biome' | 'equipment';
@@ -30,10 +29,9 @@ export interface CatalogItem {
   familySlug: string | null;
   familyName: string | null;
   equipmentType: EquipmentType | null;
-  editLink: string | null;
-  /** Página do site (ficha) ou guia do assunto; só entra quando existe uma página para abrir. */
-  viewLink: string | null;
-  viewIsGuide: boolean;
+  editLink: string;
+  /** Prévia da página do site, que abre mesmo em rascunho. */
+  viewLink: string;
   search: string;
 }
 
@@ -99,14 +97,11 @@ export function speciesItem(s: Species): CatalogItem {
     equipmentType: null,
     editLink: `/admin/catalog/species/${s.slug}`,
     viewLink: `/admin/preview/fish/${s.slug}`,
-    viewIsGuide: false,
     search: haystack(s.commonName, s.scientificName, ...s.otherNames, s.family?.name, s.region),
   };
 }
 
-/** `guides`: slugs dos artigos que têm página (o link só aparece quando há o que abrir). */
-export function biomeItem(b: Biome, guides: readonly string[]): CatalogItem {
-  const guide = BIOME_GUIDES[b.slug];
+export function biomeItem(b: Biome): CatalogItem {
   return {
     uid: `biome:${b.id}`,
     kind: 'biome',
@@ -128,14 +123,13 @@ export function biomeItem(b: Biome, guides: readonly string[]): CatalogItem {
     familySlug: null,
     familyName: null,
     equipmentType: null,
-    editLink: null,
-    viewLink: guide && guides.includes(guide) ? `/admin/preview/articles/${guide}` : null,
-    viewIsGuide: true,
+    editLink: `/admin/catalog/biomes/${b.slug}`,
+    viewLink: `/admin/preview/biomes/${b.slug}`,
     search: haystack(b.name, b.region, b.description),
   };
 }
 
-export function equipmentItem(e: Equipment, guides: readonly string[]): CatalogItem {
+export function equipmentItem(e: Equipment): CatalogItem {
   return {
     uid: `equipment:${e.id}`,
     kind: 'equipment',
@@ -143,11 +137,11 @@ export function equipmentItem(e: Equipment, guides: readonly string[]): CatalogI
     slug: e.slug,
     title: e.name,
     subtitle: null,
-    imageUrl: null,
+    imageUrl: e.imageUrl,
     icon: EQUIPMENT_ICONS[e.type] ?? EQUIPMENT_ICONS.OTHER,
     publication: e.publication,
     facts: facts([
-      ['ADMIN.CATALOG.FACT.TYPE', undefined, `ADMIN.CATALOG.EQUIPMENT_TYPE.${e.type}`],
+      ['ADMIN.CATALOG.FACT.TYPE', undefined, `EQUIPMENT_TYPE.${e.type}`],
       ['ADMIN.CATALOG.FACT.SIZING', e.sizingNote ?? undefined, undefined, true],
       ['ADMIN.CATALOG.FACT.TANK', range(e.minVolumeL, e.maxVolumeL, 'L')],
       ['ADMIN.CATALOG.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${e.techLevel}`],
@@ -157,9 +151,8 @@ export function equipmentItem(e: Equipment, guides: readonly string[]): CatalogI
     familySlug: null,
     familyName: null,
     equipmentType: e.type,
-    editLink: null,
-    viewLink: e.guideSlug && guides.includes(e.guideSlug) ? `/admin/preview/articles/${e.guideSlug}` : null,
-    viewIsGuide: true,
+    editLink: `/admin/catalog/equipment/${e.slug}`,
+    viewLink: `/admin/preview/equipment/${e.slug}`,
     search: haystack(e.name, e.type, e.description, e.sizingNote),
   };
 }

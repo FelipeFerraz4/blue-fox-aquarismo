@@ -56,6 +56,10 @@ export class CatalogService {
     return this.http.get<Biome>(`${this.baseUrl}/biomes/slug/${encodeURIComponent(slug)}`, this.opts(this.params({ lang })));
   }
 
+  getEquipment(slug: string, lang?: string): Observable<Equipment> {
+    return this.http.get<Equipment>(`${this.baseUrl}/equipment/slug/${encodeURIComponent(slug)}`, this.opts(this.params({ lang })));
+  }
+
   /** Com `volume`, filtra pela faixa atendida e traz o tamanho recomendado (W, L/h). */
   listEquipment(options: { type?: EquipmentType; volume?: number } = {}, lang?: string): Observable<Equipment[]> {
     return this.http.get<Equipment[]>(`${this.baseUrl}/equipment`, this.opts(this.params({ ...options, lang })));

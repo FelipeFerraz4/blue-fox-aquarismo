@@ -1,0 +1,105 @@
+<p>
+  <a [routerLink]="'/admin/catalog' | localize" class="back">{{ 'ADMIN.SPECIES.BACK' | translate }}</a>
+  @if (item(); as e) {
+    <a class="view-link back" [routerLink]="('/admin/preview/equipment/' + e.slug) | localize">{{ 'ADMIN.EDITING.VIEW_SITE' | translate }}</a>
+  }
+</p>
+
+@if (loadError()) {
+  <p class="error-text" role="alert">{{ 'ADMIN.EDITING.NOT_FOUND_EQUIPMENT' | translate }}</p>
+} @else if (!item()) {
+  <p class="muted" role="status">{{ 'ADMIN.LOADING' | translate }}</p>
+} @else {
+  <h1>{{ item()!.name }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.SPECIES.PUBLICATION' | translate }}</legend>
+      <div class="field">
+        <label for="eq-publication">{{ 'ADMIN.SPECIES.STATUS' | translate }}</label>
+        <select id="eq-publication" formControlName="publication">
+          @for (p of publications; track p) {
+            <option [value]="p">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
+          }
+        </select>
+      </div>
+      <p class="muted small" [innerHTML]="'ADMIN.EDITING.ONLY_PUBLISHED' | translate"></p>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.EDITING.IMAGE' | translate }}</legend>
+      <div class="image-row">
+        <div class="field">
+          <label for="eq-image">{{ 'ADMIN.EDITING.IMAGE_PATH' | translate }}</label>
+          <input id="eq-image" formControlName="imageUrl" aria-describedby="eq-image-hint" />
+          <p class="muted small" id="eq-image-hint">{{ 'ADMIN.EDITING.IMAGE_HINT' | translate }}</p>
+        </div>
+        @if (form.controls.imageUrl.value.trim(); as src) {
+          <img class="preview" [src]="src" [alt]="'ADMIN.EDITING.IMAGE_PREVIEW' | translate" />
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.EDITING.TYPE' | translate }}</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="eq-type">{{ 'ADMIN.EDITING.TYPE' | translate }}</label>
+          <select id="eq-type" formControlName="type">
+            @for (t of types; track t) { <option [value]="t">{{ 'EQUIPMENT_TYPE.' + t | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="eq-tech">{{ 'ADMIN.EDITING.TECH' | translate }}</label>
+          <select id="eq-tech" formControlName="techLevel">
+            @for (t of techLevels; track t) { <option [value]="t">{{ 'BIOME_DATA.TECH_LEVEL.' + t | translate }}</option> }
+          </select>
+        </div>
+        <div class="field"><label for="eq-vmin">{{ 'ADMIN.EDITING.VOLUME_MIN' | translate }}</label><input id="eq-vmin" type="number" formControlName="minVolumeL" /></div>
+        <div class="field"><label for="eq-vmax">{{ 'ADMIN.EDITING.VOLUME_MAX' | translate }}</label><input id="eq-vmax" type="number" formControlName="maxVolumeL" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.EDITING.SIZING' | translate }}</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="eq-unit">{{ 'ADMIN.EDITING.SIZING_UNIT' | translate }}</label>
+          <select id="eq-unit" formControlName="sizingUnit">
+            @for (u of units; track u) { <option [value]="u">{{ 'ADMIN.EDITING.SIZING_UNITS.' + u | translate }}</option> }
+          </select>
+        </div>
+        <div class="field"><label for="eq-smin">{{ 'ADMIN.EDITING.SIZING_MIN' | translate }}</label><input id="eq-smin" type="number" step="0.01" formControlName="sizingMin" /></div>
+        <div class="field"><label for="eq-smax">{{ 'ADMIN.EDITING.SIZING_MAX' | translate }}</label><input id="eq-smax" type="number" step="0.01" formControlName="sizingMax" /></div>
+        <div class="field">
+          <label for="eq-guide">{{ 'ADMIN.EDITING.GUIDE' | translate }}</label>
+          <input id="eq-guide" formControlName="guideSlug" aria-describedby="eq-guide-hint" />
+          <p class="muted small" id="eq-guide-hint">{{ 'ADMIN.EDITING.GUIDE_HINT' | translate }}</p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="langs" formGroupName="texts">
+      @for (l of langs; track l.code) {
+        <fieldset class="card" [formGroupName]="l.code">
+          <legend>{{ l.label | translate }}</legend>
+          <div class="field"><label [for]="'eq-name-' + l.code">{{ 'ADMIN.EDITING.NAME' | translate }}</label><input [id]="'eq-name-' + l.code" formControlName="name" [attr.lang]="l.code" [required]="l.required" /></div>
+          <div class="field"><label [for]="'eq-desc-' + l.code">{{ 'ADMIN.EDITING.DESCRIPTION' | translate }}</label><textarea [id]="'eq-desc-' + l.code" rows="5" formControlName="description" [attr.lang]="l.code" [required]="l.required"></textarea></div>
+          <div class="field"><label [for]="'eq-note-' + l.code">{{ 'ADMIN.EDITING.SIZING_NOTE' | translate }}</label><textarea [id]="'eq-note-' + l.code" rows="4" formControlName="sizingNote" [attr.lang]="l.code"></textarea></div>
+          @if (!l.required) {
+            <p class="muted small">{{ 'ADMIN.EDITING.LANG_HINT' | translate }}</p>
+          }
+        </fieldset>
+      }
+    </div>
+
+    <div class="save-bar">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ (saving() ? 'ADMIN.EDITING.SAVING' : 'ADMIN.EDITING.SAVE') | translate }}</button>
+      <p class="status-line" role="status" aria-live="polite">
+        @if (status(); as s) {
+          <span [class.ok-text]="s.ok" [class.error-text]="!s.ok">{{ s.text }}</span>
+        }
+      </p>
+    </div>
+  </form>
+}

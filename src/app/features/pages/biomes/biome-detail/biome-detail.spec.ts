@@ -1,0 +1,56 @@
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { of, throwError } from 'rxjs';
+
+import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
+import { SeoService } from '../../../../core/services/seo/seo-service';
+import { Biome } from '../../../../shared/model/types/aquarismo';
+import { BiomeDetail } from './biome-detail';
+
+const amazon = {
+  id: 'b1', slug: 'amazonia', locale: 'pt-BR', name: 'Amazônia', region: 'América do Sul', description: 'Água ácida e macia.',
+  substrate: 'Areia fina.', hardscape: null, plants: 'Plantas de folha larga.', imageUrl: 'assets/images/aquariums/aquarium5.webp',
+  tempMinC: 24, tempMaxC: 28, phMin: 5, phMax: 7, ghMin: 0, ghMax: 8, current: 'LOW', light: 'MEDIUM', techLevel: 'LOW',
+  species: [{ id: 's1', slug: 'paracheirodon-innesi', commonName: 'Tetra-neon', scientificName: 'Paracheirodon innesi' }],
+} as unknown as Biome;
+
+describe('BiomeDetail', () => {
+  let spectator: Spectator<BiomeDetail>;
+  const getBiome = jest.fn();
+  const updateMetadata = jest.fn();
+
+  const createComponent = createComponentFactory({
+    component: BiomeDetail,
+    providers: [
+      provideRouter([]),
+      { provide: CatalogService, useValue: { getBiome } },
+      { provide: SeoService, useValue: { updateMetadata } },
+      { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'amazonia' })) } },
+    ],
+    detectChanges: false,
+  });
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it('shows the biome data, the filled sections only, the fish and the guide', () => {
+    getBiome.mockReturnValue(of(amazon));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(getBiome).toHaveBeenCalledWith('amazonia');
+    expect(spectator.query('h1')).toHaveText('Amazônia');
+    expect(spectator.queryAll('tbody tr').map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toContain('Temperatura24 – 28 °C');
+    expect(spectator.queryAll('h2').map((h) => h.textContent?.trim())).toEqual(['Parâmetros típicos da água', 'Substrato', 'Plantas', 'Peixes deste bioma']);
+    expect(spectator.query('.links a')?.getAttribute('href')).toBe('/fish/paracheirodon-innesi');
+    expect(spectator.query('.guide a')?.getAttribute('href')).toBe('/articles/amazon-biome-aquarium');
+    expect(updateMetadata).toHaveBeenCalledWith(expect.objectContaining({ url: 'https://bluefoxaquarismo.space/biomes/amazonia' }));
+  });
+
+  it('shows a not-found message when the biome is not published', () => {
+    getBiome.mockReturnValue(throwError(() => new Error('404')));
+    spectator = createComponent();
+    spectator.detectChanges();
+    expect(spectator.query('h1')).toHaveText('Bioma não encontrado');
+    expect(spectator.query('table')).toBeNull();
+  });
+});
