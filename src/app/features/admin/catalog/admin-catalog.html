@@ -1,117 +1,140 @@
 <h1>{{ 'ADMIN.CATALOG.TITLE' | translate }}</h1>
 <p class="muted" [innerHTML]="'ADMIN.CATALOG.LEAD' | translate"></p>
 
+<form class="toolbar" role="search" (submit)="$event.preventDefault()">
+  <div class="field search">
+    <label for="cat-q">{{ 'ADMIN.CATALOG.SEARCH_LABEL' | translate }}</label>
+    <input id="cat-q" type="search" [value]="filters().q" [placeholder]="'ADMIN.CATALOG.SEARCH_PLACEHOLDER' | translate" autocomplete="off"
+      (input)="setFilter('q', text($event))" />
+  </div>
+
+  <div class="field">
+    <label for="cat-status">{{ 'ADMIN.CATALOG.STATUS' | translate }}</label>
+    <select id="cat-status" [value]="filters().status" (change)="setFilter('status', $any(text($event)))">
+      <option value="" [selected]="!filters().status">{{ 'ADMIN.CATALOG.ALL_STATUS' | translate }}</option>
+      @for (p of publications; track p) {
+        <option [value]="p" [selected]="p === filters().status">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
+      }
+    </select>
+  </div>
+
+  @if (filters().kind === 'species') {
+    <div class="field">
+      <label for="cat-family">{{ 'ADMIN.CATALOG.FACT.FAMILY' | translate }}</label>
+      <select id="cat-family" [value]="filters().family" (change)="setFilter('family', text($event))">
+        <option value="" [selected]="!filters().family">{{ 'ADMIN.CATALOG.ALL_FEMININE' | translate }}</option>
+        @for (f of families(); track f.slug) {
+          <option [value]="f.slug" [selected]="f.slug === filters().family">{{ f.name }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  @if (filters().kind === 'equipment') {
+    <div class="field">
+      <label for="cat-eq">{{ 'ADMIN.CATALOG.FACT.TYPE' | translate }}</label>
+      <select id="cat-eq" [value]="filters().equipmentType" (change)="setFilter('equipmentType', $any(text($event)))">
+        <option value="" [selected]="!filters().equipmentType">{{ 'ADMIN.CATALOG.ALL' | translate }}</option>
+        @for (t of equipmentTypes; track t) {
+          <option [value]="t" [selected]="t === filters().equipmentType">{{ 'ADMIN.CATALOG.EQUIPMENT_TYPE.' + t | translate }}</option>
+        }
+      </select>
+    </div>
+  }
+</form>
+
+<div class="kinds" role="group" [attr.aria-label]="'ADMIN.CATALOG.KIND_LABEL' | translate">
+  <button type="button" class="chip" [class.on]="!filters().kind" [attr.aria-pressed]="!filters().kind" (click)="setFilter('kind', '')">
+    {{ 'ADMIN.CATALOG.ALL_KINDS' | translate }} <span class="count">{{ counts().all }}</span>
+  </button>
+  @for (k of kinds; track k) {
+    <button type="button" class="chip" [class.on]="filters().kind === k" [attr.aria-pressed]="filters().kind === k" (click)="setFilter('kind', k)">
+      {{ 'ADMIN.CATALOG.KIND.' + k | translate }} <span class="count">{{ counts()[k] }}</span>
+    </button>
+  }
+</div>
+
 <p class="status-line" role="status" aria-live="polite">
   @if (status(); as s) {
     <span [class.ok-text]="s.ok" [class.error-text]="!s.ok">{{ s.text }}</span>
   }
 </p>
 
-<section aria-labelledby="h-species">
-  <h2 id="h-species">{{ 'ADMIN.CATALOG.SPECIES' | translate }}</h2>
-  @if (!species()) {
-    <p class="muted">{{ 'ADMIN.LOADING' | translate }}</p>
-  } @else {
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{{ 'ADMIN.CATALOG.NAME' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.SCIENTIFIC' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.STATUS' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.LAST_REVIEW' | translate }}</th>
-            <th scope="col"><span class="sr-only">{{ 'ADMIN.ACTIONS' | translate }}</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (s of species(); track s.id) {
-            <tr>
-              <td>{{ s.commonName }}</td>
-              <td><em>{{ s.scientificName }}</em></td>
-              <td><span [class]="'badge ' + badgeClass(s.publication)">{{ 'ADMIN.PUBLICATION.' + s.publication | translate }}</span></td>
-              <td>{{ s.lastReviewedAt ? (s.lastReviewedAt | localDate: 'mediumDate') : '—' }}</td>
-              <td class="actions">
-                <a class="btn" [routerLink]="('/admin/preview/fish/' + s.slug) | localize"
-                  [attr.aria-label]="'ADMIN.CATALOG.PREVIEW_ITEM' | translate: { name: s.commonName }">{{ 'ADMIN.POSTS.PREVIEW' | translate }}</a>
-                <a class="btn" [routerLink]="('/admin/catalog/species/' + s.slug) | localize"
-                  [attr.aria-label]="'ADMIN.CATALOG.EDIT_ITEM' | translate: { name: s.commonName }">{{ 'ADMIN.EDIT' | translate }}</a>
-              </td>
-            </tr>
-          } @empty {
-            <tr><td colspan="5" class="muted">{{ 'ADMIN.CATALOG.NO_SPECIES' | translate }}</td></tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-</section>
+@if (!loaded()) {
+  <p class="muted">{{ 'ADMIN.LOADING' | translate }}</p>
+} @else {
+  <p class="summary" aria-live="polite">
+    {{ 'ADMIN.CATALOG.SHOWING' | translate: { shown: shown().length, total: items().length } }}
+    @if (hasFilters()) {
+      <button type="button" class="link" (click)="clearFilters()">{{ 'ADMIN.CATALOG.CLEAR' | translate }}</button>
+    }
+  </p>
 
-<section aria-labelledby="h-biomes">
-  <h2 id="h-biomes">{{ 'ADMIN.CATALOG.BIOMES' | translate }}</h2>
-  @if (!biomes()) {
-    <p class="muted">{{ 'ADMIN.LOADING' | translate }}</p>
-  } @else {
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{{ 'ADMIN.CATALOG.BIOME' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.SPECIES_COUNT' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.STATUS' | translate }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (b of biomes(); track b.id) {
-            <tr>
-              <td>{{ b.name }}</td>
-              <td>{{ b.species.length }}</td>
-              <td>
-                <label class="sr-only" [for]="'bio-' + b.id">{{ 'ADMIN.CATALOG.STATUS_OF' | translate: { name: b.name } }}</label>
-                <select [id]="'bio-' + b.id" [value]="b.publication" (change)="setBiome(b, $event)">
-                  @for (p of publications; track p) {
-                    <option [value]="p" [selected]="p === b.publication">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
-                  }
-                </select>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-</section>
+  @if (shown().length) {
+    <ul class="cards">
+      @for (i of shown(); track i.uid) {
+        <li class="item">
+          <article class="item-card" [attr.aria-labelledby]="'t-' + i.uid">
+            <div class="thumb" [class.placeholder]="!i.imageUrl">
+              @if (i.imageUrl) {
+                <img [srcset]="i.imageUrl | imageSrcset" sizes="(max-width: 700px) 92vw, 320px" [src]="i.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+              } @else if (i.icon) {
+                <span class="icon" aria-hidden="true">{{ i.icon }}</span>
+              }
+              <span class="kind-tag">{{ 'ADMIN.CATALOG.KIND.' + i.kind | translate }}</span>
+              <span [class]="'badge state ' + badgeClass(i.publication)">{{ 'ADMIN.PUBLICATION.' + i.publication | translate }}</span>
+            </div>
 
-<section aria-labelledby="h-equipment">
-  <h2 id="h-equipment">{{ 'ADMIN.CATALOG.EQUIPMENT' | translate }}</h2>
-  @if (!equipment()) {
-    <p class="muted">{{ 'ADMIN.LOADING' | translate }}</p>
+            <div class="body">
+              <h2 [id]="'t-' + i.uid">{{ i.title }}</h2>
+              @if (i.subtitle) {
+                <p class="sub" [class.sci]="i.kind === 'species'">{{ i.subtitle }}</p>
+              }
+
+              <dl class="facts">
+                @for (f of i.facts; track f.label) {
+                  <div [class.wide]="f.wide">
+                    <dt>{{ f.label | translate }}</dt>
+                    <dd [attr.title]="f.wide ? f.text : null">{{ f.key ? (f.key | translate) : f.text }}</dd>
+                  </div>
+                }
+              </dl>
+
+              @if (i.kind === 'species') {
+                <p class="meta muted">
+                  {{ i.reviewedAt ? ('ADMIN.CATALOG.REVIEWED_ON' | translate: { date: (i.reviewedAt | localDate: 'mediumDate') }) : ('ADMIN.CATALOG.NOT_REVIEWED' | translate) }}
+                  · {{ 'ADMIN.CATALOG.VIEWS' | translate: { count: i.views } }}
+                </p>
+              }
+            </div>
+
+            <div class="actions">
+              @if (i.editLink) {
+                <a class="btn" [routerLink]="i.editLink | localize" [attr.aria-label]="'ADMIN.CATALOG.EDIT_ITEM' | translate: { name: i.title }">{{ 'ADMIN.EDIT' | translate }}</a>
+              }
+              @if (i.viewLink) {
+                <a class="btn" [routerLink]="i.viewLink | localize"
+                  [attr.aria-label]="(i.viewIsGuide ? 'ADMIN.CATALOG.GUIDE_ITEM' : 'ADMIN.CATALOG.PREVIEW_ITEM') | translate: { name: i.title }">
+                  {{ (i.viewIsGuide ? 'ADMIN.CATALOG.VIEW_GUIDE' : 'ADMIN.CATALOG.VIEW_SITE') | translate }}
+                </a>
+              }
+              @if (i.publication === 'PUBLISHED') {
+                <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="hide(i)"
+                  [attr.aria-label]="'ADMIN.CATALOG.UNPUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.UNPUBLISH' | translate }}</button>
+              } @else {
+                @if (i.publication === 'DRAFT') {
+                  <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="hide(i)"
+                    [attr.aria-label]="'ADMIN.CATALOG.REVIEWED_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.MARK_REVIEWED' | translate }}</button>
+                }
+                <button type="button" class="btn btn-primary" [disabled]="busy().has(i.uid)" (click)="publish(i)"
+                  [attr.aria-label]="'ADMIN.CATALOG.PUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.PUBLISH' | translate }}</button>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
   } @else {
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{{ 'ADMIN.CATALOG.EQUIPMENT_ITEM' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.SIZING' | translate }}</th>
-            <th scope="col">{{ 'ADMIN.CATALOG.STATUS' | translate }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (e of equipment(); track e.id) {
-            <tr>
-              <td>{{ e.name }}</td>
-              <td>{{ e.sizingNote || '—' }}</td>
-              <td>
-                <label class="sr-only" [for]="'eq-' + e.id">{{ 'ADMIN.CATALOG.STATUS_OF' | translate: { name: e.name } }}</label>
-                <select [id]="'eq-' + e.id" [value]="e.publication" (change)="setEquipment(e, $event)">
-                  @for (p of publications; track p) {
-                    <option [value]="p" [selected]="p === e.publication">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
-                  }
-                </select>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <p class="muted empty">{{ 'ADMIN.CATALOG.EMPTY' | translate }}</p>
   }
-</section>
+}
