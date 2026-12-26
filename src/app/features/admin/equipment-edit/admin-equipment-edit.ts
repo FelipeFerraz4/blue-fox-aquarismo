@@ -7,7 +7,7 @@ import { forkJoin } from 'rxjs';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService, EquipmentTranslationInput } from '../../../core/services/admin/admin-api-service';
 import { Equipment, EquipmentType, Publication, SizingUnit, TechLevel } from '../../../shared/model/types/aquarismo';
-import { EQUIPMENT_TYPES, PUBLICATIONS } from '../catalog/admin-catalog';
+import { EQUIPMENT_TYPES, PUBLICATIONS } from '../content/admin-content';
 import { TEXT_LANGS } from '../biome-edit/admin-biome-edit';
 
 /**

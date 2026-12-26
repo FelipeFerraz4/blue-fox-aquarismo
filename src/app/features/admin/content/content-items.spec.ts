@@ -1,5 +1,6 @@
 import { Biome, Equipment, Species } from '../../../shared/model/types/aquarismo';
-import { EMPTY_FILTERS, biomeItem, equipmentItem, filterItems, speciesItem } from './catalog-items';
+import { Post } from '../../../shared/model/types/post';
+import { EMPTY_FILTERS, articleItem, biomeItem, equipmentItem, filterItems, speciesItem } from './content-items';
 
 const betta = {
   id: 's1', slug: 'betta-splendens', commonName: 'Betta', scientificName: 'Betta splendens', otherNames: ['Peixe-de-briga'],
@@ -17,17 +18,17 @@ const heater = {
   techLevel: 'LOW', minVolumeL: 20, maxVolumeL: 200, guideSlug: 'aquarium-heater-guide', imageUrl: 'assets/images/equipment/aquecedor.webp',
 } as unknown as Equipment;
 
-describe('catalog items', () => {
+describe('content items', () => {
   const all = [heater, amazon, guppy, betta].map((x) =>
     'adultSizeCm' in x ? speciesItem(x as Species) : 'type' in x ? equipmentItem(x as Equipment) : biomeItem(x as Biome),
   );
 
   it('maps each kind to the same card shape, with its edit and preview pages', () => {
     const [h, a, , b] = all;
-    expect(b).toMatchObject({ kind: 'species', title: 'Betta', subtitle: 'Betta splendens', editLink: '/admin/catalog/species/betta-splendens', viewLink: '/admin/preview/fish/betta-splendens', views: 7 });
+    expect(b).toMatchObject({ kind: 'species', title: 'Betta', subtitle: 'Betta splendens', editLink: '/admin/content/species/betta-splendens', viewLink: '/admin/preview/fish/betta-splendens', views: 7 });
     expect(b.facts.map((f) => f.text ?? f.key)).toEqual(['Osphronemidae', '6 cm', '15 L', '24–28 °C', 'FISH.DIFFICULTY_VALUE.BEGINNER']);
-    expect(a).toMatchObject({ kind: 'biome', icon: '🌿', editLink: '/admin/catalog/biomes/amazonia', viewLink: '/admin/preview/biomes/amazonia' });
-    expect(h).toMatchObject({ kind: 'equipment', icon: '🔥', imageUrl: 'assets/images/equipment/aquecedor.webp', editLink: '/admin/catalog/equipment/aquecedor', viewLink: '/admin/preview/equipment/aquecedor' });
+    expect(a).toMatchObject({ kind: 'biome', icon: '🌿', editLink: '/admin/content/biomes/amazonia', viewLink: '/admin/preview/biomes/amazonia' });
+    expect(h).toMatchObject({ kind: 'equipment', icon: '🔥', imageUrl: 'assets/images/equipment/aquecedor.webp', editLink: '/admin/content/equipment/aquecedor', viewLink: '/admin/preview/equipment/aquecedor' });
     expect(h.facts.map((f) => f.text ?? f.key)).toEqual(['EQUIPMENT_TYPE.HEATER', '1 W por litro', '20–200 L', 'BIOME_DATA.TECH_LEVEL.LOW']);
   });
 
@@ -43,11 +44,31 @@ describe('catalog items', () => {
     expect(titles('xyz')).toEqual([]);
   });
 
-  it('combines type, status, family and equipment type', () => {
+  it('combines type, status, group and equipment type', () => {
     const titles = (f: Partial<typeof EMPTY_FILTERS>) => filterItems(all, { ...EMPTY_FILTERS, ...f }).map((i) => i.title);
     expect(titles({ kind: 'biome' })).toEqual(['Amazônia']);
     expect(titles({ status: 'PUBLISHED' })).toEqual(['Betta', 'Aquecedor']);
-    expect(titles({ kind: 'species', family: 'poeciliidae' })).toEqual(['Guppy']);
+    expect(titles({ kind: 'species', group: 'poeciliidae' })).toEqual(['Guppy']);
     expect(titles({ kind: 'equipment', equipmentType: 'FILTER' })).toEqual([]);
+  });
+});
+
+describe('article items', () => {
+  const post = { id: 'p1', slug: 'betta-fish-7-care-tips', title: 'Peixe Betta: 7 cuidados', description: 'Como cuidar do betta.', imageUrl: 'assets/images/fish/betta-fish.webp', published: true, views: 42, readingTime: '10 min', categoryId: 'c1', categoryName: 'Cuidados com peixes', publishedAt: '2026-04-13T00:00:00.000Z' } as unknown as Post;
+
+  it('maps a post to a card with preview but no edit screen', () => {
+    expect(articleItem(post)).toMatchObject({
+      kind: 'article', title: 'Peixe Betta: 7 cuidados', publication: 'PUBLISHED', views: 42, editLink: null,
+      viewLink: '/admin/preview/articles/betta-fish-7-care-tips', groupName: 'Cuidados com peixes',
+    });
+    expect(articleItem(post).facts.map((f) => f.text)).toEqual(['Cuidados com peixes', '10 min', '13/04/2026']);
+    expect(articleItem({ ...post, published: false } as Post).publication).toBe('DRAFT');
+  });
+
+  it('is found by the search and filtered by category, and comes before species', () => {
+    const items = [speciesItem({ id: 's1', slug: 'betta-splendens', commonName: 'Betta', scientificName: 'Betta splendens', otherNames: [], publication: 'PUBLISHED', family: null, adultSizeCm: 6, minVolumeL: 15, tempMinC: 24, tempMaxC: 28, difficulty: 'BEGINNER' } as unknown as Species), articleItem(post)];
+    expect(filterItems(items, { ...EMPTY_FILTERS, q: 'betta' }).map((i) => i.kind)).toEqual(['article', 'species']);
+    expect(filterItems(items, { ...EMPTY_FILTERS, kind: 'article', group: 'c1' })).toHaveLength(1);
+    expect(filterItems(items, { ...EMPTY_FILTERS, group: 'outra' })).toHaveLength(0);
   });
 });

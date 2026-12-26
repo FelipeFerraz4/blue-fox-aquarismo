@@ -85,7 +85,7 @@ describe('PreviewShell', () => {
     expect(spectator.query('.item-title')).toHaveText('Aquecedor');
     spectator.click('.btn-primary');
     expect(updateEquipment).toHaveBeenCalledWith('e1', { publication: 'PUBLISHED' });
-    expect(spectator.query('.preview-bar a:not([target])')?.getAttribute('href')).toBe('/admin/catalog');
+    expect(spectator.query('.preview-bar a:not([target])')?.getAttribute('href')).toBe('/admin/content');
   });
 
   it('keeps links to articles and fish inside the preview, and leaves other links alone', async () => {

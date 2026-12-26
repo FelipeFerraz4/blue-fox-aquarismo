@@ -7,7 +7,7 @@ import { forkJoin } from 'rxjs';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService, BiomeTranslationInput } from '../../../core/services/admin/admin-api-service';
 import { Biome, Level, Publication, TechLevel } from '../../../shared/model/types/aquarismo';
-import { PUBLICATIONS } from '../catalog/admin-catalog';
+import { PUBLICATIONS } from '../content/admin-content';
 
 /** Idiomas dos textos: o primeiro é obrigatório, os outros caem no português quando vazios. */
 export const TEXT_LANGS = [

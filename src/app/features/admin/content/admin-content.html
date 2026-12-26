@@ -1,30 +1,30 @@
-<h1>{{ 'ADMIN.CATALOG.TITLE' | translate }}</h1>
-<p class="muted" [innerHTML]="'ADMIN.CATALOG.LEAD' | translate"></p>
+<h1>{{ 'ADMIN.CONTENT.TITLE' | translate }}</h1>
+<p class="muted" [innerHTML]="'ADMIN.CONTENT.LEAD' | translate"></p>
 
 <form class="toolbar" role="search" (submit)="$event.preventDefault()">
   <div class="field search">
-    <label for="cat-q">{{ 'ADMIN.CATALOG.SEARCH_LABEL' | translate }}</label>
-    <input id="cat-q" type="search" [value]="filters().q" [placeholder]="'ADMIN.CATALOG.SEARCH_PLACEHOLDER' | translate" autocomplete="off"
+    <label for="cat-q">{{ 'ADMIN.CONTENT.SEARCH_LABEL' | translate }}</label>
+    <input id="cat-q" type="search" [value]="filters().q" [placeholder]="'ADMIN.CONTENT.SEARCH_PLACEHOLDER' | translate" autocomplete="off"
       (input)="setFilter('q', text($event))" />
   </div>
 
   <div class="field">
-    <label for="cat-status">{{ 'ADMIN.CATALOG.STATUS' | translate }}</label>
+    <label for="cat-status">{{ 'ADMIN.CONTENT.STATUS' | translate }}</label>
     <select id="cat-status" [value]="filters().status" (change)="setFilter('status', $any(text($event)))">
-      <option value="" [selected]="!filters().status">{{ 'ADMIN.CATALOG.ALL_STATUS' | translate }}</option>
+      <option value="" [selected]="!filters().status">{{ 'ADMIN.CONTENT.ALL_STATUS' | translate }}</option>
       @for (p of publications; track p) {
         <option [value]="p" [selected]="p === filters().status">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
       }
     </select>
   </div>
 
-  @if (filters().kind === 'species') {
+  @if (filters().kind === 'species' || filters().kind === 'article') {
     <div class="field">
-      <label for="cat-family">{{ 'ADMIN.CATALOG.FACT.FAMILY' | translate }}</label>
-      <select id="cat-family" [value]="filters().family" (change)="setFilter('family', text($event))">
-        <option value="" [selected]="!filters().family">{{ 'ADMIN.CATALOG.ALL_FEMININE' | translate }}</option>
-        @for (f of families(); track f.slug) {
-          <option [value]="f.slug" [selected]="f.slug === filters().family">{{ f.name }}</option>
+      <label for="cat-group">{{ (filters().kind === 'article' ? 'ADMIN.CONTENT.FACT.CATEGORY' : 'ADMIN.CONTENT.FACT.FAMILY') | translate }}</label>
+      <select id="cat-group" [value]="filters().group" (change)="setFilter('group', text($event))">
+        <option value="" [selected]="!filters().group">{{ 'ADMIN.CONTENT.ALL_FEMININE' | translate }}</option>
+        @for (f of groups(); track f.slug) {
+          <option [value]="f.slug" [selected]="f.slug === filters().group">{{ f.name }}</option>
         }
       </select>
     </div>
@@ -32,9 +32,9 @@
 
   @if (filters().kind === 'equipment') {
     <div class="field">
-      <label for="cat-eq">{{ 'ADMIN.CATALOG.FACT.TYPE' | translate }}</label>
+      <label for="cat-eq">{{ 'ADMIN.CONTENT.FACT.TYPE' | translate }}</label>
       <select id="cat-eq" [value]="filters().equipmentType" (change)="setFilter('equipmentType', $any(text($event)))">
-        <option value="" [selected]="!filters().equipmentType">{{ 'ADMIN.CATALOG.ALL' | translate }}</option>
+        <option value="" [selected]="!filters().equipmentType">{{ 'ADMIN.CONTENT.ALL' | translate }}</option>
         @for (t of equipmentTypes; track t) {
           <option [value]="t" [selected]="t === filters().equipmentType">{{ 'EQUIPMENT_TYPE.' + t | translate }}</option>
         }
@@ -43,13 +43,13 @@
   }
 </form>
 
-<div class="kinds" role="group" [attr.aria-label]="'ADMIN.CATALOG.KIND_LABEL' | translate">
+<div class="kinds" role="group" [attr.aria-label]="'ADMIN.CONTENT.KIND_LABEL' | translate">
   <button type="button" class="chip" [class.on]="!filters().kind" [attr.aria-pressed]="!filters().kind" (click)="setFilter('kind', '')">
-    {{ 'ADMIN.CATALOG.ALL_KINDS' | translate }} <span class="count">{{ counts().all }}</span>
+    {{ 'ADMIN.CONTENT.ALL_KINDS' | translate }} <span class="count">{{ counts().all }}</span>
   </button>
   @for (k of kinds; track k) {
     <button type="button" class="chip" [class.on]="filters().kind === k" [attr.aria-pressed]="filters().kind === k" (click)="setFilter('kind', k)">
-      {{ 'ADMIN.CATALOG.KIND.' + k | translate }} <span class="count">{{ counts()[k] }}</span>
+      {{ 'ADMIN.CONTENT.KIND.' + k | translate }} <span class="count">{{ counts()[k] }}</span>
     </button>
   }
 </div>
@@ -64,9 +64,9 @@
   <p class="muted">{{ 'ADMIN.LOADING' | translate }}</p>
 } @else {
   <p class="summary" aria-live="polite">
-    {{ 'ADMIN.CATALOG.SHOWING' | translate: { shown: shown().length, total: items().length } }}
+    {{ 'ADMIN.CONTENT.SHOWING' | translate: { shown: shown().length, total: items().length } }}
     @if (hasFilters()) {
-      <button type="button" class="link" (click)="clearFilters()">{{ 'ADMIN.CATALOG.CLEAR' | translate }}</button>
+      <button type="button" class="link" (click)="clearFilters()">{{ 'ADMIN.CONTENT.CLEAR' | translate }}</button>
     }
   </p>
 
@@ -81,7 +81,7 @@
               } @else if (i.icon) {
                 <span class="icon" aria-hidden="true">{{ i.icon }}</span>
               }
-              <span class="kind-tag">{{ 'ADMIN.CATALOG.KIND.' + i.kind | translate }}</span>
+              <span class="kind-tag">{{ 'ADMIN.CONTENT.KIND.' + i.kind | translate }}</span>
               <span [class]="'badge state ' + badgeClass(i.publication)">{{ 'ADMIN.PUBLICATION.' + i.publication | translate }}</span>
             </div>
 
@@ -102,25 +102,29 @@
 
               @if (i.kind === 'species') {
                 <p class="meta muted">
-                  {{ i.reviewedAt ? ('ADMIN.CATALOG.REVIEWED_ON' | translate: { date: (i.reviewedAt | localDate: 'mediumDate') }) : ('ADMIN.CATALOG.NOT_REVIEWED' | translate) }}
-                  · {{ 'ADMIN.CATALOG.VIEWS' | translate: { count: i.views } }}
+                  {{ i.reviewedAt ? ('ADMIN.CONTENT.REVIEWED_ON' | translate: { date: (i.reviewedAt | localDate: 'mediumDate') }) : ('ADMIN.CONTENT.NOT_REVIEWED' | translate) }}
+                  · {{ 'ADMIN.CONTENT.VIEWS' | translate: { count: i.views } }}
                 </p>
+              } @else if (i.kind === 'article') {
+                <p class="meta muted">{{ 'ADMIN.CONTENT.VIEWS' | translate: { count: i.views } }} · {{ 'ADMIN.CONTENT.ARTICLE_NOTE' | translate }}</p>
               }
             </div>
 
             <div class="actions">
-              <a class="btn" [routerLink]="i.editLink | localize" [attr.aria-label]="'ADMIN.CATALOG.EDIT_ITEM' | translate: { name: i.title }">{{ 'ADMIN.EDIT' | translate }}</a>
-              <a class="btn" [routerLink]="i.viewLink | localize" [attr.aria-label]="'ADMIN.CATALOG.PREVIEW_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.VIEW_SITE' | translate }}</a>
+              @if (i.editLink) {
+                <a class="btn" [routerLink]="i.editLink | localize" [attr.aria-label]="'ADMIN.CONTENT.EDIT_ITEM' | translate: { name: i.title }">{{ 'ADMIN.EDIT' | translate }}</a>
+              }
+              <a class="btn" [routerLink]="i.viewLink | localize" [attr.aria-label]="'ADMIN.CONTENT.PREVIEW_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.VIEW_SITE' | translate }}</a>
               @if (i.publication === 'PUBLISHED') {
                 <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="hide(i)"
-                  [attr.aria-label]="'ADMIN.CATALOG.UNPUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.UNPUBLISH' | translate }}</button>
+                  [attr.aria-label]="'ADMIN.CONTENT.UNPUBLISH_ITEM' | translate: { name: i.title }">{{ (i.kind === 'article' ? 'ADMIN.CONTENT.UNPUBLISH_ARTICLE' : 'ADMIN.CONTENT.UNPUBLISH') | translate }}</button>
               } @else {
-                @if (i.publication === 'DRAFT') {
+                @if (i.publication === 'DRAFT' && i.kind !== 'article') {
                   <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="hide(i)"
-                    [attr.aria-label]="'ADMIN.CATALOG.REVIEWED_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.MARK_REVIEWED' | translate }}</button>
+                    [attr.aria-label]="'ADMIN.CONTENT.REVIEWED_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.MARK_REVIEWED' | translate }}</button>
                 }
                 <button type="button" class="btn btn-primary" [disabled]="busy().has(i.uid)" (click)="publish(i)"
-                  [attr.aria-label]="'ADMIN.CATALOG.PUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.PUBLISH' | translate }}</button>
+                  [attr.aria-label]="'ADMIN.CONTENT.PUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.PUBLISH' | translate }}</button>
               }
             </div>
           </article>
@@ -128,6 +132,6 @@
       }
     </ul>
   } @else {
-    <p class="muted empty">{{ 'ADMIN.CATALOG.EMPTY' | translate }}</p>
+    <p class="muted empty">{{ 'ADMIN.CONTENT.EMPTY' | translate }}</p>
   }
 }

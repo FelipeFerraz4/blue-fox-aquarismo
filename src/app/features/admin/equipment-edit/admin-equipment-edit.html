@@ -1,5 +1,5 @@
 <p>
-  <a [routerLink]="'/admin/catalog' | localize" class="back">{{ 'ADMIN.SPECIES.BACK' | translate }}</a>
+  <a [routerLink]="'/admin/content' | localize" class="back">{{ 'ADMIN.SPECIES.BACK' | translate }}</a>
   @if (item(); as e) {
     <a class="view-link back" [routerLink]="('/admin/preview/equipment/' + e.slug) | localize">{{ 'ADMIN.EDITING.VIEW_SITE' | translate }}</a>
   }

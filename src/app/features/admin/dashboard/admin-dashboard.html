@@ -254,7 +254,7 @@
       <ul class="stale">
         @for (sp of s.species.needsReview; track sp.id) {
           <li>
-            <a [routerLink]="('/admin/catalog/species/' + sp.slug) | localize">{{ sp.name }}</a>
+            <a [routerLink]="('/admin/content/species/' + sp.slug) | localize">{{ sp.name }}</a>
             <span class="muted">
               —
               @if (sp.lastReviewedAt) {

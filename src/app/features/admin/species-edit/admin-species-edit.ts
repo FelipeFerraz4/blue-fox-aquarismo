@@ -7,7 +7,7 @@ import { forkJoin } from 'rxjs';
 
 import { AdminApiService, SpeciesTranslationInput } from '../../../core/services/admin/admin-api-service';
 import { Difficulty, Diet, Publication, Species, SwimLayer, Temperament } from '../../../shared/model/types/aquarismo';
-import { PUBLICATIONS } from '../catalog/admin-catalog';
+import { PUBLICATIONS } from '../content/admin-content';
 import { TranslateService } from '@ngx-translate/core';
 
 /**

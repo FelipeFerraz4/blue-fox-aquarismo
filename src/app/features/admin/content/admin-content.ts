@@ -2,41 +2,44 @@ import { Location } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { ImageSrcsetPipe } from '../../../shared/pipes/image-srcset.pipe';
 import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
+import { Post } from '../../../shared/model/types/post';
 import {
-  CatalogFilters,
-  CatalogItem,
-  CatalogKind,
+  ContentFilters,
+  ContentItem,
+  ContentKind,
   EMPTY_FILTERS,
+  articleItem,
   biomeItem,
   equipmentItem,
   filterItems,
   speciesItem,
-} from './catalog-items';
+} from './content-items';
 
 /** Situações editoriais, na ordem do fluxo (rótulos em ADMIN.PUBLICATION.*). */
 export const PUBLICATIONS: Publication[] = ['DRAFT', 'REVIEWED', 'PUBLISHED'];
-export const KINDS: CatalogKind[] = ['species', 'biome', 'equipment'];
+export const KINDS: ContentKind[] = ['article', 'species', 'biome', 'equipment'];
 export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'OTHER'];
 
 /**
- * Catálogo no painel: espécies, biomas e equipamentos numa só tela, com busca, filtros e cards.
- * Cada card abre a edição, a prévia da página do site e muda a publicação.
+ * Conteúdo do painel: artigos, espécies, biomas e equipamentos numa só tela, com busca, filtros e cards.
+ * Cada card abre a edição (os artigos não têm: o texto vive no código), a prévia da página do site e muda a publicação.
+ * Lembrete: um artigo só aparece no site se, além de publicado aqui, a rota dele estiver em `publishedRoutes`.
  * Os filtros ficam na URL, então voltar da edição devolve a lista como estava.
  */
 @Component({
-  selector: 'app-admin-catalog',
+  selector: 'app-admin-content',
   imports: [LocalDatePipe, TranslatePipe, LocalizePipe, RouterLink, ImageSrcsetPipe],
-  templateUrl: './admin-catalog.html',
-  styleUrls: ['./admin-catalog.scss', '../admin-shared.scss'],
+  templateUrl: './admin-content.html',
+  styleUrls: ['./admin-content.scss', '../admin-shared.scss'],
 })
-export class AdminCatalog implements OnInit {
+export class AdminContent implements OnInit {
   private readonly api = inject(AdminApiService);
   private readonly translate = inject(TranslateService);
   private readonly route = inject(ActivatedRoute);
@@ -46,28 +49,31 @@ export class AdminCatalog implements OnInit {
   readonly kinds = KINDS;
   readonly equipmentTypes = EQUIPMENT_TYPES;
 
+  private readonly articles = signal<Post[] | null>(null);
   private readonly species = signal<Species[] | null>(null);
   private readonly biomes = signal<Biome[] | null>(null);
   private readonly equipment = signal<Equipment[] | null>(null);
-  readonly filters = signal<CatalogFilters>({ ...EMPTY_FILTERS });
+  readonly filters = signal<ContentFilters>({ ...EMPTY_FILTERS });
   readonly busy = signal<ReadonlySet<string>>(new Set());
   readonly status = signal<{ text: string; ok: boolean } | null>(null);
 
-  readonly loaded = computed(() => this.species() !== null && this.biomes() !== null && this.equipment() !== null);
-  readonly items = computed<CatalogItem[]>(() => [
+  readonly loaded = computed(() => this.articles() !== null && this.species() !== null && this.biomes() !== null && this.equipment() !== null);
+  readonly items = computed<ContentItem[]>(() => [
+    ...(this.articles() ?? []).map(articleItem),
     ...(this.species() ?? []).map(speciesItem),
     ...(this.biomes() ?? []).map(biomeItem),
     ...(this.equipment() ?? []).map(equipmentItem),
   ]);
   readonly shown = computed(() => filterItems(this.items(), this.filters()));
   readonly counts = computed(() => {
-    const counts: Record<CatalogKind | 'all', number> = { all: this.items().length, species: 0, biome: 0, equipment: 0 };
+    const counts: Record<ContentKind | 'all', number> = { all: this.items().length, article: 0, species: 0, biome: 0, equipment: 0 };
     for (const i of this.items()) counts[i.kind]++;
     return counts;
   });
-  readonly families = computed(() => {
+  /** Famílias (espécies) ou categorias (artigos), conforme o tipo escolhido. */
+  readonly groups = computed(() => {
     const byslug = new Map<string, string>();
-    for (const i of this.items()) if (i.familySlug && i.familyName) byslug.set(i.familySlug, i.familyName);
+    for (const i of this.items()) if (i.kind === this.filters().kind && i.groupSlug && i.groupName) byslug.set(i.groupSlug, i.groupName);
     return [...byslug].map(([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   });
   readonly hasFilters = computed(() => Object.entries(this.filters()).some(([, v]) => v !== ''));
@@ -76,22 +82,23 @@ export class AdminCatalog implements OnInit {
     const q = this.route.snapshot.queryParamMap;
     this.filters.set({
       q: q.get('q') ?? '',
-      kind: (KINDS as string[]).includes(q.get('type') ?? '') ? (q.get('type') as CatalogKind) : '',
+      kind: (KINDS as string[]).includes(q.get('type') ?? '') ? (q.get('type') as ContentKind) : '',
       status: (PUBLICATIONS as string[]).includes(q.get('status') ?? '') ? (q.get('status') as Publication) : '',
-      family: q.get('family') ?? '',
+      group: q.get('group') ?? '',
       equipmentType: (EQUIPMENT_TYPES as string[]).includes(q.get('equipment') ?? '') ? (q.get('equipment') as EquipmentType) : '',
     });
 
-    this.api.listSpecies().subscribe({ next: (l) => this.species.set(l), error: () => this.failed(this.species, 'ADMIN.CATALOG.SPECIES') });
-    this.api.listBiomes().subscribe({ next: (l) => this.biomes.set(l), error: () => this.failed(this.biomes, 'ADMIN.CATALOG.BIOMES') });
-    this.api.listEquipment().subscribe({ next: (l) => this.equipment.set(l), error: () => this.failed(this.equipment, 'ADMIN.CATALOG.EQUIPMENT') });
+    this.api.listPosts().subscribe({ next: (l) => this.articles.set(l), error: () => this.failed(this.articles, 'ADMIN.CONTENT.ARTICLES') });
+    this.api.listSpecies().subscribe({ next: (l) => this.species.set(l), error: () => this.failed(this.species, 'ADMIN.CONTENT.SPECIES') });
+    this.api.listBiomes().subscribe({ next: (l) => this.biomes.set(l), error: () => this.failed(this.biomes, 'ADMIN.CONTENT.BIOMES') });
+    this.api.listEquipment().subscribe({ next: (l) => this.equipment.set(l), error: () => this.failed(this.equipment, 'ADMIN.CONTENT.EQUIPMENT') });
   }
 
-  setFilter<K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]): void {
+  setFilter<K extends keyof ContentFilters>(key: K, value: ContentFilters[K]): void {
     const next = { ...this.filters(), [key]: value };
     // Os filtros de um tipo não valem para os outros.
     if (key === 'kind') {
-      if (value !== 'species') next.family = '';
+      next.group = '';
       if (value !== 'equipment') next.equipmentType = '';
     }
     this.filters.set(next);
@@ -99,7 +106,7 @@ export class AdminCatalog implements OnInit {
     if (next.q) params.set('q', next.q);
     if (next.kind) params.set('type', next.kind);
     if (next.status) params.set('status', next.status);
-    if (next.family) params.set('family', next.family);
+    if (next.group) params.set('group', next.group);
     if (next.equipmentType) params.set('equipment', next.equipmentType);
     this.location.replaceState(this.location.path().split('?')[0], params.toString());
   }
@@ -117,39 +124,49 @@ export class AdminCatalog implements OnInit {
     return p === 'PUBLISHED' ? 'badge-ok' : p === 'REVIEWED' ? 'badge-warn' : '';
   }
 
-  publish(item: CatalogItem): void {
-    if (!confirm(this.translate.instant('ADMIN.CATALOG.CONFIRM_PUBLISH', { name: item.title }))) return;
+  publish(item: ContentItem): void {
+    if (!confirm(this.translate.instant('ADMIN.CONTENT.CONFIRM_PUBLISH', { name: item.title }))) return;
     this.change(item, 'PUBLISHED');
   }
 
   /** Tirar do ar e "marcar revisado" levam à mesma situação: revisado, mas escondido do público. */
-  hide(item: CatalogItem): void {
+  hide(item: ContentItem): void {
+    if (item.kind === 'article') {
+      if (!confirm(this.translate.instant('ADMIN.CONTENT.CONFIRM_UNPUBLISH_ARTICLE', { name: item.title }))) return;
+      this.change(item, 'DRAFT');
+      return;
+    }
     this.change(item, 'REVIEWED');
   }
 
-  private change(item: CatalogItem, publication: Publication): void {
+  private change(item: ContentItem, publication: Publication): void {
     this.busy.update((b) => new Set(b).add(item.uid));
     const request: Observable<{ publication: Publication }> =
-      item.kind === 'species'
-        ? this.api.updateSpecies(item.id, { publication })
-        : item.kind === 'biome'
-          ? this.api.setBiomePublication(item.id, publication)
-          : this.api.setEquipmentPublication(item.id, publication);
+      item.kind === 'article'
+        ? this.api.setPostPublished(item.id, publication === 'PUBLISHED').pipe(map((p) => ({ publication: (p.published ? 'PUBLISHED' : 'DRAFT') as Publication })))
+        : item.kind === 'species'
+          ? this.api.updateSpecies(item.id, { publication })
+          : item.kind === 'biome'
+            ? this.api.setBiomePublication(item.id, publication)
+            : this.api.setEquipmentPublication(item.id, publication);
     request.subscribe({
       next: (updated) => {
         // Só a situação muda na lista: a resposta pode vir noutro idioma e não deve trocar os textos dos cards.
         const apply = <T extends { id: string; publication: Publication }>(list: T[] | null) =>
           list?.map((i) => (i.id === item.id ? { ...i, publication: updated.publication } : i)) ?? null;
-        if (item.kind === 'species') this.species.update(apply);
+        if (item.kind === 'article') {
+          const published = updated.publication === 'PUBLISHED';
+          this.articles.update((list) => list?.map((p) => (p.id === item.id ? { ...p, published } : p)) ?? null);
+        } else if (item.kind === 'species') this.species.update(apply);
         else if (item.kind === 'biome') this.biomes.update(apply);
         else this.equipment.update(apply);
-        this.done(item, this.translate.instant('ADMIN.CATALOG.UPDATED', { name: item.title, status: this.translate.instant('ADMIN.PUBLICATION.' + updated.publication) }), true);
+        this.done(item, this.translate.instant('ADMIN.CONTENT.UPDATED', { name: item.title, status: this.translate.instant('ADMIN.PUBLICATION.' + updated.publication) }), true);
       },
-      error: () => this.done(item, this.translate.instant('ADMIN.CATALOG.UPDATE_ERROR', { name: item.title }), false),
+      error: () => this.done(item, this.translate.instant('ADMIN.CONTENT.UPDATE_ERROR', { name: item.title }), false),
     });
   }
 
-  private done(item: CatalogItem, text: string, ok: boolean): void {
+  private done(item: ContentItem, text: string, ok: boolean): void {
     this.busy.update((b) => {
       const next = new Set(b);
       next.delete(item.uid);
@@ -161,6 +178,6 @@ export class AdminCatalog implements OnInit {
   private failed(list: { set(v: never[]): void }, whatKey: string): void {
     list.set([]);
     const what = this.translate.instant(whatKey).toLowerCase();
-    this.status.set({ text: this.translate.instant('ADMIN.CATALOG.LOAD_ERROR', { what }), ok: false });
+    this.status.set({ text: this.translate.instant('ADMIN.CONTENT.LOAD_ERROR', { what }), ok: false });
   }
 }
