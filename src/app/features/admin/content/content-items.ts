@@ -1,9 +1,10 @@
 import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
+import { Post } from '../../../shared/model/types/post';
 
-export type CatalogKind = 'species' | 'biome' | 'equipment';
+export type ContentKind = 'article' | 'species' | 'biome' | 'equipment';
 
 /** Uma informação do card: rótulo (chave de tradução) e o valor, em texto ou como outra chave de tradução. */
-export interface CatalogFact {
+export interface ContentFact {
   label: string;
   text?: string;
   key?: string;
@@ -12,9 +13,9 @@ export interface CatalogFact {
 }
 
 /** O que o card mostra, igual para espécie, bioma e equipamento. */
-export interface CatalogItem {
+export interface ContentItem {
   uid: string;
-  kind: CatalogKind;
+  kind: ContentKind;
   id: string;
   slug: string;
   title: string;
@@ -22,30 +23,32 @@ export interface CatalogItem {
   imageUrl: string | null;
   icon: string | null;
   publication: Publication;
-  facts: CatalogFact[];
+  facts: ContentFact[];
   /** Linha de rodapé (revisão, visualizações), já traduzida pelo template. */
   reviewedAt: string | null;
   views: number | null;
-  familySlug: string | null;
-  familyName: string | null;
+  /** Agrupador do filtro: a família da espécie ou a categoria do artigo. */
+  groupSlug: string | null;
+  groupName: string | null;
   equipmentType: EquipmentType | null;
-  editLink: string;
+  /** Artigos não têm tela de edição: o texto fica no código e vai pelo deploy. */
+  editLink: string | null;
   /** Prévia da página do site, que abre mesmo em rascunho. */
   viewLink: string;
   search: string;
 }
 
-export interface CatalogFilters {
+export interface ContentFilters {
   q: string;
-  kind: CatalogKind | '';
+  kind: ContentKind | '';
   status: Publication | '';
-  family: string;
+  group: string;
   equipmentType: EquipmentType | '';
 }
 
-export const EMPTY_FILTERS: CatalogFilters = { q: '', kind: '', status: '', family: '', equipmentType: '' };
+export const EMPTY_FILTERS: ContentFilters = { q: '', kind: '', status: '', group: '', equipmentType: '' };
 
-const KIND_ORDER: Record<CatalogKind, number> = { species: 0, biome: 1, equipment: 2 };
+const KIND_ORDER: Record<ContentKind, number> = { article: 0, species: 1, biome: 2, equipment: 3 };
 
 const EQUIPMENT_ICONS: Record<EquipmentType, string> = {
   FILTER: '🌀',
@@ -61,8 +64,8 @@ const EQUIPMENT_ICONS: Record<EquipmentType, string> = {
 const range = (min: number | null, max: number | null, unit: string): string | undefined =>
   min === null && max === null ? undefined : min === max || max === null ? `${min} ${unit}` : min === null ? `${max} ${unit}` : `${min}–${max} ${unit}`;
 
-const facts = (list: [string, string | undefined, string?, boolean?][]): CatalogFact[] =>
-  list.flatMap(([label, text, key, wide]): CatalogFact[] => (key ? [{ label, key }] : text ? [{ label, text, ...(wide && { wide }) }] : []));
+const facts = (list: [string, string | undefined, string?, boolean?][]): ContentFact[] =>
+  list.flatMap(([label, text, key, wide]): ContentFact[] => (key ? [{ label, key }] : text ? [{ label, text, ...(wide && { wide }) }] : []));
 
 const haystack = (...parts: (string | null | undefined)[]): string =>
   parts
@@ -72,7 +75,34 @@ const haystack = (...parts: (string | null | undefined)[]): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
-export function speciesItem(s: Species): CatalogItem {
+export function articleItem(p: Post): ContentItem {
+  return {
+    uid: `article:${p.id}`,
+    kind: 'article',
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    subtitle: null,
+    imageUrl: p.imageUrl || null,
+    icon: null,
+    publication: p.published ? 'PUBLISHED' : 'DRAFT',
+    facts: facts([
+      ['ADMIN.CONTENT.FACT.CATEGORY', p.categoryName],
+      ['ADMIN.CONTENT.FACT.READING', p.readingTime],
+      ['ADMIN.CONTENT.FACT.PUBLISHED_ON', p.publishedAt ? new Date(p.publishedAt).toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : undefined],
+    ]),
+    reviewedAt: null,
+    views: p.views ?? 0,
+    groupSlug: p.categoryId || null,
+    groupName: p.categoryName || null,
+    equipmentType: null,
+    editLink: null,
+    viewLink: `/admin/preview/articles/${p.slug}`,
+    search: haystack(p.title, p.description, p.categoryName),
+  };
+}
+
+export function speciesItem(s: Species): ContentItem {
   return {
     uid: `species:${s.id}`,
     kind: 'species',
@@ -84,24 +114,24 @@ export function speciesItem(s: Species): CatalogItem {
     icon: null,
     publication: s.publication,
     facts: facts([
-      ['ADMIN.CATALOG.FACT.FAMILY', s.family?.scientificName],
-      ['ADMIN.CATALOG.FACT.SIZE', `${s.adultSizeCm} cm`],
-      ['ADMIN.CATALOG.FACT.VOLUME', `${s.minVolumeL} L`],
-      ['ADMIN.CATALOG.FACT.TEMPERATURE', `${s.tempMinC}–${s.tempMaxC} °C`],
-      ['ADMIN.CATALOG.FACT.DIFFICULTY', undefined, `FISH.DIFFICULTY_VALUE.${s.difficulty}`],
+      ['ADMIN.CONTENT.FACT.FAMILY', s.family?.scientificName],
+      ['ADMIN.CONTENT.FACT.SIZE', `${s.adultSizeCm} cm`],
+      ['ADMIN.CONTENT.FACT.VOLUME', `${s.minVolumeL} L`],
+      ['ADMIN.CONTENT.FACT.TEMPERATURE', `${s.tempMinC}–${s.tempMaxC} °C`],
+      ['ADMIN.CONTENT.FACT.DIFFICULTY', undefined, `FISH.DIFFICULTY_VALUE.${s.difficulty}`],
     ]),
     reviewedAt: s.lastReviewedAt,
     views: s.views ?? 0,
-    familySlug: s.family?.slug ?? null,
-    familyName: s.family?.name ?? null,
+    groupSlug: s.family?.slug ?? null,
+    groupName: s.family?.name ?? null,
     equipmentType: null,
-    editLink: `/admin/catalog/species/${s.slug}`,
+    editLink: `/admin/content/species/${s.slug}`,
     viewLink: `/admin/preview/fish/${s.slug}`,
     search: haystack(s.commonName, s.scientificName, ...s.otherNames, s.family?.name, s.region),
   };
 }
 
-export function biomeItem(b: Biome): CatalogItem {
+export function biomeItem(b: Biome): ContentItem {
   return {
     uid: `biome:${b.id}`,
     kind: 'biome',
@@ -113,23 +143,23 @@ export function biomeItem(b: Biome): CatalogItem {
     icon: '🌿',
     publication: b.publication,
     facts: facts([
-      ['ADMIN.CATALOG.FACT.TEMPERATURE', `${b.tempMinC}–${b.tempMaxC} °C`],
-      ['ADMIN.CATALOG.FACT.PH', `${b.phMin}–${b.phMax}`],
-      ['ADMIN.CATALOG.FACT.FISH', String(b.species.length)],
-      ['ADMIN.CATALOG.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${b.techLevel}`],
+      ['ADMIN.CONTENT.FACT.TEMPERATURE', `${b.tempMinC}–${b.tempMaxC} °C`],
+      ['ADMIN.CONTENT.FACT.PH', `${b.phMin}–${b.phMax}`],
+      ['ADMIN.CONTENT.FACT.FISH', String(b.species.length)],
+      ['ADMIN.CONTENT.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${b.techLevel}`],
     ]),
     reviewedAt: null,
     views: null,
-    familySlug: null,
-    familyName: null,
+    groupSlug: null,
+    groupName: null,
     equipmentType: null,
-    editLink: `/admin/catalog/biomes/${b.slug}`,
+    editLink: `/admin/content/biomes/${b.slug}`,
     viewLink: `/admin/preview/biomes/${b.slug}`,
     search: haystack(b.name, b.region, b.description),
   };
 }
 
-export function equipmentItem(e: Equipment): CatalogItem {
+export function equipmentItem(e: Equipment): ContentItem {
   return {
     uid: `equipment:${e.id}`,
     kind: 'equipment',
@@ -141,31 +171,31 @@ export function equipmentItem(e: Equipment): CatalogItem {
     icon: EQUIPMENT_ICONS[e.type] ?? EQUIPMENT_ICONS.OTHER,
     publication: e.publication,
     facts: facts([
-      ['ADMIN.CATALOG.FACT.TYPE', undefined, `EQUIPMENT_TYPE.${e.type}`],
-      ['ADMIN.CATALOG.FACT.SIZING', e.sizingNote ?? undefined, undefined, true],
-      ['ADMIN.CATALOG.FACT.TANK', range(e.minVolumeL, e.maxVolumeL, 'L')],
-      ['ADMIN.CATALOG.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${e.techLevel}`],
+      ['ADMIN.CONTENT.FACT.TYPE', undefined, `EQUIPMENT_TYPE.${e.type}`],
+      ['ADMIN.CONTENT.FACT.SIZING', e.sizingNote ?? undefined, undefined, true],
+      ['ADMIN.CONTENT.FACT.TANK', range(e.minVolumeL, e.maxVolumeL, 'L')],
+      ['ADMIN.CONTENT.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${e.techLevel}`],
     ]),
     reviewedAt: null,
     views: null,
-    familySlug: null,
-    familyName: null,
+    groupSlug: null,
+    groupName: null,
     equipmentType: e.type,
-    editLink: `/admin/catalog/equipment/${e.slug}`,
+    editLink: `/admin/content/equipment/${e.slug}`,
     viewLink: `/admin/preview/equipment/${e.slug}`,
     search: haystack(e.name, e.type, e.description, e.sizingNote),
   };
 }
 
 /** Aplica busca e filtros; ordena por tipo e, dentro dele, por nome. */
-export function filterItems(items: CatalogItem[], f: CatalogFilters): CatalogItem[] {
+export function filterItems(items: ContentItem[], f: ContentFilters): ContentItem[] {
   const words = haystack(f.q).split(/\s+/).filter(Boolean);
   return items
     .filter(
       (i) =>
         (!f.kind || i.kind === f.kind) &&
         (!f.status || i.publication === f.status) &&
-        (!f.family || i.familySlug === f.family) &&
+        (!f.group || i.groupSlug === f.group) &&
         (!f.equipmentType || i.equipmentType === f.equipmentType) &&
         words.every((w) => i.search.includes(w)),
     )

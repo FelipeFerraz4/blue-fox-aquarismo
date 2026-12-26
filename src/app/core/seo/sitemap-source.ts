@@ -13,7 +13,7 @@ export interface SitemapSourceOptions {
 
 /**
  * Gera o sitemap a partir da blog-api (artigos publicados, interruptor do catálogo e, se ligado, as fichas
- * publicadas), com cache em memória. Aprovar um artigo em /admin/posts o põe no sitemap em até `ttlMs`.
+ * publicadas), com cache em memória. Aprovar um artigo em /admin/content o põe no sitemap em até `ttlMs`.
  * A API anônima só devolve conteúdo publicado, então rascunhos nunca chegam aqui.
  * Se a API falhar, serve a última versão (mesmo vencida); sem nenhuma, lança: um sitemap só com as páginas fixas
  * faria os buscadores esquecerem os artigos.

@@ -1,6 +1,6 @@
 /**
  * Artigos que nascem como rascunho no backend e só abrem para o público depois que um editor aprova
- * (publica) em /admin/posts: o texto vai no deploy, mas `publishedPostGuard` só libera a rota quando o post
+ * (publica) em /admin/content: o texto vai no deploy, mas `publishedPostGuard` só libera a rota quando o post
  * está publicado. Um editor revisa antes em /admin/preview/articles/<slug>. Para um artigo novo que precisa de
  * aprovação, registre a rota normalmente e acrescente o slug aqui (e `published: false` no seed do backend).
  * Os 10 guias antigos não precisam: já estão publicados.

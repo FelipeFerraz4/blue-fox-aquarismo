@@ -43,7 +43,7 @@ describe('AdminReports', () => {
     const spectator = createComponent();
     const api = spectator.inject(AdminApiService) as SpyObject<AdminApiService>;
     expect(api.listReports).toHaveBeenCalledWith({ status: 'NEW' });
-    expect(spectator.query('.report-title a')?.getAttribute('href')).toBe('/admin/catalog/species/betta-splendens');
+    expect(spectator.query('.report-title a')?.getAttribute('href')).toBe('/admin/content/species/betta-splendens');
     expect(spectator.query('.btn.danger')).toBeNull(); // só admin exclui
   });
 
