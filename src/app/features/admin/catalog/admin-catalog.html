@@ -36,7 +36,7 @@
       <select id="cat-eq" [value]="filters().equipmentType" (change)="setFilter('equipmentType', $any(text($event)))">
         <option value="" [selected]="!filters().equipmentType">{{ 'ADMIN.CATALOG.ALL' | translate }}</option>
         @for (t of equipmentTypes; track t) {
-          <option [value]="t" [selected]="t === filters().equipmentType">{{ 'ADMIN.CATALOG.EQUIPMENT_TYPE.' + t | translate }}</option>
+          <option [value]="t" [selected]="t === filters().equipmentType">{{ 'EQUIPMENT_TYPE.' + t | translate }}</option>
         }
       </select>
     </div>
@@ -109,15 +109,8 @@
             </div>
 
             <div class="actions">
-              @if (i.editLink) {
-                <a class="btn" [routerLink]="i.editLink | localize" [attr.aria-label]="'ADMIN.CATALOG.EDIT_ITEM' | translate: { name: i.title }">{{ 'ADMIN.EDIT' | translate }}</a>
-              }
-              @if (i.viewLink) {
-                <a class="btn" [routerLink]="i.viewLink | localize"
-                  [attr.aria-label]="(i.viewIsGuide ? 'ADMIN.CATALOG.GUIDE_ITEM' : 'ADMIN.CATALOG.PREVIEW_ITEM') | translate: { name: i.title }">
-                  {{ (i.viewIsGuide ? 'ADMIN.CATALOG.VIEW_GUIDE' : 'ADMIN.CATALOG.VIEW_SITE') | translate }}
-                </a>
-              }
+              <a class="btn" [routerLink]="i.editLink | localize" [attr.aria-label]="'ADMIN.CATALOG.EDIT_ITEM' | translate: { name: i.title }">{{ 'ADMIN.EDIT' | translate }}</a>
+              <a class="btn" [routerLink]="i.viewLink | localize" [attr.aria-label]="'ADMIN.CATALOG.PREVIEW_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.VIEW_SITE' | translate }}</a>
               @if (i.publication === 'PUBLISHED') {
                 <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="hide(i)"
                   [attr.aria-label]="'ADMIN.CATALOG.UNPUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CATALOG.UNPUBLISH' | translate }}</button>

@@ -17,12 +17,16 @@ describe('PreviewShell', () => {
   const getSpecies = jest.fn();
   const setPostPublished = jest.fn();
   const updateSpecies = jest.fn();
+  const getBiome = jest.fn();
+  const updateBiome = jest.fn();
+  const getEquipment = jest.fn();
+  const updateEquipment = jest.fn();
 
   const createComponent = createComponentFactory({
     component: PreviewShell,
     providers: [
       provideRouter([{ path: 'admin/preview/:kind/:slug', component: Page }, { path: 'admin/preview/:kind', component: Page }]),
-      { provide: AdminApiService, useValue: { listPosts, getSpecies, setPostPublished, updateSpecies } },
+      { provide: AdminApiService, useValue: { listPosts, getSpecies, setPostPublished, updateSpecies, getBiome, updateBiome, getEquipment, updateEquipment } },
     ],
     detectChanges: false,
   });
@@ -63,6 +67,25 @@ describe('PreviewShell', () => {
     await open('/admin/preview/fish/danio-rerio');
     spectator.click('.btn-primary');
     expect(updateSpecies).toHaveBeenCalledWith('s1', { publication: 'PUBLISHED' });
+  });
+
+  it('previews and approves a biome and an equipment, each by its own call', async () => {
+    getBiome.mockReturnValue(of({ id: 'b1', slug: 'amazonia', name: 'Amazônia', publication: 'REVIEWED' }));
+    updateBiome.mockReturnValue(of({}));
+    await open('/admin/preview/biomes/amazonia');
+    expect(spectator.query('.item-title')).toHaveText('Amazônia');
+    spectator.click('.btn-primary');
+    expect(updateBiome).toHaveBeenCalledWith('b1', { publication: 'PUBLISHED' });
+    expect(spectator.query('a[target="_blank"]')?.getAttribute('href')).toBe('/biomes/amazonia');
+    spectator.fixture.destroy();
+
+    getEquipment.mockReturnValue(of({ id: 'e1', slug: 'aquecedor', name: 'Aquecedor', publication: 'DRAFT' }));
+    updateEquipment.mockReturnValue(of({}));
+    await open('/admin/preview/equipment/aquecedor');
+    expect(spectator.query('.item-title')).toHaveText('Aquecedor');
+    spectator.click('.btn-primary');
+    expect(updateEquipment).toHaveBeenCalledWith('e1', { publication: 'PUBLISHED' });
+    expect(spectator.query('.preview-bar a:not([target])')?.getAttribute('href')).toBe('/admin/catalog');
   });
 
   it('keeps links to articles and fish inside the preview, and leaves other links alone', async () => {

@@ -1,0 +1,69 @@
+<section class="catalog-page">
+  <div class="content">
+    @if (loading()) {
+      <p role="status">{{ 'EQUIPMENT_PAGE.LOADING' | translate }}</p>
+    } @else if (item(); as e) {
+      <nav class="crumbs" [attr.aria-label]="'FISH.BREADCRUMB' | translate">
+        <a [routerLink]="'/fish' | localize">{{ 'FISH.TITLE' | translate }}</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page" [attr.lang]="e.locale">{{ e.name }}</span>
+      </nav>
+
+      <article [attr.lang]="e.locale">
+        <header>
+          <h1>{{ e.name }}</h1>
+          <p class="subtitle">{{ 'EQUIPMENT_TYPE.' + e.type | translate }}</p>
+        </header>
+
+        @if (e.imageUrl) {
+          <figure class="figure">
+            <img [srcset]="e.imageUrl | imageSrcset" sizes="(max-width: 900px) 92vw, 800px" [src]="e.imageUrl" fetchpriority="high" [alt]="'EQUIPMENT_PAGE.IMAGE_ALT' | translate: { name: e.name }" width="1080" height="600" />
+            <figcaption>{{ 'FISH.IMAGE_NOTE' | translate }}</figcaption>
+          </figure>
+        }
+
+        <p class="description">{{ e.description }}</p>
+
+        @if (e.sizingNote) {
+          <aside class="note" [attr.aria-label]="'EQUIPMENT_PAGE.SIZING' | translate">
+            <h2>{{ 'EQUIPMENT_PAGE.SIZING' | translate }}</h2>
+            <p>{{ e.sizingNote }}</p>
+          </aside>
+        }
+
+        <h2>{{ 'EQUIPMENT_PAGE.DATA_TITLE' | translate }}</h2>
+        <div class="table-container">
+          <table>
+            <caption class="sr-only">{{ 'EQUIPMENT_PAGE.CAPTION' | translate: { name: e.name } }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'BIOME_DATA.PARAMETER' | translate }}</th>
+                <th scope="col">{{ 'BIOME_DATA.VALUE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">{{ 'EQUIPMENT_PAGE.TYPE' | translate }}</th><td>{{ 'EQUIPMENT_TYPE.' + e.type | translate }}</td></tr>
+              @if (tank(e); as t) {
+                <tr><th scope="row">{{ 'EQUIPMENT_PAGE.TANK' | translate }}</th><td>{{ t.key | translate: { min: t.min, max: t.max } }}</td></tr>
+              }
+              @if (hasSizing(e)) {
+                <tr><th scope="row">{{ 'EQUIPMENT_PAGE.SIZING_RULE' | translate }}</th><td>{{ e.sizingMin }} – {{ e.sizingMax }} {{ 'EQUIPMENT_PAGE.UNIT.' + e.sizingUnit | translate }}</td></tr>
+              }
+              <tr><th scope="row">{{ 'BIOME_DATA.TECH' | translate }}</th><td>{{ 'BIOME_DATA.TECH_LEVEL.' + e.techLevel | translate }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        @if (guide(); as g) {
+          <p class="guide"><a [routerLink]="'/articles/' + g | localize">{{ 'EQUIPMENT_PAGE.GUIDE' | translate }} →</a></p>
+        }
+
+        <p class="disclaimer">{{ 'EQUIPMENT_PAGE.NOTE' | translate }}</p>
+      </article>
+    } @else {
+      <h1>{{ 'EQUIPMENT_PAGE.NOT_FOUND_TITLE' | translate }}</h1>
+      <p>{{ 'EQUIPMENT_PAGE.NOT_FOUND_TEXT' | translate }}</p>
+      <p><a [routerLink]="'/fish' | localize">{{ 'FISH.BACK' | translate }}</a></p>
+    }
+  </div>
+</section>

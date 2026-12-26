@@ -41,6 +41,9 @@ const pages: ServerRoute[] = [
   // sem precisar de novo build; o prerender exigiria a API no ar durante o build).
   { path: 'fish', renderMode: RenderMode.Server },
   { path: 'fish/**', renderMode: RenderMode.Server },
+  // Biomas e equipamentos do catálogo: mesma razão das fichas (mudam quando um editor publica).
+  { path: 'biomes/**', renderMode: RenderMode.Server },
+  { path: 'equipment/**', renderMode: RenderMode.Server },
   // Ferramenta "Monte seu aquário": atrás de interruptor (muda sem build), então renderizada no servidor.
   { path: 'builder', renderMode: RenderMode.Server },
   // Lista dos artigos aprovados: muda a cada aprovação, então é renderizada no servidor.

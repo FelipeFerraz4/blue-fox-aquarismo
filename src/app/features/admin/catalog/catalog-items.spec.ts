@@ -14,23 +14,21 @@ const amazon = {
 } as unknown as Biome;
 const heater = {
   id: 'e1', slug: 'aquecedor', name: 'Aquecedor', type: 'HEATER', publication: 'PUBLISHED', description: 'Mantém a temperatura.', sizingNote: '1 W por litro',
-  techLevel: 'LOW', minVolumeL: 20, maxVolumeL: 200, guideSlug: 'aquarium-heater-guide',
+  techLevel: 'LOW', minVolumeL: 20, maxVolumeL: 200, guideSlug: 'aquarium-heater-guide', imageUrl: 'assets/images/equipment/aquecedor.webp',
 } as unknown as Equipment;
 
 describe('catalog items', () => {
-  const guides = ['southeast-asia-biome-aquarium', 'amazon-biome-aquarium', 'aquarium-heater-guide'];
   const all = [heater, amazon, guppy, betta].map((x) =>
-    'adultSizeCm' in x ? speciesItem(x as Species) : 'type' in x ? equipmentItem(x as Equipment, guides) : biomeItem(x as Biome, guides),
+    'adultSizeCm' in x ? speciesItem(x as Species) : 'type' in x ? equipmentItem(x as Equipment) : biomeItem(x as Biome),
   );
 
-  it('maps each kind to the same card shape, with only the links that lead somewhere', () => {
+  it('maps each kind to the same card shape, with its edit and preview pages', () => {
     const [h, a, , b] = all;
     expect(b).toMatchObject({ kind: 'species', title: 'Betta', subtitle: 'Betta splendens', editLink: '/admin/catalog/species/betta-splendens', viewLink: '/admin/preview/fish/betta-splendens', views: 7 });
     expect(b.facts.map((f) => f.text ?? f.key)).toEqual(['Osphronemidae', '6 cm', '15 L', '24–28 °C', 'FISH.DIFFICULTY_VALUE.BEGINNER']);
-    expect(a).toMatchObject({ kind: 'biome', icon: '🌿', editLink: null, viewLink: '/admin/preview/articles/amazon-biome-aquarium', viewIsGuide: true });
-    expect(h).toMatchObject({ kind: 'equipment', icon: '🔥', viewLink: '/admin/preview/articles/aquarium-heater-guide' });
-    expect(h.facts.map((f) => f.text ?? f.key)).toEqual(['ADMIN.CATALOG.EQUIPMENT_TYPE.HEATER', '1 W por litro', '20–200 L', 'BIOME_DATA.TECH_LEVEL.LOW']);
-    expect(biomeItem(amazon, []).viewLink).toBeNull();
+    expect(a).toMatchObject({ kind: 'biome', icon: '🌿', editLink: '/admin/catalog/biomes/amazonia', viewLink: '/admin/preview/biomes/amazonia' });
+    expect(h).toMatchObject({ kind: 'equipment', icon: '🔥', imageUrl: 'assets/images/equipment/aquecedor.webp', editLink: '/admin/catalog/equipment/aquecedor', viewLink: '/admin/preview/equipment/aquecedor' });
+    expect(h.facts.map((f) => f.text ?? f.key)).toEqual(['EQUIPMENT_TYPE.HEATER', '1 W por litro', '20–200 L', 'BIOME_DATA.TECH_LEVEL.LOW']);
   });
 
   it('lists species first, then biomes and equipment, each by name', () => {

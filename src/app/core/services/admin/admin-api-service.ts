@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 import { withAuth } from '../../interceptors/with-auth';
-import { Biome, Equipment, Publication, Species } from '../../../shared/model/types/aquarismo';
+import { Biome, Equipment, EquipmentType, Level, Publication, SizingUnit, Species, TechLevel } from '../../../shared/model/types/aquarismo';
 import { DashboardStats } from '../../../shared/model/types/dashboard';
 import { Post } from '../../../shared/model/types/post';
 import { Report, ReportStatus, ReportTargetType } from '../../../shared/model/types/report';
@@ -22,6 +22,53 @@ export interface SpeciesTranslationInput {
 export type SpeciesUpdate = Partial<
   Omit<Species, 'id' | 'slug' | 'locale' | 'family' | 'biomes' | 'createdAt' | 'updatedAt' | 'status' | 'commonName' | 'otherNames' | 'region' | 'description' | 'careNotes'>
 > & { translations?: SpeciesTranslationInput[] };
+
+export interface BiomeTranslationInput {
+  locale: string;
+  name: string;
+  region?: string;
+  description: string;
+  substrate?: string;
+  hardscape?: string;
+  plants?: string;
+}
+
+/** Vazio nos campos opcionais = `null`, que limpa o valor antigo. */
+export interface BiomeUpdate {
+  publication?: Publication;
+  imageUrl?: string | null;
+  tempMinC?: number;
+  tempMaxC?: number;
+  phMin?: number;
+  phMax?: number;
+  ghMin?: number | null;
+  ghMax?: number | null;
+  current?: Level;
+  light?: Level;
+  techLevel?: TechLevel;
+  translations?: BiomeTranslationInput[];
+}
+
+export interface EquipmentTranslationInput {
+  locale: string;
+  name: string;
+  description: string;
+  sizingNote?: string;
+}
+
+export interface EquipmentUpdate {
+  publication?: Publication;
+  imageUrl?: string | null;
+  type?: EquipmentType;
+  techLevel?: TechLevel;
+  minVolumeL?: number | null;
+  maxVolumeL?: number | null;
+  sizingUnit?: SizingUnit;
+  sizingMin?: number | null;
+  sizingMax?: number | null;
+  guideSlug?: string | null;
+  translations?: EquipmentTranslationInput[];
+}
 
 /**
  * API do painel /admin. Toda chamada leva o token (withAuth) e, por isso, enxerga rascunhos
@@ -71,16 +118,32 @@ export class AdminApiService {
     return this.http.get<Biome[]>(`${this.aq}/biomes`, { ...this.ctx, params: { lang: 'pt-BR' } });
   }
 
+  getBiome(slug: string, lang = 'pt-BR'): Observable<Biome> {
+    return this.http.get<Biome>(`${this.aq}/biomes/slug/${encodeURIComponent(slug)}`, { ...this.ctx, params: { lang } });
+  }
+
+  updateBiome(id: string, changes: BiomeUpdate): Observable<Biome> {
+    return this.http.put<Biome>(`${this.aq}/biomes/${id}`, changes, this.ctx);
+  }
+
   setBiomePublication(id: string, publication: Publication): Observable<Biome> {
-    return this.http.put<Biome>(`${this.aq}/biomes/${id}`, { publication }, this.ctx);
+    return this.updateBiome(id, { publication });
   }
 
   listEquipment(): Observable<Equipment[]> {
     return this.http.get<Equipment[]>(`${this.aq}/equipment`, { ...this.ctx, params: { lang: 'pt-BR' } });
   }
 
+  getEquipment(slug: string, lang = 'pt-BR'): Observable<Equipment> {
+    return this.http.get<Equipment>(`${this.aq}/equipment/slug/${encodeURIComponent(slug)}`, { ...this.ctx, params: { lang } });
+  }
+
+  updateEquipment(id: string, changes: EquipmentUpdate): Observable<Equipment> {
+    return this.http.put<Equipment>(`${this.aq}/equipment/${id}`, changes, this.ctx);
+  }
+
   setEquipmentPublication(id: string, publication: Publication): Observable<Equipment> {
-    return this.http.put<Equipment>(`${this.aq}/equipment/${id}`, { publication }, this.ctx);
+    return this.updateEquipment(id, { publication });
   }
 
   // Posts

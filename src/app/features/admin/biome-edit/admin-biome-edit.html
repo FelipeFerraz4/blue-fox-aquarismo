@@ -1,0 +1,105 @@
+<p>
+  <a [routerLink]="'/admin/catalog' | localize" class="back">{{ 'ADMIN.SPECIES.BACK' | translate }}</a>
+  @if (biome(); as b) {
+    <a class="view-link back" [routerLink]="('/admin/preview/biomes/' + b.slug) | localize">{{ 'ADMIN.EDITING.VIEW_SITE' | translate }}</a>
+  }
+</p>
+
+@if (loadError()) {
+  <p class="error-text" role="alert">{{ 'ADMIN.EDITING.NOT_FOUND_BIOME' | translate }}</p>
+} @else if (!biome()) {
+  <p class="muted" role="status">{{ 'ADMIN.LOADING' | translate }}</p>
+} @else {
+  <h1>{{ biome()!.name }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.SPECIES.PUBLICATION' | translate }}</legend>
+      <div class="field">
+        <label for="bi-publication">{{ 'ADMIN.SPECIES.STATUS' | translate }}</label>
+        <select id="bi-publication" formControlName="publication">
+          @for (p of publications; track p) {
+            <option [value]="p">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
+          }
+        </select>
+      </div>
+      <p class="muted small" [innerHTML]="'ADMIN.EDITING.ONLY_PUBLISHED' | translate"></p>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.EDITING.IMAGE' | translate }}</legend>
+      <div class="image-row">
+        <div class="field">
+          <label for="bi-image">{{ 'ADMIN.EDITING.IMAGE_PATH' | translate }}</label>
+          <input id="bi-image" formControlName="imageUrl" aria-describedby="bi-image-hint" />
+          <p class="muted small" id="bi-image-hint">{{ 'ADMIN.EDITING.IMAGE_HINT' | translate }}</p>
+        </div>
+        @if (form.controls.imageUrl.value.trim(); as src) {
+          <img class="preview" [src]="src" [alt]="'ADMIN.EDITING.IMAGE_PREVIEW' | translate" />
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.SPECIES.WATER' | translate }}</legend>
+      <div class="grid">
+        <div class="field"><label for="bi-tmin">{{ 'ADMIN.SPECIES.TEMP_MIN' | translate }}</label><input id="bi-tmin" type="number" step="0.5" formControlName="tempMinC" /></div>
+        <div class="field"><label for="bi-tmax">{{ 'ADMIN.SPECIES.TEMP_MAX' | translate }}</label><input id="bi-tmax" type="number" step="0.5" formControlName="tempMaxC" /></div>
+        <div class="field"><label for="bi-phmin">{{ 'ADMIN.SPECIES.PH_MIN' | translate }}</label><input id="bi-phmin" type="number" step="0.1" formControlName="phMin" /></div>
+        <div class="field"><label for="bi-phmax">{{ 'ADMIN.SPECIES.PH_MAX' | translate }}</label><input id="bi-phmax" type="number" step="0.1" formControlName="phMax" /></div>
+        <div class="field"><label for="bi-ghmin">{{ 'ADMIN.SPECIES.GH_MIN' | translate }}</label><input id="bi-ghmin" type="number" formControlName="ghMin" /></div>
+        <div class="field"><label for="bi-ghmax">{{ 'ADMIN.SPECIES.GH_MAX' | translate }}</label><input id="bi-ghmax" type="number" formControlName="ghMax" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.EDITING.SETUP' | translate }}</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="bi-current">{{ 'ADMIN.EDITING.CURRENT' | translate }}</label>
+          <select id="bi-current" formControlName="current">
+            @for (l of levels; track l) { <option [value]="l">{{ 'BIOME_DATA.LEVEL.' + l | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="bi-light">{{ 'ADMIN.EDITING.LIGHT' | translate }}</label>
+          <select id="bi-light" formControlName="light">
+            @for (l of levels; track l) { <option [value]="l">{{ 'BIOME_DATA.LEVEL.' + l | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="bi-tech">{{ 'ADMIN.EDITING.TECH' | translate }}</label>
+          <select id="bi-tech" formControlName="techLevel">
+            @for (t of techLevels; track t) { <option [value]="t">{{ 'BIOME_DATA.TECH_LEVEL.' + t | translate }}</option> }
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="langs" formGroupName="texts">
+      @for (l of langs; track l.code) {
+        <fieldset class="card" [formGroupName]="l.code">
+          <legend>{{ l.label | translate }}</legend>
+          <div class="field"><label [for]="'bi-name-' + l.code">{{ 'ADMIN.EDITING.NAME' | translate }}</label><input [id]="'bi-name-' + l.code" formControlName="name" [attr.lang]="l.code" [required]="l.required" /></div>
+          <div class="field"><label [for]="'bi-region-' + l.code">{{ 'ADMIN.EDITING.REGION' | translate }}</label><input [id]="'bi-region-' + l.code" formControlName="region" [attr.lang]="l.code" /></div>
+          <div class="field"><label [for]="'bi-desc-' + l.code">{{ 'ADMIN.EDITING.DESCRIPTION' | translate }}</label><textarea [id]="'bi-desc-' + l.code" rows="5" formControlName="description" [attr.lang]="l.code" [required]="l.required"></textarea></div>
+          <div class="field"><label [for]="'bi-sub-' + l.code">{{ 'ADMIN.EDITING.SUBSTRATE' | translate }}</label><textarea [id]="'bi-sub-' + l.code" rows="3" formControlName="substrate" [attr.lang]="l.code"></textarea></div>
+          <div class="field"><label [for]="'bi-hard-' + l.code">{{ 'ADMIN.EDITING.HARDSCAPE' | translate }}</label><textarea [id]="'bi-hard-' + l.code" rows="3" formControlName="hardscape" [attr.lang]="l.code"></textarea></div>
+          <div class="field"><label [for]="'bi-plants-' + l.code">{{ 'ADMIN.EDITING.PLANTS' | translate }}</label><textarea [id]="'bi-plants-' + l.code" rows="3" formControlName="plants" [attr.lang]="l.code"></textarea></div>
+          @if (!l.required) {
+            <p class="muted small">{{ 'ADMIN.EDITING.LANG_HINT' | translate }}</p>
+          }
+        </fieldset>
+      }
+    </div>
+
+    <div class="save-bar">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ (saving() ? 'ADMIN.EDITING.SAVING' : 'ADMIN.EDITING.SAVE') | translate }}</button>
+      <p class="status-line" role="status" aria-live="polite">
+        @if (status(); as s) {
+          <span [class.ok-text]="s.ok" [class.error-text]="!s.ok">{{ s.text }}</span>
+        }
+      </p>
+    </div>
+  </form>
+}
