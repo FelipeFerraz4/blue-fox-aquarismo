@@ -16,6 +16,7 @@ describe('Account', () => {
     getUsername: jest.fn().mockReturnValue('ana'),
     getEmail: jest.fn().mockReturnValue('ana@example.com'),
     hasAnyRole: jest.fn().mockReturnValue(false),
+    getRoles: jest.fn().mockReturnValue(['ROLE_AQUARIUM_EDITOR', 'ROLE_AQUARIUM_ADMIN', 'default-roles-blue-fox', 'offline_access']),
     manageAccount: jest.fn(),
     logout: jest.fn(),
   };
@@ -38,6 +39,11 @@ describe('Account', () => {
     expect(spectator.query('a[href="/admin"]')).toBeNull();
   });
 
+  it('shows initials and only the Aquarismo roles, strongest first', () => {
+    expect(spectator.query('.avatar')).toHaveText('AS');
+    expect(spectator.queryAll('.role').map((r) => r.textContent?.trim())).toEqual(['Administrador do Aquarismo', 'Editor do Aquarismo']);
+  });
+
   it('changes the language and the theme', () => {
     const language = spectator.inject(LanguageService);
     const switchTo = jest.spyOn(language, 'switchTo').mockImplementation(() => undefined);
@@ -51,10 +57,9 @@ describe('Account', () => {
   });
 
   it('opens the SSO account and logs out', () => {
-    const buttons = spectator.queryAll<HTMLButtonElement>('.actions button');
-    spectator.click(buttons[0]);
+    spectator.click(spectator.query<HTMLButtonElement>('.actions button')!);
     expect(auth.manageAccount).toHaveBeenCalled();
-    spectator.click(buttons[buttons.length - 1]);
+    spectator.click(spectator.query<HTMLButtonElement>('.session button')!);
     expect(auth.logout).toHaveBeenCalled();
   });
 
