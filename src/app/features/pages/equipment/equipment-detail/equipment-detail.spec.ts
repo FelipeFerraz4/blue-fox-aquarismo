@@ -16,13 +16,14 @@ const heater = {
 describe('EquipmentDetail', () => {
   let spectator: Spectator<EquipmentDetail>;
   const getEquipment = jest.fn();
+  const incrementEquipmentViews = jest.fn(() => of(undefined));
   const updateMetadata = jest.fn();
 
   const createComponent = createComponentFactory({
     component: EquipmentDetail,
     providers: [
       provideRouter([]),
-      { provide: CatalogService, useValue: { getEquipment } },
+      { provide: CatalogService, useValue: { getEquipment, incrementEquipmentViews } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'aquecedor' })) } },
     ],
@@ -36,6 +37,7 @@ describe('EquipmentDetail', () => {
     spectator = createComponent();
     spectator.detectChanges();
 
+    expect(incrementEquipmentViews).toHaveBeenCalledWith('aquecedor');
     expect(spectator.query('h1')).toHaveText('Aquecedor com termostato');
     expect(spectator.query('.subtitle')).toHaveText('Aquecedor');
     expect(spectator.query('.note')).toHaveText('De 0,5 a 1 W por litro.');

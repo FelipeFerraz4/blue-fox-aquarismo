@@ -17,13 +17,14 @@ const amazon = {
 describe('BiomeDetail', () => {
   let spectator: Spectator<BiomeDetail>;
   const getBiome = jest.fn();
+  const incrementBiomeViews = jest.fn(() => of(undefined));
   const updateMetadata = jest.fn();
 
   const createComponent = createComponentFactory({
     component: BiomeDetail,
     providers: [
       provideRouter([]),
-      { provide: CatalogService, useValue: { getBiome } },
+      { provide: CatalogService, useValue: { getBiome, incrementBiomeViews } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'amazonia' })) } },
     ],
@@ -38,6 +39,7 @@ describe('BiomeDetail', () => {
     spectator.detectChanges();
 
     expect(getBiome).toHaveBeenCalledWith('amazonia');
+    expect(incrementBiomeViews).toHaveBeenCalledWith('amazonia');
     expect(spectator.query('h1')).toHaveText('Amazônia');
     expect(spectator.queryAll('tbody tr').map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toContain('Temperatura24 – 28 °C');
     expect(spectator.queryAll('h2').map((h) => h.textContent?.trim())).toEqual(['Parâmetros típicos da água', 'Substrato', 'Plantas', 'Peixes deste bioma']);

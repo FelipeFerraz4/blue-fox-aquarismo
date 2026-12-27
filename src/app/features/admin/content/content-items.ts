@@ -44,9 +44,11 @@ export interface ContentFilters {
   status: Publication | '';
   group: string;
   equipmentType: EquipmentType | '';
+  /** Vazio = por tipo e nome; `views` = mais vistos primeiro. */
+  sort: '' | 'views';
 }
 
-export const EMPTY_FILTERS: ContentFilters = { q: '', kind: '', status: '', group: '', equipmentType: '' };
+export const EMPTY_FILTERS: ContentFilters = { q: '', kind: '', status: '', group: '', equipmentType: '', sort: '' };
 
 const KIND_ORDER: Record<ContentKind, number> = { article: 0, species: 1, biome: 2, equipment: 3 };
 
@@ -149,7 +151,7 @@ export function biomeItem(b: Biome): ContentItem {
       ['ADMIN.CONTENT.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${b.techLevel}`],
     ]),
     reviewedAt: null,
-    views: null,
+    views: b.views ?? 0,
     groupSlug: null,
     groupName: null,
     equipmentType: null,
@@ -177,7 +179,7 @@ export function equipmentItem(e: Equipment): ContentItem {
       ['ADMIN.CONTENT.FACT.TECH', undefined, `BIOME_DATA.TECH_LEVEL.${e.techLevel}`],
     ]),
     reviewedAt: null,
-    views: null,
+    views: e.views ?? 0,
     groupSlug: null,
     groupName: null,
     equipmentType: e.type,
@@ -187,7 +189,7 @@ export function equipmentItem(e: Equipment): ContentItem {
   };
 }
 
-/** Aplica busca e filtros; ordena por tipo e, dentro dele, por nome. */
+/** Aplica busca e filtros; ordena por tipo e nome, ou pelos mais vistos. */
 export function filterItems(items: ContentItem[], f: ContentFilters): ContentItem[] {
   const words = haystack(f.q).split(/\s+/).filter(Boolean);
   return items
@@ -199,5 +201,9 @@ export function filterItems(items: ContentItem[], f: ContentFilters): ContentIte
         (!f.equipmentType || i.equipmentType === f.equipmentType) &&
         words.every((w) => i.search.includes(w)),
     )
-    .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.title.localeCompare(b.title, 'pt-BR'));
+    .sort((a, b) =>
+      f.sort === 'views'
+        ? (b.views ?? 0) - (a.views ?? 0) || a.title.localeCompare(b.title, 'pt-BR')
+        : KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.title.localeCompare(b.title, 'pt-BR'),
+    );
 }

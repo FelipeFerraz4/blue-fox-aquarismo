@@ -42,7 +42,10 @@ export class EquipmentDetail {
         this.item.set(e);
         this.loading.set(false);
         this.guide.set(e?.guideSlug && publicArticleSlugs().includes(e.guideSlug) ? e.guideSlug : null);
-        if (e) this.applySeo(e);
+        if (e) {
+          this.applySeo(e);
+          this.catalog.incrementEquipmentViews(e.slug).pipe(catchError(() => of(undefined))).subscribe();
+        }
       });
   }
 

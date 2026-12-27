@@ -18,6 +18,14 @@
     </select>
   </div>
 
+  <div class="field">
+    <label for="cat-sort">{{ 'ADMIN.CONTENT.SORT' | translate }}</label>
+    <select id="cat-sort" [value]="filters().sort" (change)="setFilter('sort', $any(text($event)))">
+      <option value="" [selected]="!filters().sort">{{ 'ADMIN.CONTENT.SORT_NAME' | translate }}</option>
+      <option value="views" [selected]="filters().sort === 'views'">{{ 'ADMIN.CONTENT.SORT_VIEWS' | translate }}</option>
+    </select>
+  </div>
+
   @if (filters().kind === 'species' || filters().kind === 'article') {
     <div class="field">
       <label for="cat-group">{{ (filters().kind === 'article' ? 'ADMIN.CONTENT.FACT.CATEGORY' : 'ADMIN.CONTENT.FACT.FAMILY') | translate }}</label>
@@ -107,6 +115,8 @@
                 </p>
               } @else if (i.kind === 'article') {
                 <p class="meta muted">{{ 'ADMIN.CONTENT.VIEWS' | translate: { count: i.views } }} · {{ 'ADMIN.CONTENT.ARTICLE_NOTE' | translate }}</p>
+              } @else {
+                <p class="meta muted">{{ 'ADMIN.CONTENT.VIEWS' | translate: { count: i.views } }}</p>
               }
             </div>
 

@@ -4,18 +4,18 @@ import { EMPTY_FILTERS, articleItem, biomeItem, equipmentItem, filterItems, spec
 
 const betta = {
   id: 's1', slug: 'betta-splendens', commonName: 'Betta', scientificName: 'Betta splendens', otherNames: ['Peixe-de-briga'],
-  region: 'Sudeste Asiático', publication: 'PUBLISHED', imageUrl: 'assets/images/fish/betta.webp', adultSizeCm: 6, minVolumeL: 15,
+  region: 'Sudeste Asiático', publication: 'PUBLISHED', imageUrl: 'assets/images/fish/betta.webp', views: 7, adultSizeCm: 6, minVolumeL: 15,
   tempMinC: 24, tempMaxC: 28, difficulty: 'BEGINNER', lastReviewedAt: '2026-11-19T00:00:00.000Z', views: 7,
   family: { id: 'f1', slug: 'osphronemidae', scientificName: 'Osphronemidae', name: 'Osfronemídeos' },
 } as unknown as Species;
 const guppy = { ...betta, id: 's2', slug: 'guppy', commonName: 'Guppy', scientificName: 'Poecilia reticulata', otherNames: [], publication: 'DRAFT', family: { id: 'f2', slug: 'poeciliidae', scientificName: 'Poeciliidae', name: 'Poecilídeos' } } as unknown as Species;
 const amazon = {
   id: 'b1', slug: 'amazonia', name: 'Amazônia', region: 'América do Sul', publication: 'REVIEWED', imageUrl: null, description: 'Água ácida e macia.',
-  tempMinC: 24, tempMaxC: 28, phMin: 5.5, phMax: 7, techLevel: 'LOW', species: [{ id: 's1' }, { id: 's2' }],
+  tempMinC: 24, tempMaxC: 28, phMin: 5.5, phMax: 7, techLevel: 'LOW', views: 12, species: [{ id: 's1' }, { id: 's2' }],
 } as unknown as Biome;
 const heater = {
   id: 'e1', slug: 'aquecedor', name: 'Aquecedor', type: 'HEATER', publication: 'PUBLISHED', description: 'Mantém a temperatura.', sizingNote: '1 W por litro',
-  techLevel: 'LOW', minVolumeL: 20, maxVolumeL: 200, guideSlug: 'aquarium-heater-guide', imageUrl: 'assets/images/equipment/aquecedor.webp',
+  techLevel: 'LOW', minVolumeL: 20, maxVolumeL: 200, views: 4, guideSlug: 'aquarium-heater-guide', imageUrl: 'assets/images/equipment/aquecedor.webp',
 } as unknown as Equipment;
 
 describe('content items', () => {
@@ -27,13 +27,17 @@ describe('content items', () => {
     const [h, a, , b] = all;
     expect(b).toMatchObject({ kind: 'species', title: 'Betta', subtitle: 'Betta splendens', editLink: '/admin/content/species/betta-splendens', viewLink: '/admin/preview/fish/betta-splendens', views: 7 });
     expect(b.facts.map((f) => f.text ?? f.key)).toEqual(['Osphronemidae', '6 cm', '15 L', '24–28 °C', 'FISH.DIFFICULTY_VALUE.BEGINNER']);
-    expect(a).toMatchObject({ kind: 'biome', icon: '🌿', editLink: '/admin/content/biomes/amazonia', viewLink: '/admin/preview/biomes/amazonia' });
-    expect(h).toMatchObject({ kind: 'equipment', icon: '🔥', imageUrl: 'assets/images/equipment/aquecedor.webp', editLink: '/admin/content/equipment/aquecedor', viewLink: '/admin/preview/equipment/aquecedor' });
+    expect(a).toMatchObject({ kind: 'biome', views: 12, icon: '🌿', editLink: '/admin/content/biomes/amazonia', viewLink: '/admin/preview/biomes/amazonia' });
+    expect(h).toMatchObject({ kind: 'equipment', views: 4, icon: '🔥', imageUrl: 'assets/images/equipment/aquecedor.webp', editLink: '/admin/content/equipment/aquecedor', viewLink: '/admin/preview/equipment/aquecedor' });
     expect(h.facts.map((f) => f.text ?? f.key)).toEqual(['EQUIPMENT_TYPE.HEATER', '1 W por litro', '20–200 L', 'BIOME_DATA.TECH_LEVEL.LOW']);
   });
 
   it('lists species first, then biomes and equipment, each by name', () => {
     expect(filterItems(all, EMPTY_FILTERS).map((i) => i.title)).toEqual(['Betta', 'Guppy', 'Amazônia', 'Aquecedor']);
+  });
+
+  it('can list the most viewed first, whatever the kind', () => {
+    expect(filterItems(all, { ...EMPTY_FILTERS, sort: 'views' }).map((i) => `${i.title}:${i.views}`)).toEqual(['Amazônia:12', 'Betta:7', 'Guppy:7', 'Aquecedor:4']);
   });
 
   it('searches names, other names and regions, ignoring accents and case', () => {
