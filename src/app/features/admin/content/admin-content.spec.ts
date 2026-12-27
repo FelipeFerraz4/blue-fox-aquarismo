@@ -10,7 +10,7 @@ import { AdminContent } from './admin-content';
 
 const species = (slug: string, name: string, publication: string) =>
   ({ id: slug, slug, commonName: name, scientificName: `${name} sp.`, otherNames: [], publication, imageUrl: null, adultSizeCm: 5, minVolumeL: 20, tempMinC: 24, tempMaxC: 28, difficulty: 'BEGINNER', lastReviewedAt: null, views: 3, family: null }) as unknown as Species;
-const biome = { id: 'b1', slug: 'amazonia', name: 'Amazônia', region: null, publication: 'REVIEWED', imageUrl: null, description: '', tempMinC: 24, tempMaxC: 28, phMin: 6, phMax: 7, techLevel: 'LOW', species: [] } as unknown as Biome;
+const biome = { id: 'b1', slug: 'amazonia', name: 'Amazônia', region: null, views: 9, publication: 'REVIEWED', imageUrl: null, description: '', tempMinC: 24, tempMaxC: 28, phMin: 6, phMax: 7, techLevel: 'LOW', species: [] } as unknown as Biome;
 const heater = { id: 'e1', slug: 'aquecedor', name: 'Aquecedor', type: 'HEATER', publication: 'DRAFT', description: '', sizingNote: null, techLevel: 'LOW', minVolumeL: null, maxVolumeL: null, guideSlug: null } as unknown as Equipment;
 
 const post = (id: string, title: string, published: boolean, category = 'Peixes') =>
@@ -119,5 +119,13 @@ describe('AdminContent', () => {
     spectator.click(spectator.queryAll('.chip')[1]);
     spectator.selectOption('#cat-group', 'equipamentos');
     expect(titles()).toEqual(['Rascunho novo']);
+  });
+
+  it('shows the views on every kind of card and can sort by the most viewed', () => {
+    expect(spectator.queryAll('.item-card')[4].querySelector('.meta')).toHaveText('Visualizações: 9');
+    spectator.selectOption('#cat-sort', 'views');
+    expect(titles()[0]).toBe('Guia do Betta');
+    expect(titles()[1]).toBe('Rascunho novo');
+    expect(spectator.inject(Location).path()).toContain('sort=views');
   });
 });

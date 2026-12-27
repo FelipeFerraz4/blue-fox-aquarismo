@@ -44,7 +44,10 @@ export class BiomeDetail {
         this.loading.set(false);
         const guide = b ? BIOME_GUIDES[b.slug] : undefined;
         this.guide.set(guide && publicArticleSlugs().includes(guide) ? guide : null);
-        if (b) this.applySeo(b);
+        if (b) {
+          this.applySeo(b);
+          this.catalog.incrementBiomeViews(b.slug).pipe(catchError(() => of(undefined))).subscribe();
+        }
       });
   }
 

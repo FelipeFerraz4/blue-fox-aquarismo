@@ -86,6 +86,7 @@ export class AdminContent implements OnInit {
       status: (PUBLICATIONS as string[]).includes(q.get('status') ?? '') ? (q.get('status') as Publication) : '',
       group: q.get('group') ?? '',
       equipmentType: (EQUIPMENT_TYPES as string[]).includes(q.get('equipment') ?? '') ? (q.get('equipment') as EquipmentType) : '',
+      sort: q.get('sort') === 'views' ? 'views' : '',
     });
 
     this.api.listPosts().subscribe({ next: (l) => this.articles.set(l), error: () => this.failed(this.articles, 'ADMIN.CONTENT.ARTICLES') });
@@ -108,6 +109,7 @@ export class AdminContent implements OnInit {
     if (next.status) params.set('status', next.status);
     if (next.group) params.set('group', next.group);
     if (next.equipmentType) params.set('equipment', next.equipmentType);
+    if (next.sort) params.set('sort', next.sort);
     this.location.replaceState(this.location.path().split('?')[0], params.toString());
   }
 

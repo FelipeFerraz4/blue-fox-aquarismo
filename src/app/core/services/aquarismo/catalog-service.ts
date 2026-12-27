@@ -40,8 +40,20 @@ export class CatalogService {
 
   /** Conta uma visita à ficha; só no navegador e fora da prévia de editor, como nos artigos. */
   incrementViews(slug: string): Observable<void> {
+    return this.countView('species', slug);
+  }
+
+  incrementBiomeViews(slug: string): Observable<void> {
+    return this.countView('biomes', slug);
+  }
+
+  incrementEquipmentViews(slug: string): Observable<void> {
+    return this.countView('equipment', slug);
+  }
+
+  private countView(kind: 'species' | 'biomes' | 'equipment', slug: string): Observable<void> {
     if (!this.isBrowser || this.preview.active()) return EMPTY;
-    return this.http.patch<void>(`${this.baseUrl}/species/views/${encodeURIComponent(slug)}`, {});
+    return this.http.patch<void>(`${this.baseUrl}/${kind}/views/${encodeURIComponent(slug)}`, {});
   }
 
   listFamilies(lang?: string): Observable<Family[]> {

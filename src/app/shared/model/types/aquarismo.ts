@@ -129,6 +129,7 @@ export interface Biome extends CatalogItem {
   light: Level;
   techLevel: TechLevel;
   imageUrl: string | null;
+  views: number;
   species: SpeciesSummary[];
 }
 
@@ -146,6 +147,7 @@ export interface Equipment extends CatalogItem {
   sizingMax: number | null;
   guideSlug: string | null;
   imageUrl: string | null;
+  views: number;
   /** Faixa recomendada para o volume pedido (ex.: 50–100 W), quando há regra de dimensionamento. */
   recommended: { volumeL: number; min: number; max: number; unit: 'W' | 'L/h' | 'kg' } | null;
 }
