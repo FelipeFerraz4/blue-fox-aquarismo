@@ -375,7 +375,7 @@
       "STATUS": "Situação",
       "ALL": "Todas",
       "LOAD_ERROR": "Não foi possível carregar os relatos.",
-      "COUNT": "{{count}} relato(s).",
+      "COUNT": "Mostrando {{shown}} de {{total}} relatos.",
       "WRONG": "O que está errado",
       "SUGGESTION": "Correção sugerida",
       "SOURCE": "Fonte",
@@ -384,10 +384,14 @@
       "NOTE": "Nota interna",
       "DELETE": "Excluir de vez",
       "EMPTY": "Nenhum relato nesta situação.",
-      "SAVED": "Salvo: {{status}}.",
+      "SAVED": "“{{name}}”: {{status}}.",
       "SAVE_ERROR": "Não foi possível salvar.",
       "DELETE_ERROR": "Não foi possível excluir.",
-      "CONFIRM_DELETE": "Excluir este relato de vez? Isso também apaga o e-mail do leitor."
+      "CONFIRM_DELETE": "Excluir este relato de vez? Isso também apaga o e-mail do leitor.",
+      "SEARCH_LABEL": "Buscar nos relatos",
+      "SEARCH_PLACEHOLDER": "Página, texto, e-mail ou nota…",
+      "MARK_FIXED": "Marcar como corrigido",
+      "DISMISS": "Descartar"
     },
     "EDITING": {
       "ONLY_PUBLISHED": "Só itens <strong>Publicados</strong> aparecem no site. Use \"Ver no site\" para conferir antes de publicar.",
@@ -632,7 +636,17 @@
       "system": "Igual ao sistema",
       "light": "Claro",
       "dark": "Escuro"
-    }
+    },
+    "ROLES": "Seu acesso",
+    "ROLE": {
+      "ADMIN": "Administrador",
+      "AQUARIUM_ADMIN": "Administrador do Aquarismo",
+      "AQUARIUM_EDITOR": "Editor do Aquarismo",
+      "AQUARIUM_USER": "Leitor do Aquarismo",
+      "USER": "Usuário"
+    },
+    "SESSION": "Sessão",
+    "SESSION_HINT": "Sair encerra o seu login único neste navegador."
   },
   "BIOME_DATA": {
     "TITLE": "Dados do bioma: {{name}}",

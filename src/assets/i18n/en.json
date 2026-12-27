@@ -375,7 +375,7 @@
       "STATUS": "Status",
       "ALL": "All",
       "LOAD_ERROR": "Could not load the reports.",
-      "COUNT": "{{count}} report(s).",
+      "COUNT": "Showing {{shown}} of {{total}} reports.",
       "WRONG": "What is wrong",
       "SUGGESTION": "Suggested correction",
       "SOURCE": "Source",
@@ -384,10 +384,14 @@
       "NOTE": "Internal note",
       "DELETE": "Delete permanently",
       "EMPTY": "No reports with this status.",
-      "SAVED": "Saved: {{status}}.",
+      "SAVED": "“{{name}}”: {{status}}.",
       "SAVE_ERROR": "Could not save.",
       "DELETE_ERROR": "Could not delete.",
-      "CONFIRM_DELETE": "Delete this report permanently? This also erases the reader's e-mail."
+      "CONFIRM_DELETE": "Delete this report permanently? This also erases the reader's e-mail.",
+      "SEARCH_LABEL": "Search reports",
+      "SEARCH_PLACEHOLDER": "Page, text, e-mail or note…",
+      "MARK_FIXED": "Mark as fixed",
+      "DISMISS": "Dismiss"
     },
     "EDITING": {
       "ONLY_PUBLISHED": "Only <strong>Published</strong> items appear on the site. Use \"View on site\" to check before publishing.",
@@ -632,7 +636,17 @@
       "system": "Same as the system",
       "light": "Light",
       "dark": "Dark"
-    }
+    },
+    "ROLES": "Your access",
+    "ROLE": {
+      "ADMIN": "Administrator",
+      "AQUARIUM_ADMIN": "Aquarismo administrator",
+      "AQUARIUM_EDITOR": "Aquarismo editor",
+      "AQUARIUM_USER": "Aquarismo reader",
+      "USER": "User"
+    },
+    "SESSION": "Session",
+    "SESSION_HINT": "Signing out ends your single sign-on in this browser."
   },
   "BIOME_DATA": {
     "TITLE": "Biome data: {{name}}",
