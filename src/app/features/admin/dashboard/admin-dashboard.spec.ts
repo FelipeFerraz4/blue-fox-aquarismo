@@ -69,6 +69,21 @@ describe('AdminDashboard', () => {
     expect(cards[2].querySelector('a')?.getAttribute('href')).toBe('/admin/content?status=REVIEWED');
   });
 
+  it('explains each attention card in an info tooltip that opens on focus and closes with Escape', () => {
+    const cards = spectator.queryAll('section[aria-labelledby="h-attention"] .card');
+    expect(cards.every((c) => c.querySelector('.hint-btn')?.getAttribute('aria-label') === 'Mais informações')).toBe(true);
+    const tip = cards[0].querySelector('.hint-text') as HTMLElement;
+    expect(tip.getAttribute('role')).toBe('tooltip');
+    expect(tip).toHaveText('Leitores avisando que algo está errado numa página.');
+    expect(tip).not.toHaveClass('open');
+    const btn = cards[0].querySelector('.hint-btn') as HTMLButtonElement;
+    expect(btn.getAttribute('aria-describedby')).toBe(tip.id);
+    spectator.dispatchFakeEvent(btn, 'focus');
+    expect(tip).toHaveClass('open');
+    spectator.dispatchKeyboardEvent(btn, 'keydown', 'Escape');
+    expect(tip).not.toHaveClass('open');
+  });
+
   it('shows the total, the average per page and the average of the 5 best', () => {
     const kpis = spectator.queryAll('section[aria-labelledby="h-views"] .kpis .card').map((c) => c.querySelector('.kpi-value')?.textContent?.trim());
     expect(kpis).toEqual(['380', '22.4', '60']);
@@ -114,6 +129,6 @@ describe('AdminDashboard', () => {
     expect(cells('section[aria-labelledby="h-cat"] tbody tr')).toEqual(['Cuidados com peixes 1 2 120 ']);
     expect(cells('section[aria-labelledby="h-family"] tbody tr')).toEqual(['Osfronemídeos 1 80 ']);
     expect(cells('section[aria-labelledby="h-biome"] tbody tr')).toEqual(['Amazônia 2 15 ']);
-    expect(spectator.query('section[aria-labelledby="h-stale"] .muted')).toHaveText('nunca revisadas ou sem revisão há mais de 6 meses');
+    expect(spectator.query('section[aria-labelledby="h-stale"] .hint-text')).toHaveText('nunca revisadas ou sem revisão há mais de 6 meses');
   });
 });

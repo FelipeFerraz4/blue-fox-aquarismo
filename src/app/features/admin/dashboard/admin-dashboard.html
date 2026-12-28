@@ -14,25 +14,25 @@
       <li class="card" [class.attention]="s.reports.pending > 0">
         <span class="kpi-value">{{ s.reports.pending }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_REPORTS' | translate }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_REPORTS_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_REPORTS_HINT' | translate" />
         <a class="btn" [class.btn-primary]="s.reports.pending > 0" [routerLink]="'/admin/reports' | localize">{{ 'ADMIN.DASHBOARD.SEE_REPORTS' | translate }}</a>
       </li>
       <li class="card">
         <span class="kpi-value">{{ s.content.article.DRAFT }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_DRAFTS' | translate }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_DRAFTS_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_DRAFTS_HINT' | translate" />
         <a class="btn" [routerLink]="'/admin/content' | localize" [queryParams]="{ type: 'article', status: 'DRAFT' }">{{ 'ADMIN.DASHBOARD.SEE_DRAFTS' | translate }}</a>
       </li>
       <li class="card">
         <span class="kpi-value">{{ waiting() }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_WAITING' | translate }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_WAITING_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_WAITING_HINT' | translate" />
         <a class="btn" [routerLink]="'/admin/content' | localize" [queryParams]="{ status: 'REVIEWED' }">{{ 'ADMIN.DASHBOARD.SEE_WAITING' | translate }}</a>
       </li>
       <li class="card">
         <span class="kpi-value">{{ s.species.needsReview.length }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_STALE' | translate }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_STALE_HINT' | translate: { months: s.species.staleReviewMonths } }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_STALE_HINT' | translate: { months: s.species.staleReviewMonths }" />
         @if (s.species.needsReview.length) {
           <button type="button" class="btn" (click)="scrollToStale()">{{ 'ADMIN.DASHBOARD.SEE_STALE' | translate }}</button>
         }
@@ -41,8 +41,10 @@
   </section>
 
   <section aria-labelledby="h-views">
-    <h2 id="h-views">{{ 'ADMIN.DASHBOARD.VIEWS_TITLE' | translate }}</h2>
-    <p class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_NOTE' | translate }}</p>
+    <div class="heading">
+      <h2 id="h-views">{{ 'ADMIN.DASHBOARD.VIEWS_TITLE' | translate }}</h2>
+      <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.VIEWS_NOTE' | translate" />
+    </div>
     <ul class="kpis">
       <li class="card">
         <span class="kpi-value">{{ s.views.total }}</span>
@@ -52,12 +54,12 @@
       <li class="card">
         <span class="kpi-value">{{ s.views.average }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_AVERAGE' | translate }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_AVERAGE_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.VIEWS_AVERAGE_HINT' | translate" />
       </li>
       <li class="card">
         <span class="kpi-value">{{ s.views.topAverage }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE' | translate: { count: s.views.topAverageSize } }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE_HINT' | translate" />
       </li>
     </ul>
 
@@ -143,8 +145,10 @@
   </section>
 
   <section aria-labelledby="h-situation">
-    <h2 id="h-situation">{{ 'ADMIN.DASHBOARD.SITUATION' | translate }}</h2>
-    <p class="muted">{{ 'ADMIN.DASHBOARD.SITUATION_NOTE' | translate }}</p>
+    <div class="heading">
+      <h2 id="h-situation">{{ 'ADMIN.DASHBOARD.SITUATION' | translate }}</h2>
+      <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.SITUATION_NOTE' | translate" />
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -260,8 +264,10 @@
   </div>
 
   <section aria-labelledby="h-builder">
-    <h2 id="h-builder">{{ 'ADMIN.DASHBOARD.BUILDER_TITLE' | translate }}</h2>
-    <p class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_NOTE' | translate: { days: s.builder.periodDays } }}</p>
+    <div class="heading">
+      <h2 id="h-builder">{{ 'ADMIN.DASHBOARD.BUILDER_TITLE' | translate }}</h2>
+      <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.BUILDER_NOTE' | translate: { days: s.builder.periodDays }" />
+    </div>
     <ul class="kpis">
       <li class="card">
         <span class="kpi-value">{{ s.builder.last30.started }}</span>
@@ -373,8 +379,10 @@
 
   @if (s.species.needsReview.length) {
     <section aria-labelledby="h-stale">
-      <h2 id="h-stale">{{ 'ADMIN.DASHBOARD.TO_REVIEW' | translate }}</h2>
-      <p class="muted">{{ 'ADMIN.DASHBOARD.TO_REVIEW_NOTE' | translate: { months: s.species.staleReviewMonths } }}</p>
+      <div class="heading">
+        <h2 id="h-stale">{{ 'ADMIN.DASHBOARD.TO_REVIEW' | translate }}</h2>
+        <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.TO_REVIEW_NOTE' | translate: { months: s.species.staleReviewMonths }" />
+      </div>
       <ul class="stale">
         @for (sp of s.species.needsReview; track sp.id) {
           <li>

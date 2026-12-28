@@ -119,6 +119,10 @@ h2 {
   }
 }
 
+.text-block p + p {
+  margin-top: 0.75rem;
+}
+
 .text-block p {
   margin: 0;
   line-height: 1.7;
@@ -174,6 +178,36 @@ table {
 .guide {
   margin-top: 2rem;
   font-weight: 600;
+}
+
+/* Botão do guia completo: fundo de destaque fixo da marca, texto branco (4,5:1 ou mais nos quatro modos). */
+.guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  background: #004aad;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: #003a8a;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.species-intro {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 .disclaimer {

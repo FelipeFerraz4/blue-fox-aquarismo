@@ -332,6 +332,7 @@
       "SPECIES_ONE": "Peixe",
       "ATTENTION": "O que precisa da sua atenção",
       "ATT_REPORTS": "relatos de erro novos",
+      "MORE_INFO": "Mais informações",
       "ATT_REPORTS_HINT": "Leitores avisando que algo está errado numa página.",
       "ATT_DRAFTS": "artigos em rascunho",
       "ATT_DRAFTS_HINT": "O texto já está no código, mas o artigo ainda não foi publicado.",
@@ -690,7 +691,13 @@
     "SPECIES": "Peixes deste bioma",
     "GUIDE": "Leia o guia completo do bioma",
     "NOT_FOUND_TITLE": "Bioma não encontrado",
-    "NOT_FOUND_TEXT": "Este bioma não existe ou ainda não foi publicado."
+    "NOT_FOUND_TEXT": "Este bioma não existe ou ainda não foi publicado.",
+    "WATER_TITLE": "Como é a água",
+    "SETUP_TITLE": "Correnteza, luz e montagem",
+    "SPECIES_INTRO": "Estes peixes do catálogo vivem bem nas condições deste bioma. Role para o lado e abra a ficha de cada um.",
+    "PREVIOUS": "Peixes anteriores",
+    "NEXT": "Próximos peixes",
+    "UP_TO": "Até {{size}} cm"
   },
   "EQUIPMENT_PAGE": {
     "LOADING": "Carregando o equipamento…",
@@ -960,5 +967,35 @@
       "PDF_ERROR": "Não foi possível gerar o PDF. Tente de novo."
     },
     "PDF_FILENAME": "ficha-tecnica-aquario.pdf"
+  },
+  "BIOME_TEXT": {
+    "TEMP": {
+      "TROPICAL": "A água fica entre {{min}} e {{max}} °C, típica de ambientes tropicais. Um aquecedor com termostato mantém essa faixa, e o que mais machuca os peixes é a variação brusca, mais do que um grau a mais ou a menos.",
+      "TEMPERATE": "A água é mais fria, entre {{min}} e {{max}} °C. Em dias quentes, vale ficar de olho para ela não passar do limite."
+    },
+    "PH": {
+      "ACID": "O pH vai de {{min}} a {{max}}, ou seja, é uma água ácida. Água ácida costuma ser mole e pobre em minerais, e troncos e folhas secas ajudam a manter o pH baixo.",
+      "NEUTRAL": "O pH vai de {{min}} a {{max}}, perto do neutro, uma faixa em que muitas espécies de aquário se adaptam bem.",
+      "ALKALINE": "O pH vai de {{min}} a {{max}}, ou seja, é uma água alcalina. Rochas calcárias e substratos que liberam minerais ajudam a manter esse valor estável."
+    },
+    "GH": {
+      "SOFT": "A dureza é baixa ({{min}} a {{max}} °dGH): é uma água mole, com poucos minerais.",
+      "MEDIUM": "A dureza é média ({{min}} a {{max}} °dGH).",
+      "HARD": "A dureza é alta ({{min}} a {{max}} °dGH): é uma água dura, rica em minerais."
+    },
+    "CURRENT": {
+      "LOW": "A correnteza é fraca: use uma saída de filtro suave, porque fluxo forte cansa peixes acostumados a água parada.",
+      "MEDIUM": "A correnteza é moderada: um filtro bem dimensionado, com a saída direcionada, resolve.",
+      "HIGH": "A correnteza é forte: o fluxo traz oxigênio e os peixes costumam gostar de nadar contra ele, o que pede uma bomba de circulação."
+    },
+    "LIGHT": {
+      "LOW": "A luz é baixa: prefira plantas de sombra, como anúbias e samambaia-de-java, e deixe cantos mais escuros.",
+      "MEDIUM": "A luz é moderada: dá para cultivar boa parte das plantas de aquário sem exagerar nas horas de luz.",
+      "HIGH": "A luz é intensa: ela favorece plantas exigentes, mas também as algas, então controle as horas em que ela fica acesa."
+    },
+    "TECH": {
+      "LOW": "Este bioma pode ser montado em low tech, sem CO₂ e com manutenção simples.",
+      "HIGH": "Este bioma pede um aquário high tech, com CO₂, fertilização e mais atenção à rotina."
+    }
   }
 }

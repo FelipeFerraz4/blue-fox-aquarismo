@@ -33,6 +33,8 @@ export interface SpeciesSummary {
   slug: string;
   scientificName: string;
   commonName: string;
+  imageUrl: string | null;
+  adultSizeCm: number;
 }
 
 export interface Species extends CatalogItem {

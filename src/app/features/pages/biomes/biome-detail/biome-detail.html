@@ -26,6 +26,17 @@
 
         <p class="description">{{ b.description }}</p>
 
+        <h2>{{ 'BIOME_PAGE.WATER_TITLE' | translate }}</h2>
+        <div class="text-block">
+          @for (paragraph of text().water; track $index) {
+            <p>
+              @for (sentence of paragraph; track sentence.key) {
+                {{ sentence.key | translate: sentence.params }}
+              }
+            </p>
+          }
+        </div>
+
         <h2>{{ 'BIOME_PAGE.DATA_TITLE' | translate }}</h2>
         <div class="table-container">
           <table>
@@ -49,6 +60,17 @@
           </table>
         </div>
 
+        <h2>{{ 'BIOME_PAGE.SETUP_TITLE' | translate }}</h2>
+        <div class="text-block">
+          @for (paragraph of text().setup; track $index) {
+            <p>
+              @for (sentence of paragraph; track sentence.key) {
+                {{ sentence.key | translate: sentence.params }}
+              }
+            </p>
+          }
+        </div>
+
         @if (b.substrate) {
           <h2>{{ 'BIOME_PAGE.SUBSTRATE' | translate }}</h2>
           <div class="text-block"><p>{{ b.substrate }}</p></div>
@@ -64,15 +86,14 @@
 
         @if (b.species.length) {
           <h2>{{ 'BIOME_PAGE.SPECIES' | translate }}</h2>
-          <ul class="links">
-            @for (s of b.species; track s.id) {
-              <li><a [routerLink]="'/fish/' + s.slug | localize">{{ s.commonName }} (<em>{{ s.scientificName }}</em>)</a></li>
-            }
-          </ul>
+          <p class="species-intro">{{ 'BIOME_PAGE.SPECIES_INTRO' | translate }}</p>
+          <app-species-carousel [species]="b.species" [label]="'BIOME_PAGE.SPECIES' | translate" />
         }
 
         @if (guide(); as g) {
-          <p class="guide"><a [routerLink]="'/articles/' + g | localize">{{ 'BIOME_PAGE.GUIDE' | translate }} →</a></p>
+          <p class="guide">
+            <a class="guide-btn" [routerLink]="'/articles/' + g | localize">{{ 'BIOME_PAGE.GUIDE' | translate }} <span aria-hidden="true">→</span></a>
+          </p>
         }
 
         <p class="disclaimer">{{ 'BIOME_DATA.NOTE' | translate }}</p>

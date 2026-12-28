@@ -10,13 +10,14 @@
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    position: relative;
   }
 
   .attention {
     border-color: var(--warning-text);
   }
 
-  a {
+  a:not(.btn) {
     color: var(--link);
     font-weight: 600;
   }
@@ -110,4 +111,26 @@ h3 {
 
 section[aria-labelledby='h-stale'] h2 {
   scroll-margin-top: 1rem;
+}
+
+/* Ícone "i": no canto da caixinha ou ao lado do título da seção. */
+.kpis app-info-hint {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 2rem 0 0.75rem; /* o mesmo espaço do h2 solto */
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.table-wrap + p {
+  margin-top: 0.75rem;
 }

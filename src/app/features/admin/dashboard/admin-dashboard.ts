@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
+import { InfoHint } from '../../../shared/components/general/info-hint/info-hint';
 import { Publication } from '../../../shared/model/types/aquarismo';
 import { DashboardStats, ViewKind } from '../../../shared/model/types/dashboard';
 
@@ -28,7 +29,7 @@ const PREVIEW_PATH: Record<ViewKind, string> = {
  */
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [LocalDatePipe, TranslatePipe, LocalizePipe, RouterLink],
+  imports: [LocalDatePipe, TranslatePipe, LocalizePipe, RouterLink, InfoHint],
   templateUrl: './admin-dashboard.html',
   styleUrls: ['./admin-dashboard.scss', '../admin-shared.scss'],
 })
