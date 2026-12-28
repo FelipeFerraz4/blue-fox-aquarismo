@@ -970,7 +970,7 @@
   },
   "BIOME_TEXT": {
     "TEMP": {
-      "TROPICAL": "A água fica entre {{min}} e {{max}} °C, típica de ambientes tropicais. Um aquecedor com termostato mantém essa faixa, e o que mais machuca os peixes é a variação brusca, mais do que um grau a mais ou a menos.",
+      "TROPICAL": "A água fica entre {{min}} e {{max}} °C, típica de ambientes tropicais. Um aquecedor com termostato mantém essa faixa. O que mais prejudica os peixes é a oscilação brusca de temperatura, não uma diferença de um ou dois graus.",
       "TEMPERATE": "A água é mais fria, entre {{min}} e {{max}} °C. Em dias quentes, vale ficar de olho para ela não passar do limite."
     },
     "PH": {

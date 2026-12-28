@@ -970,7 +970,7 @@
   },
   "BIOME_TEXT": {
     "TEMP": {
-      "TROPICAL": "El agua se mantiene entre {{min}} y {{max}} °C, típica de ambientes tropicales. Un calentador con termostato mantiene ese rango, y lo que más daña a los peces es el cambio brusco, más que un grado más o menos.",
+      "TROPICAL": "El agua se mantiene entre {{min}} y {{max}} °C, típica de ambientes tropicales. Un calentador con termostato mantiene ese rango. Lo que más perjudica a los peces es el cambio brusco de temperatura, no una diferencia de uno o dos grados.",
       "TEMPERATE": "El agua es más fría, entre {{min}} y {{max}} °C. En los días de calor, conviene vigilarla para que no pase del límite."
     },
     "PH": {

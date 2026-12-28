@@ -970,7 +970,7 @@
   },
   "BIOME_TEXT": {
     "TEMP": {
-      "TROPICAL": "The water stays between {{min}} and {{max}} °C, typical of tropical environments. A heater with a thermostat holds that range, and what hurts fish most is a sudden swing, more than a degree up or down.",
+      "TROPICAL": "The water stays between {{min}} and {{max}} °C, typical of tropical environments. A heater with a thermostat holds that range. What hurts fish most is a sudden swing in temperature, not a difference of a degree or two.",
       "TEMPERATE": "The water is cooler, between {{min}} and {{max}} °C. On hot days, keep an eye on it so it does not go past the limit."
     },
     "PH": {
