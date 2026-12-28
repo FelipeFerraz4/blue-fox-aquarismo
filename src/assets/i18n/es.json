@@ -691,7 +691,13 @@
     "SPECIES": "Peces de este bioma",
     "GUIDE": "Lee la guía completa del bioma",
     "NOT_FOUND_TITLE": "Bioma no encontrado",
-    "NOT_FOUND_TEXT": "Este bioma no existe o aún no se ha publicado."
+    "NOT_FOUND_TEXT": "Este bioma no existe o aún no se ha publicado.",
+    "WATER_TITLE": "Cómo es el agua",
+    "SETUP_TITLE": "Corriente, luz y montaje",
+    "SPECIES_INTRO": "Estos peces del catálogo viven bien en las condiciones de este bioma. Desliza hacia el lado y abre la ficha de cada uno.",
+    "PREVIOUS": "Peces anteriores",
+    "NEXT": "Siguientes peces",
+    "UP_TO": "Hasta {{size}} cm"
   },
   "EQUIPMENT_PAGE": {
     "LOADING": "Cargando el equipo…",
@@ -961,5 +967,35 @@
       "PDF_ERROR": "No se pudo generar el PDF. Inténtalo de nuevo."
     },
     "PDF_FILENAME": "ficha-tecnica-acuario.pdf"
+  },
+  "BIOME_TEXT": {
+    "TEMP": {
+      "TROPICAL": "El agua se mantiene entre {{min}} y {{max}} °C, típica de ambientes tropicales. Un calentador con termostato mantiene ese rango, y lo que más daña a los peces es el cambio brusco, más que un grado más o menos.",
+      "TEMPERATE": "El agua es más fría, entre {{min}} y {{max}} °C. En los días de calor, conviene vigilarla para que no pase del límite."
+    },
+    "PH": {
+      "ACID": "El pH va de {{min}} a {{max}}, es decir, es un agua ácida. El agua ácida suele ser blanda y pobre en minerales, y los troncos y las hojas secas ayudan a mantener el pH bajo.",
+      "NEUTRAL": "El pH va de {{min}} a {{max}}, cerca del neutro, un rango al que se adaptan bien muchas especies de acuario.",
+      "ALKALINE": "El pH va de {{min}} a {{max}}, es decir, es un agua alcalina. Las rocas calcáreas y los sustratos que liberan minerales ayudan a mantener ese valor estable."
+    },
+    "GH": {
+      "SOFT": "La dureza es baja ({{min}} a {{max}} °dGH): es un agua blanda, con pocos minerales.",
+      "MEDIUM": "La dureza es media ({{min}} a {{max}} °dGH).",
+      "HARD": "La dureza es alta ({{min}} a {{max}} °dGH): es un agua dura, rica en minerales."
+    },
+    "CURRENT": {
+      "LOW": "La corriente es débil: usa una salida de filtro suave, porque un flujo fuerte cansa a los peces acostumbrados al agua quieta.",
+      "MEDIUM": "La corriente es moderada: un filtro bien dimensionado, con la salida dirigida, es suficiente.",
+      "HIGH": "La corriente es fuerte: el flujo aporta oxígeno y a los peces suele gustarles nadar contra él, lo que pide una bomba de circulación."
+    },
+    "LIGHT": {
+      "LOW": "La luz es baja: prefiere plantas de sombra, como anubias y helecho de Java, y deja rincones más oscuros.",
+      "MEDIUM": "La luz es moderada: se puede cultivar gran parte de las plantas de acuario sin exagerar las horas de luz.",
+      "HIGH": "La luz es intensa: favorece a las plantas exigentes, pero también a las algas, así que controla las horas que permanece encendida."
+    },
+    "TECH": {
+      "LOW": "Este bioma se puede montar en low tech, sin CO₂ y con un mantenimiento sencillo.",
+      "HIGH": "Este bioma pide un acuario high tech, con CO₂, fertilización y más atención a la rutina."
+    }
   }
 }

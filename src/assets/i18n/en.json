@@ -691,7 +691,13 @@
     "SPECIES": "Fish from this biome",
     "GUIDE": "Read the full biome guide",
     "NOT_FOUND_TITLE": "Biome not found",
-    "NOT_FOUND_TEXT": "This biome does not exist or has not been published yet."
+    "NOT_FOUND_TEXT": "This biome does not exist or has not been published yet.",
+    "WATER_TITLE": "What the water is like",
+    "SETUP_TITLE": "Current, light and setup",
+    "SPECIES_INTRO": "These catalog fish do well in the conditions of this biome. Scroll sideways and open the profile of each one.",
+    "PREVIOUS": "Previous fish",
+    "NEXT": "Next fish",
+    "UP_TO": "Up to {{size}} cm"
   },
   "EQUIPMENT_PAGE": {
     "LOADING": "Loading the equipment…",
@@ -961,5 +967,35 @@
       "PDF_ERROR": "The PDF could not be generated. Please try again."
     },
     "PDF_FILENAME": "aquarium-datasheet.pdf"
+  },
+  "BIOME_TEXT": {
+    "TEMP": {
+      "TROPICAL": "The water stays between {{min}} and {{max}} °C, typical of tropical environments. A heater with a thermostat holds that range, and what hurts fish most is a sudden swing, more than a degree up or down.",
+      "TEMPERATE": "The water is cooler, between {{min}} and {{max}} °C. On hot days, keep an eye on it so it does not go past the limit."
+    },
+    "PH": {
+      "ACID": "The pH runs from {{min}} to {{max}}, so this is acidic water. Acidic water is usually soft and poor in minerals, and driftwood and dried leaves help keep the pH low.",
+      "NEUTRAL": "The pH runs from {{min}} to {{max}}, close to neutral, a range many aquarium species adapt to well.",
+      "ALKALINE": "The pH runs from {{min}} to {{max}}, so this is alkaline water. Limestone rocks and substrates that release minerals help keep that value steady."
+    },
+    "GH": {
+      "SOFT": "Hardness is low ({{min}} to {{max}} °dGH): this is soft water, with few minerals.",
+      "MEDIUM": "Hardness is medium ({{min}} to {{max}} °dGH).",
+      "HARD": "Hardness is high ({{min}} to {{max}} °dGH): this is hard water, rich in minerals."
+    },
+    "CURRENT": {
+      "LOW": "The current is weak: use a gentle filter outlet, because strong flow tires fish used to still water.",
+      "MEDIUM": "The current is moderate: a well-sized filter with a directed outlet does the job.",
+      "HIGH": "The current is strong: the flow brings oxygen and the fish usually like swimming against it, which calls for a circulation pump."
+    },
+    "LIGHT": {
+      "LOW": "The light is low: favor shade plants such as anubias and Java fern, and leave some darker corners.",
+      "MEDIUM": "The light is moderate: you can grow most aquarium plants without overdoing the hours of light.",
+      "HIGH": "The light is intense: it favors demanding plants, but also algae, so control the hours it stays on."
+    },
+    "TECH": {
+      "LOW": "This biome can be set up as low tech, without CO₂ and with simple maintenance.",
+      "HIGH": "This biome calls for a high tech tank, with CO₂, fertilization and more attention to the routine."
+    }
   }
 }
