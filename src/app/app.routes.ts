@@ -61,6 +61,17 @@ const pageRoutes: Routes = [
     loadChildren: () => import('./features/pages/fish/fish.routing').then((m) => m.fishRoutes),
   },
   {
+    path: 'biomes',
+    // Mesmo interruptor do catálogo (editores veem em /admin/preview/biomes).
+    canMatch: [featureGuard('catalog')],
+    loadChildren: () => import('./features/pages/biomes/biomes.routing').then((m) => m.biomeRoutes),
+  },
+  {
+    path: 'equipment',
+    canMatch: [featureGuard('catalog')],
+    loadChildren: () => import('./features/pages/equipment/equipment.routing').then((m) => m.equipmentRoutes),
+  },
+  {
     path: 'builder',
     // Escondido até um editor ligar "builder" em /admin (editores veem em /admin/preview/builder).
     canMatch: [featureGuard('builder')],

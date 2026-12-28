@@ -8,28 +8,174 @@
   @let s = stats()!;
   <p class="muted">{{ 'ADMIN.DASHBOARD.UPDATED_AT' | translate: { date: (s.generatedAt | localDate: 'medium') } }}</p>
 
-  <ul class="kpis">
-    <li class="card">
-      <span class="kpi-value">{{ s.posts.published }}</span>
-      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_POSTS' | translate }}</span>
-      <span class="muted">{{ 'ADMIN.DASHBOARD.KPI_DRAFTS' | translate: { count: s.posts.drafts } }}</span>
-    </li>
-    <li class="card">
-      <span class="kpi-value">{{ s.species.byPublication.PUBLISHED }}</span>
-      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_SPECIES' | translate }}</span>
-      <span class="muted">{{ 'ADMIN.DASHBOARD.KPI_SPECIES_SUB' | translate: { reviewed: s.species.byPublication.REVIEWED, drafts: s.species.byPublication.DRAFT } }}</span>
-    </li>
-    <li class="card" [class.attention]="s.reports.pending > 0">
-      <span class="kpi-value">{{ s.reports.pending }}</span>
-      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_REPORTS' | translate }}</span>
-      <a [routerLink]="'/admin/reports' | localize">{{ 'ADMIN.DASHBOARD.SEE_REPORTS' | translate }}</a>
-    </li>
-    <li class="card">
-      <span class="kpi-value">{{ s.species.needsReview.length }}</span>
-      <span class="kpi-label">{{ 'ADMIN.DASHBOARD.KPI_STALE' | translate }}</span>
-      <span class="muted">{{ 'ADMIN.DASHBOARD.KPI_STALE_SUB' | translate: { months: s.species.staleReviewMonths } }}</span>
-    </li>
-  </ul>
+  <section aria-labelledby="h-attention">
+    <h2 id="h-attention">{{ 'ADMIN.DASHBOARD.ATTENTION' | translate }}</h2>
+    <ul class="kpis">
+      <li class="card" [class.attention]="s.reports.pending > 0">
+        <span class="kpi-value">{{ s.reports.pending }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_REPORTS' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_REPORTS_HINT' | translate }}</span>
+        <a class="btn" [class.btn-primary]="s.reports.pending > 0" [routerLink]="'/admin/reports' | localize">{{ 'ADMIN.DASHBOARD.SEE_REPORTS' | translate }}</a>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.content.article.DRAFT }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_DRAFTS' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_DRAFTS_HINT' | translate }}</span>
+        <a class="btn" [routerLink]="'/admin/content' | localize" [queryParams]="{ type: 'article', status: 'DRAFT' }">{{ 'ADMIN.DASHBOARD.SEE_DRAFTS' | translate }}</a>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ waiting() }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_WAITING' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_WAITING_HINT' | translate }}</span>
+        <a class="btn" [routerLink]="'/admin/content' | localize" [queryParams]="{ status: 'REVIEWED' }">{{ 'ADMIN.DASHBOARD.SEE_WAITING' | translate }}</a>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.species.needsReview.length }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_STALE' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.ATT_STALE_HINT' | translate: { months: s.species.staleReviewMonths } }}</span>
+        @if (s.species.needsReview.length) {
+          <button type="button" class="btn" (click)="scrollToStale()">{{ 'ADMIN.DASHBOARD.SEE_STALE' | translate }}</button>
+        }
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-views">
+    <h2 id="h-views">{{ 'ADMIN.DASHBOARD.VIEWS_TITLE' | translate }}</h2>
+    <p class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_NOTE' | translate }}</p>
+    <ul class="kpis">
+      <li class="card">
+        <span class="kpi-value">{{ s.views.total }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_TOTAL' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_PAGES' | translate: { count: s.views.pages } }}</span>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.views.average }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_AVERAGE' | translate }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_AVERAGE_HINT' | translate }}</span>
+      </li>
+      <li class="card">
+        <span class="kpi-value">{{ s.views.topAverage }}</span>
+        <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE' | translate: { count: s.views.topAverageSize } }}</span>
+        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE_HINT' | translate }}</span>
+      </li>
+    </ul>
+
+    <h3>{{ 'ADMIN.DASHBOARD.VIEWS_BY_KIND' | translate }}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.KIND' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.PAGES' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.PER_PAGE' | translate }}</th>
+            <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (k of s.views.byKind; track k.kind) {
+            <tr>
+              <th scope="row">{{ 'ADMIN.CONTENT.KIND_PLURAL.' + k.kind | translate }}</th>
+              <td>{{ k.pages }}</td>
+              <td>{{ k.views }}</td>
+              <td>{{ k.average }}</td>
+              <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(k.views, viewsOf(s.views.byKind))"></span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ranking">
+    <h2 id="h-ranking">{{ 'ADMIN.DASHBOARD.RANKING' | translate }}</h2>
+    <form class="filters" role="search" (submit)="$event.preventDefault()">
+      <div class="field grow">
+        <label for="rk-q">{{ 'ADMIN.DASHBOARD.RANKING_SEARCH' | translate }}</label>
+        <input id="rk-q" type="search" autocomplete="off" [value]="query()" [placeholder]="'ADMIN.DASHBOARD.RANKING_PLACEHOLDER' | translate" (input)="setQuery($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="rk-kind">{{ 'ADMIN.DASHBOARD.KIND' | translate }}</label>
+        <select id="rk-kind" [value]="kind()" (change)="setKind($any($event.target).value)">
+          <option value="" [selected]="!kind()">{{ 'ADMIN.DASHBOARD.ALL_KINDS' | translate }}</option>
+          @for (k of kinds; track k) {
+            <option [value]="k" [selected]="kind() === k">{{ 'ADMIN.CONTENT.KIND_PLURAL.' + k | translate }}</option>
+          }
+        </select>
+      </div>
+    </form>
+    <p class="muted" aria-live="polite">{{ 'ADMIN.DASHBOARD.RANKING_COUNT' | translate: { shown: shown().length, total: ranking().length } }}</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.PAGE' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.KIND' | translate }}</th>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
+            <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (i of shown(); track i.kind + i.slug; let n = $index) {
+            <tr>
+              <td>{{ n + 1 }}</td>
+              <td>
+                <a [routerLink]="previewLink(i.kind, i.slug) | localize">{{ i.title }}</a>
+                @if (i.group) {
+                  <span class="muted small"> · {{ i.group }}</span>
+                }
+              </td>
+              <td><span class="badge">{{ 'ADMIN.CONTENT.KIND.' + i.kind | translate }}</span></td>
+              <td>{{ i.views }}</td>
+              <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(i.views, [maxViews()])"></span></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="muted">{{ 'ADMIN.DASHBOARD.RANKING_EMPTY' | translate }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (ranking().length > shown().length) {
+      <p><button type="button" class="btn" (click)="more()">{{ 'ADMIN.DASHBOARD.SHOW_MORE' | translate }}</button></p>
+    }
+  </section>
+
+  <section aria-labelledby="h-situation">
+    <h2 id="h-situation">{{ 'ADMIN.DASHBOARD.SITUATION' | translate }}</h2>
+    <p class="muted">{{ 'ADMIN.DASHBOARD.SITUATION_NOTE' | translate }}</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'ADMIN.DASHBOARD.KIND' | translate }}</th>
+            @for (p of publications; track p) {
+              <th scope="col">{{ 'ADMIN.PUBLICATION.' + p | translate }}</th>
+            }
+            <th scope="col">{{ 'ADMIN.DASHBOARD.TOTAL' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (k of kinds; track k) {
+            <tr>
+              <th scope="row">{{ 'ADMIN.CONTENT.KIND_PLURAL.' + k | translate }}</th>
+              @for (p of publications; track p) {
+                <td>
+                  @if (k === 'article' && p === 'REVIEWED') {
+                    <span class="muted" [attr.title]="'ADMIN.DASHBOARD.NO_REVIEWED_ARTICLE' | translate">—</span>
+                  } @else {
+                    <a [routerLink]="'/admin/content' | localize" [queryParams]="{ type: k, status: p }">{{ s.content[k][p] }}</a>
+                  }
+                </td>
+              }
+              <td>{{ situationTotal(k) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <div class="grid">
     <section aria-labelledby="h-cat">
@@ -41,6 +187,7 @@
               <th scope="col">{{ 'ADMIN.DASHBOARD.CATEGORY' | translate }}</th>
               <th scope="col">{{ 'ADMIN.DASHBOARD.PUBLISHED' | translate }}</th>
               <th scope="col">{{ 'ADMIN.DASHBOARD.DRAFTS' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
               <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
             </tr>
           </thead>
@@ -50,34 +197,9 @@
                 <td>{{ c.category }}</td>
                 <td>{{ c.published }}</td>
                 <td>{{ c.drafts }}</td>
-                <td class="bar-cell" aria-hidden="true">
-                  <span class="bar" [style.width.%]="bar(c.published + c.drafts, totals(s.posts.byCategory))"></span>
-                </td>
+                <td>{{ c.views }}</td>
+                <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(c.views, viewsOf(s.posts.byCategory))"></span></td>
               </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="h-read">
-      <h2 id="h-read">{{ 'ADMIN.DASHBOARD.MOST_READ' | translate }}</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{{ 'ADMIN.DASHBOARD.ARTICLE' | translate }}</th>
-              <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (p of s.posts.mostRead; track p.id) {
-              <tr>
-                <td><a [routerLink]="('/articles/' + p.slug) | localize">{{ p.title }}</a></td>
-                <td>{{ p.views }}</td>
-              </tr>
-            } @empty {
-              <tr><td colspan="2" class="muted">{{ 'ADMIN.NO_DATA' | translate }}</td></tr>
             }
           </tbody>
         </table>
@@ -92,6 +214,7 @@
             <tr>
               <th scope="col">{{ 'ADMIN.DASHBOARD.FAMILY' | translate }}</th>
               <th scope="col">{{ 'ADMIN.DASHBOARD.SPECIES' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
               <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
             </tr>
           </thead>
@@ -100,9 +223,8 @@
               <tr>
                 <td>{{ f.name }}</td>
                 <td>{{ f.count }}</td>
-                <td class="bar-cell" aria-hidden="true">
-                  <span class="bar" [style.width.%]="bar(f.count, counts(s.species.byFamily))"></span>
-                </td>
+                <td>{{ f.views }}</td>
+                <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(f.views, viewsOf(s.species.byFamily))"></span></td>
               </tr>
             }
           </tbody>
@@ -118,6 +240,7 @@
             <tr>
               <th scope="col">{{ 'ADMIN.DASHBOARD.BIOME' | translate }}</th>
               <th scope="col">{{ 'ADMIN.DASHBOARD.SPECIES' | translate }}</th>
+              <th scope="col">{{ 'ADMIN.DASHBOARD.VIEWS' | translate }}</th>
               <th scope="col"><span class="sr-only">{{ 'ADMIN.PROPORTION' | translate }}</span></th>
             </tr>
           </thead>
@@ -126,9 +249,8 @@
               <tr>
                 <td>{{ b.name }}</td>
                 <td>{{ b.count }}</td>
-                <td class="bar-cell" aria-hidden="true">
-                  <span class="bar" [style.width.%]="bar(b.count, counts(s.species.byBiome))"></span>
-                </td>
+                <td>{{ b.views }}</td>
+                <td class="bar-cell" aria-hidden="true"><span class="bar" [style.width.%]="bar(b.views, viewsOf(s.species.byBiome))"></span></td>
               </tr>
             }
           </tbody>
@@ -222,6 +344,7 @@
 
   <section aria-labelledby="h-reports">
     <h2 id="h-reports">{{ 'ADMIN.DASHBOARD.LATEST_REPORTS' | translate }}</h2>
+    <p><a class="btn" [routerLink]="'/admin/reports' | localize">{{ 'ADMIN.DASHBOARD.SEE_ALL_REPORTS' | translate }}</a></p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -251,10 +374,11 @@
   @if (s.species.needsReview.length) {
     <section aria-labelledby="h-stale">
       <h2 id="h-stale">{{ 'ADMIN.DASHBOARD.TO_REVIEW' | translate }}</h2>
+      <p class="muted">{{ 'ADMIN.DASHBOARD.TO_REVIEW_NOTE' | translate: { months: s.species.staleReviewMonths } }}</p>
       <ul class="stale">
         @for (sp of s.species.needsReview; track sp.id) {
           <li>
-            <a [routerLink]="('/admin/catalog/species/' + sp.slug) | localize">{{ sp.name }}</a>
+            <a [routerLink]="('/admin/content/species/' + sp.slug) | localize">{{ sp.name }}</a>
             <span class="muted">
               —
               @if (sp.lastReviewedAt) {

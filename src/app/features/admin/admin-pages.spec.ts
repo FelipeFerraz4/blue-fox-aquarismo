@@ -27,24 +27,48 @@ const report: Report = {
 };
 
 describe('AdminReports', () => {
+  const other: Report = { ...report, id: 'r2', targetType: 'POST', targetSlug: 'aquarium-size', targetTitle: 'Tamanho do aquário', message: 'O volume está errado.', email: 'ana@example.com' };
+  const fixed: Report = { ...report, id: 'r3', targetType: 'BIOME', targetSlug: 'amazonia', targetTitle: 'Amazônia', message: 'pH fora da faixa.', status: 'FIXED' };
   const createComponent = createComponentFactory({
     component: AdminReports,
     providers: [
       provideRouter([]),
       mockProvider(AuthService, { hasAnyRole: () => false }),
       mockProvider(AdminApiService, {
-        listReports: jest.fn(() => of([report])),
+        listReports: jest.fn(() => of([report, other, fixed])),
         updateReport: jest.fn((_id: string, c: Partial<Report>) => of({ ...report, ...c })),
+        deleteReport: jest.fn(() => of(undefined)),
       }),
     ],
   });
+  const titles = (s: Spectator<AdminReports>) => s.queryAll('.report-title').map((t) => t.textContent?.trim());
 
-  it('loads new reports by default and links species reports to the editor', () => {
+  it('loads everything once, shows the new ones first and links each target to where it is fixed', () => {
     const spectator = createComponent();
     const api = spectator.inject(AdminApiService) as SpyObject<AdminApiService>;
-    expect(api.listReports).toHaveBeenCalledWith({ status: 'NEW' });
-    expect(spectator.query('.report-title a')?.getAttribute('href')).toBe('/admin/catalog/species/betta-splendens');
+    expect(api.listReports).toHaveBeenCalledTimes(1);
+    expect(titles(spectator)).toEqual(['Betta', 'Tamanho do aquário']);
+    expect(spectator.query('.report-title a')?.getAttribute('href')).toBe('/admin/content/species/betta-splendens');
+    expect(spectator.queryAll('.report-title a')[1].getAttribute('href')).toBe('/articles/aquarium-size');
     expect(spectator.query('.btn.danger')).toBeNull(); // só admin exclui
+  });
+
+  it('counts each situation on its filter button and switches between them', () => {
+    const spectator = createComponent();
+    expect(spectator.queryAll('.chip').map((c) => c.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['Novo 2', 'Em análise 0', 'Corrigido 1', 'Descartado 0', 'Todas 3']);
+    spectator.click(spectator.queryAll('.chip')[2]);
+    expect(titles(spectator)).toEqual(['Amazônia']);
+    spectator.click(spectator.queryAll('.chip')[4]);
+    expect(titles(spectator)).toHaveLength(3);
+  });
+
+  it('searches the reports ignoring accents', () => {
+    const spectator = createComponent();
+    spectator.click(spectator.queryAll('.chip')[4]);
+    spectator.typeInElement('amazonia', '#report-q');
+    expect(titles(spectator)).toEqual(['Amazônia']);
+    spectator.typeInElement('ana@example', '#report-q');
+    expect(titles(spectator)).toEqual(['Tamanho do aquário']);
   });
 
   it('saves status and internal note', () => {
@@ -55,6 +79,16 @@ describe('AdminReports', () => {
     spectator.detectChanges();
     expect(api.updateReport).toHaveBeenCalledWith('r1', { status: 'FIXED', internalNote: 'Corrigido na ficha.' });
     expect(spectator.query('.status-line')?.textContent).toContain('Corrigido');
+  });
+
+  it('marks a report as fixed with one click, keeping the note, and it leaves the "new" list', () => {
+    const spectator = createComponent();
+    const api = spectator.inject(AdminApiService) as SpyObject<AdminApiService>;
+    spectator.component.updateDraft('r1', { internalNote: 'Já corrigi.' });
+    spectator.click(spectator.query('.report .btn-primary') as HTMLElement);
+    expect(api.updateReport).toHaveBeenCalledWith('r1', { status: 'FIXED', internalNote: 'Já corrigi.' });
+    expect(titles(spectator)).toEqual(['Tamanho do aquário']);
+    expect(spectator.query('.status-line')).toHaveText('“Betta”: Corrigido.');
   });
 });
 

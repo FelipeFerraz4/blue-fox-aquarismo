@@ -39,7 +39,7 @@ const angularApp = new AngularNodeAppEngine({
 
 /**
  * sitemap.xml dinâmico: artigos publicados (e fichas, com o catálogo no ar) vêm da blog-api, com cache de 10 min.
- * Aprovar um artigo em /admin/posts o inclui sozinho, sem script nem commit. Registrado antes dos arquivos
+ * Aprovar um artigo em /admin/content o inclui sozinho, sem script nem commit. Registrado antes dos arquivos
  * estáticos (não existe mais um public/sitemap.xml).
  */
 const sitemap = createSitemapProvider({

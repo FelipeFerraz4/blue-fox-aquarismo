@@ -13,7 +13,7 @@ import { PUBLISHED_AT_BUILD } from './features/pages/articles/published-slugs.ge
  * Artigos que dependem de aprovação (`APPROVAL_ARTICLES`): os que já estavam publicados quando o build começou
  * (`PUBLISHED_AT_BUILD`, gerado por scripts/published-articles.mjs) viram HTML pré-renderizado; o resto
  * (rascunho, ou aprovado depois do build) é renderizado no servidor a cada pedido. Assim aprovar em
- * /admin/posts vale na hora, sem novo build, e no próximo build o artigo já sai pré-renderizado. Nunca
+ * /admin/content vale na hora, sem novo build, e no próximo build o artigo já sai pré-renderizado. Nunca
  * pré-renderize um rascunho: o arquivo estático (um redirecionamento para "não encontrado") seria servido antes
  * do servidor e o artigo aprovado não apareceria até o próximo build.
  */
@@ -41,6 +41,9 @@ const pages: ServerRoute[] = [
   // sem precisar de novo build; o prerender exigiria a API no ar durante o build).
   { path: 'fish', renderMode: RenderMode.Server },
   { path: 'fish/**', renderMode: RenderMode.Server },
+  // Biomas e equipamentos do catálogo: mesma razão das fichas (mudam quando um editor publica).
+  { path: 'biomes/**', renderMode: RenderMode.Server },
+  { path: 'equipment/**', renderMode: RenderMode.Server },
   // Ferramenta "Monte seu aquário": atrás de interruptor (muda sem build), então renderizada no servidor.
   { path: 'builder', renderMode: RenderMode.Server },
   // Lista dos artigos aprovados: muda a cada aprovação, então é renderizada no servidor.

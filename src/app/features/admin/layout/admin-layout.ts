@@ -23,8 +23,7 @@ export class AdminLayout implements OnInit, OnDestroy {
   readonly links = [
     { path: '/admin', label: 'ADMIN.NAV_DASHBOARD', exact: true },
     { path: '/admin/reports', label: 'ADMIN.NAV_REPORTS', exact: false },
-    { path: '/admin/catalog', label: 'ADMIN.NAV_CATALOG', exact: false },
-    { path: '/admin/posts', label: 'ADMIN.NAV_POSTS', exact: false },
+    { path: '/admin/content', label: 'ADMIN.NAV_CONTENT', exact: false },
     { path: '/admin/features', label: 'ADMIN.NAV_FEATURES', exact: false },
   ];
 

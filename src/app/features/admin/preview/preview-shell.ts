@@ -10,7 +10,8 @@ import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { PreviewContext } from '../../../core/services/preview/preview-context';
 
-type Kind = 'articles' | 'fish';
+type Kind = 'articles' | 'fish' | 'biomes' | 'equipment';
+const KINDS: readonly string[] = ['articles', 'fish', 'biomes', 'equipment'];
 
 interface PreviewItem {
   kind: Kind;
@@ -64,7 +65,7 @@ export class PreviewShell implements OnInit, OnDestroy {
     this.meta.removeTag('name="robots"');
   }
 
-  /** Publica o item que está sendo visto (artigo ou espécie). */
+  /** Publica o item que está sendo visto (artigo, espécie, bioma ou equipamento). */
   approve(): void {
     const item = this.item();
     if (!item || item.published) return;
@@ -75,6 +76,8 @@ export class PreviewShell implements OnInit, OnDestroy {
     };
     const fail = () => this.state.set('error');
     if (item.kind === 'articles') this.api.setPostPublished(item.id, true).subscribe({ next: done, error: fail });
+    else if (item.kind === 'biomes') this.api.updateBiome(item.id, { publication: 'PUBLISHED' }).subscribe({ next: done, error: fail });
+    else if (item.kind === 'equipment') this.api.updateEquipment(item.id, { publication: 'PUBLISHED' }).subscribe({ next: done, error: fail });
     else this.api.updateSpecies(item.id, { publication: 'PUBLISHED' }).subscribe({ next: done, error: fail });
   }
 
@@ -88,15 +91,15 @@ export class PreviewShell implements OnInit, OnDestroy {
     const link = (event.target as HTMLElement | null)?.closest('a[href]');
     const href = link?.getAttribute('href');
     if (!href || (event as MouseEvent).ctrlKey || (event as MouseEvent).metaKey) return;
-    const match = /^(\/en)?(\/(?:articles|fish|builder)(?:[/?#].*)?)$/.exec(href);
+    const match = /^(\/en|\/es)?(\/(?:articles|fish|biomes|equipment|builder)(?:[/?#].*)?)$/.exec(href);
     if (!match) return;
     event.preventDefault();
     this.router.navigateByUrl(`${match[1] ?? ''}/admin/preview${match[2]}`);
   }
 
   private resolve(): void {
-    const [kind, slug] = this.router.url.split(/[?#]/)[0].replace(/^\/en/, '').replace(/^\/admin\/preview\//, '').split('/');
-    if ((kind !== 'articles' && kind !== 'fish') || !slug) {
+    const [kind, slug] = this.router.url.split(/[?#]/)[0].replace(/^\/(en|es)(?=\/)/, '').replace(/^\/admin\/preview\//, '').split('/');
+    if (!KINDS.includes(kind) || !slug) {
       this.item.set(null);
       this.state.set('ready');
       return;
@@ -114,16 +117,17 @@ export class PreviewShell implements OnInit, OnDestroy {
         error: () => this.state.set('error'),
       });
     } else {
-      this.api.getSpecies(slug).subscribe({
-        next: (s) => {
-          this.item.set({ kind, id: s.id, slug, title: s.commonName, published: s.publication === 'PUBLISHED' });
-          this.state.set('ready');
-        },
-        error: () => {
-          this.item.set(null);
-          this.state.set('ready');
-        },
-      });
+      const found = (x: { id: string; publication: string }, title: string) => {
+        this.item.set({ kind: kind as Kind, id: x.id, slug, title, published: x.publication === 'PUBLISHED' });
+        this.state.set('ready');
+      };
+      const missing = () => {
+        this.item.set(null);
+        this.state.set('ready');
+      };
+      if (kind === 'biomes') this.api.getBiome(slug).subscribe({ next: (b) => found(b, b.name), error: missing });
+      else if (kind === 'equipment') this.api.getEquipment(slug).subscribe({ next: (e) => found(e, e.name), error: missing });
+      else this.api.getSpecies(slug).subscribe({ next: (s) => found(s, s.commonName), error: missing });
     }
   }
 }
