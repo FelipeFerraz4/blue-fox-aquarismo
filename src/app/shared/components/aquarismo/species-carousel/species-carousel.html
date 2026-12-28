@@ -1,0 +1,30 @@
+<div class="carousel" role="group" aria-roledescription="carousel" [attr.aria-label]="label()">
+  @if (overflow()) {
+    <button type="button" class="nav prev" [disabled]="!canPrev()" [attr.aria-label]="'BIOME_PAGE.PREVIOUS' | translate" (click)="go(-1)">
+      <span aria-hidden="true">‹</span>
+    </button>
+    <button type="button" class="nav next" [disabled]="!canNext()" [attr.aria-label]="'BIOME_PAGE.NEXT' | translate" (click)="go(1)">
+      <span aria-hidden="true">›</span>
+    </button>
+  }
+  <ul #track class="track" (scroll)="measure()">
+    @for (f of species(); track f.id) {
+      <li>
+        <a class="card" [routerLink]="'/fish/' + f.slug | localize">
+          @if (f.imageUrl) {
+            <img [srcset]="f.imageUrl | imageSrcset" sizes="(max-width: 700px) 70vw, 224px" [src]="f.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+          } @else {
+            <span class="no-image" aria-hidden="true"></span>
+          }
+          <span class="info">
+            <strong>{{ f.commonName }}</strong>
+            <em>{{ f.scientificName }}</em>
+            @if (f.adultSizeCm) {
+              <span class="meta">{{ 'BIOME_PAGE.UP_TO' | translate: { size: f.adultSizeCm } }}</span>
+            }
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</div>

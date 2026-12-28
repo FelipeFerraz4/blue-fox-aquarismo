@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -7,10 +7,12 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
+import { SpeciesCarousel } from '../../../../shared/components/aquarismo/species-carousel/species-carousel';
 import { BIOME_GUIDES } from '../../../../shared/model/article-species';
 import { Biome } from '../../../../shared/model/types/aquarismo';
 import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { publicArticleSlugs } from '../../articles/articles.routing';
+import { biomeParagraphs } from './biome-text';
 
 /**
  * Página de um bioma do catálogo: parâmetros da água, substrato, decoração, plantas e os peixes que combinam.
@@ -18,7 +20,7 @@ import { publicArticleSlugs } from '../../articles/articles.routing';
  */
 @Component({
   selector: 'app-biome-detail',
-  imports: [ImageSrcsetPipe, LocalizePipe, RouterLink, TranslatePipe],
+  imports: [ImageSrcsetPipe, LocalizePipe, RouterLink, SpeciesCarousel, TranslatePipe],
   templateUrl: './biome-detail.html',
   styleUrls: ['../../catalog-page.scss'],
 })
@@ -30,6 +32,11 @@ export class BiomeDetail {
   readonly biome = signal<Biome | null>(null);
   readonly loading = signal(true);
   readonly guide = signal<string | null>(null);
+  /** Textos corridos da água e do ambiente, montados com os parâmetros do bioma. */
+  readonly text = computed(() => {
+    const b = this.biome();
+    return b ? biomeParagraphs(b) : { water: [], setup: [] };
+  });
 
   constructor() {
     inject(ActivatedRoute)

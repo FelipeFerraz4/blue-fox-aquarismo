@@ -11,7 +11,7 @@ const amazon = {
   id: 'b1', slug: 'amazonia', locale: 'pt-BR', name: 'Amazônia', region: 'América do Sul', description: 'Água ácida e macia.',
   substrate: 'Areia fina.', hardscape: null, plants: 'Plantas de folha larga.', imageUrl: 'assets/images/aquariums/aquarium5.webp',
   tempMinC: 24, tempMaxC: 28, phMin: 5, phMax: 7, ghMin: 0, ghMax: 8, current: 'LOW', light: 'MEDIUM', techLevel: 'LOW',
-  species: [{ id: 's1', slug: 'paracheirodon-innesi', commonName: 'Tetra-neon', scientificName: 'Paracheirodon innesi' }],
+  species: [{ id: 's1', slug: 'paracheirodon-innesi', commonName: 'Tetra-neon', scientificName: 'Paracheirodon innesi', imageUrl: 'assets/images/fish/paracheirodon-innesi.webp', adultSizeCm: 4 }],
 } as unknown as Biome;
 
 describe('BiomeDetail', () => {
@@ -42,9 +42,12 @@ describe('BiomeDetail', () => {
     expect(incrementBiomeViews).toHaveBeenCalledWith('amazonia');
     expect(spectator.query('h1')).toHaveText('Amazônia');
     expect(spectator.queryAll('tbody tr').map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toContain('Temperatura24 – 28 °C');
-    expect(spectator.queryAll('h2').map((h) => h.textContent?.trim())).toEqual(['Parâmetros típicos da água', 'Substrato', 'Plantas', 'Peixes deste bioma']);
-    expect(spectator.query('.links a')?.getAttribute('href')).toBe('/fish/paracheirodon-innesi');
-    expect(spectator.query('.guide a')?.getAttribute('href')).toBe('/articles/amazon-biome-aquarium');
+    expect(spectator.queryAll('h2').map((h) => h.textContent?.trim())).toEqual([
+      'Como é a água', 'Parâmetros típicos da água', 'Correnteza, luz e montagem', 'Substrato', 'Plantas', 'Peixes deste bioma',
+    ]);
+    expect(spectator.queryAll('.text-block p')[1]).toHaveText('água ácida');
+    expect(spectator.query('app-species-carousel .card')?.getAttribute('href')).toBe('/fish/paracheirodon-innesi');
+    expect(spectator.query('.guide a.guide-btn')?.getAttribute('href')).toBe('/articles/amazon-biome-aquarium');
     expect(updateMetadata).toHaveBeenCalledWith(expect.objectContaining({ url: 'https://bluefoxaquarismo.space/biomes/amazonia' }));
   });
 
