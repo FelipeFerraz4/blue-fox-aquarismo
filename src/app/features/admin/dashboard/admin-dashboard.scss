@@ -10,6 +10,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    position: relative;
   }
 
   .attention {
@@ -110,4 +111,61 @@ h3 {
 
 section[aria-labelledby='h-stale'] h2 {
   scroll-margin-top: 1rem;
+}
+
+/* Ícone "i" no canto da caixinha: a explicação abre no mouse, no foco e no toque. */
+.hint {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.hint-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted, var(--text));
+  cursor: help;
+
+  &:hover {
+    background: var(--surface-3);
+    color: var(--text-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hint-text {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: min(16rem, 70vw);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+  &.open {
+    display: block;
+  }
+}
+
+.hint:hover .hint-text {
+  display: block;
 }

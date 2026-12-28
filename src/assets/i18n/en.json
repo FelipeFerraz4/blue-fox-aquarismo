@@ -332,6 +332,7 @@
       "SPECIES_ONE": "Fish",
       "ATTENTION": "What needs your attention",
       "ATT_REPORTS": "new error reports",
+      "MORE_INFO": "More information",
       "ATT_REPORTS_HINT": "Readers saying something is wrong on a page.",
       "ATT_DRAFTS": "draft articles",
       "ATT_DRAFTS_HINT": "The text is already in the code, but the article has not been published yet.",
