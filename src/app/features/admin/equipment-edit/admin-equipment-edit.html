@@ -86,6 +86,10 @@
           <div class="field"><label [for]="'eq-name-' + l.code">{{ 'ADMIN.EDITING.NAME' | translate }}</label><input [id]="'eq-name-' + l.code" formControlName="name" [attr.lang]="l.code" [required]="l.required" /></div>
           <div class="field"><label [for]="'eq-desc-' + l.code">{{ 'ADMIN.EDITING.DESCRIPTION' | translate }}</label><textarea [id]="'eq-desc-' + l.code" rows="5" formControlName="description" [attr.lang]="l.code" [required]="l.required"></textarea></div>
           <div class="field"><label [for]="'eq-note-' + l.code">{{ 'ADMIN.EDITING.SIZING_NOTE' | translate }}</label><textarea [id]="'eq-note-' + l.code" rows="4" formControlName="sizingNote" [attr.lang]="l.code"></textarea></div>
+          <div class="field"><label [for]="'eq-how-' + l.code">{{ 'ADMIN.EDITING.HOW_IT_WORKS' | translate }}</label><textarea [id]="'eq-how-' + l.code" rows="6" formControlName="howItWorks" [attr.lang]="l.code"></textarea></div>
+          <div class="field"><label [for]="'eq-types-' + l.code">{{ 'ADMIN.EDITING.TYPES' | translate }}</label><textarea [id]="'eq-types-' + l.code" rows="6" formControlName="types" [attr.lang]="l.code"></textarea></div>
+          <div class="field"><label [for]="'eq-use-' + l.code">{{ 'ADMIN.EDITING.HOW_TO_USE' | translate }}</label><textarea [id]="'eq-use-' + l.code" rows="7" formControlName="howToUse" [attr.lang]="l.code"></textarea></div>
+          <p class="muted small">{{ 'ADMIN.EDITING.LINES_HINT' | translate }}</p>
           @if (!l.required) {
             <p class="muted small">{{ 'ADMIN.EDITING.LANG_HINT' | translate }}</p>
           }

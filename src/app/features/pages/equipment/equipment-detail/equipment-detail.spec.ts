@@ -11,19 +11,24 @@ const heater = {
   id: 'e1', slug: 'aquecedor', locale: 'pt-BR', name: 'Aquecedor com termostato', description: 'Mantém a água na temperatura.', type: 'HEATER',
   sizingNote: 'De 0,5 a 1 W por litro.', imageUrl: null, techLevel: 'LOW', minVolumeL: 20, maxVolumeL: null,
   sizingUnit: 'WATTS_PER_LITER', sizingMin: 0.5, sizingMax: 1, guideSlug: 'aquarium-heater-guide',
+  howItWorks: 'Tem uma resistência.\nO termostato liga e desliga.',
+  types: 'Submerso: o mais comum.\nTermostato fixo: já vem ajustado.',
+  howToUse: 'Calcule a potência.\nInstale perto do filtro.\nEspere 15 minutos.',
 } as unknown as Equipment;
+const filter = { id: 'e2', slug: 'filtro', name: 'Filtro', type: 'FILTER', description: 'Limpa a água.', imageUrl: 'assets/images/equipment/filtro.webp' } as unknown as Equipment;
 
 describe('EquipmentDetail', () => {
   let spectator: Spectator<EquipmentDetail>;
   const getEquipment = jest.fn();
   const incrementEquipmentViews = jest.fn(() => of(undefined));
+  const listEquipment = jest.fn(() => of([heater, filter]));
   const updateMetadata = jest.fn();
 
   const createComponent = createComponentFactory({
     component: EquipmentDetail,
     providers: [
       provideRouter([]),
-      { provide: CatalogService, useValue: { getEquipment, incrementEquipmentViews } },
+      { provide: CatalogService, useValue: { getEquipment, incrementEquipmentViews, listEquipment } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'aquecedor' })) } },
     ],
@@ -45,7 +50,38 @@ describe('EquipmentDetail', () => {
     expect(rows).toContain('Aquário indicadoA partir de 20 litros');
     expect(rows).toContain('Regra de dimensionamento0.5 – 1 W por litro');
     expect(spectator.query('.figure')).toBeNull();
-    expect(spectator.query('.guide a')?.getAttribute('href')).toBe('/articles/aquarium-heater-guide');
+    expect(spectator.query('.guide a.guide-btn')?.getAttribute('href')).toBe('/articles/aquarium-heater-guide');
+  });
+
+  it('explains what it is, the types and the steps, one line per paragraph, item or step', () => {
+    getEquipment.mockReturnValue(of(heater));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    const h2 = spectator.queryAll('h2').map((h) => h.textContent?.trim());
+    expect(h2).toEqual(expect.arrayContaining(['O que é e como funciona', 'Tipos e faixas que você encontra', 'Como usar, passo a passo']));
+    expect(spectator.queryAll('.text-block p').map((p) => p.textContent?.trim())).toEqual(['Tem uma resistência.', 'O termostato liga e desliga.']);
+    expect(spectator.queryAll('ul.bullets li')).toHaveLength(2);
+    expect(spectator.queryAll('ol.steps li').map((li) => li.textContent?.trim())).toEqual(['Calcule a potência.', 'Instale perto do filtro.', 'Espere 15 minutos.']);
+  });
+
+  it('lists the other equipment, never the current one', () => {
+    getEquipment.mockReturnValue(of(heater));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(spectator.queryAll('app-equipment-cards .card').map((c) => c.getAttribute('href'))).toEqual(['/equipment/filtro']);
+    expect(spectator.query('app-equipment-cards')).toHaveText('Filtro');
+  });
+
+  it('hides the explanation sections when the texts are empty', () => {
+    getEquipment.mockReturnValue(of({ ...heater, howItWorks: null, types: '', howToUse: null }));
+    spectator = createComponent();
+    spectator.detectChanges();
+    const h2 = spectator.queryAll('h2').map((h) => h.textContent?.trim());
+    expect(h2).not.toContain('O que é e como funciona');
+    expect(h2).not.toContain('Como usar, passo a passo');
+    expect(spectator.query('ol.steps')).toBeNull();
   });
 
   it('shows a not-found message when the equipment is not published', () => {

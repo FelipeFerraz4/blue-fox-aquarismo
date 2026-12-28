@@ -439,7 +439,11 @@
         "KG_PER_LITER": "Quilos por litro"
       },
       "GUIDE": "Artigo-guia (slug)",
-      "GUIDE_HINT": "Slug do artigo que explica o assunto, por exemplo aquarium-heater-guide."
+      "GUIDE_HINT": "Slug do artigo que explica o assunto, por exemplo aquarium-heater-guide.",
+      "HOW_IT_WORKS": "O que é e como funciona",
+      "TYPES": "Tipos e faixas",
+      "HOW_TO_USE": "Como usar, passo a passo",
+      "LINES_HINT": "Escreva um parágrafo, um item ou um passo por linha."
     },
     "SPECIES": {
       "BACK": "← Voltar ao conteúdo",
@@ -720,7 +724,13 @@
     "GUIDE": "Leia o guia completo",
     "NOTE": "Faixas de referência para aquário doméstico. Confira o modelo exato antes de comprar.",
     "NOT_FOUND_TITLE": "Equipamento não encontrado",
-    "NOT_FOUND_TEXT": "Este equipamento não existe ou ainda não foi publicado."
+    "NOT_FOUND_TEXT": "Este equipamento não existe ou ainda não foi publicado.",
+    "HOW_TITLE": "O que é e como funciona",
+    "TYPES_TITLE": "Tipos e faixas que você encontra",
+    "USE_TITLE": "Como usar, passo a passo",
+    "RELATED_TITLE": "Outros equipamentos",
+    "RELATED_INTRO": "Um aquário usa vários equipamentos que trabalham juntos. Continue por aqui.",
+    "RELATED_LABEL": "Outros equipamentos do aquário"
   },
   "FISH": {
     "HIGHLIGHTS_TITLE": "Peixes do catálogo",

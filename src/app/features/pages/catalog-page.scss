@@ -160,6 +160,22 @@ table {
   white-space: nowrap;
 }
 
+.bullets,
+.steps {
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.7;
+
+  li + li {
+    margin-top: 0.6rem;
+  }
+}
+
+.steps li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
