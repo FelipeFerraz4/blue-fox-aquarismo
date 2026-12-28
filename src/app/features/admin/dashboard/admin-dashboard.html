@@ -14,45 +14,25 @@
       <li class="card" [class.attention]="s.reports.pending > 0">
         <span class="kpi-value">{{ s.reports.pending }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_REPORTS' | translate }}</span>
-        <span class="hint" (mouseleave)="closeHint('reports')">
-          <button type="button" class="hint-btn" [attr.aria-label]="'ADMIN.DASHBOARD.MORE_INFO' | translate" aria-describedby="hint-reports" [attr.aria-expanded]="hintOpen() === 'reports'" (focus)="openHint('reports')" (click)="openHint('reports')" (keydown.escape)="closeHint('reports')" (blur)="closeHint('reports')">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="10.5" width="2" height="6.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>
-          </button>
-          <span class="hint-text" role="tooltip" id="hint-reports" [class.open]="hintOpen() === 'reports'">{{ 'ADMIN.DASHBOARD.ATT_REPORTS_HINT' | translate }}</span>
-        </span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_REPORTS_HINT' | translate" />
         <a class="btn" [class.btn-primary]="s.reports.pending > 0" [routerLink]="'/admin/reports' | localize">{{ 'ADMIN.DASHBOARD.SEE_REPORTS' | translate }}</a>
       </li>
       <li class="card">
         <span class="kpi-value">{{ s.content.article.DRAFT }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_DRAFTS' | translate }}</span>
-        <span class="hint" (mouseleave)="closeHint('drafts')">
-          <button type="button" class="hint-btn" [attr.aria-label]="'ADMIN.DASHBOARD.MORE_INFO' | translate" aria-describedby="hint-drafts" [attr.aria-expanded]="hintOpen() === 'drafts'" (focus)="openHint('drafts')" (click)="openHint('drafts')" (keydown.escape)="closeHint('drafts')" (blur)="closeHint('drafts')">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="10.5" width="2" height="6.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>
-          </button>
-          <span class="hint-text" role="tooltip" id="hint-drafts" [class.open]="hintOpen() === 'drafts'">{{ 'ADMIN.DASHBOARD.ATT_DRAFTS_HINT' | translate }}</span>
-        </span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_DRAFTS_HINT' | translate" />
         <a class="btn" [routerLink]="'/admin/content' | localize" [queryParams]="{ type: 'article', status: 'DRAFT' }">{{ 'ADMIN.DASHBOARD.SEE_DRAFTS' | translate }}</a>
       </li>
       <li class="card">
         <span class="kpi-value">{{ waiting() }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_WAITING' | translate }}</span>
-        <span class="hint" (mouseleave)="closeHint('waiting')">
-          <button type="button" class="hint-btn" [attr.aria-label]="'ADMIN.DASHBOARD.MORE_INFO' | translate" aria-describedby="hint-waiting" [attr.aria-expanded]="hintOpen() === 'waiting'" (focus)="openHint('waiting')" (click)="openHint('waiting')" (keydown.escape)="closeHint('waiting')" (blur)="closeHint('waiting')">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="10.5" width="2" height="6.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>
-          </button>
-          <span class="hint-text" role="tooltip" id="hint-waiting" [class.open]="hintOpen() === 'waiting'">{{ 'ADMIN.DASHBOARD.ATT_WAITING_HINT' | translate }}</span>
-        </span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_WAITING_HINT' | translate" />
         <a class="btn" [routerLink]="'/admin/content' | localize" [queryParams]="{ status: 'REVIEWED' }">{{ 'ADMIN.DASHBOARD.SEE_WAITING' | translate }}</a>
       </li>
       <li class="card">
         <span class="kpi-value">{{ s.species.needsReview.length }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.ATT_STALE' | translate }}</span>
-        <span class="hint" (mouseleave)="closeHint('stale')">
-          <button type="button" class="hint-btn" [attr.aria-label]="'ADMIN.DASHBOARD.MORE_INFO' | translate" aria-describedby="hint-stale" [attr.aria-expanded]="hintOpen() === 'stale'" (focus)="openHint('stale')" (click)="openHint('stale')" (keydown.escape)="closeHint('stale')" (blur)="closeHint('stale')">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="10.5" width="2" height="6.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></svg>
-          </button>
-          <span class="hint-text" role="tooltip" id="hint-stale" [class.open]="hintOpen() === 'stale'">{{ 'ADMIN.DASHBOARD.ATT_STALE_HINT' | translate: { months: s.species.staleReviewMonths } }}</span>
-        </span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.ATT_STALE_HINT' | translate: { months: s.species.staleReviewMonths }" />
         @if (s.species.needsReview.length) {
           <button type="button" class="btn" (click)="scrollToStale()">{{ 'ADMIN.DASHBOARD.SEE_STALE' | translate }}</button>
         }
@@ -61,8 +41,10 @@
   </section>
 
   <section aria-labelledby="h-views">
-    <h2 id="h-views">{{ 'ADMIN.DASHBOARD.VIEWS_TITLE' | translate }}</h2>
-    <p class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_NOTE' | translate }}</p>
+    <div class="heading">
+      <h2 id="h-views">{{ 'ADMIN.DASHBOARD.VIEWS_TITLE' | translate }}</h2>
+      <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.VIEWS_NOTE' | translate" />
+    </div>
     <ul class="kpis">
       <li class="card">
         <span class="kpi-value">{{ s.views.total }}</span>
@@ -72,12 +54,12 @@
       <li class="card">
         <span class="kpi-value">{{ s.views.average }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_AVERAGE' | translate }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_AVERAGE_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.VIEWS_AVERAGE_HINT' | translate" />
       </li>
       <li class="card">
         <span class="kpi-value">{{ s.views.topAverage }}</span>
         <span class="kpi-label">{{ 'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE' | translate: { count: s.views.topAverageSize } }}</span>
-        <span class="muted">{{ 'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE_HINT' | translate }}</span>
+        <app-info-hint [text]="'ADMIN.DASHBOARD.VIEWS_TOP_AVERAGE_HINT' | translate" />
       </li>
     </ul>
 
@@ -163,8 +145,10 @@
   </section>
 
   <section aria-labelledby="h-situation">
-    <h2 id="h-situation">{{ 'ADMIN.DASHBOARD.SITUATION' | translate }}</h2>
-    <p class="muted">{{ 'ADMIN.DASHBOARD.SITUATION_NOTE' | translate }}</p>
+    <div class="heading">
+      <h2 id="h-situation">{{ 'ADMIN.DASHBOARD.SITUATION' | translate }}</h2>
+      <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.SITUATION_NOTE' | translate" />
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -280,8 +264,10 @@
   </div>
 
   <section aria-labelledby="h-builder">
-    <h2 id="h-builder">{{ 'ADMIN.DASHBOARD.BUILDER_TITLE' | translate }}</h2>
-    <p class="muted">{{ 'ADMIN.DASHBOARD.BUILDER_NOTE' | translate: { days: s.builder.periodDays } }}</p>
+    <div class="heading">
+      <h2 id="h-builder">{{ 'ADMIN.DASHBOARD.BUILDER_TITLE' | translate }}</h2>
+      <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.BUILDER_NOTE' | translate: { days: s.builder.periodDays }" />
+    </div>
     <ul class="kpis">
       <li class="card">
         <span class="kpi-value">{{ s.builder.last30.started }}</span>
@@ -393,8 +379,10 @@
 
   @if (s.species.needsReview.length) {
     <section aria-labelledby="h-stale">
-      <h2 id="h-stale">{{ 'ADMIN.DASHBOARD.TO_REVIEW' | translate }}</h2>
-      <p class="muted">{{ 'ADMIN.DASHBOARD.TO_REVIEW_NOTE' | translate: { months: s.species.staleReviewMonths } }}</p>
+      <div class="heading">
+        <h2 id="h-stale">{{ 'ADMIN.DASHBOARD.TO_REVIEW' | translate }}</h2>
+        <app-info-hint align="start" [text]="'ADMIN.DASHBOARD.TO_REVIEW_NOTE' | translate: { months: s.species.staleReviewMonths }" />
+      </div>
       <ul class="stale">
         @for (sp of s.species.needsReview; track sp.id) {
           <li>

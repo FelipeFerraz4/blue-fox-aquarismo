@@ -6,6 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
+import { InfoHint } from '../../../shared/components/general/info-hint/info-hint';
 import { Publication } from '../../../shared/model/types/aquarismo';
 import { DashboardStats, ViewKind } from '../../../shared/model/types/dashboard';
 
@@ -28,7 +29,7 @@ const PREVIEW_PATH: Record<ViewKind, string> = {
  */
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [LocalDatePipe, TranslatePipe, LocalizePipe, RouterLink],
+  imports: [LocalDatePipe, TranslatePipe, LocalizePipe, RouterLink, InfoHint],
   templateUrl: './admin-dashboard.html',
   styleUrls: ['./admin-dashboard.scss', '../admin-shared.scss'],
 })
@@ -81,17 +82,6 @@ export class AdminDashboard implements OnInit {
   /** Rola até a lista de fichas para revisar (uma âncora simples não rola com o roteador). */
   scrollToStale(): void {
     this.document.getElementById('h-stale')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  /** Explicação aberta no momento (o ícone "i" também abre no mouse, via CSS). */
-  readonly hintOpen = signal<string | null>(null);
-
-  openHint(id: string): void {
-    this.hintOpen.set(id);
-  }
-
-  closeHint(id: string): void {
-    this.hintOpen.update((cur) => (cur === id ? null : cur));
   }
 
   more(): void {
