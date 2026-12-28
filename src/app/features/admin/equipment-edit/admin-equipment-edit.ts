@@ -42,6 +42,9 @@ export class AdminEquipmentEdit implements OnInit {
       name: ['', required ? Validators.required : []],
       description: ['', required ? Validators.required : []],
       sizingNote: [''],
+      howItWorks: [''],
+      types: [''],
+      howToUse: [''],
     });
 
   readonly form = this.fb.group({
@@ -68,7 +71,14 @@ export class AdminEquipmentEdit implements OnInit {
           TEXT_LANGS.map(({ code }) => {
             const e = all[code];
             // Sem tradução a API devolve o português (fallback): nesse caso o campo fica vazio.
-            return [code, e.locale === code ? { name: e.name, description: e.description, sizingNote: e.sizingNote ?? '' } : {}];
+            return [code, e.locale === code ? {
+                name: e.name,
+                description: e.description,
+                sizingNote: e.sizingNote ?? '',
+                howItWorks: e.howItWorks ?? '',
+                types: e.types ?? '',
+                howToUse: e.howToUse ?? '',
+              } : {}];
           }),
         );
         this.form.patchValue({ ...base, imageUrl: base.imageUrl ?? '', guideSlug: base.guideSlug ?? '', texts });
@@ -94,7 +104,17 @@ export class AdminEquipmentEdit implements OnInit {
     const translations: EquipmentTranslationInput[] = TEXT_LANGS.flatMap(({ code, required }) => {
       const t = texts[code];
       return required || (t.name.trim() && t.description.trim())
-        ? [{ locale: code, name: t.name.trim(), description: t.description.trim(), ...(t.sizingNote.trim() && { sizingNote: t.sizingNote.trim() }) }]
+        ? [
+            {
+              locale: code,
+              name: t.name.trim(),
+              description: t.description.trim(),
+              ...(t.sizingNote.trim() && { sizingNote: t.sizingNote.trim() }),
+              ...(t.howItWorks.trim() && { howItWorks: t.howItWorks.trim() }),
+              ...(t.types.trim() && { types: t.types.trim() }),
+              ...(t.howToUse.trim() && { howToUse: t.howToUse.trim() }),
+            },
+          ]
         : [];
     });
     this.saving.set(true);

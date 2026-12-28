@@ -7,17 +7,18 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
+import { EquipmentCards } from '../../../../shared/components/aquarismo/equipment-cards/equipment-cards';
 import { Equipment } from '../../../../shared/model/types/aquarismo';
 import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { publicArticleSlugs } from '../../articles/articles.routing';
 
 /**
- * Página de um equipamento do catálogo: o que é, para que tamanho de aquário serve e como dimensionar.
+ * Página de um equipamento do catálogo: o que é, para que tamanho de aquário serve como funciona, tipos e faixas, como usar passo a passo e como dimensionar, com links para os outros equipamentos.
  * Só equipamentos publicados respondem (editores veem rascunhos em `/admin/preview/equipment/<slug>`).
  */
 @Component({
   selector: 'app-equipment-detail',
-  imports: [ImageSrcsetPipe, LocalizePipe, RouterLink, TranslatePipe],
+  imports: [EquipmentCards, ImageSrcsetPipe, LocalizePipe, RouterLink, TranslatePipe],
   templateUrl: './equipment-detail.html',
   styleUrls: ['../../catalog-page.scss'],
 })
@@ -29,6 +30,8 @@ export class EquipmentDetail {
   readonly item = signal<Equipment | null>(null);
   readonly loading = signal(true);
   readonly guide = signal<string | null>(null);
+  /** Os outros equipamentos publicados, para o leitor seguir de uma ficha para outra. */
+  readonly related = signal<Equipment[]>([]);
 
   constructor() {
     inject(ActivatedRoute)
@@ -44,9 +47,22 @@ export class EquipmentDetail {
         this.guide.set(e?.guideSlug && publicArticleSlugs().includes(e.guideSlug) ? e.guideSlug : null);
         if (e) {
           this.applySeo(e);
+          this.loadRelated(e.slug);
           this.catalog.incrementEquipmentViews(e.slug).pipe(catchError(() => of(undefined))).subscribe();
         }
       });
+  }
+
+  private loadRelated(slug: string): void {
+    this.catalog
+      .listEquipment()
+      .pipe(catchError(() => of([] as Equipment[])))
+      .subscribe((all) => this.related.set(all.filter((o) => o.slug !== slug)));
+  }
+
+  /** Divide um texto do catálogo em linhas: um parágrafo, item ou passo em cada uma. */
+  lines(text: string | null): string[] {
+    return (text ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
   }
 
   /** Faixa de volume do aquário em que o equipamento serve; vazio quando não há limite cadastrado. */

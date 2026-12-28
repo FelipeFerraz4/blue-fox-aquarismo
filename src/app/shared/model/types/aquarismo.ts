@@ -140,6 +140,10 @@ export interface Equipment extends CatalogItem {
   name: string;
   description: string;
   sizingNote: string | null;
+  /** Textos explicativos: um parágrafo, item ou passo por linha. */
+  howItWorks: string | null;
+  types: string | null;
+  howToUse: string | null;
   waterTypes: WaterType[];
   techLevel: TechLevel;
   minVolumeL: number | null;
