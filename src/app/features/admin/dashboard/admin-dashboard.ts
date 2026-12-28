@@ -83,6 +83,17 @@ export class AdminDashboard implements OnInit {
     this.document.getElementById('h-stale')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /** Explicação aberta no momento (o ícone "i" também abre no mouse, via CSS). */
+  readonly hintOpen = signal<string | null>(null);
+
+  openHint(id: string): void {
+    this.hintOpen.set(id);
+  }
+
+  closeHint(id: string): void {
+    this.hintOpen.update((cur) => (cur === id ? null : cur));
+  }
+
   more(): void {
     this.limit.update((n) => n + PAGE_STEP);
   }
