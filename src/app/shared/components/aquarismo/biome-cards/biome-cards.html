@@ -1,0 +1,20 @@
+<ul class="cards" [attr.aria-label]="label()">
+  @for (b of items(); track b.id) {
+    <li>
+      <a class="card" [routerLink]="'/biomes/' + b.slug | localize">
+        @if (b.imageUrl) {
+          <img [srcset]="b.imageUrl | imageSrcset" sizes="(max-width: 700px) 92vw, 240px" [src]="b.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+        } @else {
+          <span class="no-image" aria-hidden="true"></span>
+        }
+        <span class="info">
+          <strong>{{ b.name }}</strong>
+          @if (b.region) {
+            <span class="region">{{ b.region }}</span>
+          }
+          <span class="text">{{ b.description }}</span>
+        </span>
+      </a>
+    </li>
+  }
+</ul>

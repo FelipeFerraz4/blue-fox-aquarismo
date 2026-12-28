@@ -9,9 +9,10 @@ import { CatalogService } from '../../../../core/services/aquarismo/catalog-serv
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { PostService } from '../../../../core/services/post/post';
 import { ArticleCard } from '../../../../shared/components/post/article-card/article-card';
+import { BiomeCards } from '../../../../shared/components/aquarismo/biome-cards/biome-cards';
 import { SpeciesCarousel } from '../../../../shared/components/aquarismo/species-carousel/species-carousel';
 import { BIOME_GUIDES } from '../../../../shared/model/article-species';
-import { biomeArticles } from '../../../../shared/model/related-content';
+import { biomeArticles, RELATED_LIMIT } from '../../../../shared/model/related-content';
 import { Biome } from '../../../../shared/model/types/aquarismo';
 import { Post } from '../../../../shared/model/types/post';
 import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
@@ -24,7 +25,7 @@ import { biomeParagraphs } from './biome-text';
  */
 @Component({
   selector: 'app-biome-detail',
-  imports: [ArticleCard, ImageSrcsetPipe, LocalizePipe, RouterLink, SpeciesCarousel, TranslatePipe],
+  imports: [ArticleCard, BiomeCards, ImageSrcsetPipe, LocalizePipe, RouterLink, SpeciesCarousel, TranslatePipe],
   templateUrl: './biome-detail.html',
   styleUrls: ['../../catalog-page.scss'],
 })
@@ -37,6 +38,8 @@ export class BiomeDetail {
   readonly biome = signal<Biome | null>(null);
   readonly loading = signal(true);
   readonly guide = signal<string | null>(null);
+  /** Os outros biomas publicados, para o leitor explorar (no máximo 3). */
+  readonly otherBiomes = signal<Biome[]>([]);
   /** Artigos publicados ligados ao bioma (nunca rascunho). */
   readonly articles = signal<Post[]>([]);
   /** Textos corridos da água e do ambiente, montados com os parâmetros do bioma. */
@@ -61,9 +64,19 @@ export class BiomeDetail {
         if (b) {
           this.applySeo(b);
           this.loadArticles(b);
+          this.loadOtherBiomes(b);
           this.catalog.incrementBiomeViews(b.slug).pipe(catchError(() => of(undefined))).subscribe();
         }
       });
+  }
+
+  /** Depois da página, sem atrasá-la: se a lista falhar, a página só fica sem os outros biomas. */
+  private loadOtherBiomes(b: Biome): void {
+    this.otherBiomes.set([]);
+    this.catalog
+      .listBiomes()
+      .pipe(catchError(() => of([] as Biome[])))
+      .subscribe((all) => this.otherBiomes.set(all.filter((o) => o.slug !== b.slug).slice(0, RELATED_LIMIT)));
   }
 
   /** Depois da página, sem atrasá-la: se a lista falhar, a página só fica sem os artigos. */

@@ -701,7 +701,9 @@
     "SPECIES_INTRO": "Estos peces del catálogo viven bien en las condiciones de este bioma. Desliza hacia el lado y abre la ficha de cada uno.",
     "PREVIOUS": "Peces anteriores",
     "NEXT": "Siguientes peces",
-    "UP_TO": "Hasta {{size}} cm"
+    "UP_TO": "Hasta {{size}} cm",
+    "OTHERS_TITLE": "Explora otros biomas",
+    "OTHERS_INTRO": "Cada ambiente pide agua, plantas y peces distintos. Mira cómo son los demás."
   },
   "EQUIPMENT_PAGE": {
     "LOADING": "Cargando el equipo…",
