@@ -19,6 +19,7 @@ const amazon = {
 describe('BiomeDetail', () => {
   let spectator: Spectator<BiomeDetail>;
   const getBiome = jest.fn();
+  const listBiomes = jest.fn(() => of([] as Biome[]));
   const incrementBiomeViews = jest.fn(() => of(undefined));
   const updateMetadata = jest.fn();
   const getPublishedPosts = jest.fn(() => of([] as Post[]));
@@ -27,7 +28,7 @@ describe('BiomeDetail', () => {
     component: BiomeDetail,
     providers: [
       provideRouter([]),
-      { provide: CatalogService, useValue: { getBiome, incrementBiomeViews } },
+      { provide: CatalogService, useValue: { getBiome, incrementBiomeViews, listBiomes } },
       { provide: PostService, useValue: { getPublishedPosts } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'amazonia' })) } },
@@ -71,6 +72,25 @@ describe('BiomeDetail', () => {
     spectator = createComponent();
     spectator.detectChanges();
     expect(spectator.query('.related-posts')).toBeNull();
+  });
+
+  it('lists the other published biomes to explore, never the current one, up to three', () => {
+    const other = (slug: string) => ({ id: slug, slug, name: `Bioma ${slug}`, region: 'Região', description: 'Texto', imageUrl: null }) as unknown as Biome;
+    listBiomes.mockReturnValue(of([amazon, other('a'), other('b'), other('c'), other('d')]));
+    getBiome.mockReturnValue(of(amazon));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(spectator.queryAll('app-biome-cards .card').map((c) => c.getAttribute('href'))).toEqual(['/biomes/a', '/biomes/b', '/biomes/c']);
+    expect(spectator.queryAll('h2').map((h) => h.textContent?.trim())).toContain('Explore outros biomas');
+  });
+
+  it('hides the other biomes section when there is no other published biome', () => {
+    listBiomes.mockReturnValue(of([amazon]));
+    getBiome.mockReturnValue(of(amazon));
+    spectator = createComponent();
+    spectator.detectChanges();
+    expect(spectator.query('app-biome-cards')).toBeNull();
   });
 
   it('shows a not-found message when the biome is not published', () => {
