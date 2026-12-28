@@ -439,7 +439,11 @@
         "KG_PER_LITER": "Kilos per litre"
       },
       "GUIDE": "Guide article (slug)",
-      "GUIDE_HINT": "Slug of the article that explains the topic, for example aquarium-heater-guide."
+      "GUIDE_HINT": "Slug of the article that explains the topic, for example aquarium-heater-guide.",
+      "HOW_IT_WORKS": "What it is and how it works",
+      "TYPES": "Types and ranges",
+      "HOW_TO_USE": "How to use it, step by step",
+      "LINES_HINT": "Write one paragraph, item or step per line."
     },
     "SPECIES": {
       "BACK": "← Back to content",
@@ -720,7 +724,13 @@
     "GUIDE": "Read the full guide",
     "NOTE": "Reference ranges for a home aquarium. Check the exact model before buying.",
     "NOT_FOUND_TITLE": "Equipment not found",
-    "NOT_FOUND_TEXT": "This equipment does not exist or has not been published yet."
+    "NOT_FOUND_TEXT": "This equipment does not exist or has not been published yet.",
+    "HOW_TITLE": "What it is and how it works",
+    "TYPES_TITLE": "Types and ranges you will find",
+    "USE_TITLE": "How to use it, step by step",
+    "RELATED_TITLE": "Other equipment",
+    "RELATED_INTRO": "A tank uses several pieces of equipment that work together. Keep exploring here.",
+    "RELATED_LABEL": "Other aquarium equipment"
   },
   "FISH": {
     "HIGHLIGHTS_TITLE": "Fish in the catalogue",
@@ -970,7 +980,7 @@
   },
   "BIOME_TEXT": {
     "TEMP": {
-      "TROPICAL": "The water stays between {{min}} and {{max}} °C, typical of tropical environments. A heater with a thermostat holds that range, and what hurts fish most is a sudden swing, more than a degree up or down.",
+      "TROPICAL": "The water stays between {{min}} and {{max}} °C, typical of tropical environments. A heater with a thermostat holds that range. What hurts fish most is a sudden swing in temperature, not a difference of a degree or two.",
       "TEMPERATE": "The water is cooler, between {{min}} and {{max}} °C. On hot days, keep an eye on it so it does not go past the limit."
     },
     "PH": {

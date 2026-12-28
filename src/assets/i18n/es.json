@@ -439,7 +439,11 @@
         "KG_PER_LITER": "Kilos por litro"
       },
       "GUIDE": "Artículo guía (slug)",
-      "GUIDE_HINT": "Slug del artículo que explica el tema, por ejemplo aquarium-heater-guide."
+      "GUIDE_HINT": "Slug del artículo que explica el tema, por ejemplo aquarium-heater-guide.",
+      "HOW_IT_WORKS": "Qué es y cómo funciona",
+      "TYPES": "Tipos y rangos",
+      "HOW_TO_USE": "Cómo usarlo, paso a paso",
+      "LINES_HINT": "Escribe un párrafo, un elemento o un paso por línea."
     },
     "SPECIES": {
       "BACK": "← Volver al contenido",
@@ -720,7 +724,13 @@
     "GUIDE": "Lee la guía completa",
     "NOTE": "Rangos de referencia para un acuario doméstico. Comprueba el modelo exacto antes de comprar.",
     "NOT_FOUND_TITLE": "Equipo no encontrado",
-    "NOT_FOUND_TEXT": "Este equipo no existe o aún no se ha publicado."
+    "NOT_FOUND_TEXT": "Este equipo no existe o aún no se ha publicado.",
+    "HOW_TITLE": "Qué es y cómo funciona",
+    "TYPES_TITLE": "Tipos y rangos que encontrarás",
+    "USE_TITLE": "Cómo usarlo, paso a paso",
+    "RELATED_TITLE": "Otros equipos",
+    "RELATED_INTRO": "Un acuario usa varios equipos que trabajan juntos. Sigue explorando por aquí.",
+    "RELATED_LABEL": "Otros equipos del acuario"
   },
   "FISH": {
     "HIGHLIGHTS_TITLE": "Peces en el catálogo",
@@ -970,7 +980,7 @@
   },
   "BIOME_TEXT": {
     "TEMP": {
-      "TROPICAL": "El agua se mantiene entre {{min}} y {{max}} °C, típica de ambientes tropicales. Un calentador con termostato mantiene ese rango, y lo que más daña a los peces es el cambio brusco, más que un grado más o menos.",
+      "TROPICAL": "El agua se mantiene entre {{min}} y {{max}} °C, típica de ambientes tropicales. Un calentador con termostato mantiene ese rango. Lo que más perjudica a los peces es el cambio brusco de temperatura, no una diferencia de uno o dos grados.",
       "TEMPERATE": "El agua es más fría, entre {{min}} y {{max}} °C. En los días de calor, conviene vigilarla para que no pase del límite."
     },
     "PH": {

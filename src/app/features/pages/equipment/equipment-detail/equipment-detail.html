@@ -24,6 +24,17 @@
 
         <p class="description">{{ e.description }}</p>
 
+        @if (lines(e.howItWorks); as how) {
+          @if (how.length) {
+            <h2>{{ 'EQUIPMENT_PAGE.HOW_TITLE' | translate }}</h2>
+            <div class="text-block">
+              @for (p of how; track $index) {
+                <p>{{ p }}</p>
+              }
+            </div>
+          }
+        }
+
         @if (e.sizingNote) {
           <aside class="note" [attr.aria-label]="'EQUIPMENT_PAGE.SIZING' | translate">
             <h2>{{ 'EQUIPMENT_PAGE.SIZING' | translate }}</h2>
@@ -54,8 +65,38 @@
           </table>
         </div>
 
+        @if (lines(e.types); as types) {
+          @if (types.length) {
+            <h2>{{ 'EQUIPMENT_PAGE.TYPES_TITLE' | translate }}</h2>
+            <ul class="bullets">
+              @for (t of types; track $index) {
+                <li>{{ t }}</li>
+              }
+            </ul>
+          }
+        }
+
+        @if (lines(e.howToUse); as steps) {
+          @if (steps.length) {
+            <h2>{{ 'EQUIPMENT_PAGE.USE_TITLE' | translate }}</h2>
+            <ol class="steps">
+              @for (st of steps; track $index) {
+                <li>{{ st }}</li>
+              }
+            </ol>
+          }
+        }
+
         @if (guide(); as g) {
-          <p class="guide"><a [routerLink]="'/articles/' + g | localize">{{ 'EQUIPMENT_PAGE.GUIDE' | translate }} →</a></p>
+          <p class="guide">
+            <a class="guide-btn" [routerLink]="'/articles/' + g | localize">{{ 'EQUIPMENT_PAGE.GUIDE' | translate }} <span aria-hidden="true">→</span></a>
+          </p>
+        }
+
+        @if (related().length) {
+          <h2>{{ 'EQUIPMENT_PAGE.RELATED_TITLE' | translate }}</h2>
+          <p class="species-intro">{{ 'EQUIPMENT_PAGE.RELATED_INTRO' | translate }}</p>
+          <app-equipment-cards [items]="related()" [label]="'EQUIPMENT_PAGE.RELATED_LABEL' | translate" />
         }
 
         <p class="disclaimer">{{ 'EQUIPMENT_PAGE.NOTE' | translate }}</p>

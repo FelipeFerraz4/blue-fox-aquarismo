@@ -54,6 +54,9 @@ export interface EquipmentTranslationInput {
   name: string;
   description: string;
   sizingNote?: string;
+  howItWorks?: string;
+  types?: string;
+  howToUse?: string;
 }
 
 export interface EquipmentUpdate {

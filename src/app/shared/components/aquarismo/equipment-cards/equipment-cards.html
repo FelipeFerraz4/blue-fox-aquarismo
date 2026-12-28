@@ -1,0 +1,18 @@
+<ul class="cards" [attr.aria-label]="label()">
+  @for (e of items(); track e.id) {
+    <li>
+      <a class="card" [routerLink]="'/equipment/' + e.slug | localize">
+        @if (e.imageUrl) {
+          <img [srcset]="e.imageUrl | imageSrcset" sizes="(max-width: 700px) 45vw, 220px" [src]="e.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+        } @else {
+          <span class="no-image" aria-hidden="true"></span>
+        }
+        <span class="info">
+          <strong>{{ e.name }}</strong>
+          <span class="type">{{ 'EQUIPMENT_TYPE.' + e.type | translate }}</span>
+          <span class="text">{{ e.description }}</span>
+        </span>
+      </a>
+    </li>
+  }
+</ul>

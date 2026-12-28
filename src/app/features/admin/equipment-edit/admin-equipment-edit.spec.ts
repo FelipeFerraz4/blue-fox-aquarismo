@@ -7,7 +7,7 @@ import { Equipment } from '../../../shared/model/types/aquarismo';
 import { AdminEquipmentEdit } from './admin-equipment-edit';
 
 const heater = (locale: string, name: string) =>
-  ({ id: 'e1', slug: 'aquecedor', locale, name, description: `Descrição ${name}`, sizingNote: 'Regra', type: 'HEATER', techLevel: 'LOW', publication: 'DRAFT',
+  ({ id: 'e1', slug: 'aquecedor', locale, name, description: `Descrição ${name}`, sizingNote: 'Regra', howItWorks: 'Como funciona', types: 'Tipo A\nTipo B', howToUse: 'Passo 1\nPasso 2', type: 'HEATER', techLevel: 'LOW', publication: 'DRAFT',
     minVolumeL: 20, maxVolumeL: 200, sizingUnit: 'WATTS_PER_LITER', sizingMin: 0.5, sizingMax: 1, guideSlug: 'aquarium-heater-guide', imageUrl: null }) as unknown as Equipment;
 
 describe('AdminEquipmentEdit', () => {
@@ -49,6 +49,15 @@ describe('AdminEquipmentEdit', () => {
     expect(changes).toMatchObject({ imageUrl: 'assets/images/equipment/aquecedor.webp', guideSlug: null, type: 'HEATER', minVolumeL: 20, sizingUnit: 'WATTS_PER_LITER' });
     expect(changes.translations.map((t: { locale: string }) => t.locale)).toEqual(['pt-BR', 'es']);
     expect(spectator.query('.status-line')).toHaveText('Salvo (Rascunho)');
+  });
+
+  it('loads and saves the explanation texts so that saving does not wipe them', () => {
+    expect(spectator.query<HTMLTextAreaElement>('#eq-types-pt-BR')?.value).toBe('Tipo A\nTipo B');
+    spectator.typeInElement('Passo 1\nPasso 2\nPasso 3', '#eq-use-pt-BR');
+    spectator.dispatchFakeEvent('form', 'submit');
+
+    const ptBr = updateEquipment.mock.calls[0][1].translations.find((t: { locale: string }) => t.locale === 'pt-BR');
+    expect(ptBr).toMatchObject({ howItWorks: 'Como funciona', types: 'Tipo A\nTipo B', howToUse: 'Passo 1\nPasso 2\nPasso 3' });
   });
 
   it('refuses to save when the minimum volume is above the maximum', () => {
