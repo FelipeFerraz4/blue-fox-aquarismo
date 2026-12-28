@@ -2,6 +2,8 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
+import { PostService } from '../../../../core/services/post/post';
+import { Post } from '../../../../shared/model/types/post';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { Equipment } from '../../../../shared/model/types/aquarismo';
@@ -22,6 +24,7 @@ describe('EquipmentDetail', () => {
   const getEquipment = jest.fn();
   const incrementEquipmentViews = jest.fn(() => of(undefined));
   const listEquipment = jest.fn(() => of([heater, filter]));
+  const getPublishedPosts = jest.fn(() => of([] as Post[]));
   const updateMetadata = jest.fn();
 
   const createComponent = createComponentFactory({
@@ -29,6 +32,7 @@ describe('EquipmentDetail', () => {
     providers: [
       provideRouter([]),
       { provide: CatalogService, useValue: { getEquipment, incrementEquipmentViews, listEquipment } },
+      { provide: PostService, useValue: { getPublishedPosts } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'aquecedor' })) } },
     ],
@@ -72,6 +76,26 @@ describe('EquipmentDetail', () => {
 
     expect(spectator.queryAll('app-equipment-cards .card').map((c) => c.getAttribute('href'))).toEqual(['/equipment/filtro']);
     expect(spectator.query('app-equipment-cards')).toHaveText('Filtro');
+  });
+
+  it('shows up to three published related articles, never the guide of the button nor a draft', () => {
+    const post = (slug: string) => ({ id: slug, slug, title: `T ${slug}`, description: 'd', readingTime: '5 min', imageUrl: '' }) as unknown as Post;
+    // o guia (botão) e o de seleção estão publicados; 'aquarium-shopping-list-by-size' é rascunho e não vem da API
+    getPublishedPosts.mockReturnValue(of(['aquarium-heater-guide', 'aquarium-selection-guide', 'betta-fish-7-care-tips'].map(post)));
+    getEquipment.mockReturnValue(of(heater));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    const links = spectator.queryAll('.related-posts a').map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/articles/betta-fish-7-care-tips', '/articles/aquarium-selection-guide']);
+  });
+
+  it('hides the related articles when none is published', () => {
+    getPublishedPosts.mockReturnValue(of([]));
+    getEquipment.mockReturnValue(of(heater));
+    spectator = createComponent();
+    spectator.detectChanges();
+    expect(spectator.query('.related-posts')).toBeNull();
   });
 
   it('hides the explanation sections when the texts are empty', () => {

@@ -99,6 +99,17 @@
           <app-equipment-cards [items]="related()" [label]="'EQUIPMENT_PAGE.RELATED_LABEL' | translate" />
         }
 
+        @if (articles().length) {
+          <section class="related-posts" aria-labelledby="related-posts-title">
+            <h2 id="related-posts-title">{{ 'FISH.RELATED_POSTS' | translate }}</h2>
+            <ul>
+              @for (p of articles(); track p.id) {
+                <li><app-article-card [post]="p" /></li>
+              }
+            </ul>
+          </section>
+        }
+
         <p class="disclaimer">{{ 'EQUIPMENT_PAGE.NOTE' | translate }}</p>
       </article>
     } @else {

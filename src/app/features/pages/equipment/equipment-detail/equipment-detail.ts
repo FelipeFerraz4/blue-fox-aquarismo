@@ -7,8 +7,12 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { LocalizePipe } from '../../../../core/i18n/localize.pipe';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
+import { PostService } from '../../../../core/services/post/post';
+import { ArticleCard } from '../../../../shared/components/post/article-card/article-card';
 import { EquipmentCards } from '../../../../shared/components/aquarismo/equipment-cards/equipment-cards';
+import { equipmentArticles, relatedEquipment } from '../../../../shared/model/related-content';
 import { Equipment } from '../../../../shared/model/types/aquarismo';
+import { Post } from '../../../../shared/model/types/post';
 import { ImageSrcsetPipe } from '../../../../shared/pipes/image-srcset.pipe';
 import { publicArticleSlugs } from '../../articles/articles.routing';
 
@@ -18,7 +22,7 @@ import { publicArticleSlugs } from '../../articles/articles.routing';
  */
 @Component({
   selector: 'app-equipment-detail',
-  imports: [EquipmentCards, ImageSrcsetPipe, LocalizePipe, RouterLink, TranslatePipe],
+  imports: [ArticleCard, EquipmentCards, ImageSrcsetPipe, LocalizePipe, RouterLink, TranslatePipe],
   templateUrl: './equipment-detail.html',
   styleUrls: ['../../catalog-page.scss'],
 })
@@ -26,12 +30,15 @@ export class EquipmentDetail {
   private readonly catalog = inject(CatalogService);
   private readonly seo = inject(SeoService);
   private readonly translate = inject(TranslateService);
+  private readonly posts = inject(PostService);
 
   readonly item = signal<Equipment | null>(null);
   readonly loading = signal(true);
   readonly guide = signal<string | null>(null);
   /** Os outros equipamentos publicados, para o leitor seguir de uma ficha para outra. */
   readonly related = signal<Equipment[]>([]);
+  /** Artigos publicados ligados ao assunto (nunca rascunho). */
+  readonly articles = signal<Post[]>([]);
 
   constructor() {
     inject(ActivatedRoute)
@@ -47,17 +54,24 @@ export class EquipmentDetail {
         this.guide.set(e?.guideSlug && publicArticleSlugs().includes(e.guideSlug) ? e.guideSlug : null);
         if (e) {
           this.applySeo(e);
-          this.loadRelated(e.slug);
+          this.loadRelated(e);
           this.catalog.incrementEquipmentViews(e.slug).pipe(catchError(() => of(undefined))).subscribe();
         }
       });
   }
 
-  private loadRelated(slug: string): void {
+  /** Depois da ficha, sem atrasá-la: se uma lista falhar, a página só fica sem ela. */
+  private loadRelated(e: Equipment): void {
+    this.related.set([]);
+    this.articles.set([]);
     this.catalog
       .listEquipment()
       .pipe(catchError(() => of([] as Equipment[])))
-      .subscribe((all) => this.related.set(all.filter((o) => o.slug !== slug)));
+      .subscribe((all) => this.related.set(relatedEquipment(e, all)));
+    this.posts
+      .getPublishedPosts()
+      .pipe(catchError(() => of([] as Post[])))
+      .subscribe((all) => this.articles.set(equipmentArticles(e, all, publicArticleSlugs())));
   }
 
   /** Divide um texto do catálogo em linhas: um parágrafo, item ou passo em cada uma. */

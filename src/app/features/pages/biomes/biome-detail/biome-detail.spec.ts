@@ -2,6 +2,8 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
+import { PostService } from '../../../../core/services/post/post';
+import { Post } from '../../../../shared/model/types/post';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { Biome } from '../../../../shared/model/types/aquarismo';
@@ -19,12 +21,14 @@ describe('BiomeDetail', () => {
   const getBiome = jest.fn();
   const incrementBiomeViews = jest.fn(() => of(undefined));
   const updateMetadata = jest.fn();
+  const getPublishedPosts = jest.fn(() => of([] as Post[]));
 
   const createComponent = createComponentFactory({
     component: BiomeDetail,
     providers: [
       provideRouter([]),
       { provide: CatalogService, useValue: { getBiome, incrementBiomeViews } },
+      { provide: PostService, useValue: { getPublishedPosts } },
       { provide: SeoService, useValue: { updateMetadata } },
       { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ slug: 'amazonia' })) } },
     ],
@@ -49,6 +53,24 @@ describe('BiomeDetail', () => {
     expect(spectator.query('app-species-carousel .card')?.getAttribute('href')).toBe('/fish/paracheirodon-innesi');
     expect(spectator.query('.guide a.guide-btn')?.getAttribute('href')).toBe('/articles/amazon-biome-aquarium');
     expect(updateMetadata).toHaveBeenCalledWith(expect.objectContaining({ url: 'https://bluefoxaquarismo.space/biomes/amazonia' }));
+  });
+
+  it('shows the published related articles, without the biome guide that is already a button', () => {
+    const post = (slug: string) => ({ id: slug, slug, title: `T ${slug}`, description: 'd', readingTime: '5 min', imageUrl: '' }) as unknown as Post;
+    getPublishedPosts.mockReturnValue(of(['amazon-biome-aquarium', 'aquarium-biomes-guide', 'tetra-fish-guide'].map(post)));
+    getBiome.mockReturnValue(of(amazon));
+    spectator = createComponent();
+    spectator.detectChanges();
+
+    expect(spectator.queryAll('.related-posts a').map((a) => a.getAttribute('href'))).toEqual(['/articles/aquarium-biomes-guide', '/articles/tetra-fish-guide']);
+  });
+
+  it('has no related articles section while no article is published', () => {
+    getPublishedPosts.mockReturnValue(of([]));
+    getBiome.mockReturnValue(of(amazon));
+    spectator = createComponent();
+    spectator.detectChanges();
+    expect(spectator.query('.related-posts')).toBeNull();
   });
 
   it('shows a not-found message when the biome is not published', () => {

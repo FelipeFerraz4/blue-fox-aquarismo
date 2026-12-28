@@ -160,6 +160,16 @@ table {
   white-space: nowrap;
 }
 
+/* Artigos relacionados: cards em grade, no mesmo padrão da ficha do peixe. */
+.related-posts ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .bullets,
 .steps {
   margin: 0;
