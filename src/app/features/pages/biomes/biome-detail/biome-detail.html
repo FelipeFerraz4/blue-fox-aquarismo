@@ -96,6 +96,17 @@
           </p>
         }
 
+        @if (articles().length) {
+          <section class="related-posts" aria-labelledby="related-posts-title">
+            <h2 id="related-posts-title">{{ 'FISH.RELATED_POSTS' | translate }}</h2>
+            <ul>
+              @for (p of articles(); track p.id) {
+                <li><app-article-card [post]="p" /></li>
+              }
+            </ul>
+          </section>
+        }
+
         <p class="disclaimer">{{ 'BIOME_DATA.NOTE' | translate }}</p>
       </article>
     } @else {
