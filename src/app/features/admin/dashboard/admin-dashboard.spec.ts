@@ -129,6 +129,6 @@ describe('AdminDashboard', () => {
     expect(cells('section[aria-labelledby="h-cat"] tbody tr')).toEqual(['Cuidados com peixes 1 2 120 ']);
     expect(cells('section[aria-labelledby="h-family"] tbody tr')).toEqual(['Osfronemídeos 1 80 ']);
     expect(cells('section[aria-labelledby="h-biome"] tbody tr')).toEqual(['Amazônia 2 15 ']);
-    expect(spectator.query('section[aria-labelledby="h-stale"] .muted')).toHaveText('nunca revisadas ou sem revisão há mais de 6 meses');
+    expect(spectator.query('section[aria-labelledby="h-stale"] .hint-text')).toHaveText('nunca revisadas ou sem revisão há mais de 6 meses');
   });
 });
