@@ -47,12 +47,16 @@ export const EQUIPMENT_RELATED: Record<string, { equipment: string[]; articles: 
   'fertilizante-de-raiz': { equipment: ['fertilizante-liquido', 'substrato', 'co2-liquido'], articles: PLANT_ARTICLES },
   // Fundo
   substrato: {
-    equipment: ['hardscape', 'fertilizante-de-raiz', 'iluminacao'],
+    equipment: ['rochas', 'tronco', 'fertilizante-de-raiz'],
     articles: ['aquarium-substrate-hardscape-guide', 'aquatic-plants-guide', 'planted-vs-decorative-aquarium', 'aquarium-biomes-guide', 'african-lakes-biome-aquarium'],
   },
-  hardscape: {
-    equipment: ['substrato', 'iluminacao', 'kit-de-testes'],
-    articles: ['aquarium-substrate-hardscape-guide', 'aquarium-biomes-guide', 'amazon-biome-aquarium', 'african-lakes-biome-aquarium', 'planted-vs-decorative-aquarium'],
+  rochas: {
+    equipment: ['tronco', 'substrato', 'kit-de-testes'],
+    articles: ['aquarium-substrate-hardscape-guide', 'african-lakes-biome-aquarium', 'aquarium-biomes-guide', 'cichlids-aquarium-guide', 'planted-vs-decorative-aquarium'],
+  },
+  tronco: {
+    equipment: ['rochas', 'substrato', 'iluminacao'],
+    articles: ['aquarium-substrate-hardscape-guide', 'amazon-biome-aquarium', 'aquarium-biomes-guide', 'aquatic-plants-guide', 'planted-vs-decorative-aquarium'],
   },
   'movel-de-suporte': {
     equipment: ['filtro-canister', 'aquecedor', 'iluminacao'],
