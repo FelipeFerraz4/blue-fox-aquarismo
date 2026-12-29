@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { of, throwError } from 'rxjs';
 
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { Biome, Equipment, Species } from '../../../shared/model/types/aquarismo';
 import { Post } from '../../../shared/model/types/post';
@@ -28,9 +29,14 @@ describe('AdminContent', () => {
     setBiomePublication: jest.fn(),
     setEquipmentPublication: jest.fn(),
   };
+  const ask = jest.fn();
+  const settle = async () => {
+    await new Promise((resolve) => setTimeout(resolve));
+    spectator.detectChanges();
+  };
   const createComponent = createComponentFactory({
     component: AdminContent,
-    providers: [provideRouter([]), { provide: AdminApiService, useValue: api }],
+    providers: [provideRouter([]), { provide: AdminApiService, useValue: api }, { provide: ConfirmService, useValue: { ask } }],
     detectChanges: false,
   });
   const titles = () => spectator.queryAll('.item-card h2').map((h) => h.textContent?.trim());
@@ -38,6 +44,7 @@ describe('AdminContent', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    ask.mockResolvedValue(true);
     api.listPosts.mockReturnValue(of([post('p2', 'Rascunho novo', false, 'Equipamentos'), post('p1', 'Guia do Betta', true)]));
     api.listSpecies.mockReturnValue(of([species('guppy', 'Guppy', 'PUBLISHED'), species('betta-splendens', 'Betta', 'REVIEWED')]));
     api.listBiomes.mockReturnValue(of([biome]));
@@ -73,24 +80,27 @@ describe('AdminContent', () => {
     expect([...buttons(5)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Marcar revisado', 'Publicar']);
   });
 
-  it('publishes after confirming and updates only the status on the card', () => {
+  it('publishes after confirming in the modal and updates only the status on the card', async () => {
     api.updateSpecies.mockReturnValue(of({ publication: 'PUBLISHED', commonName: 'Betta (en)' }));
-    jest.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+    ask.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
     spectator.click(buttons(2)[2] as HTMLElement);
+    await settle();
+    expect(ask).toHaveBeenCalledWith(expect.objectContaining({ confirmLabel: 'Publicar' }));
     expect(api.updateSpecies).not.toHaveBeenCalled();
 
     spectator.click(buttons(2)[2] as HTMLElement);
+    await settle();
     expect(api.updateSpecies).toHaveBeenCalledWith('betta-splendens', { publication: 'PUBLISHED' });
     expect(titles()[2]).toBe('Betta');
     expect(spectator.queryAll('.item-card')[2].querySelector('.state')).toHaveText('Publicado');
     expect(spectator.query('.status-line')).toHaveText('Publicado');
   });
 
-  it('reports a failure and keeps the status', () => {
+  it('reports a failure and keeps the status', async () => {
     api.setEquipmentPublication.mockReturnValue(throwError(() => new Error('500')));
-    jest.spyOn(window, 'confirm').mockReturnValue(true);
     spectator.click(buttons(5)[3] as HTMLElement);
+    await settle();
     expect(api.setEquipmentPublication).toHaveBeenCalledWith('e1', 'PUBLISHED');
     expect(spectator.query('.status-line .error-text')).toHaveText('Não foi possível atualizar Aquecedor');
     expect(spectator.queryAll('.item-card')[5].querySelector('.state')).toHaveText('Rascunho');
@@ -102,15 +112,37 @@ describe('AdminContent', () => {
     expect(spectator.queryAll('.item-card')[0].querySelector('.meta')).toHaveText('Texto no código');
   });
 
-  it('publishes and unpublishes an article through the posts API', () => {
+  it('takes a published item offline only after the modal is confirmed, and marking reviewed does not ask', async () => {
+    api.updateSpecies.mockReturnValue(of({ publication: 'REVIEWED' }));
+    ask.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+
+    spectator.click(buttons(3)[2] as HTMLElement); // Guppy, publicado: Tirar do ar
+    await settle();
+    expect(ask).toHaveBeenLastCalledWith(expect.objectContaining({ confirmLabel: 'Tirar do ar', danger: true }));
+    expect(api.updateSpecies).not.toHaveBeenCalled();
+
+    spectator.click(buttons(3)[2] as HTMLElement);
+    await settle();
+    expect(api.updateSpecies).toHaveBeenCalledWith('guppy', { publication: 'REVIEWED' });
+
+    ask.mockClear();
+    api.setEquipmentPublication.mockReturnValue(of({ publication: 'REVIEWED' }));
+    spectator.click(buttons(5)[2] as HTMLElement); // Aquecedor, rascunho: Marcar revisado
+    await settle();
+    expect(ask).not.toHaveBeenCalled();
+    expect(api.setEquipmentPublication).toHaveBeenCalledWith('e1', 'REVIEWED');
+  });
+
+  it('publishes and unpublishes an article through the posts API', async () => {
     api.setPostPublished.mockImplementation((id: string, published: boolean) => of({ id, published }));
-    jest.spyOn(window, 'confirm').mockReturnValue(true);
 
     spectator.click(buttons(1)[1] as HTMLElement);
+    await settle();
     expect(api.setPostPublished).toHaveBeenLastCalledWith('p2', true);
     expect(spectator.queryAll('.item-card')[1].querySelector('.state')).toHaveText('Publicado');
 
     spectator.click(buttons(0)[1] as HTMLElement);
+    await settle();
     expect(api.setPostPublished).toHaveBeenLastCalledWith('p1', false);
     expect(spectator.queryAll('.item-card')[0].querySelector('.state')).toHaveText('Rascunho');
   });

@@ -610,6 +610,7 @@
       "UNPUBLISH_ITEM": "Quitar {{name}} del aire",
       "REVIEWED_ITEM": "Marcar {{name}} como revisado",
       "CONFIRM_PUBLISH": "¿Publicar \"{{name}}\" para todos los visitantes?",
+      "CONFIRM_UNPUBLISH": "¿Sacar “{{name}}” de línea? Deja de mostrarse a los visitantes y vuelve a “Revisado”.",
       "ARTICLES": "Artículos",
       "UNPUBLISH_ARTICLE": "Despublicar",
       "CONFIRM_UNPUBLISH_ARTICLE": "¿Despublicar “{{name}}”? Dejará de aparecer en las listas del sitio.",
@@ -654,6 +655,12 @@
     },
     "SESSION": "Sesión",
     "SESSION_HINT": "Salir cierra tu inicio de sesión único en este navegador."
+  },
+  "CONFIRM": {
+    "TITLE": "Confirmar",
+    "CANCEL": "Cancelar",
+    "PUT_LIVE": "Poner en línea",
+    "DELETE": "Eliminar"
   },
   "BIOME_DATA": {
     "TITLE": "Parámetros de referencia: {{name}}",

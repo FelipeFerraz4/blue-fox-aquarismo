@@ -610,6 +610,7 @@
       "UNPUBLISH_ITEM": "Take {{name}} offline",
       "REVIEWED_ITEM": "Mark {{name}} as reviewed",
       "CONFIRM_PUBLISH": "Publish \"{{name}}\" to all visitors?",
+      "CONFIRM_UNPUBLISH": "Take “{{name}}” offline? It stops showing to visitors and goes back to “Reviewed”.",
       "ARTICLES": "Articles",
       "UNPUBLISH_ARTICLE": "Unpublish",
       "CONFIRM_UNPUBLISH_ARTICLE": "Unpublish “{{name}}”? It stops appearing in the site lists.",
@@ -654,6 +655,12 @@
     },
     "SESSION": "Session",
     "SESSION_HINT": "Signing out ends your single sign-on in this browser."
+  },
+  "CONFIRM": {
+    "TITLE": "Confirm",
+    "CANCEL": "Cancel",
+    "PUT_LIVE": "Put live",
+    "DELETE": "Delete"
   },
   "BIOME_DATA": {
     "TITLE": "Reference parameters: {{name}}",

@@ -1,4 +1,5 @@
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -25,6 +26,7 @@ export const FEATURES: { key: FeatureKey; preview: string }[] = [
 export class AdminFeatures implements OnInit {
   private readonly features = inject(FeatureService);
   private readonly translate = inject(TranslateService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly items = FEATURES;
   readonly flags = this.features.flags;
@@ -40,10 +42,16 @@ export class AdminFeatures implements OnInit {
     return this.flags()[key] === true;
   }
 
-  toggle(key: FeatureKey): void {
+  async toggle(key: FeatureKey): Promise<void> {
     const enabled = !this.isOn(key);
     const name = this.translate.instant('ADMIN.FEATURES.ITEM.' + key + '.NAME');
-    if (enabled && !confirm(this.translate.instant('ADMIN.FEATURES.CONFIRM_ON', { name }))) return;
+    if (enabled) {
+      const ok = await this.confirm.ask({
+        message: this.translate.instant('ADMIN.FEATURES.CONFIRM_ON', { name }),
+        confirmLabel: this.translate.instant('CONFIRM.PUT_LIVE'),
+      });
+      if (!ok) return;
+    }
     this.busy.set(key);
     this.features.set(key, enabled).subscribe({
       next: () => {

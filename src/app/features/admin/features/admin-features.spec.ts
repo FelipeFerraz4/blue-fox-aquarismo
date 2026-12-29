@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { signal } from '@angular/core';
 import { of } from 'rxjs';
 
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { FeatureService } from '../../../core/services/feature/feature-service';
 import { AdminFeatures } from './admin-features';
 
@@ -14,13 +15,19 @@ describe('AdminFeatures', () => {
     return of({ catalog: enabled });
   });
 
+  const ask = jest.fn();
+  const settle = async () => {
+    await new Promise((resolve) => setTimeout(resolve));
+    spectator.detectChanges();
+  };
   const createComponent = createComponentFactory({
     component: AdminFeatures,
-    providers: [provideRouter([]), { provide: FeatureService, useValue: { flags, load: () => of({}), set } }],
+    providers: [provideRouter([]), { provide: ConfirmService, useValue: { ask } }, { provide: FeatureService, useValue: { flags, load: () => of({}), set } }],
   });
 
   beforeEach(() => {
     set.mockClear();
+    ask.mockReset();
     flags.set({ catalog: false });
     spectator = createComponent();
   });
@@ -31,16 +38,17 @@ describe('AdminFeatures', () => {
     expect(spectator.query('a.btn')?.getAttribute('href')).toBe('/admin/preview/fish');
   });
 
-  it('asks for confirmation before putting it live, then turns it on', () => {
-    const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+  it('asks for confirmation in the modal before putting it live, then turns it on', async () => {
+    ask.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
     spectator.click('.btn-primary');
+    await settle();
     expect(set).not.toHaveBeenCalled();
     spectator.click('.btn-primary');
+    await settle();
     spectator.detectChanges();
     expect(set).toHaveBeenCalledWith('catalog', true);
     expect(spectator.query('.badge')).toHaveText('No ar');
     expect(spectator.query('.status-line')).toHaveText('está no ar');
-    confirmSpy.mockRestore();
   });
 
   it('takes it offline without asking', () => {

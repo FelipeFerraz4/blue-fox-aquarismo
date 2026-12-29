@@ -4,6 +4,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { Router, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { PreviewContext } from '../../../core/services/preview/preview-context';
 import { PreviewShell } from './preview-shell';
@@ -22,9 +23,15 @@ describe('PreviewShell', () => {
   const getEquipment = jest.fn();
   const updateEquipment = jest.fn();
 
+  const ask = jest.fn();
+  const settle = async () => {
+    await new Promise((resolve) => setTimeout(resolve));
+    spectator.detectChanges();
+  };
   const createComponent = createComponentFactory({
     component: PreviewShell,
     providers: [
+      { provide: ConfirmService, useValue: { ask } },
       provideRouter([{ path: 'admin/preview/:kind/:slug', component: Page }, { path: 'admin/preview/:kind', component: Page }]),
       { provide: AdminApiService, useValue: { listPosts, getSpecies, setPostPublished, updateSpecies, getBiome, updateBiome, getEquipment, updateEquipment } },
     ],
@@ -33,6 +40,7 @@ describe('PreviewShell', () => {
 
   beforeEach(() => {
     jest.resetAllMocks();
+    ask.mockResolvedValue(true);
     listPosts.mockReturnValue(of([{ id: 'p1', slug: 'amazon-biome-aquarium', title: 'Aquário Amazônico', published: false }]));
   });
 
@@ -50,10 +58,15 @@ describe('PreviewShell', () => {
     expect(spectator.query('.btn-primary')).toHaveText('Aprovar e publicar');
   });
 
-  it('approves a post and then offers the public page', async () => {
+  it('approves a post only after the modal is confirmed and then offers the public page', async () => {
     setPostPublished.mockReturnValue(of({}));
+    ask.mockResolvedValueOnce(false);
     await open('/admin/preview/articles/amazon-biome-aquarium');
     spectator.click('.btn-primary');
+    await settle();
+    expect(setPostPublished).not.toHaveBeenCalled();
+    spectator.click('.btn-primary');
+    await settle();
     spectator.detectChanges();
     expect(setPostPublished).toHaveBeenCalledWith('p1', true);
     expect(spectator.query('.btn-primary')).toBeNull();
@@ -66,6 +79,7 @@ describe('PreviewShell', () => {
     updateSpecies.mockReturnValue(of({}));
     await open('/admin/preview/fish/danio-rerio');
     spectator.click('.btn-primary');
+    await settle();
     expect(updateSpecies).toHaveBeenCalledWith('s1', { publication: 'PUBLISHED' });
   });
 
@@ -75,6 +89,7 @@ describe('PreviewShell', () => {
     await open('/admin/preview/biomes/amazonia');
     expect(spectator.query('.item-title')).toHaveText('Amazônia');
     spectator.click('.btn-primary');
+    await settle();
     expect(updateBiome).toHaveBeenCalledWith('b1', { publication: 'PUBLISHED' });
     expect(spectator.query('a[target="_blank"]')?.getAttribute('href')).toBe('/biomes/amazonia');
     spectator.fixture.destroy();
@@ -84,6 +99,7 @@ describe('PreviewShell', () => {
     await open('/admin/preview/equipment/aquecedor');
     expect(spectator.query('.item-title')).toHaveText('Aquecedor');
     spectator.click('.btn-primary');
+    await settle();
     expect(updateEquipment).toHaveBeenCalledWith('e1', { publication: 'PUBLISHED' });
     expect(spectator.query('.preview-bar a:not([target])')?.getAttribute('href')).toBe('/admin/content');
   });
