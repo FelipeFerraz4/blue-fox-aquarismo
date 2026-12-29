@@ -1,4 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -30,6 +31,7 @@ export class AdminReports implements OnInit {
   private readonly api = inject(AdminApiService);
   private readonly auth = inject(AuthService);
   private readonly translate = inject(TranslateService);
+  private readonly confirm = inject(ConfirmService);
 
   readonly statuses: ReportStatus[] = Object.keys(REPORT_STATUS_LABEL) as ReportStatus[];
   readonly canDelete = this.auth.hasAnyRole(CONTENT_ADMIN_ROLES);
@@ -108,8 +110,13 @@ export class AdminReports implements OnInit {
     });
   }
 
-  remove(report: Report): void {
-    if (!confirm(this.translate.instant('ADMIN.REPORTS.CONFIRM_DELETE'))) return;
+  async remove(report: Report): Promise<void> {
+    const ok = await this.confirm.ask({
+      message: this.translate.instant('ADMIN.REPORTS.CONFIRM_DELETE'),
+      confirmLabel: this.translate.instant('CONFIRM.DELETE'),
+      danger: true,
+    });
+    if (!ok) return;
     this.api.deleteReport(report.id).subscribe({
       next: () => this.all.update((list) => list?.filter((r) => r.id !== report.id) ?? null),
       error: () => this.message.set({ text: this.translate.instant('ADMIN.REPORTS.DELETE_ERROR'), ok: false }),

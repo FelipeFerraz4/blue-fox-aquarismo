@@ -6,6 +6,7 @@ import { Observable, map } from 'rxjs';
 
 import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { ImageSrcsetPipe } from '../../../shared/pipes/image-srcset.pipe';
 import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
@@ -42,6 +43,7 @@ export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING',
 export class AdminContent implements OnInit {
   private readonly api = inject(AdminApiService);
   private readonly translate = inject(TranslateService);
+  private readonly confirm = inject(ConfirmService);
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
 
@@ -126,19 +128,27 @@ export class AdminContent implements OnInit {
     return p === 'PUBLISHED' ? 'badge-ok' : p === 'REVIEWED' ? 'badge-warn' : '';
   }
 
-  publish(item: ContentItem): void {
-    if (!confirm(this.translate.instant('ADMIN.CONTENT.CONFIRM_PUBLISH', { name: item.title }))) return;
-    this.change(item, 'PUBLISHED');
+  async publish(item: ContentItem): Promise<void> {
+    const ok = await this.confirm.ask({
+      message: this.translate.instant('ADMIN.CONTENT.CONFIRM_PUBLISH', { name: item.title }),
+      confirmLabel: this.translate.instant('ADMIN.CONTENT.PUBLISH'),
+    });
+    if (ok) this.change(item, 'PUBLISHED');
   }
 
   /** Tirar do ar e "marcar revisado" levam à mesma situação: revisado, mas escondido do público. */
-  hide(item: ContentItem): void {
-    if (item.kind === 'article') {
-      if (!confirm(this.translate.instant('ADMIN.CONTENT.CONFIRM_UNPUBLISH_ARTICLE', { name: item.title }))) return;
-      this.change(item, 'DRAFT');
-      return;
+  async hide(item: ContentItem): Promise<void> {
+    // "Marcar revisado" (rascunho -> revisado) não tira nada do ar: só tirar do ar pede confirmação.
+    if (item.publication === 'PUBLISHED') {
+      const article = item.kind === 'article';
+      const ok = await this.confirm.ask({
+        message: this.translate.instant(article ? 'ADMIN.CONTENT.CONFIRM_UNPUBLISH_ARTICLE' : 'ADMIN.CONTENT.CONFIRM_UNPUBLISH', { name: item.title }),
+        confirmLabel: this.translate.instant(article ? 'ADMIN.CONTENT.UNPUBLISH_ARTICLE' : 'ADMIN.CONTENT.UNPUBLISH'),
+        danger: true,
+      });
+      if (!ok) return;
     }
-    this.change(item, 'REVIEWED');
+    this.change(item, item.kind === 'article' ? 'DRAFT' : 'REVIEWED');
   }
 
   private change(item: ContentItem, publication: Publication): void {
