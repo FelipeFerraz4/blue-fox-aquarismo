@@ -127,6 +127,8 @@ export interface Biome extends CatalogItem {
   phMax: number;
   ghMin: number | null;
   ghMax: number | null;
+  khMin: number | null;
+  khMax: number | null;
   current: Level;
   light: Level;
   techLevel: TechLevel;

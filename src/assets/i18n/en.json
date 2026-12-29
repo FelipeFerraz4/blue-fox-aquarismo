@@ -465,6 +465,8 @@
       "PH_MAX": "Max. pH",
       "GH_MIN": "Min. GH (°dGH)",
       "GH_MAX": "Max. GH (°dGH)",
+      "KH_MIN": "Min. KH (°dKH)",
+      "KH_MAX": "Max. KH (°dKH)",
       "BEHAVIOUR": "Behaviour and care",
       "TEMPERAMENT": "Temperament (female, when it differs)",
       "MALE_TEMPERAMENT": "Male temperament",
@@ -654,12 +656,13 @@
     "SESSION_HINT": "Signing out ends your single sign-on in this browser."
   },
   "BIOME_DATA": {
-    "TITLE": "Biome data: {{name}}",
-    "CAPTION": "Typical parameters of the {{name}} biome",
+    "TITLE": "Reference parameters: {{name}}",
+    "CAPTION": "Reference parameters for setting up a {{name}} aquarium",
     "PARAMETER": "Parameter",
-    "VALUE": "Typical range",
+    "VALUE": "Recommended range",
     "TEMPERATURE": "Temperature",
     "HARDNESS": "Hardness (GH)",
+    "CARBONATE": "Carbonate hardness (KH)",
     "CURRENT": "Water flow",
     "LIGHT": "Light",
     "TECH": "Recommended set-up",
@@ -688,7 +691,7 @@
   "BIOME_PAGE": {
     "LOADING": "Loading the biome…",
     "IMAGE_ALT": "Illustration of the {{name}} biome",
-    "DATA_TITLE": "Typical water parameters",
+    "DATA_TITLE": "Reference parameters for the aquarium",
     "SUBSTRATE": "Substrate",
     "HARDSCAPE": "Rocks and driftwood",
     "PLANTS": "Plants",
@@ -991,10 +994,11 @@
       "ALKALINE": "The pH runs from {{min}} to {{max}}, so this is alkaline water. Limestone rocks and substrates that release minerals help keep that value steady."
     },
     "GH": {
-      "SOFT": "Hardness is low ({{min}} to {{max}} °dGH): this is soft water, with few minerals.",
-      "MEDIUM": "Hardness is medium ({{min}} to {{max}} °dGH).",
-      "HARD": "Hardness is high ({{min}} to {{max}} °dGH): this is hard water, rich in minerals."
+      "SOFT": "For this aquarium, the reference hardness is low ({{min}} to {{max}} °dGH): soft water, with few minerals.",
+      "MEDIUM": "For this aquarium, the reference hardness is medium ({{min}} to {{max}} °dGH).",
+      "HARD": "For this aquarium, the reference hardness is high ({{min}} to {{max}} °dGH): hard water, with more dissolved minerals."
     },
+    "KH": "The reference carbonate hardness (KH) is {{min}} to {{max}} °dKH. It is what holds the pH steady and keeps it from swinging from one day to the next.",
     "CURRENT": {
       "LOW": "The current is weak: use a gentle filter outlet, because strong flow tires fish used to still water.",
       "MEDIUM": "The current is moderate: a well-sized filter with a directed outlet does the job.",
