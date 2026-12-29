@@ -96,6 +96,23 @@
           </p>
         }
 
+        @if (otherBiomes().length) {
+          <h2>{{ 'BIOME_PAGE.OTHERS_TITLE' | translate }}</h2>
+          <p class="species-intro">{{ 'BIOME_PAGE.OTHERS_INTRO' | translate }}</p>
+          <app-biome-cards [items]="otherBiomes()" [label]="'BIOME_PAGE.OTHERS_TITLE' | translate" />
+        }
+
+        @if (articles().length) {
+          <section class="related-posts" aria-labelledby="related-posts-title">
+            <h2 id="related-posts-title">{{ 'FISH.RELATED_POSTS' | translate }}</h2>
+            <ul>
+              @for (p of articles(); track p.id) {
+                <li><app-article-card [post]="p" /></li>
+              }
+            </ul>
+          </section>
+        }
+
         <p class="disclaimer">{{ 'BIOME_DATA.NOTE' | translate }}</p>
       </article>
     } @else {
