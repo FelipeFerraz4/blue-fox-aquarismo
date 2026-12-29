@@ -26,7 +26,7 @@ import {
 /** Situações editoriais, na ordem do fluxo (rótulos em ADMIN.PUBLICATION.*). */
 export const PUBLICATIONS: Publication[] = ['DRAFT', 'REVIEWED', 'PUBLISHED'];
 export const KINDS: ContentKind[] = ['article', 'species', 'biome', 'equipment'];
-export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'OTHER'];
+export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'FERTILIZER', 'HARDSCAPE', 'OTHER'];
 
 /**
  * Conteúdo do painel: artigos, espécies, biomas e equipamentos numa só tela, com busca, filtros e cards.

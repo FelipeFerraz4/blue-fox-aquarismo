@@ -17,7 +17,7 @@ const heater = {
   types: 'Submerso: o mais comum.\nTermostato fixo: já vem ajustado.',
   howToUse: 'Calcule a potência.\nInstale perto do filtro.\nEspere 15 minutos.',
 } as unknown as Equipment;
-const filter = { id: 'e2', slug: 'filtro', name: 'Filtro', type: 'FILTER', description: 'Limpa a água.', imageUrl: 'assets/images/equipment/filtro.webp' } as unknown as Equipment;
+const filter = { id: 'e2', slug: 'filtro-interno', name: 'Filtro interno', type: 'FILTER', description: 'Limpa a água.', imageUrl: 'assets/images/equipment/internal-aquarium-filter1.webp' } as unknown as Equipment;
 
 describe('EquipmentDetail', () => {
   let spectator: Spectator<EquipmentDetail>;
@@ -74,7 +74,7 @@ describe('EquipmentDetail', () => {
     spectator = createComponent();
     spectator.detectChanges();
 
-    expect(spectator.queryAll('app-equipment-cards .card').map((c) => c.getAttribute('href'))).toEqual(['/equipment/filtro']);
+    expect(spectator.queryAll('app-equipment-cards .card').map((c) => c.getAttribute('href'))).toEqual(['/equipment/filtro-interno']);
     expect(spectator.query('app-equipment-cards')).toHaveText('Filtro');
   });
 

@@ -417,6 +417,8 @@
       "REGION": "Region of origin",
       "DESCRIPTION": "Description",
       "SUBSTRATE": "Substrate",
+    "FERTILIZER": "Fertilizer",
+    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rocks and driftwood",
       "PLANTS": "Plants",
       "SETUP": "Environment",
