@@ -9,37 +9,53 @@ export const RELATED_LIMIT = 3;
  * artigos mais ligados ao assunto, do mais para o menos próximo. Quem ainda não está publicado some sozinho
  * da lista e entra quando for publicado (sem mexer no código).
  */
+const FILTER_ARTICLES = ['how-to-choose-aquarium-filter', 'aquarium-filtration-guide', 'aquarium-cycling-guide', 'aquarium-tpa-guide', 'aquarium-pumps-aeration-guide'];
+const PLANT_ARTICLES = ['aquarium-co2-fertilization-guide', 'aquatic-plants-guide', 'low-tech-vs-high-tech-aquarium', 'aquarium-lighting-guide', 'planted-vs-decorative-aquarium'];
+
 export const EQUIPMENT_RELATED: Record<string, { equipment: string[]; articles: string[] }> = {
-  filtro: {
-    equipment: ['bomba-de-circulacao', 'kit-de-testes', 'aquecedor'],
-    articles: ['aquarium-filtration-guide', 'how-to-choose-aquarium-filter', 'aquarium-cycling-guide', 'aquarium-tpa-guide', 'aquarium-pumps-aeration-guide'],
+  // Filtros: um por tipo; os "parecidos" são os tipos que o leitor compara na hora de escolher.
+  'filtro-esponja': { equipment: ['bomba-de-ar', 'filtro-interno', 'filtro-hang-on'], articles: ['betta-fish-7-care-tips', ...FILTER_ARTICLES] },
+  'filtro-interno': { equipment: ['filtro-esponja', 'filtro-hang-on', 'aquecedor'], articles: FILTER_ARTICLES },
+  'filtro-hang-on': { equipment: ['filtro-hibrido', 'filtro-interno', 'filtro-canister'], articles: FILTER_ARTICLES },
+  'filtro-hibrido': { equipment: ['filtro-hang-on', 'filtro-canister', 'filtro-interno'], articles: FILTER_ARTICLES },
+  'filtro-canister': { equipment: ['filtro-hibrido', 'filtro-sump', 'bomba-de-circulacao'], articles: FILTER_ARTICLES },
+  'filtro-sump': { equipment: ['filtro-canister', 'bomba-de-circulacao', 'aquecedor'], articles: FILTER_ARTICLES },
+  'bomba-de-circulacao': {
+    equipment: ['filtro-hang-on', 'filtro-canister', 'co2-pressurizado'],
+    articles: ['aquarium-pumps-aeration-guide', 'aquarium-filtration-guide', 'how-to-choose-aquarium-filter', 'aquarium-co2-fertilization-guide'],
+  },
+  'bomba-de-ar': {
+    equipment: ['filtro-esponja', 'bomba-de-circulacao', 'aquecedor'],
+    articles: ['aquarium-pumps-aeration-guide', 'aquarium-filtration-guide', 'how-to-choose-aquarium-filter', 'betta-fish-7-care-tips'],
   },
   aquecedor: {
-    equipment: ['filtro', 'iluminacao', 'kit-de-testes'],
+    equipment: ['filtro-hang-on', 'iluminacao', 'kit-de-testes'],
     articles: ['aquarium-heater-guide', 'aquarium-shopping-list-by-size', 'betta-fish-7-care-tips', 'aquarium-selection-guide', 'freshwater-vs-saltwater-aquarium'],
   },
   iluminacao: {
-    equipment: ['co2-e-fertilizacao', 'substrato-e-hardscape', 'aquecedor'],
+    equipment: ['co2-pressurizado', 'substrato', 'aquecedor'],
     articles: ['aquarium-lighting-guide', 'low-tech-vs-high-tech-aquarium', 'aquatic-plants-guide', 'planted-vs-decorative-aquarium', 'aquarium-co2-fertilization-guide'],
   },
   'kit-de-testes': {
-    equipment: ['filtro', 'co2-e-fertilizacao', 'aquecedor'],
+    equipment: ['filtro-esponja', 'fertilizante-liquido', 'aquecedor'],
     articles: ['water-test-kits-conditioners-guide', 'aquarium-cycling-guide', 'aquarium-tpa-guide', 'how-to-choose-aquarium-filter', 'community-aquarium-guide'],
   },
-  'bomba-de-circulacao': {
-    equipment: ['filtro', 'aquecedor', 'co2-e-fertilizacao'],
-    articles: ['aquarium-pumps-aeration-guide', 'aquarium-filtration-guide', 'how-to-choose-aquarium-filter', 'aquarium-co2-fertilization-guide'],
-  },
-  'co2-e-fertilizacao': {
-    equipment: ['iluminacao', 'kit-de-testes', 'substrato-e-hardscape'],
-    articles: ['aquarium-co2-fertilization-guide', 'aquatic-plants-guide', 'low-tech-vs-high-tech-aquarium', 'aquarium-lighting-guide', 'planted-vs-decorative-aquarium'],
-  },
-  'substrato-e-hardscape': {
-    equipment: ['iluminacao', 'co2-e-fertilizacao', 'filtro'],
+  // CO₂ e fertilizantes: um por tipo.
+  'co2-pressurizado': { equipment: ['co2-liquido', 'fertilizante-liquido', 'iluminacao'], articles: PLANT_ARTICLES },
+  'co2-liquido': { equipment: ['co2-pressurizado', 'fertilizante-liquido', 'fertilizante-de-raiz'], articles: PLANT_ARTICLES },
+  'fertilizante-liquido': { equipment: ['fertilizante-de-raiz', 'co2-pressurizado', 'iluminacao'], articles: PLANT_ARTICLES },
+  'fertilizante-de-raiz': { equipment: ['fertilizante-liquido', 'substrato', 'co2-liquido'], articles: PLANT_ARTICLES },
+  // Fundo
+  substrato: {
+    equipment: ['hardscape', 'fertilizante-de-raiz', 'iluminacao'],
     articles: ['aquarium-substrate-hardscape-guide', 'aquatic-plants-guide', 'planted-vs-decorative-aquarium', 'aquarium-biomes-guide', 'african-lakes-biome-aquarium'],
   },
+  hardscape: {
+    equipment: ['substrato', 'iluminacao', 'kit-de-testes'],
+    articles: ['aquarium-substrate-hardscape-guide', 'aquarium-biomes-guide', 'amazon-biome-aquarium', 'african-lakes-biome-aquarium', 'planted-vs-decorative-aquarium'],
+  },
   'movel-de-suporte': {
-    equipment: ['filtro', 'aquecedor', 'iluminacao'],
+    equipment: ['filtro-canister', 'aquecedor', 'iluminacao'],
     articles: ['aquarium-stand-location-guide', 'aquarium-size', 'aquarium-glass-bowing-danger', 'aquarium-shopping-list-by-size', 'aquarium-selection-guide'],
   },
 };
