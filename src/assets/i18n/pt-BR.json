@@ -465,6 +465,8 @@
       "PH_MAX": "pH máx.",
       "GH_MIN": "GH mín. (°dGH)",
       "GH_MAX": "GH máx. (°dGH)",
+      "KH_MIN": "KH mín. (°dKH)",
+      "KH_MAX": "KH máx. (°dKH)",
       "BEHAVIOUR": "Comportamento e cuidados",
       "TEMPERAMENT": "Temperamento (fêmea, quando difere)",
       "MALE_TEMPERAMENT": "Temperamento do macho",
@@ -654,12 +656,13 @@
     "SESSION_HINT": "Sair encerra o seu login único neste navegador."
   },
   "BIOME_DATA": {
-    "TITLE": "Dados do bioma: {{name}}",
-    "CAPTION": "Parâmetros típicos do bioma {{name}}",
+    "TITLE": "Parâmetros de referência: {{name}}",
+    "CAPTION": "Parâmetros de referência para montar o aquário do bioma {{name}}",
     "PARAMETER": "Parâmetro",
-    "VALUE": "Faixa típica",
+    "VALUE": "Faixa recomendada",
     "TEMPERATURE": "Temperatura",
     "HARDNESS": "Dureza (GH)",
+    "CARBONATE": "Dureza de carbonato (KH)",
     "CURRENT": "Correnteza",
     "LIGHT": "Luz",
     "TECH": "Modelo recomendado",
@@ -688,7 +691,7 @@
   "BIOME_PAGE": {
     "LOADING": "Carregando o bioma…",
     "IMAGE_ALT": "Ilustração do bioma {{name}}",
-    "DATA_TITLE": "Parâmetros típicos da água",
+    "DATA_TITLE": "Parâmetros de referência para o aquário",
     "SUBSTRATE": "Substrato",
     "HARDSCAPE": "Rochas e troncos",
     "PLANTS": "Plantas",
@@ -991,10 +994,11 @@
       "ALKALINE": "O pH vai de {{min}} a {{max}}, ou seja, é uma água alcalina. Rochas calcárias e substratos que liberam minerais ajudam a manter esse valor estável."
     },
     "GH": {
-      "SOFT": "A dureza é baixa ({{min}} a {{max}} °dGH): é uma água mole, com poucos minerais.",
-      "MEDIUM": "A dureza é média ({{min}} a {{max}} °dGH).",
-      "HARD": "A dureza é alta ({{min}} a {{max}} °dGH): é uma água dura, rica em minerais."
+      "SOFT": "Para este aquário, a dureza de referência é baixa ({{min}} a {{max}} °dGH): água mole, com poucos minerais.",
+      "MEDIUM": "Para este aquário, a dureza de referência é média ({{min}} a {{max}} °dGH).",
+      "HARD": "Para este aquário, a dureza de referência é alta ({{min}} a {{max}} °dGH): água dura, com mais minerais dissolvidos."
     },
+    "KH": "A dureza de carbonato (KH) de referência vai de {{min}} a {{max}} °dKH. É ela que segura o pH e evita que ele oscile de um dia para o outro.",
     "CURRENT": {
       "LOW": "A correnteza é fraca: use uma saída de filtro suave, porque fluxo forte cansa peixes acostumados a água parada.",
       "MEDIUM": "A correnteza é moderada: um filtro bem dimensionado, com a saída direcionada, resolve.",

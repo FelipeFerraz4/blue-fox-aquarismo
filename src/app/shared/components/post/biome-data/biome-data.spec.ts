@@ -16,6 +16,8 @@ const biome = {
   phMax: 7,
   ghMin: 0,
   ghMax: 8,
+  khMin: 3,
+  khMax: 6,
   current: 'LOW',
   light: 'MEDIUM',
   techLevel: 'LOW',
@@ -44,6 +46,7 @@ describe('BiomeData', () => {
     expect(cells).toContain('24 – 28 °C');
     expect(cells).toContain('5 – 7');
     expect(cells).toContain('0 – 8 °dGH');
+    expect(cells).toContain('3 – 6 °dKH');
     expect(spectator.query('.species-line')).toHaveText('Neon');
     expect(spectator.query('section')?.getAttribute('lang')).toBe('pt-BR');
   });

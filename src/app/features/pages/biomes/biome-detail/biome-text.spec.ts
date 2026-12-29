@@ -26,6 +26,13 @@ describe('biome text', () => {
     expect(keys(setup)).toEqual([['BIOME_TEXT.CURRENT.LOW', 'BIOME_TEXT.LIGHT.MEDIUM'], ['BIOME_TEXT.TECH.LOW']]);
   });
 
+  it('adds the carbonate hardness sentence only when the biome has a KH range', () => {
+    const keys = (b: Biome) => biomeParagraphs(b).water[1].map((s) => s.key);
+    expect(keys(biome({ khMin: 6, khMax: 10 }))).toEqual(['BIOME_TEXT.PH.ACID', 'BIOME_TEXT.GH.SOFT', 'BIOME_TEXT.KH']);
+    expect(biomeParagraphs(biome({ khMin: 6, khMax: 10 })).water[1][2].params).toEqual({ min: 6, max: 10 });
+    expect(keys(biome({ khMin: null, khMax: null }))).toEqual(['BIOME_TEXT.PH.ACID', 'BIOME_TEXT.GH.SOFT']);
+  });
+
   it('treats cold water as temperate and drops the hardness sentence without data', () => {
     const { water } = biomeParagraphs(biome({ tempMinC: 15, tempMaxC: 22, ghMin: null, ghMax: null }));
     expect(water.map((p) => p.map((s) => s.key))).toEqual([['BIOME_TEXT.TEMP.TEMPERATE'], ['BIOME_TEXT.PH.ACID']]);

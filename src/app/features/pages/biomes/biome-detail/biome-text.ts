@@ -30,6 +30,8 @@ export function biomeParagraphs(b: Biome): { water: TextSentence[][]; setup: Tex
   const gh = ghClass(b);
   if (gh) chemistry.push({ key: `BIOME_TEXT.GH.${gh}`, params: { min: b.ghMin as number, max: b.ghMax as number } });
 
+  if (b.khMin != null && b.khMax != null) chemistry.push({ key: 'BIOME_TEXT.KH', params: { min: b.khMin, max: b.khMax } });
+
   return {
     water: [
       [{ key: `BIOME_TEXT.TEMP.${b.tempMinC >= TROPICAL_FROM_C ? 'TROPICAL' : 'TEMPERATE'}`, params: { min: b.tempMinC, max: b.tempMaxC } }],
