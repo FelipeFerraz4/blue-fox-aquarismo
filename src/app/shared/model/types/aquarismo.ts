@@ -13,7 +13,7 @@ export type Diet = 'HERBIVORE' | 'OMNIVORE' | 'CARNIVORE';
 export type Level = 'LOW' | 'MEDIUM' | 'HIGH';
 export type Breeding = 'EASY' | 'MODERATE' | 'HARD';
 export type TechLevel = 'LOW' | 'HIGH';
-export type EquipmentType = 'FILTER' | 'HEATER' | 'LIGHTING' | 'CO2' | 'PUMP' | 'TEST_KIT' | 'SUBSTRATE' | 'OTHER';
+export type EquipmentType = 'FILTER' | 'HEATER' | 'LIGHTING' | 'CO2' | 'PUMP' | 'TEST_KIT' | 'SUBSTRATE' | 'FERTILIZER' | 'HARDSCAPE' | 'OTHER';
 export type SizingUnit = 'WATTS_PER_LITER' | 'TURNOVER_PER_HOUR' | 'KG_PER_LITER' | 'NONE';
 export type CompatibilityLevel = 'COMPATIBLE' | 'ATTENTION' | 'INCOMPATIBLE';
 
@@ -127,6 +127,8 @@ export interface Biome extends CatalogItem {
   phMax: number;
   ghMin: number | null;
   ghMax: number | null;
+  khMin: number | null;
+  khMax: number | null;
   current: Level;
   light: Level;
   techLevel: TechLevel;

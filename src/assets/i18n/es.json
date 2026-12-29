@@ -417,6 +417,8 @@
       "REGION": "Región de origen",
       "DESCRIPTION": "Descripción",
       "SUBSTRATE": "Sustrato",
+    "FERTILIZER": "Fertilizante",
+    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rocas y troncos",
       "PLANTS": "Plantas",
       "SETUP": "Ambiente",
@@ -465,6 +467,8 @@
       "PH_MAX": "pH máx.",
       "GH_MIN": "GH mín. (°dGH)",
       "GH_MAX": "GH máx. (°dGH)",
+      "KH_MIN": "KH mín. (°dKH)",
+      "KH_MAX": "KH máx. (°dKH)",
       "BEHAVIOUR": "Comportamiento y cuidados",
       "TEMPERAMENT": "Temperamento (hembra, cuando difiere)",
       "MALE_TEMPERAMENT": "Temperamento del macho",
@@ -608,6 +612,7 @@
       "UNPUBLISH_ITEM": "Quitar {{name}} del aire",
       "REVIEWED_ITEM": "Marcar {{name}} como revisado",
       "CONFIRM_PUBLISH": "¿Publicar \"{{name}}\" para todos los visitantes?",
+      "CONFIRM_UNPUBLISH": "¿Sacar “{{name}}” de línea? Deja de mostrarse a los visitantes y vuelve a “Revisado”.",
       "ARTICLES": "Artículos",
       "UNPUBLISH_ARTICLE": "Despublicar",
       "CONFIRM_UNPUBLISH_ARTICLE": "¿Despublicar “{{name}}”? Dejará de aparecer en las listas del sitio.",
@@ -653,13 +658,20 @@
     "SESSION": "Sesión",
     "SESSION_HINT": "Salir cierra tu inicio de sesión único en este navegador."
   },
+  "CONFIRM": {
+    "TITLE": "Confirmar",
+    "CANCEL": "Cancelar",
+    "PUT_LIVE": "Poner en línea",
+    "DELETE": "Eliminar"
+  },
   "BIOME_DATA": {
-    "TITLE": "Datos del bioma: {{name}}",
-    "CAPTION": "Parámetros típicos del bioma {{name}}",
+    "TITLE": "Parámetros de referencia: {{name}}",
+    "CAPTION": "Parámetros de referencia para montar el acuario del bioma {{name}}",
     "PARAMETER": "Parámetro",
-    "VALUE": "Rango típico",
+    "VALUE": "Rango recomendado",
     "TEMPERATURE": "Temperatura",
     "HARDNESS": "Dureza (GH)",
+    "CARBONATE": "Dureza de carbonato (KH)",
     "CURRENT": "Corriente de agua",
     "LIGHT": "Luz",
     "TECH": "Montaje recomendado",
@@ -688,7 +700,7 @@
   "BIOME_PAGE": {
     "LOADING": "Cargando el bioma…",
     "IMAGE_ALT": "Ilustración del bioma {{name}}",
-    "DATA_TITLE": "Parámetros típicos del agua",
+    "DATA_TITLE": "Parámetros de referencia para el acuario",
     "SUBSTRATE": "Sustrato",
     "HARDSCAPE": "Rocas y troncos",
     "PLANTS": "Plantas",
@@ -991,10 +1003,11 @@
       "ALKALINE": "El pH va de {{min}} a {{max}}, es decir, es un agua alcalina. Las rocas calcáreas y los sustratos que liberan minerales ayudan a mantener ese valor estable."
     },
     "GH": {
-      "SOFT": "La dureza es baja ({{min}} a {{max}} °dGH): es un agua blanda, con pocos minerales.",
-      "MEDIUM": "La dureza es media ({{min}} a {{max}} °dGH).",
-      "HARD": "La dureza es alta ({{min}} a {{max}} °dGH): es un agua dura, rica en minerales."
+      "SOFT": "Para este acuario, la dureza de referencia es baja ({{min}} a {{max}} °dGH): agua blanda, con pocos minerales.",
+      "MEDIUM": "Para este acuario, la dureza de referencia es media ({{min}} a {{max}} °dGH).",
+      "HARD": "Para este acuario, la dureza de referencia es alta ({{min}} a {{max}} °dGH): agua dura, con más minerales disueltos."
     },
+    "KH": "La dureza de carbonato (KH) de referencia va de {{min}} a {{max}} °dKH. Es la que sostiene el pH y evita que oscile de un día para otro.",
     "CURRENT": {
       "LOW": "La corriente es débil: usa una salida de filtro suave, porque un flujo fuerte cansa a los peces acostumbrados al agua quieta.",
       "MEDIUM": "La corriente es moderada: un filtro bien dimensionado, con la salida dirigida, es suficiente.",

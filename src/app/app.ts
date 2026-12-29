@@ -1,6 +1,7 @@
 import { Component, signal, Inject, PLATFORM_ID, inject } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
+import { ConfirmDialog } from './shared/components/general/confirm-dialog/confirm-dialog';
 import { Footer } from './shared/components/general/footer/footer';
 import { Navbar } from './shared/components/general/navbar/navbar';
 import { CookieBanner } from './shared/components/general/cookie-banner/cookie-banner';
@@ -13,7 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Footer, Navbar, CookieBanner, A11yToolbar, TranslatePipe],
+  imports: [RouterOutlet, Footer, Navbar, CookieBanner, A11yToolbar, ConfirmDialog, TranslatePipe],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -61,6 +61,8 @@ export class AdminBiomeEdit implements OnInit {
     phMax: [0, [Validators.required, Validators.min(0), Validators.max(14)]],
     ghMin: [null as number | null],
     ghMax: [null as number | null],
+    khMin: [null as number | null],
+    khMax: [null as number | null],
     current: ['LOW' as Level],
     light: ['MEDIUM' as Level],
     techLevel: ['LOW' as TechLevel],
@@ -95,7 +97,7 @@ export class AdminBiomeEdit implements OnInit {
       this.status.set({ text: this.translate.instant('ADMIN.EDITING.REQUIRED_ERROR'), ok: false });
       return;
     }
-    if (v.tempMinC > v.tempMaxC || v.phMin > v.phMax || (v.ghMin != null && v.ghMax != null && v.ghMin > v.ghMax)) {
+    if (v.tempMinC > v.tempMaxC || v.phMin > v.phMax || (v.ghMin != null && v.ghMax != null && v.ghMin > v.ghMax) || (v.khMin != null && v.khMax != null && v.khMin > v.khMax)) {
       this.status.set({ text: this.translate.instant('ADMIN.EDITING.RANGE_ERROR'), ok: false });
       return;
     }
@@ -106,7 +108,7 @@ export class AdminBiomeEdit implements OnInit {
     });
     this.saving.set(true);
     this.api
-      .updateBiome(biome.id, { ...fields, ghMin: v.ghMin ?? null, ghMax: v.ghMax ?? null, imageUrl: imageUrl.trim() || null, translations })
+      .updateBiome(biome.id, { ...fields, ghMin: v.ghMin ?? null, ghMax: v.ghMax ?? null, khMin: v.khMin ?? null, khMax: v.khMax ?? null, imageUrl: imageUrl.trim() || null, translations })
       .subscribe({
         next: (updated) => {
           this.saving.set(false);

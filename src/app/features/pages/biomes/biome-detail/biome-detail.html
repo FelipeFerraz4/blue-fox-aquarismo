@@ -53,6 +53,9 @@
               @if (b.ghMin !== null && b.ghMax !== null) {
                 <tr><th scope="row">{{ 'BIOME_DATA.HARDNESS' | translate }}</th><td>{{ b.ghMin }} – {{ b.ghMax }} °dGH</td></tr>
               }
+              @if (b.khMin !== null && b.khMax !== null) {
+                <tr><th scope="row">{{ 'BIOME_DATA.CARBONATE' | translate }}</th><td>{{ b.khMin }} – {{ b.khMax }} °dKH</td></tr>
+              }
               <tr><th scope="row">{{ 'BIOME_DATA.CURRENT' | translate }}</th><td>{{ 'BIOME_DATA.LEVEL.' + b.current | translate }}</td></tr>
               <tr><th scope="row">{{ 'BIOME_DATA.LIGHT' | translate }}</th><td>{{ 'BIOME_DATA.LEVEL.' + b.light | translate }}</td></tr>
               <tr><th scope="row">{{ 'BIOME_DATA.TECH' | translate }}</th><td>{{ 'BIOME_DATA.TECH_LEVEL.' + b.techLevel | translate }}</td></tr>

@@ -1,0 +1,12 @@
+<dialog #dialog class="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-message" (cancel)="onCancel($event)">
+  @if (confirm.request(); as r) {
+    <div class="box">
+      <h2 id="confirm-title">{{ 'CONFIRM.TITLE' | translate }}</h2>
+      <p id="confirm-message">{{ r.message }}</p>
+      <div class="actions">
+        <button type="button" class="btn" (click)="confirm.answer(false)">{{ 'CONFIRM.CANCEL' | translate }}</button>
+        <button type="button" class="btn btn-primary" [class.danger]="r.danger" autofocus (click)="confirm.answer(true)">{{ r.confirmLabel }}</button>
+      </div>
+    </div>
+  }
+</dialog>

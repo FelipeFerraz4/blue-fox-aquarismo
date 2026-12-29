@@ -26,6 +26,12 @@
               <td>{{ b.ghMin }} – {{ b.ghMax }} °dGH</td>
             </tr>
           }
+          @if (b.khMin !== null && b.khMax !== null) {
+            <tr>
+              <td><strong>{{ 'BIOME_DATA.CARBONATE' | translate }}</strong></td>
+              <td>{{ b.khMin }} – {{ b.khMax }} °dKH</td>
+            </tr>
+          }
           <tr>
             <td><strong>{{ 'BIOME_DATA.CURRENT' | translate }}</strong></td>
             <td>{{ 'BIOME_DATA.LEVEL.' + b.current | translate }}</td>

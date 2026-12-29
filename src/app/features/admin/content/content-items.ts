@@ -59,7 +59,9 @@ const EQUIPMENT_ICONS: Record<EquipmentType, string> = {
   CO2: '🫧',
   PUMP: '💨',
   TEST_KIT: '🧪',
-  SUBSTRATE: '🪨',
+  SUBSTRATE: '🏖️',
+  FERTILIZER: '🌱',
+  HARDSCAPE: '🪨',
   OTHER: '📦',
 };
 

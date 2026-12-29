@@ -1,4 +1,6 @@
 import { TranslatePipe } from '@ngx-translate/core';
+import { ConfirmService } from '../../../core/services/confirm/confirm.service';
+import { TranslateService } from '@ngx-translate/core';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Meta } from '@angular/platform-browser';
@@ -38,6 +40,8 @@ interface PreviewItem {
 export class PreviewShell implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly api = inject(AdminApiService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly translate = inject(TranslateService);
   private readonly preview = inject(PreviewContext);
   private readonly meta = inject(Meta);
   private readonly language = inject(LanguageService);
@@ -66,9 +70,14 @@ export class PreviewShell implements OnInit, OnDestroy {
   }
 
   /** Publica o item que está sendo visto (artigo, espécie, bioma ou equipamento). */
-  approve(): void {
+  async approve(): Promise<void> {
     const item = this.item();
     if (!item || item.published) return;
+    const ok = await this.confirm.ask({
+      message: this.translate.instant('ADMIN.CONTENT.CONFIRM_PUBLISH', { name: item.title }),
+      confirmLabel: this.translate.instant('ADMIN.CONTENT.PUBLISH'),
+    });
+    if (!ok) return;
     this.state.set('saving');
     const done = () => {
       this.item.set({ ...item, published: true });
