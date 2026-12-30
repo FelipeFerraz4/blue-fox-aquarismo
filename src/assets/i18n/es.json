@@ -711,6 +711,9 @@
     "PUMP": "Bomba",
     "TEST_KIT": "Test de agua",
     "SUBSTRATE": "Sustrato",
+    "FERTILIZER": "Fertilizante",
+    "HARDSCAPE": "Hardscape",
+    "FURNITURE": "Mueble",
     "OTHER": "Otro"
   },
   "BIOME_PAGE": {

@@ -31,7 +31,7 @@ type CatalogKind = Exclude<ContentKind, 'article'>;
 const CATALOG_PATH: Record<CatalogKind, 'species' | 'biomes' | 'equipment'> = { species: 'species', biome: 'biomes', equipment: 'equipment' };
 export const SUSPEND_REASON_MIN = 5;
 export const SUSPEND_REASON_MAX = 500;
-export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'FERTILIZER', 'HARDSCAPE', 'OTHER'];
+export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'FERTILIZER', 'HARDSCAPE', 'FURNITURE', 'OTHER'];
 
 /**
  * Conteúdo do painel: artigos, espécies, biomas e equipamentos numa só tela, com busca, filtros e cards.

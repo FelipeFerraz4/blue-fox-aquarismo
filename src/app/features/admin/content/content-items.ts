@@ -66,6 +66,7 @@ const EQUIPMENT_ICONS: Record<EquipmentType, string> = {
   SUBSTRATE: '🏖️',
   FERTILIZER: '🌱',
   HARDSCAPE: '🪨',
+  FURNITURE: '🗄️',
   OTHER: '📦',
 };
 
