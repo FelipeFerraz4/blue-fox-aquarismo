@@ -24,6 +24,9 @@ interface CatalogItem {
   locale: string;
   publication: Publication;
   status: string;
+  /** Motivo da suspensão (só quem edita recebe). */
+  suspensionReason?: string | null;
+  suspendedAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }

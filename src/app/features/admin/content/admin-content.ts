@@ -26,6 +26,11 @@ import {
 /** Situações editoriais, na ordem do fluxo (rótulos em ADMIN.PUBLICATION.*). */
 export const PUBLICATIONS: Publication[] = ['DRAFT', 'REVIEWED', 'PUBLISHED'];
 export const KINDS: ContentKind[] = ['article', 'species', 'biome', 'equipment'];
+/** Artigos não são suspensos: só espécies, biomas e equipamentos. */
+type CatalogKind = Exclude<ContentKind, 'article'>;
+const CATALOG_PATH: Record<CatalogKind, 'species' | 'biomes' | 'equipment'> = { species: 'species', biome: 'biomes', equipment: 'equipment' };
+export const SUSPEND_REASON_MIN = 5;
+export const SUSPEND_REASON_MAX = 500;
 export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'FERTILIZER', 'HARDSCAPE', 'OTHER'];
 
 /**
@@ -66,16 +71,19 @@ export class AdminContent implements OnInit {
     ...(this.biomes() ?? []).map(biomeItem),
     ...(this.equipment() ?? []).map(equipmentItem),
   ]);
+  /** Suspensas ficam escondidas, a não ser que o filtro de situação seja "Suspensos": aí só elas aparecem. */
+  private readonly pool = computed(() => this.items().filter((i) => i.suspended === (this.filters().status === 'SUSPENDED')));
   readonly shown = computed(() => filterItems(this.items(), this.filters()));
+  readonly suspendedCount = computed(() => this.items().filter((i) => i.suspended).length);
   readonly counts = computed(() => {
-    const counts: Record<ContentKind | 'all', number> = { all: this.items().length, article: 0, species: 0, biome: 0, equipment: 0 };
-    for (const i of this.items()) counts[i.kind]++;
+    const counts: Record<ContentKind | 'all', number> = { all: this.pool().length, article: 0, species: 0, biome: 0, equipment: 0 };
+    for (const i of this.pool()) counts[i.kind]++;
     return counts;
   });
   /** Famílias (espécies) ou categorias (artigos), conforme o tipo escolhido. */
   readonly groups = computed(() => {
     const byslug = new Map<string, string>();
-    for (const i of this.items()) if (i.kind === this.filters().kind && i.groupSlug && i.groupName) byslug.set(i.groupSlug, i.groupName);
+    for (const i of this.pool()) if (i.kind === this.filters().kind && i.groupSlug && i.groupName) byslug.set(i.groupSlug, i.groupName);
     return [...byslug].map(([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   });
   readonly hasFilters = computed(() => Object.entries(this.filters()).some(([, v]) => v !== ''));
@@ -85,7 +93,7 @@ export class AdminContent implements OnInit {
     this.filters.set({
       q: q.get('q') ?? '',
       kind: (KINDS as string[]).includes(q.get('type') ?? '') ? (q.get('type') as ContentKind) : '',
-      status: (PUBLICATIONS as string[]).includes(q.get('status') ?? '') ? (q.get('status') as Publication) : '',
+      status: (PUBLICATIONS as string[]).includes(q.get('status') ?? '') ? (q.get('status') as Publication) : q.get('status') === 'SUSPENDED' ? 'SUSPENDED' : '',
       group: q.get('group') ?? '',
       equipmentType: (EQUIPMENT_TYPES as string[]).includes(q.get('equipment') ?? '') ? (q.get('equipment') as EquipmentType) : '',
       sort: q.get('sort') === 'views' ? 'views' : '',
@@ -124,8 +132,67 @@ export class AdminContent implements OnInit {
     return (event.target as HTMLInputElement | HTMLSelectElement).value;
   }
 
-  badgeClass(p: Publication): string {
-    return p === 'PUBLISHED' ? 'badge-ok' : p === 'REVIEWED' ? 'badge-warn' : '';
+  badgeClass(item: ContentItem): string {
+    return item.suspended ? 'badge-danger' : item.publication === 'PUBLISHED' ? 'badge-ok' : item.publication === 'REVIEWED' ? 'badge-warn' : '';
+  }
+
+  /** Mostra só as suspensas (a lista normal as esconde). */
+  showSuspended(): void {
+    this.setFilter('status', 'SUSPENDED');
+  }
+
+  /** Suspender tira a ficha do site e do "Monte seu aquário" sem apagar nada; o motivo é obrigatório e fica na ficha. */
+  async suspend(item: ContentItem): Promise<void> {
+    const reason = await this.confirm.askReason({
+      message: this.translate.instant('ADMIN.CONTENT.CONFIRM_SUSPEND', { name: item.title }),
+      confirmLabel: this.translate.instant('ADMIN.CONTENT.SUSPEND'),
+      danger: true,
+      reasonLabel: this.translate.instant('ADMIN.CONTENT.SUSPEND_REASON'),
+      reasonHint: this.translate.instant('ADMIN.CONTENT.SUSPEND_REASON_HINT', { min: SUSPEND_REASON_MIN }),
+      minLength: SUSPEND_REASON_MIN,
+      maxLength: SUSPEND_REASON_MAX,
+    });
+    if (reason === null) return;
+    this.markBusy(item, true);
+    this.api.suspendCatalogItem(CATALOG_PATH[item.kind as CatalogKind], item.id, reason).subscribe({
+      next: () => {
+        this.applyStatus(item, { status: 'SUSPENDED', suspensionReason: reason, suspendedAt: new Date().toISOString() });
+        this.done(item, this.translate.instant('ADMIN.CONTENT.SUSPENDED_DONE', { name: item.title }), true);
+      },
+      error: () => this.done(item, this.translate.instant('ADMIN.CONTENT.UPDATE_ERROR', { name: item.title }), false),
+    });
+  }
+
+  async reactivate(item: ContentItem): Promise<void> {
+    const ok = await this.confirm.ask({
+      message: this.translate.instant('ADMIN.CONTENT.CONFIRM_REACTIVATE', { name: item.title }),
+      confirmLabel: this.translate.instant('ADMIN.CONTENT.REACTIVATE'),
+    });
+    if (!ok) return;
+    this.markBusy(item, true);
+    this.api.reactivateCatalogItem(CATALOG_PATH[item.kind as CatalogKind], item.id).subscribe({
+      next: () => {
+        this.applyStatus(item, { status: 'ACTIVE', suspensionReason: null, suspendedAt: null });
+        this.done(item, this.translate.instant('ADMIN.CONTENT.REACTIVATED_DONE', { name: item.title }), true);
+      },
+      error: () => this.done(item, this.translate.instant('ADMIN.CONTENT.UPDATE_ERROR', { name: item.title }), false),
+    });
+  }
+
+  private applyStatus(item: ContentItem, changes: { status: string; suspensionReason: string | null; suspendedAt: string | null }): void {
+    const apply = <T extends { id: string }>(list: T[] | null) => list?.map((i) => (i.id === item.id ? { ...i, ...changes } : i)) ?? null;
+    if (item.kind === 'species') this.species.update(apply);
+    else if (item.kind === 'biome') this.biomes.update(apply);
+    else if (item.kind === 'equipment') this.equipment.update(apply);
+  }
+
+  private markBusy(item: ContentItem, on: boolean): void {
+    this.busy.update((b) => {
+      const next = new Set(b);
+      if (on) next.add(item.uid);
+      else next.delete(item.uid);
+      return next;
+    });
   }
 
   async publish(item: ContentItem): Promise<void> {
@@ -152,7 +219,7 @@ export class AdminContent implements OnInit {
   }
 
   private change(item: ContentItem, publication: Publication): void {
-    this.busy.update((b) => new Set(b).add(item.uid));
+    this.markBusy(item, true);
     const request: Observable<{ publication: Publication }> =
       item.kind === 'article'
         ? this.api.setPostPublished(item.id, publication === 'PUBLISHED').pipe(map((p) => ({ publication: (p.published ? 'PUBLISHED' : 'DRAFT') as Publication })))
@@ -179,11 +246,7 @@ export class AdminContent implements OnInit {
   }
 
   private done(item: ContentItem, text: string, ok: boolean): void {
-    this.busy.update((b) => {
-      const next = new Set(b);
-      next.delete(item.uid);
-      return next;
-    });
+    this.markBusy(item, false);
     this.status.set({ text, ok });
   }
 

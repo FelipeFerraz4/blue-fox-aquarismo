@@ -19,3 +19,22 @@ describe('ConfirmService', () => {
     expect(await second).toBe(false);
   });
 });
+
+describe('ConfirmService (reason)', () => {
+  const reasonRequest = { message: 'Suspender?', confirmLabel: 'Suspender', reasonLabel: 'Motivo', minLength: 5 };
+
+  it('resolves with the trimmed reason when confirmed', async () => {
+    const service = new ConfirmService();
+    const asked = service.askReason(reasonRequest);
+    expect(service.request()?.reasonLabel).toBe('Motivo');
+    service.answer(true, '  Faixa de temperatura errada  ');
+    expect(await asked).toBe('Faixa de temperatura errada');
+  });
+
+  it('resolves with null when cancelled', async () => {
+    const service = new ConfirmService();
+    const asked = service.askReason(reasonRequest);
+    service.answer(false, 'ignorado');
+    expect(await asked).toBeNull();
+  });
+});

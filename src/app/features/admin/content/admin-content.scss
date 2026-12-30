@@ -219,3 +219,13 @@
   padding: 2rem 0;
   text-align: center;
 }
+
+.suspension {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--danger-text);
+  background: var(--surface-2);
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}

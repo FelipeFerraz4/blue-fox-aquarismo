@@ -15,6 +15,7 @@
       @for (p of publications; track p) {
         <option [value]="p" [selected]="p === filters().status">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
       }
+      <option value="SUSPENDED" [selected]="filters().status === 'SUSPENDED'">{{ 'ADMIN.CONTENT.SUSPENDED_ONLY' | translate }}</option>
     </select>
   </div>
 
@@ -72,9 +73,13 @@
   <p class="muted">{{ 'ADMIN.LOADING' | translate }}</p>
 } @else {
   <p class="summary" aria-live="polite">
-    {{ 'ADMIN.CONTENT.SHOWING' | translate: { shown: shown().length, total: items().length } }}
+    {{ 'ADMIN.CONTENT.SHOWING' | translate: { shown: shown().length, total: counts().all } }}
     @if (hasFilters()) {
       <button type="button" class="link" (click)="clearFilters()">{{ 'ADMIN.CONTENT.CLEAR' | translate }}</button>
+    }
+    @if (filters().status !== 'SUSPENDED' && suspendedCount() > 0) {
+      · {{ 'ADMIN.CONTENT.SUSPENDED_HIDDEN' | translate: { count: suspendedCount() } }}
+      <button type="button" class="link" (click)="showSuspended()">{{ 'ADMIN.CONTENT.SHOW_SUSPENDED' | translate }}</button>
     }
   </p>
 
@@ -90,7 +95,7 @@
                 <span class="icon" aria-hidden="true">{{ i.icon }}</span>
               }
               <span class="kind-tag">{{ 'ADMIN.CONTENT.KIND.' + i.kind | translate }}</span>
-              <span [class]="'badge state ' + badgeClass(i.publication)">{{ 'ADMIN.PUBLICATION.' + i.publication | translate }}</span>
+              <span [class]="'badge state ' + badgeClass(i)">{{ (i.suspended ? 'ADMIN.CONTENT.SUSPENDED' : 'ADMIN.PUBLICATION.' + i.publication) | translate }}</span>
             </div>
 
             <div class="body">
@@ -107,6 +112,10 @@
                   </div>
                 }
               </dl>
+
+              @if (i.suspended) {
+                <p class="suspension"><strong>{{ 'ADMIN.CONTENT.SUSPENSION_REASON' | translate }}</strong> {{ i.suspensionReason || ('ADMIN.CONTENT.NO_REASON' | translate) }}</p>
+              }
 
               @if (i.kind === 'species') {
                 <p class="meta muted">
@@ -125,7 +134,10 @@
                 <a class="btn" [routerLink]="i.editLink | localize" [attr.aria-label]="'ADMIN.CONTENT.EDIT_ITEM' | translate: { name: i.title }">{{ 'ADMIN.EDIT' | translate }}</a>
               }
               <a class="btn" [routerLink]="i.viewLink | localize" [attr.aria-label]="'ADMIN.CONTENT.PREVIEW_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.VIEW_SITE' | translate }}</a>
-              @if (i.publication === 'PUBLISHED') {
+              @if (i.suspended) {
+                <button type="button" class="btn btn-primary" [disabled]="busy().has(i.uid)" (click)="reactivate(i)"
+                  [attr.aria-label]="'ADMIN.CONTENT.REACTIVATE_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.REACTIVATE' | translate }}</button>
+              } @else if (i.publication === 'PUBLISHED') {
                 <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="hide(i)"
                   [attr.aria-label]="'ADMIN.CONTENT.UNPUBLISH_ITEM' | translate: { name: i.title }">{{ (i.kind === 'article' ? 'ADMIN.CONTENT.UNPUBLISH_ARTICLE' : 'ADMIN.CONTENT.UNPUBLISH') | translate }}</button>
               } @else {
@@ -135,6 +147,10 @@
                 }
                 <button type="button" class="btn btn-primary" [disabled]="busy().has(i.uid)" (click)="publish(i)"
                   [attr.aria-label]="'ADMIN.CONTENT.PUBLISH_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.PUBLISH' | translate }}</button>
+              }
+              @if (i.kind !== 'article' && !i.suspended) {
+                <button type="button" class="btn" [disabled]="busy().has(i.uid)" (click)="suspend(i)"
+                  [attr.aria-label]="'ADMIN.CONTENT.SUSPEND_ITEM' | translate: { name: i.title }">{{ 'ADMIN.CONTENT.SUSPEND' | translate }}</button>
               }
             </div>
           </article>
