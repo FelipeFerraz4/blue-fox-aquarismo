@@ -65,7 +65,7 @@ blue-fox-aquarismo/
 ```
 
 ## 📄 Licença e Uso
-Este projeto é desenvolvido para fins educacionais e comunitários.
+Código proprietário: todos os direitos reservados. O repositório está visível só para consulta; copiar, publicar ou usar o código exige autorização por escrito.
 Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
 
 Desenvolvido com ❤️ por [Felipe Ferraz](https://github.com/FelipeFerraz4)
