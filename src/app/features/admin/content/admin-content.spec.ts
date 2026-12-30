@@ -28,15 +28,18 @@ describe('AdminContent', () => {
     updateSpecies: jest.fn(),
     setBiomePublication: jest.fn(),
     setEquipmentPublication: jest.fn(),
+    suspendCatalogItem: jest.fn(),
+    reactivateCatalogItem: jest.fn(),
   };
   const ask = jest.fn();
+  const askReason = jest.fn();
   const settle = async () => {
     await new Promise((resolve) => setTimeout(resolve));
     spectator.detectChanges();
   };
   const createComponent = createComponentFactory({
     component: AdminContent,
-    providers: [provideRouter([]), { provide: AdminApiService, useValue: api }, { provide: ConfirmService, useValue: { ask } }],
+    providers: [provideRouter([]), { provide: AdminApiService, useValue: api }, { provide: ConfirmService, useValue: { ask, askReason } }],
     detectChanges: false,
   });
   const titles = () => spectator.queryAll('.item-card h2').map((h) => h.textContent?.trim());
@@ -74,10 +77,10 @@ describe('AdminContent', () => {
   });
 
   it('offers edit, preview and the right publication action on every kind', () => {
-    expect([...buttons(2)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Publicar']);
-    expect([...buttons(3)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Tirar do ar']);
-    expect([...buttons(4)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Publicar']);
-    expect([...buttons(5)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Marcar revisado', 'Publicar']);
+    expect([...buttons(2)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Publicar', 'Suspender']);
+    expect([...buttons(3)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Tirar do ar', 'Suspender']);
+    expect([...buttons(4)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Publicar', 'Suspender']);
+    expect([...buttons(5)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Marcar revisado', 'Publicar', 'Suspender']);
   });
 
   it('publishes after confirming in the modal and updates only the status on the card', async () => {
@@ -159,5 +162,60 @@ describe('AdminContent', () => {
     expect(titles()[0]).toBe('Guia do Betta');
     expect(titles()[1]).toBe('Rascunho novo');
     expect(spectator.inject(Location).path()).toContain('sort=views');
+  });
+
+  describe('suspension', () => {
+    const suspendedBetta = { ...species('betta-splendens', 'Betta', 'PUBLISHED'), status: 'SUSPENDED', suspensionReason: 'Faixa de pH errada' } as unknown as Species;
+    const withSuspended = () => {
+      api.listSpecies.mockReturnValue(of([species('guppy', 'Guppy', 'PUBLISHED'), suspendedBetta]));
+      spectator = createComponent();
+      spectator.detectChanges();
+    };
+
+    it('hides suspended items by default, says how many are hidden and shows only them on request', () => {
+      withSuspended();
+      expect(titles()).not.toContain('Betta');
+      expect(spectator.query('.summary')).toHaveText('Suspensos ocultos: 1');
+      expect(spectator.queryAll('.chip .count')[0]).toHaveText('5');
+
+      spectator.click('.summary .link:last-of-type');
+      expect(titles()).toEqual(['Betta']);
+      expect(spectator.queryAll('.item-card')[0].querySelector('.state')).toHaveText('Suspenso');
+      expect(spectator.queryAll('.item-card')[0].querySelector('.suspension')).toHaveText('Faixa de pH errada');
+      expect(spectator.inject(Location).path()).toContain('status=SUSPENDED');
+      expect([...buttons(0)].map((b) => b.textContent?.trim())).toEqual(['Editar', 'Ver no site', 'Reativar']);
+    });
+
+    it('asks for a reason, suspends through the API and moves the card to the suspended list', async () => {
+      askReason.mockResolvedValueOnce(null).mockResolvedValueOnce('Dados em revisão');
+      api.suspendCatalogItem.mockReturnValue(of(undefined));
+
+      spectator.click(buttons(3)[3] as HTMLElement); // Guppy
+      await settle();
+      expect(askReason).toHaveBeenCalledWith(expect.objectContaining({ confirmLabel: 'Suspender', danger: true, minLength: 5 }));
+      expect(api.suspendCatalogItem).not.toHaveBeenCalled();
+
+      spectator.click(buttons(3)[3] as HTMLElement);
+      await settle();
+      expect(api.suspendCatalogItem).toHaveBeenCalledWith('species', 'guppy', 'Dados em revisão');
+      expect(titles()).not.toContain('Guppy');
+      expect(spectator.query('.status-line')).toHaveText('Guppy: suspenso');
+      expect(spectator.query('.summary')).toHaveText('Suspensos ocultos: 1');
+    });
+
+    it('reactivates after confirming and brings the card back to the normal list', async () => {
+      withSuspended();
+      api.reactivateCatalogItem.mockReturnValue(of(undefined));
+      spectator.click('.summary .link:last-of-type');
+
+      spectator.click(buttons(0)[2] as HTMLElement);
+      await settle();
+      expect(api.reactivateCatalogItem).toHaveBeenCalledWith('species', 'betta-splendens');
+      expect(spectator.query('.empty')).toBeTruthy();
+    });
+
+    it('never offers suspension on articles', () => {
+      expect([...buttons(0)].map((b) => b.textContent?.trim())).not.toContain('Suspender');
+    });
   });
 });

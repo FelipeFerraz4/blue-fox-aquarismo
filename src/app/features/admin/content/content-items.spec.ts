@@ -76,3 +76,19 @@ describe('article items', () => {
     expect(filterItems(items, { ...EMPTY_FILTERS, group: 'outra' })).toHaveLength(0);
   });
 });
+
+describe('suspended items', () => {
+  const suspended = { ...betta, status: 'SUSPENDED', suspensionReason: 'Faixa de pH errada' } as unknown as Species;
+  const items = [speciesItem(suspended), speciesItem(guppy)];
+
+  it('reads the status and the reason from the sheet', () => {
+    expect(items[0]).toMatchObject({ suspended: true, suspensionReason: 'Faixa de pH errada' });
+    expect(items[1]).toMatchObject({ suspended: false, suspensionReason: null });
+  });
+
+  it('leaves suspended items out unless the status filter is "SUSPENDED"', () => {
+    expect(filterItems(items, EMPTY_FILTERS).map((i) => i.title)).toEqual(['Guppy']);
+    expect(filterItems(items, { ...EMPTY_FILTERS, status: 'PUBLISHED' }).map((i) => i.title)).toEqual([]);
+    expect(filterItems(items, { ...EMPTY_FILTERS, status: 'SUSPENDED' }).map((i) => i.title)).toEqual(['Betta']);
+  });
+});

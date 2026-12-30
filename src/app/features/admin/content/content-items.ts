@@ -23,6 +23,9 @@ export interface ContentItem {
   imageUrl: string | null;
   icon: string | null;
   publication: Publication;
+  /** Ficha suspensa: fora do site, com o motivo guardado. Artigos nunca são suspensos. */
+  suspended: boolean;
+  suspensionReason: string | null;
   facts: ContentFact[];
   /** Linha de rodapé (revisão, visualizações), já traduzida pelo template. */
   reviewedAt: string | null;
@@ -41,7 +44,8 @@ export interface ContentItem {
 export interface ContentFilters {
   q: string;
   kind: ContentKind | '';
-  status: Publication | '';
+  /** Situação editorial; `SUSPENDED` mostra só as suspensas (sem escolha, elas ficam escondidas). */
+  status: Publication | 'SUSPENDED' | '';
   group: string;
   equipmentType: EquipmentType | '';
   /** Vazio = por tipo e nome; `views` = mais vistos primeiro. */
@@ -79,6 +83,11 @@ const haystack = (...parts: (string | null | undefined)[]): string =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
+const suspension = (c: { status: string; suspensionReason?: string | null }) => ({
+  suspended: c.status === 'SUSPENDED',
+  suspensionReason: c.status === 'SUSPENDED' ? (c.suspensionReason ?? null) : null,
+});
+
 export function articleItem(p: Post): ContentItem {
   return {
     uid: `article:${p.id}`,
@@ -90,6 +99,8 @@ export function articleItem(p: Post): ContentItem {
     imageUrl: p.imageUrl || null,
     icon: null,
     publication: p.published ? 'PUBLISHED' : 'DRAFT',
+    suspended: false,
+    suspensionReason: null,
     facts: facts([
       ['ADMIN.CONTENT.FACT.CATEGORY', p.categoryName],
       ['ADMIN.CONTENT.FACT.READING', p.readingTime],
@@ -117,6 +128,7 @@ export function speciesItem(s: Species): ContentItem {
     imageUrl: s.imageUrl,
     icon: null,
     publication: s.publication,
+    ...suspension(s),
     facts: facts([
       ['ADMIN.CONTENT.FACT.FAMILY', s.family?.scientificName],
       ['ADMIN.CONTENT.FACT.SIZE', `${s.adultSizeCm} cm`],
@@ -146,6 +158,7 @@ export function biomeItem(b: Biome): ContentItem {
     imageUrl: b.imageUrl,
     icon: '🌿',
     publication: b.publication,
+    ...suspension(b),
     facts: facts([
       ['ADMIN.CONTENT.FACT.TEMPERATURE', `${b.tempMinC}–${b.tempMaxC} °C`],
       ['ADMIN.CONTENT.FACT.PH', `${b.phMin}–${b.phMax}`],
@@ -174,6 +187,7 @@ export function equipmentItem(e: Equipment): ContentItem {
     imageUrl: e.imageUrl,
     icon: EQUIPMENT_ICONS[e.type] ?? EQUIPMENT_ICONS.OTHER,
     publication: e.publication,
+    ...suspension(e),
     facts: facts([
       ['ADMIN.CONTENT.FACT.TYPE', undefined, `EQUIPMENT_TYPE.${e.type}`],
       ['ADMIN.CONTENT.FACT.SIZING', e.sizingNote ?? undefined, undefined, true],
@@ -198,7 +212,7 @@ export function filterItems(items: ContentItem[], f: ContentFilters): ContentIte
     .filter(
       (i) =>
         (!f.kind || i.kind === f.kind) &&
-        (!f.status || i.publication === f.status) &&
+        (f.status === 'SUSPENDED' ? i.suspended : !i.suspended && (!f.status || i.publication === f.status)) &&
         (!f.group || i.groupSlug === f.group) &&
         (!f.equipmentType || i.equipmentType === f.equipmentType) &&
         words.every((w) => i.search.includes(w)),

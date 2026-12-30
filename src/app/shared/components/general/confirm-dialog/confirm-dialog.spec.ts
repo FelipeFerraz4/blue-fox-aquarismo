@@ -41,4 +41,34 @@ describe('ConfirmDialog', () => {
     spectator.dispatchFakeEvent('dialog', 'cancel');
     expect(await asked).toBe(false);
   });
+
+  it('only confirms a reason request after the minimum length, and resolves with the text', async () => {
+    const service = spectator.inject(ConfirmService);
+    const asked = service.askReason({ message: 'Suspender?', confirmLabel: 'Suspender', reasonLabel: 'Motivo', reasonHint: 'Mínimo de 5 caracteres', minLength: 5, maxLength: 500 });
+    spectator.detectChanges();
+    expect(spectator.query('label[for=confirm-reason]')).toHaveText('Motivo');
+    expect(spectator.query('#confirm-reason-hint')).toHaveText('Mínimo de 5 caracteres');
+    expect(spectator.query<HTMLButtonElement>('.btn-primary')?.disabled).toBe(true);
+
+    spectator.typeInElement('abc', '#confirm-reason');
+    expect(spectator.query<HTMLButtonElement>('.btn-primary')?.disabled).toBe(true);
+
+    spectator.typeInElement('Dados em revisão', '#confirm-reason');
+    expect(spectator.query<HTMLButtonElement>('.btn-primary')?.disabled).toBe(false);
+    spectator.click('.btn-primary');
+    expect(await asked).toBe('Dados em revisão');
+  });
+
+  it('starts every reason request with an empty field', async () => {
+    const service = spectator.inject(ConfirmService);
+    const base = { message: 'Suspender?', confirmLabel: 'Suspender', reasonLabel: 'Motivo', minLength: 5 };
+    void service.askReason(base);
+    spectator.detectChanges();
+    spectator.typeInElement('Dados em revisão', '#confirm-reason');
+    service.answer(false);
+    void service.askReason(base);
+    spectator.detectChanges();
+    expect(spectator.query<HTMLTextAreaElement>('#confirm-reason')?.value).toBe('');
+    service.answer(false);
+  });
 });

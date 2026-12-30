@@ -3,9 +3,20 @@
     <div class="box">
       <h2 id="confirm-title">{{ 'CONFIRM.TITLE' | translate }}</h2>
       <p id="confirm-message">{{ r.message }}</p>
+      @if (r.minLength !== undefined) {
+        <div class="reason">
+          <label for="confirm-reason">{{ r.reasonLabel }}</label>
+          <textarea id="confirm-reason" rows="3" autofocus [value]="reason()" [attr.maxlength]="r.maxLength ?? null"
+            [attr.aria-describedby]="r.reasonHint ? 'confirm-reason-hint' : null" (input)="typed($event)"></textarea>
+          @if (r.reasonHint) {
+            <small id="confirm-reason-hint">{{ r.reasonHint }}</small>
+          }
+        </div>
+      }
       <div class="actions">
         <button type="button" class="btn" (click)="confirm.answer(false)">{{ 'CONFIRM.CANCEL' | translate }}</button>
-        <button type="button" class="btn btn-primary" [class.danger]="r.danger" autofocus (click)="confirm.answer(true)">{{ r.confirmLabel }}</button>
+        <button type="button" class="btn btn-primary" [class.danger]="r.danger" [attr.autofocus]="r.minLength === undefined ? '' : null"
+          [disabled]="!canConfirm()" (click)="submit()">{{ r.confirmLabel }}</button>
       </div>
     </div>
   }

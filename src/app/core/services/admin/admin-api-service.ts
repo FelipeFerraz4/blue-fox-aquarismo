@@ -151,6 +151,15 @@ export class AdminApiService {
     return this.updateEquipment(id, { publication });
   }
 
+  /** Suspende uma ficha (sai do site e guarda o motivo) ou a reativa. A situação editorial não muda. */
+  suspendCatalogItem(kind: 'species' | 'biomes' | 'equipment', id: string, reason: string): Observable<void> {
+    return this.http.patch<void>(`${this.aq}/${kind}/${id}/suspend`, { reason }, this.ctx);
+  }
+
+  reactivateCatalogItem(kind: 'species' | 'biomes' | 'equipment', id: string): Observable<void> {
+    return this.http.patch<void>(`${this.aq}/${kind}/${id}/reactivate`, {}, this.ctx);
+  }
+
   // Posts
   listPosts(): Observable<Post[]> {
     return this.http.get<Post[]>(`${this.api}/posts/all`, this.ctx);
