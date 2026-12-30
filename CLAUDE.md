@@ -63,7 +63,7 @@ O projeto segue o padrão modular para escalabilidade e SSR:
 
 ## 🧠 Lógica de Negócio Técnica (Contexto para Sugestões)
 Ao sugerir cálculos ou simuladores, considere:
-- **Cálculo de Vidro:** Considere o "Belly Effect" (deflexão) e fatores de segurança para pressão hidrostática.
+- **Cálculo de Vidro:** Considere o "Belly Effect" (deflexão) e fatores de segurança para pressão hidrostática. A tabela de espessura do guia de escolha do aquário (altura × comprimento, com travas e rimless) vem de `node scripts/glass-thickness.mjs` (placa retangular com carga hidrostática, tensão de ruptura de 19,3 MPa, fator de segurança 2,5 com travas e 3,8 rimless); mude o script e a tabela juntos.
 - **Proporção Áurea:** Usada para design de hardscape (aquascaping).
 - **Ciclagem:** Entender o ciclo do nitrogênio (Amônia -> Nitrito -> Nitrato).
 
