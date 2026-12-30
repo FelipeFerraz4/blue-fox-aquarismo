@@ -1,4 +1,8 @@
 .confirm {
+  /* O reset global (* { margin: 0 }) tira o margin: auto do <dialog> e o modal fica no canto: recentraliza. */
+  margin: auto;
+  max-height: 90vh;
+  overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   padding: 0;
