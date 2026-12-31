@@ -16,6 +16,9 @@ export interface SitemapContent {
   /** Fichas de peixe publicadas (só entram com o catálogo no ar). */
   species: { slug: string; updatedAt?: string }[];
   catalogLive: boolean;
+  /** Fichas de planta publicadas (só entram com o interruptor "plants" ligado). */
+  plants?: { slug: string; updatedAt?: string }[];
+  plantsLive?: boolean;
   /** Ferramenta "Monte seu aquário" no ar. */
   builderLive?: boolean;
 }
@@ -33,6 +36,7 @@ export const STATIC_PAGES: SitemapPage[] = [
 ];
 
 const FISH_INDEX: SitemapPage = { path: '/fish', changefreq: 'weekly', priority: '0.8' };
+const PLANTS_INDEX: SitemapPage = { path: '/plants', changefreq: 'weekly', priority: '0.8' };
 const BUILDER_PAGE: SitemapPage = { path: '/builder', changefreq: 'monthly', priority: '0.8' };
 
 /** URL absoluta da página no idioma: ('/', 'en') → .../en; ('/', '') → .../ */
@@ -48,10 +52,14 @@ export function sitemapPages(content: SitemapContent): SitemapPage[] {
   return [
     ...STATIC_PAGES,
     ...(content.catalogLive ? [FISH_INDEX] : []),
+    ...(content.plantsLive ? [PLANTS_INDEX] : []),
     ...(content.builderLive ? [BUILDER_PAGE] : []),
     ...content.articles.map((a): SitemapPage => ({ path: `/articles/${a.slug}`, changefreq: 'weekly', priority: '0.8', lastmod: day(a.updatedAt) })),
     ...(content.catalogLive
       ? content.species.map((s): SitemapPage => ({ path: `/fish/${s.slug}`, changefreq: 'monthly', priority: '0.6', lastmod: day(s.updatedAt) }))
+      : []),
+    ...(content.plantsLive
+      ? (content.plants ?? []).map((p): SitemapPage => ({ path: `/plants/${p.slug}`, changefreq: 'monthly', priority: '0.6', lastmod: day(p.updatedAt) }))
       : []),
   ];
 }

@@ -9,7 +9,7 @@ import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
 import { ImageSrcsetPipe } from '../../../shared/pipes/image-srcset.pipe';
-import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
+import { Biome, Equipment, EquipmentType, Plant, Publication, Species } from '../../../shared/model/types/aquarismo';
 import { Post } from '../../../shared/model/types/post';
 import {
   ContentFilters,
@@ -20,18 +20,19 @@ import {
   biomeItem,
   equipmentItem,
   filterItems,
+  plantItem,
   speciesItem,
 } from './content-items';
 
 /** Situações editoriais, na ordem do fluxo (rótulos em ADMIN.PUBLICATION.*). */
 export const PUBLICATIONS: Publication[] = ['DRAFT', 'REVIEWED', 'PUBLISHED'];
-export const KINDS: ContentKind[] = ['article', 'species', 'biome', 'equipment'];
+export const KINDS: ContentKind[] = ['article', 'species', 'plant', 'biome', 'equipment'];
 /** Artigos não são suspensos: só espécies, biomas e equipamentos. */
 type CatalogKind = Exclude<ContentKind, 'article'>;
-const CATALOG_PATH: Record<CatalogKind, 'species' | 'biomes' | 'equipment'> = { species: 'species', biome: 'biomes', equipment: 'equipment' };
+const CATALOG_PATH: Record<CatalogKind, 'species' | 'plants' | 'biomes' | 'equipment'> = { species: 'species', plant: 'plants', biome: 'biomes', equipment: 'equipment' };
 export const SUSPEND_REASON_MIN = 5;
 export const SUSPEND_REASON_MAX = 500;
-export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'FERTILIZER', 'HARDSCAPE', 'OTHER'];
+export const EQUIPMENT_TYPES: EquipmentType[] = ['FILTER', 'HEATER', 'LIGHTING', 'CO2', 'PUMP', 'TEST_KIT', 'SUBSTRATE', 'FERTILIZER', 'HARDSCAPE', 'FURNITURE', 'OTHER'];
 
 /**
  * Conteúdo do painel: artigos, espécies, biomas e equipamentos numa só tela, com busca, filtros e cards.
@@ -58,16 +59,18 @@ export class AdminContent implements OnInit {
 
   private readonly articles = signal<Post[] | null>(null);
   private readonly species = signal<Species[] | null>(null);
+  private readonly plants = signal<Plant[] | null>(null);
   private readonly biomes = signal<Biome[] | null>(null);
   private readonly equipment = signal<Equipment[] | null>(null);
   readonly filters = signal<ContentFilters>({ ...EMPTY_FILTERS });
   readonly busy = signal<ReadonlySet<string>>(new Set());
   readonly status = signal<{ text: string; ok: boolean } | null>(null);
 
-  readonly loaded = computed(() => this.articles() !== null && this.species() !== null && this.biomes() !== null && this.equipment() !== null);
+  readonly loaded = computed(() => this.articles() !== null && this.species() !== null && this.plants() !== null && this.biomes() !== null && this.equipment() !== null);
   readonly items = computed<ContentItem[]>(() => [
     ...(this.articles() ?? []).map(articleItem),
     ...(this.species() ?? []).map(speciesItem),
+    ...(this.plants() ?? []).map(plantItem),
     ...(this.biomes() ?? []).map(biomeItem),
     ...(this.equipment() ?? []).map(equipmentItem),
   ]);
@@ -76,7 +79,7 @@ export class AdminContent implements OnInit {
   readonly shown = computed(() => filterItems(this.items(), this.filters()));
   readonly suspendedCount = computed(() => this.items().filter((i) => i.suspended).length);
   readonly counts = computed(() => {
-    const counts: Record<ContentKind | 'all', number> = { all: this.pool().length, article: 0, species: 0, biome: 0, equipment: 0 };
+    const counts: Record<ContentKind | 'all', number> = { all: this.pool().length, article: 0, species: 0, plant: 0, biome: 0, equipment: 0 };
     for (const i of this.pool()) counts[i.kind]++;
     return counts;
   });
@@ -101,6 +104,7 @@ export class AdminContent implements OnInit {
 
     this.api.listPosts().subscribe({ next: (l) => this.articles.set(l), error: () => this.failed(this.articles, 'ADMIN.CONTENT.ARTICLES') });
     this.api.listSpecies().subscribe({ next: (l) => this.species.set(l), error: () => this.failed(this.species, 'ADMIN.CONTENT.SPECIES') });
+    this.api.listPlants().subscribe({ next: (l) => this.plants.set(l), error: () => this.failed(this.plants, 'ADMIN.CONTENT.PLANTS') });
     this.api.listBiomes().subscribe({ next: (l) => this.biomes.set(l), error: () => this.failed(this.biomes, 'ADMIN.CONTENT.BIOMES') });
     this.api.listEquipment().subscribe({ next: (l) => this.equipment.set(l), error: () => this.failed(this.equipment, 'ADMIN.CONTENT.EQUIPMENT') });
   }
@@ -182,6 +186,7 @@ export class AdminContent implements OnInit {
   private applyStatus(item: ContentItem, changes: { status: string; suspensionReason: string | null; suspendedAt: string | null }): void {
     const apply = <T extends { id: string }>(list: T[] | null) => list?.map((i) => (i.id === item.id ? { ...i, ...changes } : i)) ?? null;
     if (item.kind === 'species') this.species.update(apply);
+    else if (item.kind === 'plant') this.plants.update(apply);
     else if (item.kind === 'biome') this.biomes.update(apply);
     else if (item.kind === 'equipment') this.equipment.update(apply);
   }
@@ -225,7 +230,9 @@ export class AdminContent implements OnInit {
         ? this.api.setPostPublished(item.id, publication === 'PUBLISHED').pipe(map((p) => ({ publication: (p.published ? 'PUBLISHED' : 'DRAFT') as Publication })))
         : item.kind === 'species'
           ? this.api.updateSpecies(item.id, { publication })
-          : item.kind === 'biome'
+          : item.kind === 'plant'
+            ? this.api.updatePlant(item.id, { publication })
+            : item.kind === 'biome'
             ? this.api.setBiomePublication(item.id, publication)
             : this.api.setEquipmentPublication(item.id, publication);
     request.subscribe({
@@ -237,6 +244,7 @@ export class AdminContent implements OnInit {
           const published = updated.publication === 'PUBLISHED';
           this.articles.update((list) => list?.map((p) => (p.id === item.id ? { ...p, published } : p)) ?? null);
         } else if (item.kind === 'species') this.species.update(apply);
+        else if (item.kind === 'plant') this.plants.update(apply);
         else if (item.kind === 'biome') this.biomes.update(apply);
         else this.equipment.update(apply);
         this.done(item, this.translate.instant('ADMIN.CONTENT.UPDATED', { name: item.title, status: this.translate.instant('ADMIN.PUBLICATION.' + updated.publication) }), true);

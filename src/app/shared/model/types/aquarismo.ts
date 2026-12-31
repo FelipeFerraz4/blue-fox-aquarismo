@@ -13,8 +13,11 @@ export type Diet = 'HERBIVORE' | 'OMNIVORE' | 'CARNIVORE';
 export type Level = 'LOW' | 'MEDIUM' | 'HIGH';
 export type Breeding = 'EASY' | 'MODERATE' | 'HARD';
 export type TechLevel = 'LOW' | 'HIGH';
-export type EquipmentType = 'FILTER' | 'HEATER' | 'LIGHTING' | 'CO2' | 'PUMP' | 'TEST_KIT' | 'SUBSTRATE' | 'FERTILIZER' | 'HARDSCAPE' | 'OTHER';
+export type EquipmentType = 'FILTER' | 'HEATER' | 'LIGHTING' | 'CO2' | 'PUMP' | 'TEST_KIT' | 'SUBSTRATE' | 'FERTILIZER' | 'HARDSCAPE' | 'FURNITURE' | 'OTHER';
 export type SizingUnit = 'WATTS_PER_LITER' | 'TURNOVER_PER_HOUR' | 'KG_PER_LITER' | 'NONE';
+export type PlantGrowthForm = 'ROSETTE' | 'STEM' | 'EPIPHYTE' | 'CARPET' | 'FLOATING' | 'MOSS';
+export type PlantPlacement = 'FOREGROUND' | 'MIDGROUND' | 'BACKGROUND' | 'SURFACE';
+export type Co2Need = 'NOT_NEEDED' | 'RECOMMENDED' | 'REQUIRED';
 export type CompatibilityLevel = 'COMPATIBLE' | 'ATTENTION' | 'INCOMPATIBLE';
 
 interface CatalogItem {
@@ -182,4 +185,52 @@ export interface CompatibilityReport {
   level: CompatibilityLevel;
   species: SpeciesSummary[];
   pairs: CompatibilityPair[];
+}
+
+/** Planta aquática do catálogo (mesmo molde da ficha de peixe, sem família nem bioma). */
+export interface Plant extends CatalogItem {
+  scientificName: string;
+  commonName: string;
+  otherNames: string[];
+  region: string | null;
+  description: string;
+  careNotes: string | null;
+  botanicalFamily: string | null;
+  waterType: WaterType;
+  growthForm: PlantGrowthForm;
+  placement: PlantPlacement;
+  maxHeightCm: number;
+  tempMinC: number;
+  tempMaxC: number;
+  phMin: number;
+  phMax: number;
+  ghMin: number | null;
+  ghMax: number | null;
+  light: Level;
+  co2: Co2Need;
+  growthRate: Level;
+  difficulty: Difficulty;
+  rootFeeder: boolean;
+  imageUrl: string | null;
+  sources: string[];
+  lastReviewedAt: string | null;
+  publishedAt: string | null;
+  views: number;
+}
+
+/** Filtros da listagem de plantas (todos opcionais e combináveis). */
+export interface PlantFilters {
+  q?: string;
+  waterType?: WaterType;
+  temperature?: number;
+  ph?: number;
+  difficulty?: Difficulty;
+  growthForm?: PlantGrowthForm;
+  placement?: PlantPlacement;
+  /** Plantas que ficam bem com até esta luz. */
+  light?: Level;
+  /** Só plantas sem CO₂ e com luz até média. */
+  lowTech?: boolean;
+  sort?: 'recent' | 'views';
+  limit?: number;
 }

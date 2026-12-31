@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { SearchResult, matchBiomes } from './search-result';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
 import { FeatureService } from '../../../../core/services/feature/feature-service';
-import { Biome, Species } from '../../../../shared/model/types/aquarismo';
+import { Biome, Plant, Species } from '../../../../shared/model/types/aquarismo';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { PostService } from '../../../../core/services/post/post';
 import { Post } from '../../../../shared/model/types/post';
@@ -31,6 +31,7 @@ describe('SearchResult', () => {
         useFactory: () => ({
           listSpecies: jest.fn().mockReturnValue(of([])),
           listBiomes: jest.fn().mockReturnValue(of([])),
+          listPlants: jest.fn().mockReturnValue(of([])),
         }),
       },
       {
@@ -87,6 +88,43 @@ describe('SearchResult', () => {
     expect(spectator.query('a[href="/fish/betta-splendens"]')).toBeTruthy();
     expect(spectator.query('a[href="/fish?biome=amazonia"]')).toBeTruthy();
     expect(spectator.query('.empty-state')).toBeNull();
+  });
+
+  it('adds the published plant profiles when the plants switch is on', () => {
+    const catalog = spectator.inject(CatalogService);
+    const anubias = { id: 'p1', slug: 'anubias-barteri-nana', commonName: 'Anúbias-nana', scientificName: 'Anubias barteri var. nana', placement: 'FOREGROUND', imageUrl: null } as unknown as Plant;
+    jest.spyOn(spectator.inject(FeatureService), 'load').mockReturnValue(of({ catalog: true, plants: true }));
+    jest.spyOn(catalog, 'listPlants').mockReturnValue(of([anubias]));
+
+    spectator.component.executeSearch('anubias');
+    spectator.detectChanges();
+
+    expect(catalog.listPlants).toHaveBeenCalledWith({ q: 'anubias' });
+    expect(spectator.component.plants()).toEqual([anubias]);
+    expect(spectator.component.total()).toBe(1);
+    expect(spectator.query('a[href="/plants/anubias-barteri-nana"]')).toBeTruthy();
+    expect(spectator.query('#search-plants-title')).toHaveText('Fichas de plantas (1)');
+  });
+
+  it('keeps plants out of the search while their switch is off, even with the fish catalog on', () => {
+    const catalog = spectator.inject(CatalogService);
+    jest.spyOn(spectator.inject(FeatureService), 'load').mockReturnValue(of({ catalog: true, plants: false }));
+
+    spectator.component.executeSearch('anubias');
+
+    expect(catalog.listPlants).not.toHaveBeenCalled();
+    expect(catalog.listSpecies).toHaveBeenCalled();
+  });
+
+  it('searches plants even when only the plants switch is on', () => {
+    const catalog = spectator.inject(CatalogService);
+    jest.spyOn(spectator.inject(FeatureService), 'load').mockReturnValue(of({ catalog: false, plants: true }));
+
+    spectator.component.executeSearch('anubias');
+
+    expect(catalog.listPlants).toHaveBeenCalledWith({ q: 'anubias' });
+    expect(catalog.listSpecies).not.toHaveBeenCalled();
+    expect(catalog.listBiomes).not.toHaveBeenCalled();
   });
 
   it('leaves the catalog out while the catalog feature is off', () => {

@@ -35,6 +35,7 @@
     "HELLO": "Hola, {{name}}",
     "ACCOUNT": "Mi cuenta",
     "FISH": "Peces",
+    "PLANTS": "Plantas",
     "ARTICLES": "Artículos",
     "BUILDER": "Arma tu acuario",
     "PROFILE": "Perfil",
@@ -48,8 +49,11 @@
     "LOADING": "Cargando",
     "RESULTS_FOR": "Resultados para “{{q}}”",
     "CLOSE": "Cerrar búsqueda",
+    "GROUP_ARTICLES": "Artículos",
+    "GROUP_FISH": "Peces",
+    "GROUP_PLANTS": "Plantas",
     "VIEW_ALL": "Ver todos los resultados para “{{q}}” →",
-    "EMPTY": "No se encontraron artículos para “{{q}}”",
+    "EMPTY": "No se encontró nada para “{{q}}”",
     "EMPTY_HINT": "Presiona Enter para ver la página de búsqueda"
   },
   "SEARCH_PAGE": {
@@ -71,6 +75,7 @@
     "BACK_HOME": "Volver a la página principal",
     "INITIAL_HINT": "Escribe un término arriba o haz clic en una de las sugerencias para empezar a buscar.",
     "SPECIES_TITLE": "Fichas de peces",
+    "PLANTS_TITLE": "Fichas de plantas",
     "BIOMES_TITLE": "Biomas",
     "ARTICLES_TITLE": "Artículos",
     "BIOME_FISH": "Ver los peces de este bioma"
@@ -256,6 +261,9 @@
     "FISH_TITLE": "Catálogo de peces de agua dulce | Blue Fox Aquarismo",
     "FISH_DESCRIPTION": "Fichas de peces de agua dulce con tamaño, temperatura, pH, temperamento y volumen mínimo, con filtros para planificar un acuario comunitario.",
     "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha y cuidados | Blue Fox Aquarismo",
+    "PLANTS_TITLE": "Catálogo de plantas acuáticas | Blue Fox Aquarismo",
+    "PLANTS_DESCRIPTION": "Fichas de plantas acuáticas con altura, luz, CO₂, temperatura, pH y dificultad, con filtros para planificar un acuario plantado.",
+    "PLANT_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha y cuidados | Blue Fox Aquarismo",
     "BIOME_TITLE": "{{name}}: bioma de acuario | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "Todos los artículos | Blue Fox Aquarismo",
     "ARTICLES_DESCRIPTION": "Lista de todas las guías y artículos de acuarismo de Blue Fox por categoría: equipamiento, fundamentos, biomas y cuidado de peces.",
@@ -394,10 +402,20 @@
       "MARK_FIXED": "Marcar como corregido",
       "DISMISS": "Descartar"
     },
+    "PLANT_EDIT": {
+      "IMAGE_HINT": "Archivo dentro de assets/images, por ejemplo assets/images/plants/anubias-barteri-nana.webp. Vacío quita la imagen.",
+      "SHAPE": "Forma y tamaño",
+      "HEIGHT": "Altura adulta (cm)",
+      "CULTIVATION": "Cultivo",
+      "ROOT_FEEDER": "Se alimenta sobre todo por las raíces (pide sustrato nutritivo o pastillas)",
+      "SOURCES": "Direcciones de las fuentes (una por línea)",
+      "SOURCES_HINT": "Páginas consultadas, que aparecen al final de la ficha. Cada línea debe ser una dirección completa (https://…)."
+    },
     "EDITING": {
       "ONLY_PUBLISHED": "Solo los elementos <strong>Publicados</strong> aparecen en el sitio. Usa \"Ver en el sitio\" para comprobar antes de publicar.",
       "NOT_FOUND_BIOME": "Bioma no encontrado o sin acceso.",
       "NOT_FOUND_EQUIPMENT": "Equipo no encontrado o sin acceso.",
+      "NOT_FOUND_PLANT": "Planta no encontrada o sin acceso.",
       "SAVE": "Guardar",
       "SAVING": "Guardando…",
       "SAVED": "Guardado ({{status}}).",
@@ -417,8 +435,6 @@
       "REGION": "Región de origen",
       "DESCRIPTION": "Descripción",
       "SUBSTRATE": "Sustrato",
-    "FERTILIZER": "Fertilizante",
-    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rocas y troncos",
       "PLANTS": "Plantas",
       "SETUP": "Ambiente",
@@ -551,6 +567,10 @@
           "NAME": "Catálogo de peces",
           "DESCRIPTION": "La página /fish con filtros, fichas de especies y el enlace \"Peces\" en el menú. Solo muestra fichas ya publicadas en el Catálogo."
         },
+        "plants": {
+          "NAME": "Catálogo de plantas",
+          "DESCRIPTION": "La página /plants con filtros, fichas de las plantas y el enlace \"Plantas\" en el menú. Solo muestra las fichas ya publicadas en Contenido; publica las primeras antes de activarla."
+        },
         "builder": {
           "NAME": "Arma tu acuario",
           "DESCRIPTION": "La página /builder: un asistente paso a paso que arma el plan del acuario y genera la ficha técnica en PDF. Solo usa peces y equipamiento ya publicados en el catálogo; publícalos antes de activarla."
@@ -564,6 +584,7 @@
       "STATUS": "Estado",
       "EDIT_ITEM": "Editar {{name}}",
       "BIOMES": "Biomas",
+      "PLANTS": "Plantas",
       "EQUIPMENT": "Equipamiento",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "No se pudo actualizar {{name}}.",
@@ -593,6 +614,7 @@
       "KIND_LABEL": "Tipo de contenido",
       "ALL_KINDS": "Todo",
       "KIND": {
+        "plant": "Planta",
         "article": "Artículo",
         "species": "Especie",
         "biome": "Bioma",
@@ -637,6 +659,7 @@
       "SORT_NAME": "Tipo y nombre",
       "SORT_VIEWS": "Más vistos",
       "KIND_PLURAL": {
+        "plant": "Plantas",
         "article": "Artículos",
         "species": "Especies",
         "biome": "Biomas",
@@ -711,6 +734,9 @@
     "PUMP": "Bomba",
     "TEST_KIT": "Test de agua",
     "SUBSTRATE": "Sustrato",
+    "FERTILIZER": "Fertilizante",
+    "HARDSCAPE": "Hardscape",
+    "FURNITURE": "Mueble",
     "OTHER": "Otro"
   },
   "BIOME_PAGE": {
@@ -874,6 +900,113 @@
     "SAME_FAMILY": "Misma familia: {{name}}",
     "SAME_BIOME": "Mismo bioma: {{name}}"
   },
+  "PLANTS": {
+    "TITLE": "Catálogo de plantas",
+    "LEAD": "Fichas de plantas acuáticas con los datos que importan para elegir y cultivar, como altura, luz, CO₂, agua y dificultad. Filtra por lo que ofrece tu acuario.",
+    "FILTERS": "Filtros del catálogo de plantas",
+    "MORE_FILTERS": "Más filtros",
+    "ACTIVE_FILTERS": "{{count}} activo(s)",
+    "OPEN_PROFILE": "Ver ficha",
+    "SEARCH": "Buscar",
+    "SEARCH_PLACEHOLDER": "Nombre común o científico",
+    "ANY": "Todas",
+    "PLACEMENT": "Posición en el acuario",
+    "GROWTH_FORM": "Tipo de planta",
+    "DIFFICULTY": "Dificultad",
+    "LIGHT": "Luz del acuario",
+    "LIGHT_HINT": "Muestra plantas que van bien con hasta esta luz.",
+    "LOW_TECH": "Solo plantas low tech",
+    "LOW_TECH_HINT": "Sin CO₂ y con luz hasta media.",
+    "TEMPERATURE": "Temperatura (°C)",
+    "TEMPERATURE_HINT": "Muestra plantas que toleran esta temperatura.",
+    "PH_HINT": "Muestra plantas que toleran este pH.",
+    "CLEAR": "Limpiar filtros",
+    "LOADING": "Cargando...",
+    "ERROR": "No se pudo cargar el catálogo. Inténtalo de nuevo en unos instantes.",
+    "COUNT": "{{count}} planta(s) encontrada(s).",
+    "EMPTY": "Ninguna planta coincide con esos filtros. Prueba a aflojar alguno.",
+    "HEIGHT": "Altura",
+    "LIGHT_SHORT": "Luz",
+    "TEMPERATURE_SHORT": "Temperatura",
+    "BREADCRUMB": "Estás en",
+    "OTHER_NAMES": "También llamada",
+    "CARE": "Cuidados principales",
+    "DATA_TITLE": "Ficha técnica",
+    "DATA_CAPTION": "Datos de {{name}}",
+    "PARAMETER": "Dato",
+    "VALUE": "Valor",
+    "REGION": "Origen",
+    "BOTANICAL_FAMILY": "Familia botánica",
+    "HARDNESS": "Dureza (GH)",
+    "CO2": "CO₂",
+    "GROWTH_RATE": "Crecimiento",
+    "FEEDING": "Nutrición",
+    "TRAITS_TITLE": "En resumen",
+    "TRAITS": {
+      "LOW_TECH": "Funciona en un acuario low tech: no necesita CO₂ y acepta luz de intensidad hasta media.",
+      "HIGH_TECH": "Rinde más con luz fuerte y CO₂, así que encaja en acuarios plantados de alta tecnología.",
+      "INTERMEDIATE": "Pide algo más de atención con la luz, los nutrientes y la poda.",
+      "EPIPHYTE": "No se planta en el sustrato: sujétala a piedras o troncos, sin enterrar el rizoma.",
+      "FLOATING": "Flota en la superficie, así que da sombra a las plantas de abajo y hay que aclararla para que no lo cubra todo.",
+      "ROOT": "Se alimenta sobre todo por las raíces: prefiere un sustrato nutritivo o usa pastillas de raíz."
+    },
+    "REVIEWED_ON": "Ficha revisada el {{date}}.",
+    "SOURCES": "Fuentes consultadas",
+    "DISCLAIMER": "Rangos de referencia para un acuario doméstico. Cada acuario es distinto: observa tu planta y ajusta la luz y los nutrientes poco a poco.",
+    "NEW_TAB": "(se abre en una pestaña nueva)",
+    "NOT_FOUND_TITLE": "Planta no encontrada",
+    "NOT_FOUND_TEXT": "Esa ficha no existe o aún no se ha publicado.",
+    "BACK": "Volver al catálogo de plantas",
+    "IMAGE_ALT": "Ilustración: {{name}}",
+    "IMAGE_NOTE": "Imagen ilustrativa. El color y la forma varían entre plantas.",
+    "RELATED_POSTS": "Artículos relacionados",
+    "SEE_ALSO_TITLE": "Más plantas para {{place}}",
+    "SEE_ALL": "Ver todas",
+    "DIFFICULTY_VALUE": {
+      "BEGINNER": "Principiante",
+      "INTERMEDIATE": "Intermedia",
+      "ADVANCED": "Avanzada"
+    },
+    "LEVEL_VALUE": {
+      "LOW": "Baja",
+      "MEDIUM": "Media",
+      "HIGH": "Fuerte"
+    },
+    "GROWTH_VALUE": {
+      "LOW": "Lento",
+      "MEDIUM": "Medio",
+      "HIGH": "Rápido"
+    },
+    "CO2_VALUE": {
+      "NOT_NEEDED": "No necesita",
+      "RECOMMENDED": "Recomendado",
+      "REQUIRED": "Obligatorio"
+    },
+    "PLACEMENT_VALUE": {
+      "FOREGROUND": "Primer plano",
+      "MIDGROUND": "Medio",
+      "BACKGROUND": "Fondo",
+      "SURFACE": "Superficie"
+    },
+    "PLACE_NAME": {
+      "FOREGROUND": "el primer plano",
+      "MIDGROUND": "el medio del acuario",
+      "BACKGROUND": "el fondo",
+      "SURFACE": "la superficie"
+    },
+    "GROWTH_FORM_VALUE": {
+      "ROSETTE": "Roseta",
+      "STEM": "Tallo",
+      "EPIPHYTE": "Epífita (sujeta a piedras y troncos)",
+      "CARPET": "Alfombra",
+      "FLOATING": "Flotante",
+      "MOSS": "Musgo"
+    },
+    "FEEDING_VALUE": {
+      "ROOT": "Sobre todo por las raíces",
+      "WATER": "Por las hojas, directo del agua"
+    }
+  },
   "ARTICLES_INDEX": {
     "TITLE": "Todos los artículos",
     "LEAD": "Guías técnicas y artículos sobre acuarios, peces y plantas, organizados por categoría.",
@@ -995,6 +1128,9 @@
       "TEMP": "Temperatura común",
       "NO_COMMON": "sin rango común",
       "WEIGHT": "Peso del acuario montado",
+      "PLANTS": "Plantas sugeridas",
+      "PLANTS_HINT": "Plantas de baja tecnología del catálogo que aceptan el agua en común de tus peces y caben en la altura del acuario.",
+      "PLANT_LIGHT": "luz {{level}}",
       "SHOPPING": "Lista de compras",
       "OPTIONAL": "opcional",
       "SCHEDULE": "Cronograma",

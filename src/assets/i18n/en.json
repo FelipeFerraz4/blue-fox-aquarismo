@@ -35,6 +35,7 @@
     "HELLO": "Hi, {{name}}",
     "ACCOUNT": "My account",
     "FISH": "Fish",
+    "PLANTS": "Plants",
     "ARTICLES": "Articles",
     "BUILDER": "Build your aquarium",
     "PROFILE": "Profile",
@@ -48,8 +49,11 @@
     "LOADING": "Loading",
     "RESULTS_FOR": "Results for “{{q}}”",
     "CLOSE": "Close search",
+    "GROUP_ARTICLES": "Articles",
+    "GROUP_FISH": "Fish",
+    "GROUP_PLANTS": "Plants",
     "VIEW_ALL": "See all results for “{{q}}” →",
-    "EMPTY": "No articles found for “{{q}}”",
+    "EMPTY": "Nothing found for “{{q}}”",
     "EMPTY_HINT": "Press Enter to see the search page"
   },
   "SEARCH_PAGE": {
@@ -71,6 +75,7 @@
     "BACK_HOME": "Back to the home page",
     "INITIAL_HINT": "Type a term above or click one of the suggestions to start searching.",
     "SPECIES_TITLE": "Fish profiles",
+    "PLANTS_TITLE": "Plant profiles",
     "BIOMES_TITLE": "Biomes",
     "ARTICLES_TITLE": "Articles",
     "BIOME_FISH": "See the fish of this biome"
@@ -256,6 +261,9 @@
     "FISH_TITLE": "Freshwater fish catalogue | Blue Fox Aquarismo",
     "FISH_DESCRIPTION": "Freshwater fish profiles with size, temperature, pH, temperament and minimum volume, with filters to plan a community aquarium.",
     "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo",
+    "PLANTS_TITLE": "Aquatic plant catalogue | Blue Fox Aquarismo",
+    "PLANTS_DESCRIPTION": "Aquatic plant profiles with height, light, CO₂, temperature, pH and difficulty, with filters to plan a planted aquarium.",
+    "PLANT_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo",
     "BIOME_TITLE": "{{name}}: aquarium biome | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "All articles | Blue Fox Aquarismo",
     "ARTICLES_DESCRIPTION": "A list of every Blue Fox aquarium guide and article by category: equipment, fundamentals, biomes and fish care.",
@@ -394,10 +402,20 @@
       "MARK_FIXED": "Mark as fixed",
       "DISMISS": "Dismiss"
     },
+    "PLANT_EDIT": {
+      "IMAGE_HINT": "File inside assets/images, for example assets/images/plants/anubias-barteri-nana.webp. Empty removes the image.",
+      "SHAPE": "Shape and size",
+      "HEIGHT": "Adult height (cm)",
+      "CULTIVATION": "Cultivation",
+      "ROOT_FEEDER": "Feeds mainly through the roots (needs nutrient substrate or root tabs)",
+      "SOURCES": "Source addresses (one per line)",
+      "SOURCES_HINT": "Pages consulted, shown at the end of the profile. Each line must be a full address (https://…)."
+    },
     "EDITING": {
       "ONLY_PUBLISHED": "Only <strong>Published</strong> items appear on the site. Use \"View on site\" to check before publishing.",
       "NOT_FOUND_BIOME": "Biome not found or no access.",
       "NOT_FOUND_EQUIPMENT": "Equipment not found or no access.",
+      "NOT_FOUND_PLANT": "Plant not found or no access.",
       "SAVE": "Save",
       "SAVING": "Saving…",
       "SAVED": "Saved ({{status}}).",
@@ -417,8 +435,6 @@
       "REGION": "Region of origin",
       "DESCRIPTION": "Description",
       "SUBSTRATE": "Substrate",
-    "FERTILIZER": "Fertilizer",
-    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rocks and driftwood",
       "PLANTS": "Plants",
       "SETUP": "Environment",
@@ -551,6 +567,10 @@
           "NAME": "Fish catalogue",
           "DESCRIPTION": "The /fish page with filters, species profiles and the \"Fish\" menu link. It only shows profiles already published in Catalogue."
         },
+        "plants": {
+          "NAME": "Plant catalogue",
+          "DESCRIPTION": "The /plants page with filters, plant profiles and the \"Plants\" link in the menu. It only shows profiles already published in Content; publish the first ones before turning it on."
+        },
         "builder": {
           "NAME": "Build your aquarium",
           "DESCRIPTION": "The /builder page: a step-by-step assistant that builds the aquarium plan and generates the PDF datasheet. It only uses fish and equipment already published in the catalogue; publish them before turning it on."
@@ -564,6 +584,7 @@
       "STATUS": "Status",
       "EDIT_ITEM": "Edit {{name}}",
       "BIOMES": "Biomes",
+      "PLANTS": "Plants",
       "EQUIPMENT": "Equipment",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "Could not update {{name}}.",
@@ -593,6 +614,7 @@
       "KIND_LABEL": "Content type",
       "ALL_KINDS": "Everything",
       "KIND": {
+        "plant": "Plant",
         "article": "Article",
         "species": "Species",
         "biome": "Biome",
@@ -637,6 +659,7 @@
       "SORT_NAME": "Type and name",
       "SORT_VIEWS": "Most viewed",
       "KIND_PLURAL": {
+        "plant": "Plants",
         "article": "Articles",
         "species": "Species",
         "biome": "Biomes",
@@ -711,6 +734,9 @@
     "PUMP": "Pump",
     "TEST_KIT": "Water test",
     "SUBSTRATE": "Substrate",
+    "FERTILIZER": "Fertilizer",
+    "HARDSCAPE": "Hardscape",
+    "FURNITURE": "Furniture",
     "OTHER": "Other"
   },
   "BIOME_PAGE": {
@@ -874,6 +900,113 @@
     "SAME_FAMILY": "Same family: {{name}}",
     "SAME_BIOME": "Same biome: {{name}}"
   },
+  "PLANTS": {
+    "TITLE": "Plant catalogue",
+    "LEAD": "Aquatic plant profiles with the data that matters for choosing and growing them, such as height, light, CO₂, water and difficulty. Filter by what your aquarium offers.",
+    "FILTERS": "Plant catalogue filters",
+    "MORE_FILTERS": "More filters",
+    "ACTIVE_FILTERS": "{{count}} active",
+    "OPEN_PROFILE": "View profile",
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Common or scientific name",
+    "ANY": "All",
+    "PLACEMENT": "Position in the tank",
+    "GROWTH_FORM": "Plant type",
+    "DIFFICULTY": "Difficulty",
+    "LIGHT": "Tank light",
+    "LIGHT_HINT": "Shows plants that do well with up to this much light.",
+    "LOW_TECH": "Low-tech plants only",
+    "LOW_TECH_HINT": "No CO₂ and light up to medium.",
+    "TEMPERATURE": "Temperature (°C)",
+    "TEMPERATURE_HINT": "Shows plants that tolerate this temperature.",
+    "PH_HINT": "Shows plants that tolerate this pH.",
+    "CLEAR": "Clear filters",
+    "LOADING": "Loading...",
+    "ERROR": "The catalogue could not be loaded. Please try again shortly.",
+    "COUNT": "{{count}} plant(s) found.",
+    "EMPTY": "No plant matches these filters. Try loosening one of them.",
+    "HEIGHT": "Height",
+    "LIGHT_SHORT": "Light",
+    "TEMPERATURE_SHORT": "Temperature",
+    "BREADCRUMB": "You are here",
+    "OTHER_NAMES": "Also called",
+    "CARE": "Main care",
+    "DATA_TITLE": "Data sheet",
+    "DATA_CAPTION": "Data for {{name}}",
+    "PARAMETER": "Data",
+    "VALUE": "Value",
+    "REGION": "Origin",
+    "BOTANICAL_FAMILY": "Botanical family",
+    "HARDNESS": "Hardness (GH)",
+    "CO2": "CO₂",
+    "GROWTH_RATE": "Growth",
+    "FEEDING": "Nutrition",
+    "TRAITS_TITLE": "In short",
+    "TRAITS": {
+      "LOW_TECH": "It works in a low-tech aquarium: it needs no CO₂ and accepts light up to medium intensity.",
+      "HIGH_TECH": "It does better with strong light and CO₂, so it suits high-tech planted aquariums.",
+      "INTERMEDIATE": "It asks for a little more attention to light, nutrients and pruning.",
+      "EPIPHYTE": "It is not planted in the substrate: attach it to rocks or driftwood, without burying the rhizome.",
+      "FLOATING": "It floats on the surface, so it shades the plants below and should be thinned out so it does not cover everything.",
+      "ROOT": "It feeds mainly through the roots: prefer a nutrient substrate or use root tabs."
+    },
+    "REVIEWED_ON": "Profile reviewed on {{date}}.",
+    "SOURCES": "Sources consulted",
+    "DISCLAIMER": "Reference ranges for a home aquarium. Every tank is different: watch your plant and adjust light and nutrients gradually.",
+    "NEW_TAB": "(opens in a new tab)",
+    "NOT_FOUND_TITLE": "Plant not found",
+    "NOT_FOUND_TEXT": "This profile does not exist or has not been published yet.",
+    "BACK": "Back to the plant catalogue",
+    "IMAGE_ALT": "Illustration: {{name}}",
+    "IMAGE_NOTE": "Illustrative image. Color and shape vary between plants.",
+    "RELATED_POSTS": "Related articles",
+    "SEE_ALSO_TITLE": "More plants for {{place}}",
+    "SEE_ALL": "See all",
+    "DIFFICULTY_VALUE": {
+      "BEGINNER": "Beginner",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced"
+    },
+    "LEVEL_VALUE": {
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "HIGH": "Strong"
+    },
+    "GROWTH_VALUE": {
+      "LOW": "Slow",
+      "MEDIUM": "Medium",
+      "HIGH": "Fast"
+    },
+    "CO2_VALUE": {
+      "NOT_NEEDED": "Not needed",
+      "RECOMMENDED": "Recommended",
+      "REQUIRED": "Required"
+    },
+    "PLACEMENT_VALUE": {
+      "FOREGROUND": "Foreground",
+      "MIDGROUND": "Midground",
+      "BACKGROUND": "Background",
+      "SURFACE": "Surface"
+    },
+    "PLACE_NAME": {
+      "FOREGROUND": "the foreground",
+      "MIDGROUND": "the midground",
+      "BACKGROUND": "the background",
+      "SURFACE": "the surface"
+    },
+    "GROWTH_FORM_VALUE": {
+      "ROSETTE": "Rosette",
+      "STEM": "Stem",
+      "EPIPHYTE": "Epiphyte (attached to rocks and wood)",
+      "CARPET": "Carpet",
+      "FLOATING": "Floating",
+      "MOSS": "Moss"
+    },
+    "FEEDING_VALUE": {
+      "ROOT": "Mainly through the roots",
+      "WATER": "Through the leaves, straight from the water"
+    }
+  },
   "ARTICLES_INDEX": {
     "TITLE": "All articles",
     "LEAD": "Technical guides and articles about aquariums, fish and plants, organised by category.",
@@ -995,6 +1128,9 @@
       "TEMP": "Common temperature",
       "NO_COMMON": "no common range",
       "WEIGHT": "Weight of the set-up tank",
+      "PLANTS": "Suggested plants",
+      "PLANTS_HINT": "Low-tech plants from the catalog that accept the water your fish have in common and fit the height of the tank.",
+      "PLANT_LIGHT": "{{level}} light",
       "SHOPPING": "Shopping list",
       "OPTIONAL": "optional",
       "SCHEDULE": "Schedule",

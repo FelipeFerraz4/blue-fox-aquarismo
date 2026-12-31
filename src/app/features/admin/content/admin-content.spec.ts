@@ -5,7 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { ConfirmService } from '../../../core/services/confirm/confirm.service';
 import { AdminApiService } from '../../../core/services/admin/admin-api-service';
-import { Biome, Equipment, Species } from '../../../shared/model/types/aquarismo';
+import { Biome, Equipment, Plant, Species } from '../../../shared/model/types/aquarismo';
 import { Post } from '../../../shared/model/types/post';
 import { AdminContent } from './admin-content';
 
@@ -13,6 +13,8 @@ const species = (slug: string, name: string, publication: string) =>
   ({ id: slug, slug, commonName: name, scientificName: `${name} sp.`, otherNames: [], publication, imageUrl: null, adultSizeCm: 5, minVolumeL: 20, tempMinC: 24, tempMaxC: 28, difficulty: 'BEGINNER', lastReviewedAt: null, views: 3, family: null }) as unknown as Species;
 const biome = { id: 'b1', slug: 'amazonia', name: 'Amazônia', region: null, views: 9, publication: 'REVIEWED', imageUrl: null, description: '', tempMinC: 24, tempMaxC: 28, phMin: 6, phMax: 7, techLevel: 'LOW', species: [] } as unknown as Biome;
 const heater = { id: 'e1', slug: 'aquecedor', name: 'Aquecedor', type: 'HEATER', publication: 'DRAFT', description: '', sizingNote: null, techLevel: 'LOW', minVolumeL: null, maxVolumeL: null, guideSlug: null } as unknown as Equipment;
+
+const plant = { id: 'pl1', slug: 'anubias-barteri-nana', commonName: 'Anúbias-nana', scientificName: 'Anubias barteri var. nana', otherNames: [], botanicalFamily: 'Araceae', region: null, publication: 'REVIEWED', imageUrl: null, placement: 'FOREGROUND', maxHeightCm: 12, tempMinC: 22, tempMaxC: 28, light: 'LOW', difficulty: 'BEGINNER', lastReviewedAt: null, views: 2 } as unknown as Plant;
 
 const post = (id: string, title: string, published: boolean, category = 'Peixes') =>
   ({ id, slug: id, title, description: '', imageUrl: '', readingTime: '6 min', published, views: 10, categoryId: category.toLowerCase(), categoryName: category, publishedAt: '2026-10-19T00:00:00.000Z' }) as unknown as Post;
@@ -25,6 +27,8 @@ describe('AdminContent', () => {
     listSpecies: jest.fn(),
     listBiomes: jest.fn(),
     listEquipment: jest.fn(),
+    listPlants: jest.fn(),
+    updatePlant: jest.fn(),
     updateSpecies: jest.fn(),
     setBiomePublication: jest.fn(),
     setEquipmentPublication: jest.fn(),
@@ -52,18 +56,19 @@ describe('AdminContent', () => {
     api.listSpecies.mockReturnValue(of([species('guppy', 'Guppy', 'PUBLISHED'), species('betta-splendens', 'Betta', 'REVIEWED')]));
     api.listBiomes.mockReturnValue(of([biome]));
     api.listEquipment.mockReturnValue(of([heater]));
+    api.listPlants.mockReturnValue(of([]));
     spectator = createComponent();
     spectator.detectChanges();
   });
 
   it('shows articles, species, biomes and equipment together, with a count per type', () => {
     expect(titles()).toEqual(['Guia do Betta', 'Rascunho novo', 'Betta', 'Guppy', 'Amazônia', 'Aquecedor']);
-    expect(spectator.queryAll('.chip .count').map((c) => c.textContent?.trim())).toEqual(['6', '2', '2', '1', '1']);
+    expect(spectator.queryAll('.chip .count').map((c) => c.textContent?.trim())).toEqual(['6', '2', '2', '0', '1', '1']);
   });
 
   it('filters by type and search, keeps them in the URL and clears them', () => {
     const replace = jest.spyOn(spectator.inject(Location), 'replaceState');
-    spectator.click(spectator.queryAll('.chip')[3]);
+    spectator.click(spectator.queryAll('.chip')[4]);
     expect(titles()).toEqual(['Amazônia']);
     expect(replace).toHaveBeenLastCalledWith(expect.any(String), 'type=biome');
 
@@ -216,6 +221,44 @@ describe('AdminContent', () => {
 
     it('never offers suspension on articles', () => {
       expect([...buttons(0)].map((b) => b.textContent?.trim())).not.toContain('Suspender');
+    });
+  });
+
+  describe('plants', () => {
+    const withPlant = () => {
+      api.listPlants.mockReturnValue(of([plant]));
+      spectator = createComponent();
+      spectator.detectChanges();
+    };
+
+    it('lists a plant between the species and the biomes, with its own edit and preview links', () => {
+      withPlant();
+      expect(titles()).toEqual(['Guia do Betta', 'Rascunho novo', 'Betta', 'Guppy', 'Anúbias-nana', 'Amazônia', 'Aquecedor']);
+      const card = spectator.queryAll('.item-card')[4];
+      expect(card.querySelector('.kind-tag')).toHaveText('Planta');
+      expect(card.querySelector('.facts')).toHaveText('12 cm');
+      expect(card.querySelector('.meta')).toHaveText('Sem revisão');
+      const links = [...card.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+      expect(links).toEqual(['/admin/content/plants/anubias-barteri-nana', '/admin/preview/plants/anubias-barteri-nana']);
+    });
+
+    it('publishes a plant through the plant API', async () => {
+      withPlant();
+      api.updatePlant.mockReturnValue(of({ publication: 'PUBLISHED' }));
+      spectator.click(buttons(4)[2] as HTMLElement);
+      await settle();
+      expect(api.updatePlant).toHaveBeenCalledWith('pl1', { publication: 'PUBLISHED' });
+      expect(spectator.queryAll('.item-card')[4].querySelector('.state')).toHaveText('Publicado');
+    });
+
+    it('suspends a plant through the plants path of the API', async () => {
+      withPlant();
+      askReason.mockResolvedValueOnce('Dados em revisão');
+      api.suspendCatalogItem.mockReturnValue(of(undefined));
+      spectator.click(buttons(4)[3] as HTMLElement);
+      await settle();
+      expect(api.suspendCatalogItem).toHaveBeenCalledWith('plants', 'pl1', 'Dados em revisão');
+      expect(titles()).not.toContain('Anúbias-nana');
     });
   });
 });

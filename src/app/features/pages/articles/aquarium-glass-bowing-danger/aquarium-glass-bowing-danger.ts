@@ -1,6 +1,6 @@
 import { LanguageService } from '../../../../core/i18n/language-service';
 import { ReportError } from '../../../../shared/components/general/report-error/report-error';
-import { Component, ElementRef, OnInit, ViewChild, signal, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, signal, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID, AfterViewInit } from '@angular/core';
 import { PostHeaderType1 } from '../../../../shared/components/post/post-header-type1/post-header-type1';
@@ -16,14 +16,14 @@ import { PostService } from '../../../../core/services/post/post';
   templateUrl: './aquarium-glass-bowing-danger.html',
   styleUrl: './aquarium-glass-bowing-danger.scss',
 })
-export class AquariumGlassBowingDanger implements OnInit, AfterViewInit {
+export class AquariumGlassBowingDanger implements OnInit, AfterViewInit, OnDestroy {
   protected readonly language = inject(LanguageService);
   currentPost = signal<Post | undefined>(undefined);
   recommended = signal<Post[]>([]);
   latest = signal<Post[]>([]);
 
   @ViewChild('videoPlayer') video!: ElementRef<HTMLVideoElement>;
-  private observer!: IntersectionObserver;
+  private observer?: IntersectionObserver;
 
   constructor(
     private seoService: SeoService,
@@ -103,6 +103,10 @@ export class AquariumGlassBowingDanger implements OnInit, AfterViewInit {
     });
 
     this.observer.observe(videoEl);
+  }
+
+  ngOnDestroy() {
+    this.observer?.disconnect();
   }
 
   setupSeo(post: Post) {

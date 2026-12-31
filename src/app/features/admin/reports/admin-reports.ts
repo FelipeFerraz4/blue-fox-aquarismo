@@ -126,6 +126,7 @@ export class AdminReports implements OnInit {
   /** Onde corrigir: ficha, bioma ou equipamento no painel, ou a página pública (artigo e demais). */
   targetLink(r: Report): string | null {
     if (r.targetType === 'SPECIES') return `/admin/content/species/${r.targetSlug}`;
+    if (r.targetType === 'PLANT') return `/admin/content/plants/${r.targetSlug}`;
     if (r.targetType === 'BIOME') return `/admin/content/biomes/${r.targetSlug}`;
     if (r.targetType === 'EQUIPMENT') return `/admin/content/equipment/${r.targetSlug}`;
     if (r.targetType === 'POST') return `/articles/${r.targetSlug}`;

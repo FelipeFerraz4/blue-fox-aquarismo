@@ -50,6 +50,14 @@ describe('buildSitemap', () => {
     expect(live).toContain(`${SITE_ORIGIN}/en/builder`);
   });
 
+  it('lists the plant catalogue only when the switch is on', () => {
+    const withPlants = { ...content, plants: [{ slug: 'anubias-barteri-nana', updatedAt: '2026-12-30T00:00:00.000Z' }] };
+    expect(locs(buildSitemap(withPlants)).some((u) => u.includes('/plants'))).toBe(false);
+    const live = locs(buildSitemap({ ...withPlants, plantsLive: true }));
+    expect(live).toContain(`${SITE_ORIGIN}/plants`);
+    expect(live).toContain(`${SITE_ORIGIN}/es/plants/anubias-barteri-nana`);
+  });
+
   it('never lists private pages or an article that is not in the content', () => {
     const all = locs(buildSitemap(content));
     expect(all.filter((u) => /\/(admin|account)(\/|$)/.test(u))).toEqual([]);

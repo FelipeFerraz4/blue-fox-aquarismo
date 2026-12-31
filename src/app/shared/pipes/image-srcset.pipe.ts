@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-const CONTENT_IMAGE = /^\/?assets\/images\/((?:aquariums|equipment|fish)\/[^/]+\.webp)$/;
+const CONTENT_IMAGE = /^\/?assets\/images\/((?:aquariums|equipment|fish|plants)\/[^/]+\.webp)$/;
 
 /**
  * `srcset` das imagens de conteúdo: 720 px (celular e cartões) e o original de 1080 px. As versões de 720 px são

@@ -11,6 +11,7 @@ import { FeatureKey } from '../../../shared/model/types/features';
 export const FEATURES: { key: FeatureKey; preview: string }[] = [
   { key: 'catalog', preview: '/admin/preview/fish' },
   { key: 'builder', preview: '/admin/preview/builder' },
+  { key: 'plants', preview: '/admin/preview/plants' },
 ];
 
 /**

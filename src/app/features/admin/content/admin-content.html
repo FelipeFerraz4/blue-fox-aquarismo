@@ -117,7 +117,7 @@
                 <p class="suspension"><strong>{{ 'ADMIN.CONTENT.SUSPENSION_REASON' | translate }}</strong> {{ i.suspensionReason || ('ADMIN.CONTENT.NO_REASON' | translate) }}</p>
               }
 
-              @if (i.kind === 'species') {
+              @if (i.kind === 'species' || i.kind === 'plant') {
                 <p class="meta muted">
                   {{ i.reviewedAt ? ('ADMIN.CONTENT.REVIEWED_ON' | translate: { date: (i.reviewedAt | localDate: 'mediumDate') }) : ('ADMIN.CONTENT.NOT_REVIEWED' | translate) }}
                   · {{ 'ADMIN.CONTENT.VIEWS' | translate: { count: i.views } }}

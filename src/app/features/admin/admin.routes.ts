@@ -8,6 +8,7 @@ import { articlePreviewRoutes } from '../pages/articles/articles.routing';
 import { biomeRoutes } from '../pages/biomes/biomes.routing';
 import { equipmentRoutes } from '../pages/equipment/equipment.routing';
 import { fishRoutes } from '../pages/fish/fish.routing';
+import { plantRoutes } from '../pages/plants/plants.routing';
 
 /** Endereço antigo `/admin/posts`: leva à lista de conteúdo já filtrada em artigos (mantém o prefixo do idioma). */
 export const legacyPostsRedirect: RedirectFunction = () =>
@@ -27,6 +28,7 @@ export const adminRoutes: Routes = [
     children: [
       { path: 'articles', children: articlePreviewRoutes },
       { path: 'fish', children: fishRoutes },
+      { path: 'plants', children: plantRoutes },
       { path: 'biomes', children: biomeRoutes },
       { path: 'equipment', children: equipmentRoutes },
       { path: 'builder', loadComponent: () => import('../pages/builder/builder').then((m) => m.Builder) },
@@ -44,6 +46,10 @@ export const adminRoutes: Routes = [
       {
         path: 'content/species/:slug',
         loadComponent: () => import('./species-edit/admin-species-edit').then((m) => m.AdminSpeciesEdit),
+      },
+      {
+        path: 'content/plants/:slug',
+        loadComponent: () => import('./plant-edit/admin-plant-edit').then((m) => m.AdminPlantEdit),
       },
       {
         path: 'content/biomes/:slug',

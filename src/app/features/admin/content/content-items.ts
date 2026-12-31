@@ -1,7 +1,7 @@
-import { Biome, Equipment, EquipmentType, Publication, Species } from '../../../shared/model/types/aquarismo';
+import { Biome, Equipment, EquipmentType, Plant, Publication, Species } from '../../../shared/model/types/aquarismo';
 import { Post } from '../../../shared/model/types/post';
 
-export type ContentKind = 'article' | 'species' | 'biome' | 'equipment';
+export type ContentKind = 'article' | 'species' | 'plant' | 'biome' | 'equipment';
 
 /** Uma informação do card: rótulo (chave de tradução) e o valor, em texto ou como outra chave de tradução. */
 export interface ContentFact {
@@ -54,7 +54,7 @@ export interface ContentFilters {
 
 export const EMPTY_FILTERS: ContentFilters = { q: '', kind: '', status: '', group: '', equipmentType: '', sort: '' };
 
-const KIND_ORDER: Record<ContentKind, number> = { article: 0, species: 1, biome: 2, equipment: 3 };
+const KIND_ORDER: Record<ContentKind, number> = { article: 0, species: 1, plant: 2, biome: 3, equipment: 4 };
 
 const EQUIPMENT_ICONS: Record<EquipmentType, string> = {
   FILTER: '🌀',
@@ -66,6 +66,7 @@ const EQUIPMENT_ICONS: Record<EquipmentType, string> = {
   SUBSTRATE: '🏖️',
   FERTILIZER: '🌱',
   HARDSCAPE: '🪨',
+  FURNITURE: '🗄️',
   OTHER: '📦',
 };
 
@@ -144,6 +145,36 @@ export function speciesItem(s: Species): ContentItem {
     editLink: `/admin/content/species/${s.slug}`,
     viewLink: `/admin/preview/fish/${s.slug}`,
     search: haystack(s.commonName, s.scientificName, ...s.otherNames, s.family?.name, s.region),
+  };
+}
+
+export function plantItem(p: Plant): ContentItem {
+  return {
+    uid: `plant:${p.id}`,
+    kind: 'plant',
+    id: p.id,
+    slug: p.slug,
+    title: p.commonName,
+    subtitle: p.scientificName,
+    imageUrl: p.imageUrl,
+    icon: '🌿',
+    publication: p.publication,
+    ...suspension(p),
+    facts: facts([
+      ['PLANTS.PLACEMENT', undefined, `PLANTS.PLACEMENT_VALUE.${p.placement}`],
+      ['PLANTS.HEIGHT', `${p.maxHeightCm} cm`],
+      ['PLANTS.LIGHT_SHORT', undefined, `PLANTS.LEVEL_VALUE.${p.light}`],
+      ['PLANTS.TEMPERATURE_SHORT', `${p.tempMinC}–${p.tempMaxC} °C`],
+      ['PLANTS.DIFFICULTY', undefined, `PLANTS.DIFFICULTY_VALUE.${p.difficulty}`],
+    ]),
+    reviewedAt: p.lastReviewedAt,
+    views: p.views ?? 0,
+    groupSlug: null,
+    groupName: null,
+    equipmentType: null,
+    editLink: `/admin/content/plants/${p.slug}`,
+    viewLink: `/admin/preview/plants/${p.slug}`,
+    search: haystack(p.commonName, p.scientificName, ...p.otherNames, p.botanicalFamily, p.region),
   };
 }
 

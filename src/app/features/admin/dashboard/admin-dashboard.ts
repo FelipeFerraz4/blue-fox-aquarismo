@@ -10,13 +10,14 @@ import { InfoHint } from '../../../shared/components/general/info-hint/info-hint
 import { Publication } from '../../../shared/model/types/aquarismo';
 import { DashboardStats, ViewKind } from '../../../shared/model/types/dashboard';
 
-export const VIEW_KINDS: ViewKind[] = ['article', 'species', 'biome', 'equipment'];
+export const VIEW_KINDS: ViewKind[] = ['article', 'species', 'plant', 'biome', 'equipment'];
 const PAGE_STEP = 10;
 
 /** Prévia de editor de cada tipo de página (funciona mesmo com a funcionalidade desligada). */
 const PREVIEW_PATH: Record<ViewKind, string> = {
   article: '/admin/preview/articles/',
   species: '/admin/preview/fish/',
+  plant: '/admin/preview/plants/',
   biome: '/admin/preview/biomes/',
   equipment: '/admin/preview/equipment/',
 };
@@ -56,10 +57,10 @@ export class AdminDashboard implements OnInit {
   readonly shown = computed(() => this.ranking().slice(0, this.limit()));
   readonly maxViews = computed(() => Math.max(1, ...(this.stats()?.views.items ?? []).map((i) => i.views)));
 
-  /** Itens revisados que ainda não foram ao ar (espécies, biomas e equipamentos). */
+  /** Itens revisados que ainda não foram ao ar (espécies, plantas, biomas e equipamentos). */
   readonly waiting = computed(() => {
     const c = this.stats()?.content;
-    return c ? c.species.REVIEWED + c.biome.REVIEWED + c.equipment.REVIEWED : 0;
+    return c ? c.species.REVIEWED + c.plant.REVIEWED + c.biome.REVIEWED + c.equipment.REVIEWED : 0;
   });
 
   ngOnInit(): void {

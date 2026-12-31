@@ -13,12 +13,14 @@ import {
   Equipment,
   EquipmentType,
   Family,
+  Plant,
+  PlantFilters,
   Species,
   SpeciesFilters,
 } from '../../../shared/model/types/aquarismo';
 
 /**
- * Cliente do catálogo do Aquarismo (espécies, famílias, biomas, equipamentos e compatibilidade).
+ * Cliente do catálogo do Aquarismo (espécies, plantas, famílias, biomas, equipamentos e compatibilidade).
  * O `X-Blog-ID` vem do tenantInterceptor. `lang` é opcional: sem ele vale o idioma atual da interface
  * (LanguageService); a API cai no pt-BR quando falta tradução. A regra de compatibilidade fica só no backend.
  */
@@ -51,7 +53,19 @@ export class CatalogService {
     return this.countView('equipment', slug);
   }
 
-  private countView(kind: 'species' | 'biomes' | 'equipment', slug: string): Observable<void> {
+  listPlants(filters: PlantFilters = {}, lang?: string): Observable<Plant[]> {
+    return this.http.get<Plant[]>(`${this.baseUrl}/plants`, this.opts(this.params({ ...filters, lang })));
+  }
+
+  getPlant(slug: string, lang?: string): Observable<Plant> {
+    return this.http.get<Plant>(`${this.baseUrl}/plants/slug/${encodeURIComponent(slug)}`, this.opts(this.params({ lang })));
+  }
+
+  incrementPlantViews(slug: string): Observable<void> {
+    return this.countView('plants', slug);
+  }
+
+  private countView(kind: 'species' | 'biomes' | 'equipment' | 'plants', slug: string): Observable<void> {
     if (!this.isBrowser || this.preview.active()) return EMPTY;
     return this.http.patch<void>(`${this.baseUrl}/${kind}/views/${encodeURIComponent(slug)}`, {});
   }
