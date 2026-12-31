@@ -49,8 +49,11 @@
     "LOADING": "Cargando",
     "RESULTS_FOR": "Resultados para “{{q}}”",
     "CLOSE": "Cerrar búsqueda",
+    "GROUP_ARTICLES": "Artículos",
+    "GROUP_FISH": "Peces",
+    "GROUP_PLANTS": "Plantas",
     "VIEW_ALL": "Ver todos los resultados para “{{q}}” →",
-    "EMPTY": "No se encontraron artículos para “{{q}}”",
+    "EMPTY": "No se encontró nada para “{{q}}”",
     "EMPTY_HINT": "Presiona Enter para ver la página de búsqueda"
   },
   "SEARCH_PAGE": {

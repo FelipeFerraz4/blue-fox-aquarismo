@@ -28,8 +28,11 @@
         <button type="button" class="close-search-btn" (click)="closeSearch()" [attr.aria-label]="'SEARCH.CLOSE' | translate">✕</button>
       </div>
 
-      @if (searchResults().length > 0) {
+      @if (hasResults()) {
         <div class="search-results-list">
+          @if (searchResults().length > 0 && (fishResults().length > 0 || plantResults().length > 0)) {
+            <p class="search-group">{{ 'SEARCH.GROUP_ARTICLES' | translate }}</p>
+          }
           @for (post of searchResults(); track post.id) {
             <a [routerLink]="('/articles/' + post.slug) | localize" (click)="closeSearch()" class="search-card-item">
               <div class="search-card-thumb">
@@ -47,6 +50,40 @@
                 </div>
               </div>
             </a>
+          }
+
+          @if (fishResults().length > 0) {
+            <p class="search-group">{{ 'SEARCH.GROUP_FISH' | translate }}</p>
+            @for (fish of fishResults(); track fish.id) {
+              <a [routerLink]="('/fish/' + fish.slug) | localize" (click)="closeSearch()" class="search-card-item">
+                @if (fish.imageUrl) {
+                  <div class="search-card-thumb">
+                    <img [srcset]="fish.imageUrl | imageSrcset" sizes="60px" [src]="fish.imageUrl" alt="" loading="lazy" />
+                  </div>
+                }
+                <div class="search-card-content">
+                  <h4 class="search-card-title">{{ fish.commonName }}</h4>
+                  <p class="search-card-desc"><i>{{ fish.scientificName }}</i></p>
+                </div>
+              </a>
+            }
+          }
+
+          @if (plantResults().length > 0) {
+            <p class="search-group">{{ 'SEARCH.GROUP_PLANTS' | translate }}</p>
+            @for (plant of plantResults(); track plant.id) {
+              <a [routerLink]="('/plants/' + plant.slug) | localize" (click)="closeSearch()" class="search-card-item">
+                @if (plant.imageUrl) {
+                  <div class="search-card-thumb">
+                    <img [srcset]="plant.imageUrl | imageSrcset" sizes="60px" [src]="plant.imageUrl" alt="" loading="lazy" />
+                  </div>
+                }
+                <div class="search-card-content">
+                  <h4 class="search-card-title">{{ plant.commonName }}</h4>
+                  <p class="search-card-desc"><i>{{ plant.scientificName }}</i></p>
+                </div>
+              </a>
+            }
           }
         </div>
 
