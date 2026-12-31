@@ -20,6 +20,26 @@
   </section>
 }
 
+@if (plants().length) {
+  <section class="group" aria-labelledby="search-plants-title">
+    <h2 id="search-plants-title">{{ 'SEARCH_PAGE.PLANTS_TITLE' | translate }} ({{ plants().length }})</h2>
+    <ul class="grid">
+      @for (p of plants(); track p.id) {
+        <li class="item">
+          @if (p.imageUrl) {
+            <img [srcset]="p.imageUrl | imageSrcset" sizes="6rem" [src]="p.imageUrl" alt="" width="1080" height="600" loading="lazy" decoding="async" />
+          }
+          <div class="text">
+            <h3><a [routerLink]="'/plants/' + p.slug | localize">{{ p.commonName }}</a></h3>
+            <p class="sub"><i>{{ p.scientificName }}</i></p>
+            <p class="sub">{{ 'PLANTS.PLACEMENT_VALUE.' + p.placement | translate }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
 @if (biomes().length) {
   <section class="group" aria-labelledby="search-biomes-title">
     <h2 id="search-biomes-title">{{ 'SEARCH_PAGE.BIOMES_TITLE' | translate }} ({{ biomes().length }})</h2>

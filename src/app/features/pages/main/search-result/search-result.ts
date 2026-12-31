@@ -20,7 +20,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subscription, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { Post } from '../../../../shared/model/types/post';
-import { Biome, Species } from '../../../../shared/model/types/aquarismo';
+import { Biome, Plant, Species } from '../../../../shared/model/types/aquarismo';
 import { SeoService } from '../../../../core/services/seo/seo-service';
 import { PostService } from '../../../../core/services/post/post';
 import { CatalogService } from '../../../../core/services/aquarismo/catalog-service';
@@ -41,10 +41,11 @@ export function matchBiomes(biomes: Biome[], term: string): Biome[] {
 
 interface CatalogMatches {
   species: Species[];
+  plants: Plant[];
   biomes: Biome[];
 }
 
-const NO_CATALOG: CatalogMatches = { species: [], biomes: [] };
+const NO_CATALOG: CatalogMatches = { species: [], plants: [], biomes: [] };
 
 @Component({
   selector: 'app-search-result',
@@ -71,9 +72,10 @@ export class SearchResult implements OnInit {
   query = signal('');
   posts = signal<Post[]>([]);
   species = signal<Species[]>([]);
+  plants = signal<Plant[]>([]);
   biomes = signal<Biome[]>([]);
-  /** Artigos + fichas + biomas encontrados. */
-  total = computed(() => this.posts().length + this.species().length + this.biomes().length);
+  /** Artigos + fichas (peixes e plantas) + biomas encontrados. */
+  total = computed(() => this.posts().length + this.species().length + this.plants().length + this.biomes().length);
   isLoading = signal(false);
   hasSearched = signal(false);
 
@@ -125,19 +127,24 @@ export class SearchResult implements OnInit {
     });
   }
 
-  /** Fichas e biomas publicados; nada enquanto o catálogo estiver desligado em /admin/features. */
+  /**
+   * Fichas de peixe e biomas publicados (só com o catálogo ligado em /admin/features) e fichas de planta
+   * (só com o interruptor "plants" ligado). Cada grupo respeita o próprio interruptor.
+   */
   private searchCatalog(term: string) {
     return this.features.load().pipe(
       switchMap((flags) =>
-        flags.catalog !== true
-          ? of(NO_CATALOG)
-          : forkJoin({
-              species: this.catalog.listSpecies({ q: term }).pipe(catchError(() => of([] as Species[]))),
-              biomes: this.catalog.listBiomes().pipe(
-                map((all) => matchBiomes(all, term)),
-                catchError(() => of([] as Biome[])),
-              ),
-            }),
+        forkJoin({
+          species: flags.catalog === true ? this.catalog.listSpecies({ q: term }).pipe(catchError(() => of([] as Species[]))) : of([] as Species[]),
+          plants: flags.plants === true ? this.catalog.listPlants({ q: term }).pipe(catchError(() => of([] as Plant[]))) : of([] as Plant[]),
+          biomes:
+            flags.catalog === true
+              ? this.catalog.listBiomes().pipe(
+                  map((all) => matchBiomes(all, term)),
+                  catchError(() => of([] as Biome[])),
+                )
+              : of([] as Biome[]),
+        }),
       ),
     );
   }
@@ -145,6 +152,7 @@ export class SearchResult implements OnInit {
   private setResults(posts: Post[], catalog: CatalogMatches): void {
     this.posts.set(posts);
     this.species.set(catalog.species);
+    this.plants.set(catalog.plants);
     this.biomes.set(catalog.biomes);
   }
 
