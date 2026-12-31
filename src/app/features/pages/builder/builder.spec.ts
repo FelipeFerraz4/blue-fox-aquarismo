@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 
 import { BuilderService } from '../../../core/services/aquarismo/builder-service';
 import { CatalogService } from '../../../core/services/aquarismo/catalog-service';
+import { FeatureService } from '../../../core/services/feature/feature-service';
 import { PreviewContext } from '../../../core/services/preview/preview-context';
 import { SeoService } from '../../../core/services/seo/seo-service';
 import { ReportService } from '../../../core/services/report/report-service';
@@ -27,6 +28,7 @@ const review = (over: Partial<BuilderReview> = {}): BuilderReview =>
     fish: [{ slug: 'paracheirodon-innesi', commonName: 'Tetra-neon', scientificName: 'x', count: 3, sex: null, adultSizeCm: 4 }],
     biome: null,
     planted: true,
+    plants: [],
     equipment: [{ type: 'HEATER', slug: 'aquecedor', name: 'Aquecedor', description: 'd', sizingNote: 'De 0,5 a 1 W por litro.', guideSlug: 'aquarium-heater-guide', recommended: { min: 50, max: 100, unit: 'W' } }],
     shoppingList: [{ key: 'tank', label: 'Aquário', detail: 'Mínimo de 100 L', guideSlug: null, optional: false }, { key: 'pump', label: 'Bomba', detail: null, guideSlug: null, optional: true }],
     schedule: [{ key: 'SETUP', when: 'Semana 0', title: 'Montagem', text: 'Monte.' }],
@@ -41,6 +43,7 @@ describe('Builder', () => {
   const pdfFn = jest.fn();
   const eventFn = jest.fn();
   const listSpecies = jest.fn();
+  const flags = { plants: false };
 
   const createComponent = createComponentFactory({
     component: Builder,
@@ -48,6 +51,7 @@ describe('Builder', () => {
       provideRouter([]),
       { provide: CatalogService, useValue: { listSpecies, listBiomes: () => of([biome]) } },
       { provide: BuilderService, useValue: { review: reviewFn, pdf: pdfFn, event: eventFn } },
+      { provide: FeatureService, useValue: { isOn: (key: string) => (flags as Record<string, boolean>)[key] === true } },
       { provide: SeoService, useValue: { updateMetadata: jest.fn() } },
       { provide: ReportService, useValue: { contactEmail: 'x@y.z', mailtoLink: () => '' } },
     ],
@@ -65,6 +69,7 @@ describe('Builder', () => {
 
   beforeEach(() => {
     localStorage.clear();
+    flags.plants = false;
     jest.resetAllMocks();
     listSpecies.mockReturnValue(of([neon, betta]));
     reviewFn.mockReturnValue(of(review()));
@@ -151,6 +156,38 @@ describe('Builder', () => {
     expect(spectator.queryAll('.alerts li .lvl').map((e) => e.textContent?.trim())).toEqual(['Atenção:', 'Nota:']);
     expect(spectator.query('.btn-primary:not(.actions .btn-primary)')).toBeNull();
     expect(spectator.queryAll('.actions .btn-primary').length).toBeGreaterThan(0);
+  }));
+
+  const anubiasPlant = { slug: 'anubias-barteri-nana', commonName: 'Anúbias-nana', scientificName: 'Anubias barteri var. nana', growthForm: 'EPIPHYTE', placement: 'FOREGROUND', maxHeightCm: 12, light: 'LOW', co2: 'NOT_NEEDED', difficulty: 'BEGINNER', rootFeeder: false, imageUrl: null };
+  const openReviewWithPlants = () => {
+    reviewFn.mockReturnValue(of(review({ plants: [anubiasPlant] })));
+    localStorage.setItem('bf-builder', JSON.stringify({ v: 1, step: 5, mode: 'fish', biomeSlug: null, picks: [{ slug: 'paracheirodon-innesi', count: 6 }], planted: true, volumeL: 100, lengthCm: null, widthCm: null, heightCm: null }));
+    spectator = createComponent();
+    spectator.detectChanges();
+    flush();
+  };
+
+  it('lists the suggested plants in the review, without a link while the plants catalog is off', fakeAsync(() => {
+    openReviewWithPlants();
+    expect(spectator.queryAll('h3').map((h) => h.textContent?.trim())).toContain('Plantas sugeridas');
+    const item = spectator.query('h3 + p + ul.list li')!;
+    expect(item).toHaveText('Anúbias-nana');
+    expect(item).toHaveText('Primeiro plano, 12 cm, luz Fraca');
+    expect(item.querySelector('a')).toBeNull();
+  }));
+
+  it('links each suggested plant to its sheet when the plants catalog is on', fakeAsync(() => {
+    flags.plants = true;
+    openReviewWithPlants();
+    expect(spectator.query('h3 + p + ul.list li a')?.getAttribute('href')).toBe('/plants/anubias-barteri-nana');
+  }));
+
+  it('leaves out the plants section when the review has none', fakeAsync(() => {
+    localStorage.setItem('bf-builder', JSON.stringify({ v: 1, step: 5, mode: 'fish', biomeSlug: null, picks: [{ slug: 'paracheirodon-innesi', count: 6 }], planted: false, volumeL: 100, lengthCm: null, widthCm: null, heightCm: null }));
+    spectator = createComponent();
+    spectator.detectChanges();
+    flush();
+    expect(spectator.queryAll('h3').map((h) => h.textContent?.trim())).not.toContain('Plantas sugeridas');
   }));
 
   it('downloads the PDF from the review, and explains the rate limit and an outage', fakeAsync(() => {

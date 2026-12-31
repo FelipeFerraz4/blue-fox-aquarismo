@@ -319,6 +319,23 @@
             </table>
           </div>
 
+          @if (r.plants.length) {
+            <h3>{{ 'BUILDER.REVIEW.PLANTS' | translate }}</h3>
+            <p class="muted">{{ 'BUILDER.REVIEW.PLANTS_HINT' | translate }}</p>
+            <ul class="list">
+              @for (p of r.plants; track p.slug) {
+                <li>
+                  @if (features.isOn('plants') || preview.active()) {
+                    <a [routerLink]="'/plants/' + p.slug | localize" target="_blank" rel="noopener noreferrer"><strong>{{ p.commonName }}</strong></a>
+                  } @else {
+                    <strong>{{ p.commonName }}</strong>
+                  }
+                  (<em>{{ p.scientificName }}</em>): {{ 'PLANTS.PLACEMENT_VALUE.' + p.placement | translate }}, {{ p.maxHeightCm }} cm, {{ 'BUILDER.REVIEW.PLANT_LIGHT' | translate: { level: ('PLANTS.LEVEL_VALUE.' + p.light | translate) } }}
+                </li>
+              }
+            </ul>
+          }
+
           <h3>{{ 'BUILDER.REVIEW.SHOPPING' | translate }}</h3>
           <ul class="list">
             @for (s of r.shoppingList; track s.key) {

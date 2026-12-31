@@ -10,6 +10,7 @@ import { LanguageService } from '../../../core/i18n/language-service';
 import { LocalizePipe } from '../../../core/i18n/localize.pipe';
 import { BuilderService } from '../../../core/services/aquarismo/builder-service';
 import { CatalogService } from '../../../core/services/aquarismo/catalog-service';
+import { FeatureService } from '../../../core/services/feature/feature-service';
 import { PreviewContext } from '../../../core/services/preview/preview-context';
 import { SeoService } from '../../../core/services/seo/seo-service';
 import { Biome, Species } from '../../../shared/model/types/aquarismo';
@@ -37,7 +38,9 @@ export class Builder implements OnInit {
   private readonly api = inject(BuilderService);
   private readonly seo = inject(SeoService);
   private readonly language = inject(LanguageService);
-  private readonly preview = inject(PreviewContext);
+  protected readonly preview = inject(PreviewContext);
+  /** A ficha da planta só existe no site com o interruptor "plants" ligado (ou na prévia de editor). */
+  protected readonly features = inject(FeatureService);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
