@@ -398,10 +398,20 @@
       "MARK_FIXED": "Mark as fixed",
       "DISMISS": "Dismiss"
     },
+    "PLANT_EDIT": {
+      "IMAGE_HINT": "File inside assets/images, for example assets/images/plants/anubias-barteri-nana.webp. Empty removes the image.",
+      "SHAPE": "Shape and size",
+      "HEIGHT": "Adult height (cm)",
+      "CULTIVATION": "Cultivation",
+      "ROOT_FEEDER": "Feeds mainly through the roots (needs nutrient substrate or root tabs)",
+      "SOURCES": "Source addresses (one per line)",
+      "SOURCES_HINT": "Pages consulted, shown at the end of the profile. Each line must be a full address (https://…)."
+    },
     "EDITING": {
       "ONLY_PUBLISHED": "Only <strong>Published</strong> items appear on the site. Use \"View on site\" to check before publishing.",
       "NOT_FOUND_BIOME": "Biome not found or no access.",
       "NOT_FOUND_EQUIPMENT": "Equipment not found or no access.",
+      "NOT_FOUND_PLANT": "Plant not found or no access.",
       "SAVE": "Save",
       "SAVING": "Saving…",
       "SAVED": "Saved ({{status}}).",
@@ -421,8 +431,6 @@
       "REGION": "Region of origin",
       "DESCRIPTION": "Description",
       "SUBSTRATE": "Substrate",
-    "FERTILIZER": "Fertilizer",
-    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rocks and driftwood",
       "PLANTS": "Plants",
       "SETUP": "Environment",
@@ -572,6 +580,7 @@
       "STATUS": "Status",
       "EDIT_ITEM": "Edit {{name}}",
       "BIOMES": "Biomes",
+      "PLANTS": "Plants",
       "EQUIPMENT": "Equipment",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "Could not update {{name}}.",
@@ -601,6 +610,7 @@
       "KIND_LABEL": "Content type",
       "ALL_KINDS": "Everything",
       "KIND": {
+        "plant": "Plant",
         "article": "Article",
         "species": "Species",
         "biome": "Biome",
@@ -645,6 +655,7 @@
       "SORT_NAME": "Type and name",
       "SORT_VIEWS": "Most viewed",
       "KIND_PLURAL": {
+        "plant": "Plants",
         "article": "Articles",
         "species": "Species",
         "biome": "Biomes",

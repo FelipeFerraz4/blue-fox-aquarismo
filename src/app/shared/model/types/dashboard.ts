@@ -2,7 +2,7 @@ import { Publication } from './aquarismo';
 import { ReportStatus, ReportTargetType } from './report';
 
 /** Tipos de página pública que contam visualizações. */
-export type ViewKind = 'article' | 'species' | 'biome' | 'equipment';
+export type ViewKind = 'article' | 'species' | 'plant' | 'biome' | 'equipment';
 
 /** Resposta de `GET /api/v1/dashboard/stats` (painel admin). */
 export interface DashboardStats {

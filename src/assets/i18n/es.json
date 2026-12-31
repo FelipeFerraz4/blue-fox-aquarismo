@@ -398,10 +398,20 @@
       "MARK_FIXED": "Marcar como corregido",
       "DISMISS": "Descartar"
     },
+    "PLANT_EDIT": {
+      "IMAGE_HINT": "Archivo dentro de assets/images, por ejemplo assets/images/plants/anubias-barteri-nana.webp. Vacío quita la imagen.",
+      "SHAPE": "Forma y tamaño",
+      "HEIGHT": "Altura adulta (cm)",
+      "CULTIVATION": "Cultivo",
+      "ROOT_FEEDER": "Se alimenta sobre todo por las raíces (pide sustrato nutritivo o pastillas)",
+      "SOURCES": "Direcciones de las fuentes (una por línea)",
+      "SOURCES_HINT": "Páginas consultadas, que aparecen al final de la ficha. Cada línea debe ser una dirección completa (https://…)."
+    },
     "EDITING": {
       "ONLY_PUBLISHED": "Solo los elementos <strong>Publicados</strong> aparecen en el sitio. Usa \"Ver en el sitio\" para comprobar antes de publicar.",
       "NOT_FOUND_BIOME": "Bioma no encontrado o sin acceso.",
       "NOT_FOUND_EQUIPMENT": "Equipo no encontrado o sin acceso.",
+      "NOT_FOUND_PLANT": "Planta no encontrada o sin acceso.",
       "SAVE": "Guardar",
       "SAVING": "Guardando…",
       "SAVED": "Guardado ({{status}}).",
@@ -421,8 +431,6 @@
       "REGION": "Región de origen",
       "DESCRIPTION": "Descripción",
       "SUBSTRATE": "Sustrato",
-    "FERTILIZER": "Fertilizante",
-    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rocas y troncos",
       "PLANTS": "Plantas",
       "SETUP": "Ambiente",
@@ -572,6 +580,7 @@
       "STATUS": "Estado",
       "EDIT_ITEM": "Editar {{name}}",
       "BIOMES": "Biomas",
+      "PLANTS": "Plantas",
       "EQUIPMENT": "Equipamiento",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "No se pudo actualizar {{name}}.",
@@ -601,6 +610,7 @@
       "KIND_LABEL": "Tipo de contenido",
       "ALL_KINDS": "Todo",
       "KIND": {
+        "plant": "Planta",
         "article": "Artículo",
         "species": "Especie",
         "biome": "Bioma",
@@ -645,6 +655,7 @@
       "SORT_NAME": "Tipo y nombre",
       "SORT_VIEWS": "Más vistos",
       "KIND_PLURAL": {
+        "plant": "Plantas",
         "article": "Artículos",
         "species": "Especies",
         "biome": "Biomas",

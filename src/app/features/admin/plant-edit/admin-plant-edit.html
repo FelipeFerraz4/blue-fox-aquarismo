@@ -1,0 +1,148 @@
+<p>
+  <a [routerLink]="'/admin/content' | localize" class="back">{{ 'ADMIN.SPECIES.BACK' | translate }}</a>
+  @if (item(); as p) {
+    <a class="view-link back" [routerLink]="('/admin/preview/plants/' + p.slug) | localize">{{ 'ADMIN.EDITING.VIEW_SITE' | translate }}</a>
+  }
+</p>
+
+@if (loadError()) {
+  <p class="error-text" role="alert">{{ 'ADMIN.EDITING.NOT_FOUND_PLANT' | translate }}</p>
+} @else if (!item()) {
+  <p class="muted" role="status">{{ 'ADMIN.LOADING' | translate }}</p>
+} @else {
+  <h1>{{ item()!.commonName }}</h1>
+  <p class="muted"><em>{{ item()!.scientificName }}</em></p>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.SPECIES.PUBLICATION' | translate }}</legend>
+      <div class="row">
+        <div class="field">
+          <label for="pl-publication">{{ 'ADMIN.SPECIES.STATUS' | translate }}</label>
+          <select id="pl-publication" formControlName="publication">
+            @for (p of publications; track p) {
+              <option [value]="p">{{ 'ADMIN.PUBLICATION.' + p | translate }}</option>
+            }
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" formControlName="markReviewed" />
+          {{ 'ADMIN.SPECIES.MARK_REVIEWED' | translate }}
+        </label>
+      </div>
+      <p class="muted small" [innerHTML]="'ADMIN.SPECIES.ONLY_PUBLISHED' | translate"></p>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.EDITING.IMAGE' | translate }}</legend>
+      <div class="image-row">
+        <div class="field">
+          <label for="pl-image">{{ 'ADMIN.EDITING.IMAGE_PATH' | translate }}</label>
+          <input id="pl-image" formControlName="imageUrl" aria-describedby="pl-image-hint" />
+          <p class="muted small" id="pl-image-hint">{{ 'ADMIN.PLANT_EDIT.IMAGE_HINT' | translate }}</p>
+        </div>
+        @if (form.controls.imageUrl.value.trim(); as src) {
+          <img class="preview" [src]="src" [alt]="'ADMIN.EDITING.IMAGE_PREVIEW' | translate" />
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.PLANT_EDIT.SHAPE' | translate }}</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="pl-form">{{ 'PLANTS.GROWTH_FORM' | translate }}</label>
+          <select id="pl-form" formControlName="growthForm">
+            @for (g of growthForms; track g) { <option [value]="g">{{ 'PLANTS.GROWTH_FORM_VALUE.' + g | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pl-placement">{{ 'PLANTS.PLACEMENT' | translate }}</label>
+          <select id="pl-placement" formControlName="placement">
+            @for (p of placements; track p) { <option [value]="p">{{ 'PLANTS.PLACEMENT_VALUE.' + p | translate }}</option> }
+          </select>
+        </div>
+        <div class="field"><label for="pl-height">{{ 'ADMIN.PLANT_EDIT.HEIGHT' | translate }}</label><input id="pl-height" type="number" step="0.5" formControlName="maxHeightCm" /></div>
+        <div class="field"><label for="pl-family">{{ 'PLANTS.BOTANICAL_FAMILY' | translate }}</label><input id="pl-family" formControlName="botanicalFamily" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.SPECIES.WATER' | translate }}</legend>
+      <div class="grid">
+        <div class="field"><label for="pl-tmin">{{ 'ADMIN.SPECIES.TEMP_MIN' | translate }}</label><input id="pl-tmin" type="number" step="0.5" formControlName="tempMinC" /></div>
+        <div class="field"><label for="pl-tmax">{{ 'ADMIN.SPECIES.TEMP_MAX' | translate }}</label><input id="pl-tmax" type="number" step="0.5" formControlName="tempMaxC" /></div>
+        <div class="field"><label for="pl-phmin">{{ 'ADMIN.SPECIES.PH_MIN' | translate }}</label><input id="pl-phmin" type="number" step="0.1" formControlName="phMin" /></div>
+        <div class="field"><label for="pl-phmax">{{ 'ADMIN.SPECIES.PH_MAX' | translate }}</label><input id="pl-phmax" type="number" step="0.1" formControlName="phMax" /></div>
+        <div class="field"><label for="pl-ghmin">{{ 'ADMIN.SPECIES.GH_MIN' | translate }}</label><input id="pl-ghmin" type="number" formControlName="ghMin" /></div>
+        <div class="field"><label for="pl-ghmax">{{ 'ADMIN.SPECIES.GH_MAX' | translate }}</label><input id="pl-ghmax" type="number" formControlName="ghMax" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'ADMIN.PLANT_EDIT.CULTIVATION' | translate }}</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="pl-light">{{ 'PLANTS.LIGHT_SHORT' | translate }}</label>
+          <select id="pl-light" formControlName="light">
+            @for (l of levels; track l) { <option [value]="l">{{ 'PLANTS.LEVEL_VALUE.' + l | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pl-co2">{{ 'PLANTS.CO2' | translate }}</label>
+          <select id="pl-co2" formControlName="co2">
+            @for (c of co2Needs; track c) { <option [value]="c">{{ 'PLANTS.CO2_VALUE.' + c | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pl-growth">{{ 'PLANTS.GROWTH_RATE' | translate }}</label>
+          <select id="pl-growth" formControlName="growthRate">
+            @for (l of levels; track l) { <option [value]="l">{{ 'PLANTS.GROWTH_VALUE.' + l | translate }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pl-diff">{{ 'PLANTS.DIFFICULTY' | translate }}</label>
+          <select id="pl-diff" formControlName="difficulty">
+            @for (d of difficulties; track d) { <option [value]="d">{{ 'PLANTS.DIFFICULTY_VALUE.' + d | translate }}</option> }
+          </select>
+        </div>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" formControlName="rootFeeder" /> {{ 'ADMIN.PLANT_EDIT.ROOT_FEEDER' | translate }}</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>{{ 'PLANTS.SOURCES' | translate }}</legend>
+      <div class="field">
+        <label for="pl-sources">{{ 'ADMIN.PLANT_EDIT.SOURCES' | translate }}</label>
+        <textarea id="pl-sources" rows="3" formControlName="sources" aria-describedby="pl-sources-hint"></textarea>
+        <p class="muted small" id="pl-sources-hint">{{ 'ADMIN.PLANT_EDIT.SOURCES_HINT' | translate }}</p>
+      </div>
+    </fieldset>
+
+    <div class="langs" formGroupName="texts">
+      @for (l of langs; track l.code) {
+        <fieldset class="card" [formGroupName]="l.code">
+          <legend>{{ l.label | translate }}</legend>
+          <div class="field"><label [for]="'pl-name-' + l.code">{{ 'ADMIN.SPECIES.COMMON_NAME' | translate }}</label><input [id]="'pl-name-' + l.code" formControlName="commonName" [attr.lang]="l.code" [required]="l.required" /></div>
+          <div class="field"><label [for]="'pl-region-' + l.code">{{ 'ADMIN.SPECIES.REGION' | translate }}</label><input [id]="'pl-region-' + l.code" formControlName="region" [attr.lang]="l.code" /></div>
+          <div class="field"><label [for]="'pl-desc-' + l.code">{{ 'ADMIN.SPECIES.DESCRIPTION' | translate }}</label><textarea [id]="'pl-desc-' + l.code" rows="5" formControlName="description" [attr.lang]="l.code" [required]="l.required"></textarea></div>
+          <div class="field"><label [for]="'pl-care-' + l.code">{{ 'ADMIN.SPECIES.CARE' | translate }}</label><textarea [id]="'pl-care-' + l.code" rows="6" formControlName="careNotes" [attr.lang]="l.code"></textarea></div>
+          @if (!l.required) {
+            <p class="muted small">{{ 'ADMIN.EDITING.LANG_HINT' | translate }}</p>
+          }
+        </fieldset>
+      }
+    </div>
+
+    <div class="save-bar">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ (saving() ? 'ADMIN.EDITING.SAVING' : 'ADMIN.EDITING.SAVE') | translate }}</button>
+      <p class="status-line" role="status" aria-live="polite">
+        @if (status(); as s) {
+          <span [class.ok-text]="s.ok" [class.error-text]="!s.ok">{{ s.text }}</span>
+        }
+      </p>
+    </div>
+  </form>
+}

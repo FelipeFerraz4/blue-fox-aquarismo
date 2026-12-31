@@ -8,7 +8,8 @@ const sharp = createRequire(process.env.SHARP_FROM ?? import.meta.url)('sharp');
 const ROOT = new URL('../src/assets/images/', import.meta.url).pathname.replaceAll('%20', ' ');
 const force = process.argv.includes('--force');
 let n = 0, before = 0, after = 0;
-for (const dir of ['aquariums', 'equipment', 'fish']) {
+for (const dir of ['aquariums', 'equipment', 'fish', 'plants']) {
+  if (!existsSync(ROOT + dir)) continue; // pasta ainda sem imagens (ex.: plants)
   mkdirSync(`${ROOT}720/${dir}`, { recursive: true });
   for (const f of readdirSync(ROOT + dir).filter((x) => x.endsWith('.webp'))) {
     const src = `${ROOT}${dir}/${f}`, out = `${ROOT}720/${dir}/${f}`;

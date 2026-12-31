@@ -19,9 +19,15 @@ describe('ImageSrcsetPipe', () => {
     expect(pipe.transform(undefined)).toBe('');
   });
 
+  it('serve também as imagens das plantas', () => {
+    expect(pipe.transform('assets/images/plants/anubias-barteri-nana.webp')).toBe(
+      'assets/images/720/plants/anubias-barteri-nana.webp 720w, assets/images/plants/anubias-barteri-nana.webp 1080w',
+    );
+  });
+
   it('toda imagem de conteúdo tem a versão de 720 px (senão rode scripts/image-variants.mjs)', () => {
     const root = join(process.cwd(), 'src/assets/images');
-    const missing = ['aquariums', 'equipment', 'fish'].flatMap((dir) =>
+    const missing = ['aquariums', 'equipment', 'fish', 'plants'].filter((dir) => existsSync(join(root, dir))).flatMap((dir) =>
       readdirSync(join(root, dir))
         .filter((f) => f.endsWith('.webp') && !existsSync(join(root, '720', dir, f)))
         .map((f) => `${dir}/${f}`),

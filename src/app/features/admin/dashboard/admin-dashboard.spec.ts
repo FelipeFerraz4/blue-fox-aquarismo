@@ -21,7 +21,7 @@ const items = [
 const stats = {
   generatedAt: '2026-12-26T12:00:00.000Z',
   posts: { total: 5, published: 2, drafts: 3, byCategory: [{ categoryId: 'c1', category: 'Cuidados com peixes', slug: 'cuidados', published: 1, drafts: 2, views: 120 }] },
-  content: { article: row(2, 0, 3), species: row(13, 4, 1), biome: row(1, 2, 0), equipment: row(1, 0, 7) },
+  content: { article: row(2, 0, 3), species: row(13, 4, 1), plant: row(0, 0, 0), biome: row(1, 2, 0), equipment: row(1, 0, 7) },
   views: {
     total: 380, pages: 17, average: 22.4, topAverage: 60, topAverageSize: 5,
     byKind: [

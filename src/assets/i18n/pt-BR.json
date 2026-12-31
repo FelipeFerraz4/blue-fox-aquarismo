@@ -398,10 +398,20 @@
       "MARK_FIXED": "Marcar como corrigido",
       "DISMISS": "Descartar"
     },
+    "PLANT_EDIT": {
+      "IMAGE_HINT": "Arquivo dentro de assets/images, por exemplo assets/images/plants/anubias-barteri-nana.webp. Vazio remove a imagem.",
+      "SHAPE": "Forma e tamanho",
+      "HEIGHT": "Altura adulta (cm)",
+      "CULTIVATION": "Cultivo",
+      "ROOT_FEEDER": "Come principalmente pelas raízes (pede substrato nutritivo ou pastilhas)",
+      "SOURCES": "Endereços das fontes (um por linha)",
+      "SOURCES_HINT": "Páginas consultadas, que aparecem no fim da ficha. Cada linha precisa ser um endereço completo (https://…)."
+    },
     "EDITING": {
       "ONLY_PUBLISHED": "Só itens <strong>Publicados</strong> aparecem no site. Use \"Ver no site\" para conferir antes de publicar.",
       "NOT_FOUND_BIOME": "Bioma não encontrado ou sem acesso.",
       "NOT_FOUND_EQUIPMENT": "Equipamento não encontrado ou sem acesso.",
+      "NOT_FOUND_PLANT": "Planta não encontrada ou sem acesso.",
       "SAVE": "Salvar",
       "SAVING": "Salvando…",
       "SAVED": "Salvo ({{status}}).",
@@ -421,8 +431,6 @@
       "REGION": "Região de origem",
       "DESCRIPTION": "Descrição",
       "SUBSTRATE": "Substrato",
-    "FERTILIZER": "Fertilizante",
-    "HARDSCAPE": "Hardscape",
       "HARDSCAPE": "Rochas e troncos",
       "PLANTS": "Plantas",
       "SETUP": "Ambiente",
@@ -572,6 +580,7 @@
       "STATUS": "Situação",
       "EDIT_ITEM": "Editar {{name}}",
       "BIOMES": "Biomas",
+      "PLANTS": "Plantas",
       "EQUIPMENT": "Equipamentos",
       "UPDATED": "{{name}}: {{status}}.",
       "UPDATE_ERROR": "Não foi possível atualizar {{name}}.",
@@ -601,6 +610,7 @@
       "KIND_LABEL": "Tipo de conteúdo",
       "ALL_KINDS": "Tudo",
       "KIND": {
+        "plant": "Planta",
         "article": "Artigo",
         "species": "Espécie",
         "biome": "Bioma",
@@ -645,6 +655,7 @@
       "SORT_NAME": "Tipo e nome",
       "SORT_VIEWS": "Mais vistos",
       "KIND_PLURAL": {
+        "plant": "Plantas",
         "article": "Artigos",
         "species": "Espécies",
         "biome": "Biomas",

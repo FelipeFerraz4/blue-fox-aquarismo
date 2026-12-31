@@ -48,6 +48,10 @@ export const adminRoutes: Routes = [
         loadComponent: () => import('./species-edit/admin-species-edit').then((m) => m.AdminSpeciesEdit),
       },
       {
+        path: 'content/plants/:slug',
+        loadComponent: () => import('./plant-edit/admin-plant-edit').then((m) => m.AdminPlantEdit),
+      },
+      {
         path: 'content/biomes/:slug',
         loadComponent: () => import('./biome-edit/admin-biome-edit').then((m) => m.AdminBiomeEdit),
       },
