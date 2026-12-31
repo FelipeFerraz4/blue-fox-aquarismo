@@ -35,6 +35,7 @@
     "HELLO": "Olá, {{name}}",
     "ACCOUNT": "Minha conta",
     "FISH": "Peixes",
+    "PLANTS": "Plantas",
     "ARTICLES": "Artigos",
     "BUILDER": "Monte seu aquário",
     "PROFILE": "Perfil",
@@ -256,6 +257,9 @@
     "FISH_TITLE": "Catálogo de peixes de água doce | Blue Fox Aquarismo",
     "FISH_DESCRIPTION": "Fichas de peixes de água doce com tamanho, temperatura, pH, temperamento e volume mínimo, com filtros para montar um aquário comunitário.",
     "FISH_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo",
+    "PLANTS_TITLE": "Catálogo de plantas aquáticas | Blue Fox Aquarismo",
+    "PLANTS_DESCRIPTION": "Fichas de plantas aquáticas com altura, luz, CO₂, temperatura, pH e dificuldade, com filtros para planejar um aquário plantado.",
+    "PLANT_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha e cuidados | Blue Fox Aquarismo",
     "BIOME_TITLE": "{{name}}: bioma de aquário | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "Todos os artigos | Blue Fox Aquarismo",
     "ARTICLES_DESCRIPTION": "Lista de todos os guias e artigos sobre aquarismo da Blue Fox, por categoria, como equipamentos, fundamentos, biomas e cuidados com peixes.",
@@ -550,6 +554,10 @@
         "catalog": {
           "NAME": "Catálogo de peixes",
           "DESCRIPTION": "Página /fish com filtros, fichas das espécies e o link \"Peixes\" no menu. Só mostra as fichas já publicadas em Catálogo."
+        },
+        "plants": {
+          "NAME": "Catálogo de plantas",
+          "DESCRIPTION": "Página /plants com filtros, fichas das plantas e o link \"Plantas\" no menu. Só mostra as fichas já publicadas em Conteúdo; publique as primeiras antes de ligar."
         },
         "builder": {
           "NAME": "Monte seu aquário",
@@ -876,6 +884,113 @@
     "SEE_FAMILY_FISH": "Ver os peixes desta família",
     "SAME_FAMILY": "Mesma família: {{name}}",
     "SAME_BIOME": "Mesmo bioma: {{name}}"
+  },
+  "PLANTS": {
+    "TITLE": "Catálogo de plantas",
+    "LEAD": "Fichas de plantas aquáticas com os dados que importam para escolher e cultivar, como altura, luz, CO₂, água e dificuldade. Filtre pelo que o seu aquário oferece.",
+    "FILTERS": "Filtros do catálogo de plantas",
+    "MORE_FILTERS": "Mais filtros",
+    "ACTIVE_FILTERS": "{{count}} ativo(s)",
+    "OPEN_PROFILE": "Ver ficha",
+    "SEARCH": "Buscar",
+    "SEARCH_PLACEHOLDER": "Nome popular ou científico",
+    "ANY": "Todas",
+    "PLACEMENT": "Posição no aquário",
+    "GROWTH_FORM": "Tipo de planta",
+    "DIFFICULTY": "Dificuldade",
+    "LIGHT": "Luz do aquário",
+    "LIGHT_HINT": "Mostra plantas que ficam bem com até esta luz.",
+    "LOW_TECH": "Só plantas low tech",
+    "LOW_TECH_HINT": "Sem CO₂ e com luz até média.",
+    "TEMPERATURE": "Temperatura (°C)",
+    "TEMPERATURE_HINT": "Mostra plantas que toleram esta temperatura.",
+    "PH_HINT": "Mostra plantas que toleram este pH.",
+    "CLEAR": "Limpar filtros",
+    "LOADING": "Carregando...",
+    "ERROR": "Não foi possível carregar o catálogo. Tente novamente em instantes.",
+    "COUNT": "{{count}} planta(s) encontrada(s).",
+    "EMPTY": "Nenhuma planta combina com esses filtros. Tente afrouxar algum deles.",
+    "HEIGHT": "Altura",
+    "LIGHT_SHORT": "Luz",
+    "TEMPERATURE_SHORT": "Temperatura",
+    "BREADCRUMB": "Você está em",
+    "OTHER_NAMES": "Também chamada de",
+    "CARE": "Cuidados principais",
+    "DATA_TITLE": "Ficha técnica",
+    "DATA_CAPTION": "Dados de {{name}}",
+    "PARAMETER": "Dado",
+    "VALUE": "Valor",
+    "REGION": "Origem",
+    "BOTANICAL_FAMILY": "Família botânica",
+    "HARDNESS": "Dureza (GH)",
+    "CO2": "CO₂",
+    "GROWTH_RATE": "Crescimento",
+    "FEEDING": "Nutrição",
+    "TRAITS_TITLE": "Em resumo",
+    "TRAITS": {
+      "LOW_TECH": "Dá certo em aquário low tech: não precisa de CO₂ e aceita luz de intensidade até média.",
+      "HIGH_TECH": "Rende mais com luz forte e CO₂, então combina com aquários plantados de alta tecnologia.",
+      "INTERMEDIATE": "Pede um pouco mais de atenção com luz, nutrientes e poda.",
+      "EPIPHYTE": "Não se planta no substrato: prenda a pedras ou troncos, sem enterrar o rizoma.",
+      "FLOATING": "Flutua na superfície, então dá sombra às plantas de baixo e deve ser aparada para não cobrir tudo.",
+      "ROOT": "Come principalmente pelas raízes: prefira um substrato nutritivo ou use pastilhas de raiz."
+    },
+    "REVIEWED_ON": "Ficha revisada em {{date}}.",
+    "SOURCES": "Fontes consultadas",
+    "DISCLAIMER": "Faixas de referência para aquário doméstico. Cada aquário é diferente: observe a sua planta e ajuste luz e nutrientes aos poucos.",
+    "NEW_TAB": "(abre em nova aba)",
+    "NOT_FOUND_TITLE": "Planta não encontrada",
+    "NOT_FOUND_TEXT": "Essa ficha não existe ou ainda não foi publicada.",
+    "BACK": "Voltar ao catálogo de plantas",
+    "IMAGE_ALT": "Ilustração: {{name}}",
+    "IMAGE_NOTE": "Imagem ilustrativa. Cor e formato variam entre as plantas.",
+    "RELATED_POSTS": "Artigos relacionados",
+    "SEE_ALSO_TITLE": "Outras plantas para {{place}}",
+    "SEE_ALL": "Ver todas",
+    "DIFFICULTY_VALUE": {
+      "BEGINNER": "Iniciante",
+      "INTERMEDIATE": "Intermediária",
+      "ADVANCED": "Avançada"
+    },
+    "LEVEL_VALUE": {
+      "LOW": "Fraca",
+      "MEDIUM": "Média",
+      "HIGH": "Forte"
+    },
+    "GROWTH_VALUE": {
+      "LOW": "Lento",
+      "MEDIUM": "Médio",
+      "HIGH": "Rápido"
+    },
+    "CO2_VALUE": {
+      "NOT_NEEDED": "Não precisa",
+      "RECOMMENDED": "Recomendado",
+      "REQUIRED": "Obrigatório"
+    },
+    "PLACEMENT_VALUE": {
+      "FOREGROUND": "Primeiro plano",
+      "MIDGROUND": "Meio",
+      "BACKGROUND": "Fundo",
+      "SURFACE": "Superfície"
+    },
+    "PLACE_NAME": {
+      "FOREGROUND": "o primeiro plano",
+      "MIDGROUND": "o meio do aquário",
+      "BACKGROUND": "o fundo",
+      "SURFACE": "a superfície"
+    },
+    "GROWTH_FORM_VALUE": {
+      "ROSETTE": "Roseta",
+      "STEM": "Haste",
+      "EPIPHYTE": "Epífita (presa a pedras e troncos)",
+      "CARPET": "Tapete",
+      "FLOATING": "Flutuante",
+      "MOSS": "Musgo"
+    },
+    "FEEDING_VALUE": {
+      "ROOT": "Principalmente pelas raízes",
+      "WATER": "Pelas folhas, direto da água"
+    }
   },
   "ARTICLES_INDEX": {
     "TITLE": "Todos os artigos",

@@ -61,6 +61,12 @@ const pageRoutes: Routes = [
     loadChildren: () => import('./features/pages/fish/fish.routing').then((m) => m.fishRoutes),
   },
   {
+    path: 'plants',
+    // Escondido até um editor ligar "plants" em /admin (editores veem em /admin/preview/plants).
+    canMatch: [featureGuard('plants')],
+    loadChildren: () => import('./features/pages/plants/plants.routing').then((m) => m.plantRoutes),
+  },
+  {
     path: 'biomes',
     // Mesmo interruptor do catálogo (editores veem em /admin/preview/biomes).
     canMatch: [featureGuard('catalog')],

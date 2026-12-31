@@ -31,14 +31,18 @@ export function createSitemapProvider(options: SitemapSourceOptions): () => Prom
   const build = async (): Promise<string> => {
     const [posts, features] = await Promise.all([
       get<{ slug: string; updatedAt?: string }[]>('api/v1/posts'),
-      get<{ catalog?: boolean; builder?: boolean }>('api/v1/features').catch(() => ({}) as { catalog?: boolean; builder?: boolean }),
+      get<{ catalog?: boolean; builder?: boolean; plants?: boolean }>('api/v1/features').catch(() => ({}) as { catalog?: boolean; builder?: boolean; plants?: boolean }),
     ]);
     const catalogLive = features.catalog === true;
     const species = catalogLive ? await get<{ slug: string; updatedAt?: string }[]>('api/v1/aquarismo/species').catch(() => []) : [];
+    const plantsLive = features.plants === true;
+    const plants = plantsLive ? await get<{ slug: string; updatedAt?: string }[]>('api/v1/aquarismo/plants').catch(() => []) : [];
     const valid = (s: { slug: string }) => /^[a-z0-9-]+$/.test(s.slug);
     const content: SitemapContent = {
       articles: posts.filter((p) => valid(p) && knownArticles.includes(p.slug)),
       species: species.filter(valid),
+      plants: plants.filter(valid),
+      plantsLive,
       catalogLive,
       builderLive: features.builder === true,
     };

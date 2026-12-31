@@ -1,0 +1,161 @@
+<section class="fish-page">
+  <div class="content">
+    <h1>{{ 'PLANTS.TITLE' | translate }}</h1>
+    <p class="lead">{{ 'PLANTS.LEAD' | translate }}</p>
+
+    <form class="filters" [formGroup]="form" role="search" [attr.aria-label]="'PLANTS.FILTERS' | translate" (submit)="$event.preventDefault()">
+      <div class="field search">
+        <label for="p-q">{{ 'PLANTS.SEARCH' | translate }}</label>
+        <input id="p-q" type="search" formControlName="q" autocomplete="off" [placeholder]="'PLANTS.SEARCH_PLACEHOLDER' | translate" />
+      </div>
+
+      <div class="main-filters">
+        <div class="field">
+          <label for="p-placement">{{ 'PLANTS.PLACEMENT' | translate }}</label>
+          <select id="p-placement" formControlName="placement">
+            <option value="">{{ 'PLANTS.ANY' | translate }}</option>
+            @for (p of placements; track p) {
+              <option [value]="p">{{ 'PLANTS.PLACEMENT_VALUE.' + p | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="p-form">{{ 'PLANTS.GROWTH_FORM' | translate }}</label>
+          <select id="p-form" formControlName="growthForm">
+            <option value="">{{ 'PLANTS.ANY' | translate }}</option>
+            @for (g of growthForms; track g) {
+              <option [value]="g">{{ 'PLANTS.GROWTH_FORM_VALUE.' + g | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="p-difficulty">{{ 'PLANTS.DIFFICULTY' | translate }}</label>
+          <select id="p-difficulty" formControlName="difficulty">
+            <option value="">{{ 'PLANTS.ANY' | translate }}</option>
+            @for (d of ['BEGINNER', 'INTERMEDIATE', 'ADVANCED']; track d) {
+              <option [value]="d">{{ 'PLANTS.DIFFICULTY_VALUE.' + d | translate }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <details class="more">
+        <summary>
+          <span class="more-label">{{ 'PLANTS.MORE_FILTERS' | translate }}</span>
+          @if (activeExtraFilters > 0) {
+            <span class="more-count">{{ 'PLANTS.ACTIVE_FILTERS' | translate: { count: activeExtraFilters } }}</span>
+          }
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+        </summary>
+
+        <div class="extra-filters">
+          <div class="field">
+            <label for="p-light">{{ 'PLANTS.LIGHT' | translate }}</label>
+            <select id="p-light" formControlName="light" aria-describedby="p-light-hint">
+              <option value="">{{ 'PLANTS.ANY' | translate }}</option>
+              @for (l of ['LOW', 'MEDIUM', 'HIGH']; track l) {
+                <option [value]="l">{{ 'PLANTS.LEVEL_VALUE.' + l | translate }}</option>
+              }
+            </select>
+            <span class="hint" id="p-light-hint">{{ 'PLANTS.LIGHT_HINT' | translate }}</span>
+          </div>
+
+          <div class="field">
+            <label for="p-temperature">{{ 'PLANTS.TEMPERATURE' | translate }}</label>
+            <input id="p-temperature" type="number" inputmode="decimal" step="0.5" formControlName="temperature" aria-describedby="p-temp-hint" />
+            <span class="hint" id="p-temp-hint">{{ 'PLANTS.TEMPERATURE_HINT' | translate }}</span>
+          </div>
+
+          <div class="field">
+            <label for="p-ph">pH</label>
+            <input id="p-ph" type="number" inputmode="decimal" step="0.1" min="0" max="14" formControlName="ph" aria-describedby="p-ph-hint" />
+            <span class="hint" id="p-ph-hint">{{ 'PLANTS.PH_HINT' | translate }}</span>
+          </div>
+
+          <div class="field">
+            <label class="check" for="p-lowtech">
+              <input id="p-lowtech" type="checkbox" formControlName="lowTech" aria-describedby="p-lowtech-hint" />
+              {{ 'PLANTS.LOW_TECH' | translate }}
+            </label>
+            <span class="hint" id="p-lowtech-hint">{{ 'PLANTS.LOW_TECH_HINT' | translate }}</span>
+          </div>
+        </div>
+      </details>
+
+      @if (hasFilters) {
+        <div class="actions">
+          <button type="button" class="clear" (click)="clear()">{{ 'PLANTS.CLEAR' | translate }}</button>
+        </div>
+      }
+    </form>
+
+    <p class="count" role="status" aria-live="polite">
+      @if (loading()) {
+        {{ 'PLANTS.LOADING' | translate }}
+      } @else if (failed()) {
+        {{ 'PLANTS.ERROR' | translate }}
+      } @else {
+        {{ 'PLANTS.COUNT' | translate: { count: plants().length } }}
+      }
+    </p>
+
+    @if (!loading() && !failed() && plants().length === 0) {
+      <p class="empty">{{ 'PLANTS.EMPTY' | translate }}</p>
+    }
+
+    <ul class="cards">
+      @for (p of plants(); track p.id; let i = $index) {
+        <li class="card">
+          <div class="media">
+            @if (p.imageUrl) {
+              <img
+                [srcset]="p.imageUrl | imageSrcset"
+                sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
+                [src]="p.imageUrl"
+                alt=""
+                width="1080"
+                height="600"
+                [attr.loading]="i < 3 ? null : 'lazy'"
+                decoding="async"
+              />
+            }
+          </div>
+          <div class="body">
+            <h2>
+              <a class="card-link" [routerLink]="'/plants/' + p.slug | localize">{{ p.commonName }}</a>
+            </h2>
+            <p class="scientific"><em>{{ p.scientificName }}</em></p>
+            <p class="family">{{ 'PLANTS.PLACEMENT_VALUE.' + p.placement | translate }} · {{ 'PLANTS.GROWTH_FORM_VALUE.' + p.growthForm | translate }}</p>
+            <dl class="facts">
+              <div>
+                <dt>{{ 'PLANTS.HEIGHT' | translate }}</dt>
+                <dd>{{ p.maxHeightCm }} cm</dd>
+              </div>
+              <div>
+                <dt>{{ 'PLANTS.LIGHT_SHORT' | translate }}</dt>
+                <dd>{{ 'PLANTS.LEVEL_VALUE.' + p.light | translate }}</dd>
+              </div>
+              <div>
+                <dt>{{ 'PLANTS.TEMPERATURE_SHORT' | translate }}</dt>
+                <dd>{{ p.tempMinC }}–{{ p.tempMaxC }} °C</dd>
+              </div>
+              <div>
+                <dt>pH</dt>
+                <dd>{{ p.phMin }}–{{ p.phMax }}</dd>
+              </div>
+            </dl>
+            <div class="footer">
+              <p class="badges">
+                <span class="badge" [attr.data-level]="p.difficulty">{{ 'PLANTS.DIFFICULTY_VALUE.' + p.difficulty | translate }}</span>
+                <span class="badge">CO₂: {{ 'PLANTS.CO2_VALUE.' + p.co2 | translate }}</span>
+              </p>
+              <span class="go" aria-hidden="true">{{ 'PLANTS.OPEN_PROFILE' | translate }} →</span>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

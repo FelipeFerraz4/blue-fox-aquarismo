@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 import { withAuth } from '../../interceptors/with-auth';
-import { Biome, Equipment, EquipmentType, Level, Publication, SizingUnit, Species, TechLevel } from '../../../shared/model/types/aquarismo';
+import { Biome, Co2Need, Difficulty, Equipment, EquipmentType, Level, Plant, PlantGrowthForm, PlantPlacement, Publication, SizingUnit, Species, TechLevel } from '../../../shared/model/types/aquarismo';
 import { DashboardStats } from '../../../shared/model/types/dashboard';
 import { Post } from '../../../shared/model/types/post';
 import { Report, ReportStatus, ReportTargetType } from '../../../shared/model/types/report';
@@ -22,6 +22,40 @@ export interface SpeciesTranslationInput {
 export type SpeciesUpdate = Partial<
   Omit<Species, 'id' | 'slug' | 'locale' | 'family' | 'biomes' | 'createdAt' | 'updatedAt' | 'status' | 'commonName' | 'otherNames' | 'region' | 'description' | 'careNotes'>
 > & { translations?: SpeciesTranslationInput[] };
+
+/** Tradução enviada ao salvar uma planta (o backend faz upsert por idioma). */
+export interface PlantTranslationInput {
+  locale: string;
+  commonName: string;
+  otherNames?: string[];
+  region?: string;
+  description: string;
+  careNotes?: string;
+}
+
+/** Campos editáveis da planta; vazio nos opcionais = `null`, que limpa o valor antigo. */
+export interface PlantUpdate {
+  publication?: Publication;
+  botanicalFamily?: string | null;
+  growthForm?: PlantGrowthForm;
+  placement?: PlantPlacement;
+  maxHeightCm?: number;
+  tempMinC?: number;
+  tempMaxC?: number;
+  phMin?: number;
+  phMax?: number;
+  ghMin?: number | null;
+  ghMax?: number | null;
+  light?: Level;
+  co2?: Co2Need;
+  growthRate?: Level;
+  difficulty?: Difficulty;
+  rootFeeder?: boolean;
+  imageUrl?: string | null;
+  sources?: string[];
+  lastReviewedAt?: string;
+  translations?: PlantTranslationInput[];
+}
 
 export interface BiomeTranslationInput {
   locale: string;
@@ -119,6 +153,18 @@ export class AdminApiService {
     return this.http.put<Species>(`${this.aq}/species/${id}`, changes, this.ctx);
   }
 
+  listPlants(): Observable<Plant[]> {
+    return this.http.get<Plant[]>(`${this.aq}/plants`, { ...this.ctx, params: { lang: 'pt-BR' } });
+  }
+
+  getPlant(slug: string, lang = 'pt-BR'): Observable<Plant> {
+    return this.http.get<Plant>(`${this.aq}/plants/slug/${encodeURIComponent(slug)}`, { ...this.ctx, params: { lang } });
+  }
+
+  updatePlant(id: string, changes: PlantUpdate): Observable<Plant> {
+    return this.http.put<Plant>(`${this.aq}/plants/${id}`, changes, this.ctx);
+  }
+
   listBiomes(): Observable<Biome[]> {
     return this.http.get<Biome[]>(`${this.aq}/biomes`, { ...this.ctx, params: { lang: 'pt-BR' } });
   }
@@ -152,11 +198,11 @@ export class AdminApiService {
   }
 
   /** Suspende uma ficha (sai do site e guarda o motivo) ou a reativa. A situação editorial não muda. */
-  suspendCatalogItem(kind: 'species' | 'biomes' | 'equipment', id: string, reason: string): Observable<void> {
+  suspendCatalogItem(kind: 'species' | 'plants' | 'biomes' | 'equipment', id: string, reason: string): Observable<void> {
     return this.http.patch<void>(`${this.aq}/${kind}/${id}/suspend`, { reason }, this.ctx);
   }
 
-  reactivateCatalogItem(kind: 'species' | 'biomes' | 'equipment', id: string): Observable<void> {
+  reactivateCatalogItem(kind: 'species' | 'plants' | 'biomes' | 'equipment', id: string): Observable<void> {
     return this.http.patch<void>(`${this.aq}/${kind}/${id}/reactivate`, {}, this.ctx);
   }
 

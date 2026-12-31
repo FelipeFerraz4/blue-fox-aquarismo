@@ -1,6 +1,6 @@
 /** Relatos de erro dos leitores (blog-api `/api/v1/reports`). */
 
-export type ReportTargetType = 'POST' | 'SPECIES' | 'BIOME' | 'EQUIPMENT' | 'PAGE';
+export type ReportTargetType = 'POST' | 'SPECIES' | 'BIOME' | 'EQUIPMENT' | 'PLANT' | 'PAGE';
 export type ReportStatus = 'NEW' | 'IN_REVIEW' | 'FIXED' | 'DISMISSED';
 
 /** O que o leitor envia. `website` é o campo-isca (fica escondido e vazio). */
@@ -37,5 +37,6 @@ export const REPORT_TARGET_LABEL: Record<ReportTargetType, string> = {
   SPECIES: 'Espécie',
   BIOME: 'Bioma',
   EQUIPMENT: 'Equipamento',
+  PLANT: 'Planta',
   PAGE: 'Página',
 };
