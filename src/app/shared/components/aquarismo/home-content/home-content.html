@@ -1,0 +1,76 @@
+@if (sections().length) {
+  <section class="home-content" aria-labelledby="home-content-title">
+    <div class="container">
+      <h2 id="home-content-title" class="section-title">{{ 'HOME.CONTENT_TITLE' | translate }}</h2>
+      <p class="lead">{{ 'HOME.CONTENT_LEAD' | translate }}</p>
+
+      <form class="search" role="search" [attr.aria-label]="'CATALOG.FILTERS' | translate" (submit)="$event.preventDefault(); search()">
+        <label for="home-q" class="sr-only">{{ 'CATALOG.SEARCH' | translate }}</label>
+        <div class="box">
+          <input
+            id="home-q"
+            type="search"
+            autocomplete="off"
+            [value]="query()"
+            [placeholder]="'CATALOG.SEARCH_PLACEHOLDER' | translate"
+            aria-controls="home-suggestions"
+            [attr.aria-expanded]="open() && suggestions().length > 0"
+            (input)="onInput($any($event.target).value)"
+            (focus)="onInput(query())"
+            (keydown.escape)="close()"
+          />
+          <button type="submit" class="go">{{ 'HOME.CONTENT_SEARCH' | translate }}</button>
+        </div>
+
+        <ul id="home-suggestions" class="suggestions" [hidden]="!(open() && suggestions().length)">
+          @for (s of suggestions(); track s.kind + s.slug) {
+            <li>
+              <a [routerLink]="s.link | localize" (click)="close()">
+                <strong>{{ s.title }}</strong>
+                @if (s.subtitle) {
+                  <em>{{ s.subtitle }}</em>
+                }
+                <span class="kind">{{ 'CATALOG.KIND_ONE.' + s.kind | translate }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+        <p class="sr-only" role="status" aria-live="polite">
+          @if (open() && suggestions().length) {
+            {{ 'HOME.CONTENT_SUGGESTIONS' | translate: { count: suggestions().length } }}
+          }
+        </p>
+      </form>
+
+      @for (section of sections(); track section.kind) {
+        <div class="row">
+          <div class="row-head">
+            <h3>{{ 'CATALOG.KIND.' + section.kind | translate }}</h3>
+            <a class="see-all" [routerLink]="'/catalog' | localize" [queryParams]="{ type: section.kind }">
+              {{ 'HOME.CONTENT_SEE_ALL' | translate }} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="cards">
+            @for (e of section.items; track e.slug) {
+              <li>
+                <a class="card" [routerLink]="e.link | localize">
+                  @if (e.imageUrl) {
+                    <img [srcset]="e.imageUrl | imageSrcset" sizes="(max-width: 700px) 45vw, 260px" [src]="e.imageUrl" alt="" width="1080" height="600" loading="lazy" />
+                  }
+                  <span class="info">
+                    <strong>{{ e.title }}</strong>
+                    @if (e.subtitle) {
+                      <em>{{ e.subtitle }}</em>
+                    } @else if (e.meta; as m) {
+                      <em>{{ m.key ? (m.key | translate) : m.text }}</em>
+                    }
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+}

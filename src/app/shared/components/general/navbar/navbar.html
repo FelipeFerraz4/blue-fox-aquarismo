@@ -48,14 +48,9 @@
         <li>
           <a [routerLink]="'/articles' | localize" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ 'NAV.ARTICLES' | translate }}</a>
         </li>
-        @if (features.isOn('catalog')) {
+        @if (features.isOn('catalog') || features.isOn('plants')) {
           <li>
-            <a [routerLink]="'/fish' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.FISH' | translate }}</a>
-          </li>
-        }
-        @if (features.isOn('plants')) {
-          <li>
-            <a [routerLink]="'/plants' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.PLANTS' | translate }}</a>
+            <a [routerLink]="'/catalog' | localize" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'NAV.CATALOG' | translate }}</a>
           </li>
         }
         @if (features.isOn('builder')) {

@@ -1,0 +1,85 @@
+<section class="fish-page">
+  <div class="content">
+    <h1>{{ 'CATALOG.TITLE' | translate }}</h1>
+    <p class="lead">{{ 'CATALOG.LEAD' | translate }}</p>
+
+    <form class="filters" role="search" [attr.aria-label]="'CATALOG.FILTERS' | translate" (submit)="$event.preventDefault()">
+      <div class="field search">
+        <label for="c-q">{{ 'CATALOG.SEARCH' | translate }}</label>
+        <input id="c-q" type="search" autocomplete="off" [value]="q()" [placeholder]="'CATALOG.SEARCH_PLACEHOLDER' | translate" (input)="setQuery($any($event.target).value)" />
+      </div>
+    </form>
+
+    <div class="kinds" role="group" [attr.aria-label]="'CATALOG.KINDS' | translate">
+      <button type="button" class="kind" [class.on]="!type()" [attr.aria-pressed]="!type()" (click)="setType('')">
+        {{ 'CATALOG.KIND.all' | translate }} <span class="n">{{ counts().all }}</span>
+      </button>
+      @for (k of kinds(); track k) {
+        <button type="button" class="kind" [class.on]="type() === k" [attr.aria-pressed]="type() === k" (click)="setType(k)">
+          {{ 'CATALOG.KIND.' + k | translate }} <span class="n">{{ counts()[k] }}</span>
+        </button>
+      }
+      @if (hasFilters()) {
+        <button type="button" class="clear" (click)="clear()">{{ 'CATALOG.CLEAR' | translate }}</button>
+      }
+    </div>
+
+    <p class="count" role="status" aria-live="polite">
+      @if (loading()) {
+        {{ 'CATALOG.LOADING' | translate }}
+      } @else {
+        {{ 'CATALOG.COUNT' | translate: { count: shown().length } }}
+      }
+    </p>
+
+    @if (!loading() && shown().length === 0) {
+      <p class="empty">{{ 'CATALOG.EMPTY' | translate }}</p>
+    }
+
+    @for (g of groups(); track g.kind) {
+      <section class="group" [attr.aria-labelledby]="'cat-' + g.kind">
+        <div class="group-head">
+          <h2 [id]="'cat-' + g.kind">{{ 'CATALOG.KIND.' + g.kind | translate }} ({{ g.items.length }})</h2>
+          @if (advancedLink(g.kind); as adv) {
+            <a class="see-all" [routerLink]="adv | localize">{{ 'CATALOG.ADVANCED' | translate }} <span aria-hidden="true">→</span></a>
+          }
+        </div>
+        <ul class="cards">
+          @for (e of g.items; track e.kind + e.slug; let i = $index) {
+            <li class="card">
+              <div class="media">
+                @if (e.imageUrl) {
+                  <img
+                    [srcset]="e.imageUrl | imageSrcset"
+                    sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px"
+                    [src]="e.imageUrl"
+                    alt=""
+                    width="1080"
+                    height="600"
+                    [attr.loading]="i < 3 ? null : 'lazy'"
+                    decoding="async"
+                  />
+                }
+              </div>
+              <div class="body">
+                <h3>
+                  <a class="card-link" [routerLink]="e.link | localize">{{ e.title }}</a>
+                </h3>
+                @if (e.subtitle) {
+                  <p class="scientific"><em>{{ e.subtitle }}</em></p>
+                }
+                @if (e.meta; as m) {
+                  <p class="family">{{ m.key ? (m.key | translate) : m.text }}</p>
+                }
+                <div class="footer">
+                  <p class="badges"><span class="badge">{{ 'CATALOG.KIND_ONE.' + e.kind | translate }}</span></p>
+                  <span class="go" aria-hidden="true">{{ 'CATALOG.OPEN' | translate }} →</span>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</section>

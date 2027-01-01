@@ -27,6 +27,7 @@ export interface SitemapContent {
 export const STATIC_PAGES: SitemapPage[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/articles', changefreq: 'weekly', priority: '0.8' },
+  { path: '/catalog', changefreq: 'weekly', priority: '0.8' },
   { path: '/about', changefreq: 'weekly', priority: '0.6' },
   { path: '/contact', changefreq: 'monthly', priority: '0.4' },
   { path: '/terms-of-use', changefreq: 'weekly', priority: '0.6' },

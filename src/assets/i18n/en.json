@@ -36,6 +36,7 @@
     "ACCOUNT": "My account",
     "FISH": "Fish",
     "PLANTS": "Plants",
+    "CATALOG": "Catalog",
     "ARTICLES": "Articles",
     "BUILDER": "Build your aquarium",
     "PROFILE": "Profile",
@@ -128,6 +129,11 @@
     "SLIDE3_TEXT": "Real, practical and accessible knowledge about fishkeeping.",
     "SLIDE_SEE_ARTICLES": "See Articles",
     "SLIDE_KNOW_PROJECT": "About the Project",
+    "CONTENT_TITLE": "Content",
+    "CONTENT_LEAD": "Profiles of fish, plants, biomes and equipment to plan your aquarium. Search by name or browse by type.",
+    "CONTENT_SEARCH": "Search",
+    "CONTENT_SEE_ALL": "See all",
+    "CONTENT_SUGGESTIONS": "{{count}} suggestion(s) available.",
     "ABOUT_TITLE": "What is Blue Fox Aquarismo?",
     "ABOUT_SUBTITLE": "Real, practical and accessible knowledge about fishkeeping.",
     "ABOUT_P1": "<strong>Blue Fox Aquarismo</strong> is an educational platform created to share real, accessible knowledge about aquariums, fish, aquatic plants and responsible maintenance.",
@@ -264,6 +270,8 @@
     "PLANTS_TITLE": "Aquatic plant catalogue | Blue Fox Aquarismo",
     "PLANTS_DESCRIPTION": "Aquatic plant profiles with height, light, CO₂, temperature, pH and difficulty, with filters to plan a planted aquarium.",
     "PLANT_DETAIL_TITLE": "{{name}} ({{scientific}}): profile and care | Blue Fox Aquarismo",
+    "CATALOG_TITLE": "Aquarium catalog: fish, plants, biomes, equipment and articles | Blue Fox Aquarismo",
+    "CATALOG_DESCRIPTION": "Everything in one place: fish and plant profiles, biomes, equipment and articles, with search and a filter by type.",
     "BIOME_TITLE": "{{name}}: aquarium biome | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "All articles | Blue Fox Aquarismo",
     "ARTICLES_DESCRIPTION": "A list of every Blue Fox aquarium guide and article by category: equipment, fundamentals, biomes and fish care.",
@@ -1005,6 +1013,35 @@
     "FEEDING_VALUE": {
       "ROOT": "Mainly through the roots",
       "WATER": "Through the leaves, straight from the water"
+    }
+  },
+  "CATALOG": {
+    "TITLE": "Catalog",
+    "LEAD": "Fish, plants, biomes, equipment and articles in one place. Search by name or filter by type.",
+    "FILTERS": "Catalog search",
+    "SEARCH": "Search",
+    "SEARCH_PLACEHOLDER": "Fish, plant, biome, equipment or topic",
+    "KINDS": "Item type",
+    "CLEAR": "Clear",
+    "LOADING": "Loading...",
+    "COUNT": "{{count}} item(s) found.",
+    "EMPTY": "Nothing found. Try other words or go back to “All”.",
+    "OPEN": "Open",
+    "ADVANCED": "Advanced search",
+    "KIND": {
+      "all": "All",
+      "fish": "Fish",
+      "plant": "Plants",
+      "biome": "Biomes",
+      "equipment": "Equipment",
+      "article": "Articles"
+    },
+    "KIND_ONE": {
+      "fish": "Fish",
+      "plant": "Plant",
+      "biome": "Biome",
+      "equipment": "Equipment",
+      "article": "Article"
     }
   },
   "ARTICLES_INDEX": {

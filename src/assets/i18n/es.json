@@ -36,6 +36,7 @@
     "ACCOUNT": "Mi cuenta",
     "FISH": "Peces",
     "PLANTS": "Plantas",
+    "CATALOG": "Catálogo",
     "ARTICLES": "Artículos",
     "BUILDER": "Arma tu acuario",
     "PROFILE": "Perfil",
@@ -128,6 +129,11 @@
     "SLIDE3_TEXT": "Conocimiento real, práctico y accesible sobre acuarismo.",
     "SLIDE_SEE_ARTICLES": "Ver Artículos",
     "SLIDE_KNOW_PROJECT": "Sobre el Proyecto",
+    "CONTENT_TITLE": "Contenido",
+    "CONTENT_LEAD": "Fichas de peces, plantas, biomas y equipos para planificar tu acuario. Busca por nombre o explora por tipo.",
+    "CONTENT_SEARCH": "Buscar",
+    "CONTENT_SEE_ALL": "Ver todos",
+    "CONTENT_SUGGESTIONS": "{{count}} sugerencia(s) disponible(s).",
     "ABOUT_TITLE": "¿Qué es Blue Fox Aquarismo?",
     "ABOUT_SUBTITLE": "Conocimiento real, práctico y accesible sobre acuarismo.",
     "ABOUT_P1": "<strong>Blue Fox Aquarismo</strong> es una plataforma educativa creada para compartir conocimiento real y accesible sobre acuarios, peces, plantas acuáticas y mantenimiento responsable.",
@@ -264,6 +270,8 @@
     "PLANTS_TITLE": "Catálogo de plantas acuáticas | Blue Fox Aquarismo",
     "PLANTS_DESCRIPTION": "Fichas de plantas acuáticas con altura, luz, CO₂, temperatura, pH y dificultad, con filtros para planificar un acuario plantado.",
     "PLANT_DETAIL_TITLE": "{{name}} ({{scientific}}): ficha y cuidados | Blue Fox Aquarismo",
+    "CATALOG_TITLE": "Catálogo de acuarismo: peces, plantas, biomas, equipos y artículos | Blue Fox Aquarismo",
+    "CATALOG_DESCRIPTION": "Todo en un solo lugar: fichas de peces y plantas, biomas, equipos y artículos, con búsqueda y filtro por tipo.",
     "BIOME_TITLE": "{{name}}: bioma de acuario | Blue Fox Aquarismo",
     "ARTICLES_TITLE": "Todos los artículos | Blue Fox Aquarismo",
     "ARTICLES_DESCRIPTION": "Lista de todas las guías y artículos de acuarismo de Blue Fox por categoría: equipamiento, fundamentos, biomas y cuidado de peces.",
@@ -1005,6 +1013,35 @@
     "FEEDING_VALUE": {
       "ROOT": "Sobre todo por las raíces",
       "WATER": "Por las hojas, directo del agua"
+    }
+  },
+  "CATALOG": {
+    "TITLE": "Catálogo",
+    "LEAD": "Peces, plantas, biomas, equipos y artículos en un solo lugar. Busca por nombre o filtra por tipo.",
+    "FILTERS": "Búsqueda en el catálogo",
+    "SEARCH": "Buscar",
+    "SEARCH_PLACEHOLDER": "Pez, planta, bioma, equipo o tema",
+    "KINDS": "Tipo de elemento",
+    "CLEAR": "Limpiar",
+    "LOADING": "Cargando...",
+    "COUNT": "{{count}} elemento(s) encontrado(s).",
+    "EMPTY": "No se encontró nada. Prueba otras palabras o vuelve a “Todo”.",
+    "OPEN": "Abrir",
+    "ADVANCED": "Búsqueda avanzada",
+    "KIND": {
+      "all": "Todo",
+      "fish": "Peces",
+      "plant": "Plantas",
+      "biome": "Biomas",
+      "equipment": "Equipos",
+      "article": "Artículos"
+    },
+    "KIND_ONE": {
+      "fish": "Pez",
+      "plant": "Planta",
+      "biome": "Bioma",
+      "equipment": "Equipo",
+      "article": "Artículo"
     }
   },
   "ARTICLES_INDEX": {

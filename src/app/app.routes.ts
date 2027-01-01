@@ -55,6 +55,12 @@ const pageRoutes: Routes = [
       import('./features/pages/main/search-result/search-result').then((m) => m.SearchResult),
   },
   {
+    // Catálogo geral: sempre existe (os artigos estão nele); as abas de peixes, plantas, biomas e equipamentos seguem
+    // cada interruptor.
+    path: 'catalog',
+    loadComponent: () => import('./features/pages/catalog/catalog-page').then((m) => m.CatalogPage),
+  },
+  {
     path: 'fish',
     // Escondido até um editor ligar "catalog" em /admin (editores veem em /admin/preview/fish).
     canMatch: [featureGuard('catalog')],
